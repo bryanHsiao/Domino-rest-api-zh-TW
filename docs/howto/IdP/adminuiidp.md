@@ -1,50 +1,50 @@
-# Set up external IdP for Admin UI IdP
+# 為 Admin UI IdP 設定外部 IdP
 
 --8<-- "onclientids.md"
 
-## About this task
+## 關於此任務
 
-You can add your own IdP to use for Admin UI login. This uses a PKCE login flow.
+您可以新增自己的 IdP 用於 Admin UI 登入。這使用 PKCE 登入流程。
 
-## Configuration
+## 配置
 
-### Set up external IdP
+### 設定外部 IdP
 
-Configure your external IdP in the configuration file. For more information, see [configuring external IdP](../IdP/index.md) for configuring an external IdP of your choice.
-
-!!! note
-
-    When configuring your external IdP, make sure to set `{{origin}}/admin/ui/callback` as one of your redirect URIs.
-
-### Set up Admin UI external IdP login configuration
-
-Configure the `adminui` property in your chosen external IdP. For more information, see [JWT parameters](../../references/configuration/parameters.md#jwt-parameters).
-
-## Admin UI external IdP login
+在配置檔案中配置您的外部 IdP。有關更多資訊,請參閱[配置外部 IdP](../IdP/index.md)以配置您選擇的外部 IdP。
 
 !!! note
 
-    The Admin UI shows the OIDC logins and the Domino REST API login, which uses the Domino REST API IdP. To prevent the Admin UI from showing all IdP logins, set the value of the `AdminUIOIDCLogin` parameter to `false`. To disable the login with password button, set the `AdminUIKeepLogin` parameter to `false`. For more information on how to modify the configuration, see [Modify configuration parameters](../install/configparam.md).
+    配置外部 IdP 時,請確保將 `{{origin}}/admin/ui/callback` 設定為您的重新導向 URI 之一。
 
-Once configured, the Admin UI login should look like the following example image. In the example image, _Keycloak_ is used as the external IdP.
+### 設定 Admin UI 外部 IdP 登入配置
+
+在您選擇的外部 IdP 中配置 `adminui` 屬性。有關更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
+
+## Admin UI 外部 IdP 登入
 
 !!! note
 
-    Make sure to add `{DRAPI_HOST}/admin/ui/callback` as a redirect URI in your chosen IdP.
+    Admin UI 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 Admin UI 顯示所有 IdP 登入,請將 `AdminUIOIDCLogin` 參數的值設定為 `false`。要停用使用密碼按鈕登入,請將 `AdminUIKeepLogin` 參數設定為 `false`。有關如何修改配置的更多資訊,請參閱[修改配置參數](../install/configparam.md)。
+
+配置完成後,Admin UI 登入應如以下範例圖片所示。在範例圖片中,使用 _Keycloak_ 作為外部 IdP。
+
+!!! note
+
+    確保在您選擇的 IdP 中新增 `{DRAPI_HOST}/admin/ui/callback` 作為重新導向 URI。
 
 ![external IdP for Admin UI login](../../assets/images/AdminUiLoginExternalIdP.png)
 
-Clicking **Sign in with {external_idp_name}** commences the authorization code flow.
+點擊 **Sign in with {external_idp_name}** 開始授權碼流程。
 
 !!! note
 
-    Admin UI external IdP login uses authorization code flow with PKCE.
+    Admin UI 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
 
-## Examples
+## 範例
 
 ### Azure
 
-The following is an example configuration for Azure IdP:
+以下是 Azure IdP 的範例配置:
 
 ```json
 {
@@ -67,7 +67,7 @@ The following is an example configuration for Azure IdP:
 
 ### Keycloak
 
-The following is an example configuration for Keycloak IdP:
+以下是 Keycloak IdP 的範例配置:
 
 ```json
 {

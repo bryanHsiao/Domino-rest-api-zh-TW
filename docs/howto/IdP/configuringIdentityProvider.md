@@ -1,19 +1,19 @@
-# Configure an identity provider
+# 配置身分提供者
 
-In its default configuration, Domino REST API uses itself as its identity provider (IdP), so it is client and IdP at the same time.
-This allows you to start evaluating and testing out of the box. To enable this, you need to have an HTTP password configured in Domino and good enough for internal use.
+在其預設配置中,Domino REST API 使用自身作為其身分提供者 (IdP),因此它同時是客戶端和 IdP。
+這允許您開箱即用地開始評估和測試。要啟用此功能,您需要在 Domino 中配置 HTTP 密碼,這對於內部使用已經足夠好了。
 
-However, for an actual deployment, you might want to configure your own IdP and authentication flow. The only IdP requirements are use of a supported algorithm for signing and a token with the expected format.
+但是,對於實際部署,您可能想要配置自己的 IdP 和驗證流程。唯一的 IdP 要求是使用支援的演算法進行簽署以及具有預期格式的令牌。
 
 --8<-- "onclientids.md"
 
-## About this task
+## 關於此任務
 
-The provided information guides you of configuring your own IdP and authentication flow for use in an actual deployment.
+提供的資訊將指導您配置自己的 IdP 和驗證流程以用於實際部署。
 
-## Identity providers
+## 身分提供者
 
-Domino REST API supports identity providers that can produce JWT access tokens. Some examples are:
+Domino REST API 支援可以產生 JWT 存取令牌的身分提供者。一些範例包括:
 
 - Microsoft Active Directory
 - Redhat [Keycloak](https://keycloak.org/)
@@ -22,15 +22,15 @@ Domino REST API supports identity providers that can produce JWT access tokens. 
 - Okta
 - Auth0
 
-- [Roll your own](../../references/security/customIdp.md)
+- [自行建立](../../references/security/customIdp.md)
 
 <!-- prettier-ignore -->
 !!! tip
-    Check out the [Keycloak](configuringKeycloak.md) example configuration.
+    查看 [Keycloak](configuringKeycloak.md) 範例配置。
 
-## Example For Encode JWT
+## JWT 編碼範例
 
-You can use the [official JWT site](https://jwt.io/) to decode and inspect the encoded token.
+您可以使用[官方 JWT 網站](https://jwt.io/)來解碼和檢查編碼的令牌。
 
 ![JWT Encode & Decode](../../assets/images/JWTEncode&Decode.png)
 
@@ -40,7 +40,7 @@ eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJUaGUgRGVtbyBXaXp6YXJkIiwic3ViIjo
 mF1ZCI6IkRvbWlubyJ9.HJC2MTu8OPT8KnsZnLWqIIc3CoPaEmzQwnygEaRjapk
 ```
 
-When decoded, this translates to:
+解碼後,這轉換為:
 
 HEADER: ALGORITHM & TOKEN TYPE
 
@@ -64,15 +64,15 @@ PAYLOAD: DATA
 }
 ```
 
-wherein:
+其中:
 
-- `iss` stands for _Issuer_ and refers to the name of the IdP providing the claim.
-- `sub` stands for _Subject_ and refers to the full qualified X500 expanded Notes name, which starts with `CN=`.
-- `scope` refers to the databases and services that the user accesses. For more information, see [Scopes](../../references/schemacomponents/scopes.md).
+- `iss` 代表 _Issuer_,指提供聲明的 IdP 名稱。
+- `sub` 代表 _Subject_,指完全限定的 X500 擴展 Notes 名稱,以 `CN=` 開頭。
+- `scope` 指使用者存取的資料庫和服務。有關更多資訊,請參閱[範圍](../../references/schemacomponents/scopes.md)。
 
-- `iat` stands for _Issued at_ and refers to the epoch time of creation.
-- `exp` stands for _Expiry_ and refers to the epoch time of expiration. It must fit into `maxJwtDuration` number of minutes.
-- `aud` stands for _Audience_ and **MUST** have a value of `Domino` (case-sensitive).
+- `iat` 代表 _Issued at_,指建立的紀元時間。
+- `exp` 代表 _Expiry_,指到期的紀元時間。它必須符合 `maxJwtDuration` 分鐘數。
+- `aud` 代表 _Audience_,**必須**具有 `Domino` 的值(區分大小寫)。
 
 VERIFY SIGNATURE
 
@@ -86,14 +86,14 @@ your-256-bit-secret
 ) secret base64 encoded
 ```
 
-## Add your own IdP
+## 新增您自己的 IdP
 
-To add an IdP:
+要新增 IdP:
 
-1. Create a JSON file in the `keepconfig.d` directory.
-2. Allow access to the public key from your IdP.
+1. 在 `keepconfig.d` 目錄中建立 JSON 檔案。
+2. 允許從您的 IdP 存取公鑰。
 
-The JSON file looks like this:
+JSON 檔案如下所示:
 
 ```json
 {
@@ -108,20 +108,20 @@ The JSON file looks like this:
 }
 ```
 
-wherein:
+其中:
 
-- `disableJwtExpiryCheck`: By setting the value to `true`, the enforcement of JWT expiration can be disabled. **DO NOT** do this on a production system (default is `false`).
-- `jwt`: Entry is related to JWT authorization.
-- `my-idp`: The name you give your IdP. It could be `Rumpelstielzchen` but needs to be unique on your server.
-- `active`: True/false.
-- `algorithm`: Currently supported: `RS256`.
-- `keyFile`: Path to public key file (PEM format), either relative to `keepconfig.d`or an absolute path.
+- `disableJwtExpiryCheck`: 透過將值設定為 `true`,可以停用 JWT 到期的強制執行。**不要**在生產系統上這樣做(預設為 `false`)。
+- `jwt`: 與 JWT 授權相關的項目。
+- `my-idp`: 您為 IdP 指定的名稱。它可以是 `Rumpelstielzchen`,但需要在您的伺服器上是唯一的。
+- `active`: True/false。
+- `algorithm`: 目前支援: `RS256`。
+- `keyFile`: 公鑰檔案(PEM 格式)的路徑,相對於 `keepconfig.d` 或絕對路徑。
 
-Domino REST API supports more than one IdP, distinguished by the name `my-idp` in the example. Access checking takes longer the more identity providers you configure since Domino REST API checks every provider's key until it finds a match.
+Domino REST API 支援多個 IdP,透過範例中的名稱 `my-idp` 來區分。存取檢查需要的時間越長,您配置的身分提供者越多,因為 Domino REST API 會檢查每個提供者的金鑰,直到找到匹配項。
 
-## Obtaining the public key directly from the IdP
+## 直接從 IdP 取得公鑰
 
-TO ease configuration and simplify key rollover, the public key for JWT verification can be directly obtained from the key server. You are responsible to only use trusted connections.
+為了簡化配置並簡化金鑰輪換,可以直接從金鑰伺服器取得用於 JWT 驗證的公鑰。您有責任僅使用受信任的連線。
 
 ```json
 {
@@ -134,8 +134,8 @@ TO ease configuration and simplify key rollover, the public key for JWT verifica
   }
 ```
 
-The Domino REST API will extend this URL to `https://someidp.your.domain/.well-known/openid-configuration` and check for a JSON return containing the `jwks_uri` key. When your IdP doesn't use the `.well-known` approach, such as [Keycloak](./configuringKeycloak.md), you need to directly point to the key URL.
+Domino REST API 會將此 URL 擴展為 `https://someidp.your.domain/.well-known/openid-configuration` 並檢查包含 `jwks_uri` 金鑰的 JSON 返回。當您的 IdP 不使用 `.well-known` 方法時,例如 [Keycloak](./configuringKeycloak.md),您需要直接指向金鑰 URL。
 
 !!! note
 
-    Keycloak's `providerUrl` is different from the general IdP practice to use `/.well-known/openid-configuration`, mainly since Keycloak can handle multiple realms while the well-known approach cannot. Hence you need to use `/auth/realms/[RealmName]`.
+    Keycloak 的 `providerUrl` 與一般 IdP 使用 `/.well-known/openid-configuration` 的做法不同,主要是因為 Keycloak 可以處理多個領域,而 well-known 方法不能。因此您需要使用 `/auth/realms/[RealmName]`。

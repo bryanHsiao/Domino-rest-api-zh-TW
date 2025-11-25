@@ -2,24 +2,24 @@
 
 --8<-- "future.md"
 
-Topics to guide you in completing goals and tasks about Identity Provider in relation to Domino REST API:
+指導您完成與 Domino REST API 相關的 Identity Provider 相關目標和任務的主題:
 
-- [Configure Domino Rest API IdP](configuredrapiIdP.md)
+- [配置 Domino Rest API IdP](configuredrapiIdP.md)
 
-- [Configure Domino REST API to Use an OIDC Provider](configureoidc.md)
+- [配置 Domino REST API 以使用 OIDC 提供者](configureoidc.md)
 
-- [Configure Microsoft Entra ID as IdP](configuringAD.md)
+- [將 Microsoft Entra ID 配置為 IdP](configuringAD.md)
 
-- [Configure certificates](configuringCertificates.md)
+- [配置憑證](configuringCertificates.md)
 
-- [Configure an identity provider](configuringIdentityProvider.md)
+- [配置身分提供者](configuringIdentityProvider.md)
 
-- [Configure Keycloak](configuringKeycloak.md)
+- [配置 Keycloak](configuringKeycloak.md)
 
-- [Configure Domino REST API as SAML identity provider](keepsaml.md)
+- [將 Domino REST API 配置為 SAML 身分提供者](keepsaml.md)
 
-- [Set up External IdP for Office Round Trip Experience](roundtripidp.md)
+- [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
 
-- [Set up External IdP for Admin UI login](adminuiidp.md)
+- [為 Admin UI 登入設定外部 IdP](adminuiidp.md)
 
 --8<-- "onclientids.md"

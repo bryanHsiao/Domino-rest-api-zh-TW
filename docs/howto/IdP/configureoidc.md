@@ -1,15 +1,15 @@
-# Configure Domino REST API to use an OIDC provider
+# 配置 Domino REST API 以使用 OIDC 提供者
 
-## About this task
+## 關於此任務
 
-The procedure guides you on how to configure Domino REST API to use an **OpenID Connect (OIDC)** provider for authentication.
+此程序將指導您如何配置 Domino REST API 以使用 **OpenID Connect (OIDC)** 提供者進行驗證。
 
 --8<-- "onclientids.md"
 
-## Procedure
+## 程序
 
-1. Create a JSON file using a text editor.
-2. Copy the JSON object to the JSON file.
+1. 使用文字編輯器建立 JSON 檔案。
+2. 將 JSON 物件複製到 JSON 檔案中。
 
     ```json
     {
@@ -26,7 +26,7 @@ The procedure guides you on how to configure Domino REST API to use an **OpenID 
     }
     ```
 
-3. Set the values of the `providerUrl`, `clientId`, and `clientSecret` parameters to the values from your identity provider, such as Keycloak.
+3. 將 `providerUrl`、`clientId` 和 `clientSecret` 參數的值設定為來自您的身分提供者(例如 Keycloak)的值。
 
     ```json
     {
@@ -43,15 +43,15 @@ The procedure guides you on how to configure Domino REST API to use an **OpenID 
     }
     ```
 
-4. Save the JSON file in the `keepconfig.d` directory.
+4. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
     !!! tip
 
-        Use a filename for the JSON file that reveals its purpose. To learn more on how JSON files in `keepconfig.d` are processed, see [Configuration management and overlay hierarchy](../../references/configuration/understandingconfig.md).
+        使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-5. Restart Domino REST API on all servers.
+5. 在所有伺服器上重新啟動 Domino REST API。
 
-## Rinse and repeat
+## 沖洗並重複
 
-- [Set up External IdP for Office Round Trip Experience](roundtripidp.md)
-- [Set up External IdP for Admin UI login](adminuiidp.md)
+- [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
+- [為 Admin UI 登入設定外部 IdP](adminuiidp.md)

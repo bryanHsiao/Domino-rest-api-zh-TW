@@ -1,42 +1,42 @@
-# Set up external IdP for Office Round Trip Experience
+# 為 Office Round Trip Experience 設定外部 IdP
 
 --8<-- "onclientids.md"
 
-## About this task
+## 關於此任務
 
-Aside from the default Domino REST API login page, you can also use your configured external IdP for Office Round Trip Experience log in.
+除了預設的 Domino REST API 登入頁面外,您還可以使用配置的外部 IdP 進行 Office Round Trip Experience 登入。
 
-## Configuration
+## 配置
 
-### Set up external IdP
+### 設定外部 IdP
 
-Configure your external IdP in the configuration file. For more information, see [configuring external IdP](../IdP/index.md) for configuring an external IdP of your choice.
+在配置檔案中配置您的外部 IdP。有關更多資訊,請參閱[配置外部 IdP](../IdP/index.md)以配置您選擇的外部 IdP。
 
 !!! note
 
-    When configuring your external IdP, make sure to set `{{origin}}/api/webdav-v1/login/callback` as one of your redirect URIs.
+    配置外部 IdP 時,請確保將 `{{origin}}/api/webdav-v1/login/callback` 設定為您的重新導向 URI 之一。
 
-### Set up OFBA configuration
+### 設定 OFBA 配置
 
-Configure the `ofba` property in your chosen external IdP. For more information, see [JWT parameters](../../references/configuration/parameters.md#jwt-parameters).
+在您選擇的外部 IdP 中配置 `ofba` 屬性。有關更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
 
-## OFBA log in
+## OFBA 登入
 
-Once configured, the login UI for OFBA should look like the following example image. In the example image, _Keycloak_ is used as the external IdP.
+配置完成後,OFBA 的登入 UI 應如以下範例圖片所示。在範例圖片中,使用 _Keycloak_ 作為外部 IdP。
 
 ![OFBA external IdP login UI](../../assets/images/OfbaExternalIdp.png)
 
-Clicking **Sign in with {external_idp_name}** commences the authorization code flow.
+點擊 **Sign in with {external_idp_name}** 開始授權碼流程。
 
 !!! note
 
-    Office Round Trip Experience external IdP login uses authorization code flow with PKCE.
+    Office Round Trip Experience 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
 
-## Examples
+## 範例
 
 ### Azure
 
-The following is an example configuration for Azure IdP:
+以下是 Azure IdP 的範例配置:
 
 ```json
 {
@@ -59,7 +59,7 @@ The following is an example configuration for Azure IdP:
 
 ### Keycloak
 
-The following is an example configuration for Keycloak IdP:
+以下是 Keycloak IdP 的範例配置:
 
 ```json
 {
