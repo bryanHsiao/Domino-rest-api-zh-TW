@@ -1,35 +1,35 @@
-# Identify known users with valid JWT token
+# 識別具有有效 JWT 令牌的已知使用者
 
-## About this task
+## 關於此任務
 
-Guides you on how to identify known users with valid JWT tokens. 
+指導您如何識別具有有效 JWT 令牌的已知使用者。 
 
-## Before you begin
+## 開始之前
 
-You must have access to the **Management console**.
+您必須有權存取 **Management console**。
 
 !!! note
-     - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-     - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+     - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
+     - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-## Procedure
+## 程序
 
-1. Log in to the **Management console** (Port 8889).
+1. 登入 **Management console**(連接埠 8889)。
    
     ![Management console](../../assets/images/mngmntconsole.png)
 
-2. Click **Users**. The **Known users with valid JWT Token** page opens. 
+2. 點擊 **Users**。**Known users with valid JWT Token** 頁面開啟。 
 
     ![Known users with valid JWT Token page](../../assets/images/mcuser1.png)
 
-    The **Known users with valid JWT Token** page includes the following columns:
+    **Known users with valid JWT Token** 頁面包含以下欄位:
     
-    |Column name     |Description|
+    |欄位名稱     |描述|
     |:---|:---|
-    |User|It shows the usernames, in the canonical format, of known users who have or had valid JWT tokens.|
-    |First seen|It shows the date and time when the known user has first logged in to Domino REST API.</br></br>The succeeding row indicates how long it has been since the known user first logged in to Domino REST API based on the server time after the **Users** tab is opened or refreshed.|
-    |Last seen|It shows the date and time when the known user has logged out of the Domino REST API, or closed the Domino REST API.</br></br>The succeeding row indicates how long it has been since the known user logged out or closed the Domino REST API based on the server time after the **Users** tab is opened or refreshed.|
-    |Expiry|It shows the date and time the validity of the user's JWT token starts.</br></br>The succeeding row indicates how long before the JWT token will expire or how long the JWT token has expired based on the server time after the **Users** tab is opened or refreshed.|
+    |User|它以規範格式顯示擁有或曾經擁有有效 JWT 令牌的已知使用者的使用者名稱。|
+    |First seen|它顯示已知使用者首次登入 Domino REST API 的日期和時間。</br></br>後續行指示自已知使用者首次登入 Domino REST API 以來經過了多長時間,基於開啟或重新整理 **Users** 標籤後的伺服器時間。|
+    |Last seen|它顯示已知使用者登出 Domino REST API 或關閉 Domino REST API 的日期和時間。</br></br>後續行指示自已知使用者登出或關閉 Domino REST API 以來經過了多長時間,基於開啟或重新整理 **Users** 標籤後的伺服器時間。|
+    |Expiry|它顯示使用者的 JWT 令牌有效性開始的日期和時間。</br></br>後續行指示 JWT 令牌將在多長時間後到期或 JWT 令牌已到期多長時間,基於開啟或重新整理 **Users** 標籤後的伺服器時間。|
 
     !!!note
-        If the user accesses Domino REST API after the token expires, the user must go through the login process.
+        如果使用者在令牌到期後存取 Domino REST API,使用者必須經過登入過程。

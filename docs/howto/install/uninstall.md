@@ -1,47 +1,47 @@
-# Remove Domino REST API from Domino server or Notes Client
+# 從 Domino 伺服器或 Notes Client 移除 Domino REST API
 
-## About this task
+## 關於此任務
 
-The Domino REST API doesn't have an uninstaller. If you'd like to remove it from your system, follow these procedures.
+Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請遵循以下程序。
 
 <!-- prettier-ignore -->
 !!! caution
-    The following procedures permanently remove *Domino REST API*, including all configurations and customizations. Make a complete backup before proceeding.
+    以下程序將永久移除 *Domino REST API*,包括所有配置和自訂設定。在繼續之前請進行完整備份。
 
-## Domino Server
+## Domino 伺服器
 
-### Before you begin
+### 開始之前
 
-- You must have the correct permissions for this procedure, typically `Administrator` for Windows and `root` for Linux.
+- 您必須具有此程序的正確權限,Windows 通常為 `Administrator`,Linux 為 `root`。
 
 <!-- prettier-ignore -->
 !!! tip
-    - The following conventions are used:
+    - 使用以下慣例:
 
-        - *Domino program directory* refers to the location of the executables on a specific system. For example:
+        - *Domino 程式目錄*是指特定系統上可執行檔的位置。例如:
 
             - **Windows** - `C:\Program Files\HCL\Domino`
 
             - **Linux** - `/opt/hcl/domino/notes/latest/linux`
 
-        - *Domino Data directory* refers to where databases are typically stored. For example:
+        - *Domino 資料目錄*是指通常儲存資料庫的位置。例如:
 
             - **Windows** - `C:\Program Files\HCL\Domino\Data`
 
             - **Linux** - `/local/notesdata`
-    - Take note of where *Domino REST API* is installed by noting the value of the setting `KeepInstallDir=` in the `notes.ini`.
+    - 透過記下 `notes.ini` 中 `KeepInstallDir=` 設定的值來記下 *Domino REST API* 的安裝位置。
 
-### Procedure
+### 程序
 
-1. Shut down your Domino server.
-2. Make a complete backup of your system.
-3. Edit your Domino Server's `notes.ini` file and remove:
+1. 關閉您的 Domino 伺服器。
+2. 對您的系統進行完整備份。
+3. 編輯您的 Domino 伺服器的 `notes.ini` 檔案並移除:
 
-      - `,restapi` from the `ServerTasks=` line
-      - entire `KeepInstallDir=` line
-      - entire `KeepManagementURL=` line
+      - 從 `ServerTasks=` 行中移除 `,restapi`
+      - 移除整個 `KeepInstallDir=` 行
+      - 移除整個 `KeepManagementURL=` 行
 
-4. Remove runtime files in the Domino program directory:
+4. 移除 Domino 程式目錄中的執行時檔案:
 
       - Windows:
 
@@ -54,7 +54,7 @@ The Domino REST API doesn't have an uninstaller. If you'd like to remove it from
          - `libkeepevents.so`
          - `libidvaultapi.so`
 
-5. Remove databases from your Domino Data directory:
+5. 從您的 Domino 資料目錄中移除資料庫:
 
       - `KeepConfig.nsf`
       - `KeepConfig.ntf`
@@ -63,32 +63,32 @@ The Domino REST API doesn't have an uninstaller. If you'd like to remove it from
       - `KeepOAuth.ntf`
       - `oauth.nsf`
 
-6. Remove the following directories and their contents from your Domino Data directory:
+6. 從您的 Domino 資料目錄中移除以下目錄及其內容:
 
       - `keepconfig.d`
       - `keepweb.d`
 
-7. Remove the `Domino REST API` directory and all it's contents.
+7. 移除 `Domino REST API` 目錄及其所有內容。
 
-### Expected result
+### 預期結果
 
-Domino REST API has been removed from your system.
+Domino REST API 已從您的系統中移除。
 
 ## Notes Client
 
 <!-- prettier-ignore -->
 !!! tip
-    The following conventions are used:
+    使用以下慣例:
 
-    *Notes Data directory* refers to where databases are typically stored. For example:
+    *Notes 資料目錄*是指通常儲存資料庫的位置。例如:
 
      - **Windows** - `C:\Program Files\HCL\Notes\Data`
 
      - **mac** - `/Users/[your user name]/Library/Application Support/HCL Notes Data`
 
-### Procedure
+### 程序
 
-1. Remove databases from your Notes Data directory:
+1. 從您的 Notes 資料目錄中移除資料庫:
 
       - `KeepConfig.nsf`
       - `KeepConfig.ntf`
@@ -97,13 +97,13 @@ Domino REST API has been removed from your system.
       - `KeepOAuth.ntf`
       - `oauth.nsf`
 
-2. Remove the following directories and their contents from your Notes Data directory:
+2. 從您的 Notes 資料目錄中移除以下目錄及其內容:
 
       - `keepconfig.d`
       - `keepweb.d`
 
-3. Remove the `Domino REST API` directory and all it's contents.
+3. 移除 `Domino REST API` 目錄及其所有內容。
 
-### Expected result
+### 預期結果
 
-Domino REST API has been removed from your system.
+Domino REST API 已從您的系統中移除。

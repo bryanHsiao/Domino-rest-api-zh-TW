@@ -1,15 +1,15 @@
-# Web configuration
+# Web 配置
 
 --8<-- "future.md"
 
-The Domino REST API operates on separate ports, enabling you to manage access to sensitive information through a proxy, a firewall, or both. You can configure a proxy on the same machine, on a different machine, or utilize your firewall as a proxy.
+Domino REST API 在獨立的連接埠上運作,使您能夠透過代理、防火牆或兩者來管理對敏感資訊的存取。您可以在同一台機器上、不同的機器上配置代理,或利用您的防火牆作為代理。
 
 ![Ports in use](../../assets/images/PortUse.png){: style="height:60%;width:60%"}
 
-The example procedures provided below guide you in using **nginx** as a proxy, but take note that the Domino REST API is compatible with any type of proxy.
+以下提供的範例程序將指導您使用 **nginx** 作為代理,但請注意 Domino REST API 與任何類型的代理相容。
 
 <!--Topics to guide you in completing web configuration goals and tasks related to Domino REST API:-->
 
-- [Configure nginx as HTTPS proxy with subdomains](httpsproxy.md)
+- [將 nginx 配置為具有子網域的 HTTPS 代理](httpsproxy.md)
 
-- [Configure nginx as HTTPS proxy - single domain](httpsproxy2.md)
+- [將 nginx 配置為 HTTPS 代理 - 單一網域](httpsproxy2.md)

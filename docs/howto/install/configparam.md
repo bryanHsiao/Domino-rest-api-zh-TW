@@ -1,43 +1,43 @@
-# Modify configuration of Domino REST API
+# 修改 Domino REST API 的配置
 
-## About this task
+## 關於此任務
 
-Domino REST API is preconfigured with settings that allow you to get started right away. This task guides you on how to modify the settings by modifying the configuration parameters.
+Domino REST API 預先配置了允許您立即開始使用的設定。此任務將指導您如何透過修改配置參數來修改設定。
 
-## Before you begin
+## 開始之前
 
-- You must have access to the **Management console** to see the preconfigured settings.
+- 您必須有權存取 **Management console** 才能查看預先配置的設定。
 
     !!! note
 
-         - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-         - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+         - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
+         - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
 
-- Get a better understanding of the core configuration concepts and parameters that enable effective management and customization of the Domino REST API by checking the following topics:
+- 透過查看以下主題,更好地了解核心配置概念和參數,以實現 Domino REST API 的有效管理和自訂:
 
-    - [Configuration management and overlay hierarchy](../../references/configuration/understandingconfig.md)
+    - [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)
 
-    - [Configuration parameters](../../references/configuration/parameters.md)
+    - [配置參數](../../references/configuration/parameters.md)
 
-## Procedure
+## 程序
 
-1. Log in to the **Management console** (Port 8889).
+1. 登入 **Management console**(連接埠 8889)。
 
     ![Management console](../../assets/images/mngmntconsole.png)
 
-2. Click **Config** to see the preconfigured settings.
+2. 點擊 **Config** 以查看預先配置的設定。
 
-3. Identify and copy the configuration entries that you need to modify to change the preconfigured settings.
+3. 識別並複製您需要修改以變更預先配置設定的配置項目。
 
-4. Create a JSON file using a text editor and paste the copied configuration entries to the JSON file.
+4. 使用文字編輯器建立 JSON 檔案,並將複製的配置項目貼到 JSON 檔案中。
 
     !!! note
 
-        - Ensure that the structure of the configuration entries you copied into the JSON file exactly matches the structure you observed in the **Config** tab.
-        - Include only the entries you intend to modify in the JSON file
+        - 確保您複製到 JSON 檔案中的配置項目的結構與您在 **Config** 標籤中觀察到的結構完全匹配。
+        - 在 JSON 檔案中僅包含您打算修改的項目
 
-    The following is an example of a configuration entry related to Domino REST API's metrics endpoint.
+    以下是與 Domino REST API 的指標端點相關的配置項目範例。
 
     ```json
     {
@@ -48,9 +48,9 @@ Domino REST API is preconfigured with settings that allow you to get started rig
     }
     ```
 
-5. Modify the value of the parameter and save the JSON file in the `keepconfig.d` directory.
+5. 修改參數的值並將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
-    The following example shows the configuration entry after modifying the value of the `enabled` parameter to `false` to disable Domino REST API's `metrics` endpoint. In this example, the metrics endpoint is disabled when you don't want to take advantage of the [Prometheus](https://prometheus.io/) formatted runtime metrics by using a metric server, such as [Grafana](https://grafana.com/).
+    以下範例顯示了將 `enabled` 參數的值修改為 `false` 以停用 Domino REST API 的 `metrics` 端點後的配置項目。在此範例中,當您不想透過使用指標伺服器(例如 [Grafana](https://grafana.com/))來利用 [Prometheus](https://prometheus.io/) 格式的執行時指標時,會停用指標端點。
 
     ```json
     {
@@ -63,19 +63,19 @@ Domino REST API is preconfigured with settings that allow you to get started rig
 
     !!! tip
 
-        Use a filename for the JSON file that reveals its purpose, such as `enable-names-nsf.json`. To learn more on how JSON files in `keepconfig.d` are processed, see [configuration sources and overlay process](../../references/configuration/understandingconfig.md#configuration-sources-and-overlay-process).
+        使用能夠顯示其用途的檔案名稱作為 JSON 檔案,例如 `enable-names-nsf.json`。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置來源和覆蓋過程](../../references/configuration/understandingconfig.md#configuration-sources-and-overlay-process)。
 
-6. Restart Domino REST API on all servers.
+6. 在所有伺服器上重新啟動 Domino REST API。
 
-## Expected result
+## 預期結果
 
-The updated configuration takes effect the next time you start Domino REST API.
+更新的配置將在您下次啟動 Domino REST API 時生效。
 
-## Additional example
+## 其他範例
 
-In this additional example, the protocol will be swapped by disabling `TLSv1.2` and enabling `TLSv1.3`.
+在此其他範例中,將透過停用 `TLSv1.2` 並啟用 `TLSv1.3` 來交換協定。
 
-The default configuration entry that you will see in the **Config** tab in the **Management Console** will look as follows:
+您將在 **Management Console** 的 **Config** 標籤中看到的預設配置項目如下所示:
 
 ```json
 {
@@ -88,7 +88,7 @@ The default configuration entry that you will see in the **Config** tab in the *
 }
 ```
 
-To update the configuration by swapping the protocols, the following configuration entry should be added to a JSON file, which is then saved in the `keepconfig.d` directory.
+要透過交換協定來更新配置,應將以下配置項目新增到 JSON 檔案中,然後將其儲存在 `keepconfig.d` 目錄中。
 
 ```json
 {
@@ -99,4 +99,4 @@ To update the configuration by swapping the protocols, the following configurati
 }
 ```
 
-The updated configuration takes effect after restarting Domino REST API.
+更新的配置將在重新啟動 Domino REST API 後生效。

@@ -1,81 +1,81 @@
-# Use WebAuthn (Passkey) to log in to Admin UI
+# 使用 WebAuthn (Passkey) 登入 Admin UI
 
-!!!caution "Important"
-    This feature is only applicable if your host is using HTTPS.
+!!!caution "重要"
+    此功能僅在您的主機使用 HTTPS 時適用。
 
-## About this task
+## 關於此任務
 
-The procedures guide you in using a passkey to log in to **Admin UI**. The procedures involve:
+這些程序將指導您使用 passkey 登入 **Admin UI**。程序包括:
 
-- signing up with passkey
-- logging in to Admin UI using a passkey
-- clearing the passkey
+- 使用 passkey 註冊
+- 使用 passkey 登入 Admin UI
+- 清除 passkey
 
-Passkeys are better options to passwords as they use public key cryptography to create secure experiences. Passkeys allow sign-in to websites without remembering and managing passwords by using a biometric sensor, PIN, or pattern. For more information, see [passkey.org](https://passkey.org/).
+Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建立安全體驗。Passkey 允許使用生物識別感測器、PIN 或圖案登入網站,而無需記住和管理密碼。有關更多資訊,請參閱 [passkey.org](https://passkey.org/)。
 
-## Prerequisites
+## 先決條件
 
-### For Mac using Keychain
+### 對於使用 Keychain 的 Mac
 
-- You have [set up iCloud Keychain](https://support.apple.com/en-ph/guide/mac-help/mh43699/13.0/mac/13.0) to create a passkey.
+- 您已[設定 iCloud Keychain](https://support.apple.com/en-ph/guide/mac-help/mh43699/13.0/mac/13.0) 以建立 passkey。
 
-- You have an Apple ID to set up iCloud Keychain.
-- Your Mac has a Touch ID sensor, you have a connected iPhone or iPad, or you have an external security key.
+- 您有 Apple ID 來設定 iCloud Keychain。
+- 您的 Mac 有 Touch ID 感測器、您有連接的 iPhone 或 iPad,或者您有外部安全金鑰。
 
 !!! note
 
-    Chrome supports passkeys on iCloud Keychain starting in Chrome 118, on macOS 13.5 or later. For more information, see [Chrome for Developers blog post](https://developer.chrome.com/blog/passkeys-on-icloud-keychain).
+    Chrome 從 Chrome 118 開始在 macOS 13.5 或更高版本上支援 iCloud Keychain 上的 passkey。有關更多資訊,請參閱 [Chrome for Developers 部落格文章](https://developer.chrome.com/blog/passkeys-on-icloud-keychain)。
 
-### For Windows
+### 對於 Windows
 
-- You have set up [Windows Hello](https://support.microsoft.com/en-us/windows/learn-about-windows-hello-and-set-it-up-dae28983-8242-bb2a-d3d1-87c9d265a5f0) as Chrome on Windows stores passkeys in Windows Hello.
-- Your Windows machine supports the Windows Hello options.  
+- 您已設定 [Windows Hello](https://support.microsoft.com/en-us/windows/learn-about-windows-hello-and-set-it-up-dae28983-8242-bb2a-d3d1-87c9d265a5f0),因為 Windows 上的 Chrome 將 passkey 儲存在 Windows Hello 中。
+- 您的 Windows 機器支援 Windows Hello 選項。  
 
-### Other Passkey Managers
+### 其他 Passkey 管理器
 
-Some third-party password managers, such as [1Password](https://1password.com/product/passkeys) support Passkeys as well. Refer to their documentation for details on configuration and requirements.
+某些第三方密碼管理器,例如 [1Password](https://1password.com/product/passkeys) 也支援 Passkey。請參閱其文件以了解配置和要求的詳細資訊。
 
-## Procedures
+## 程序
 
-### To sign up with passkey
+### 使用 passkey 註冊
 
-1. Open the **Domino REST API Admin UI** sign-in page in your browser.
-2. Enter your **Username** and **Password**, and then click **Sign up with Passkey**.
+1. 在瀏覽器中開啟 **Domino REST API Admin UI** 登入頁面。
+2. 輸入您的 **Username** 和 **Password**,然後點擊 **Sign up with Passkey**。
 
     ![Sign up with passkey](../../assets/images/signuppasskey.png)
 
     !!! tip
 
-        If the **Username** and **Password** fields are not visible by default, click **LOG IN WITH PASSWORD** for the fields to be displayed. 
+        如果 **Username** 和 **Password** 欄位預設不可見,請點擊 **LOG IN WITH PASSWORD** 以顯示欄位。 
 
-    A dialog opens. The following image shows an example of the dialog opened in Chrome on macOS.
+    對話框開啟。以下圖片顯示了在 macOS 上的 Chrome 中開啟的對話框範例。
 
     ![Create a passkey dialog](../../assets/images/passkeydialog.png){: style="height:70%;width:70%"}
 
-3. Using the provided example, you can click **Continue** or click **Save another way** to choose where to save your passkey from the available options. Follow the succeeding instructions to complete the process.
+3. 使用提供的範例,您可以點擊 **Continue** 或點擊 **Save another way** 從可用選項中選擇儲存 passkey 的位置。按照後續說明完成程序。
 
-You have now logged in to the **Domino REST API Admin UI**.
+您現在已登入 **Domino REST API Admin UI**。
 
-### To log in with passkey
+### 使用 passkey 登入
 
 !!! note
 
-    See [Configure WebAuthn with Domino REST API and Domino 14](../../howto/install/webauthn.md) to use the same passkey.
+    請參閱[使用 Domino REST API 和 Domino 14 配置 WebAuthn](../../howto/install/webauthn.md) 以使用相同的 passkey。
 
-1. Open the **Domino REST API Admin UI** sign-in page in your browser.
-2. Click **LOG IN WITH PASSKEY**. The **Username** field is already filled with the username you used when you signed up with your passkey.  
+1. 在瀏覽器中開啟 **Domino REST API Admin UI** 登入頁面。
+2. 點擊 **LOG IN WITH PASSKEY**。**Username** 欄位已填入您使用 passkey 註冊時使用的使用者名稱。  
 
     ![Log in with passkey](../../assets/images/loginpasskey.png)
 
-3. Click **LOG IN**.
-4. Follow the instructions to use your passkey. The instructions vary depending on what you have chosen on how to create the passkey.
+3. 點擊 **LOG IN**。
+4. 按照說明使用您的 passkey。說明會根據您選擇建立 passkey 的方式而有所不同。
 
-You have now logged in to the **Domino REST API Admin UI**.
+您現在已登入 **Domino REST API Admin UI**。
 
-### To clear your passkey
+### 清除您的 passkey
 
-Check and follow the instructions for clearing a passkey on the Internet based on how you created your passkey. The following are links to some of those instructions:
+根據您建立 passkey 的方式,在網際網路上查看並遵循清除 passkey 的說明。以下是其中一些說明的連結:
 
-- [Remove a passkey or password from your Mac and iCloud Keychain](https://support.apple.com/en-ph/guide/mac-help/mchl77e2cb66/14.0/mac/14.0)
-- [Manage your passkeys in Windows](https://support.microsoft.com/en-us/windows/manage-your-passkeys-in-windows-6a70599a-25e1-4461-86be-d67d1023c69f)
-- [Manage passkeys in Chrome](https://support.google.com/chrome/answer/13168025?hl=en&co=GENIE.Platform%3DDesktop#zippy=%2Cmanage-passkeys-in-macos%2Cmanage-passkeys-in-windows)
+- [從 Mac 和 iCloud Keychain 移除 passkey 或密碼](https://support.apple.com/en-ph/guide/mac-help/mchl77e2cb66/14.0/mac/14.0)
+- [在 Windows 中管理您的 passkey](https://support.microsoft.com/en-us/windows/manage-your-passkeys-in-windows-6a70599a-25e1-4461-86be-d67d1023c69f)
+- [在 Chrome 中管理 passkey](https://support.google.com/chrome/answer/13168025?hl=en&co=GENIE.Platform%3DDesktop#zippy=%2Cmanage-passkeys-in-macos%2Cmanage-passkeys-in-windows)

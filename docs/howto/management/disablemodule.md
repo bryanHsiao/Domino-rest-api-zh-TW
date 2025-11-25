@@ -1,33 +1,32 @@
-# Disable and enable module in production
+# 在生產環境中停用和啟用模組
 
-## About this task
+## 關於此任務
 
-Guides you in enabling or disabling modules in your Domino REST API configuration.
+指導您在 Domino REST API 配置中啟用或停用模組。
 
 <!--If your specific configuration entry or references suggest that there are variables or function in the `config.json` file, you may be able to change them.-->
 
-## Before you begin
+## 開始之前
 
-- You must have access to the **Management console**.
+- 您必須有權存取 **Management console**。
 
 !!! note
 
-    - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-    - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+    - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
+    - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-- Check the [Configuration parameters](../../references/configuration/parameters.md) to learn more about the configurable parameters to modify the settings.
+- 查看[配置參數](../../references/configuration/parameters.md)以了解更多關於可配置參數以修改設定的資訊。
 
-## Procedure
+## 程序
 
-1. Log in to the **Management console** (Port 8889).
-2. Click **Config**. The actual configuration settings open.
-3. Identify and copy the configuration parameter or JSON object of the module in the configuration that you need to enable or disable.
-4. Create a JSON file using a text editor and paste the copied configuration parameter or JSON object
-to the JSON file.
+1. 登入 **Management console**(連接埠 8889)。
+2. 點擊 **Config**。實際配置設定開啟。
+3. 識別並複製配置中您需要啟用或停用的模組的配置參數或 JSON 物件。
+4. 使用文字編輯器建立 JSON 檔案,並將複製的配置參數或 JSON 物件貼到 JSON 檔案中。
 
-    **Example**:
+    **範例**:
 
-    The following is a JSON object in the configuration related to the Design verticles that's currently not enabled.
+    以下是配置中與目前未啟用的 Design verticles 相關的 JSON 物件。
 
     ```json
     {
@@ -39,11 +38,11 @@ to the JSON file.
     }
     ```
 
-5. Change the value of the `active` parameter to `true` or `false` based on whether you want to enable or disable the module in the configuration.
+5. 根據您是否想要在配置中啟用或停用模組,將 `active` 參數的值變更為 `true` 或 `false`。
 
-    **Example**:
+    **範例**:
 
-    The following is a JSON object in the configuration related to the Design verticles that has been modified to be enabled by setting the value of the `active` parameter to `true`.
+    以下是配置中與 Design verticles 相關的 JSON 物件,已透過將 `active` 參數的值設定為 `true` 來修改為啟用。
 
     ```json
     {
@@ -55,10 +54,10 @@ to the JSON file.
     }
     ```
 
-6. Save the JSON file in the `keepconfig.d` directory.
+6. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
-    !!! note "Naming your JSON file"
+    !!! note "命名您的 JSON 檔案"
 
-        The config loader processes json files in alphabetical order, so when you have conflicting entries, the last one wins. Use a name that reveals its purpose such as `inactive-design.json`.
+        配置載入器按字母順序處理 json 檔案,因此當您有衝突的項目時,最後一個獲勝。使用能夠顯示其用途的名稱,例如 `inactive-design.json`。
 
-7. Restart Domino REST API on all servers.
+7. 在所有伺服器上重新啟動 Domino REST API。

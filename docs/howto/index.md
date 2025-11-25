@@ -3,40 +3,40 @@ hide:
   - toc
 ---
 
-# How-to guides
+# 操作指南
 
 <!--8<-- "feedback.md"-->
 
-This section provides a collection of step-by-step instructions intended to help you accomplish essential tasks related to the Domino REST API. It's organized into the following categories for easy reference:
+本節提供一系列逐步說明,旨在幫助您完成與 Domino REST API 相關的基本任務。為方便參考,組織成以下類別:
 
-## [Installation](install/index.md)
+## [安裝](install/index.md)
 
-Guides for completing goals and tasks related to installation, configuration, and settings for Domino REST API.
+完成與 Domino REST API 的安裝、配置和設定相關的目標和任務的指南。
 
 ## [Web](web/index.md)
 
-Guides for configuring nginx as an HTTPS proxy for the Domino REST API.
+配置 nginx 作為 Domino REST API 的 HTTPS 代理的指南。
 
 !!! note
 
-    Domino REST API is compatible with any type of proxy.
+    Domino REST API 與任何類型的代理相容。
 
-## [Identity Provider (IdP)](IdP/index.md)
+## [身分提供者 (IdP)](IdP/index.md)
 
-Guides on how to use Domino as your Identity Provider (IdP) and how to configure external IdPs to be used with Domino.
+關於如何使用 Domino 作為您的身分提供者 (IdP) 以及如何配置外部 IdP 與 Domino 一起使用的指南。
 
-## [Production](production/index.md)
+## [生產環境](production/index.md)
 
-Guides to help you deploy the Domino REST API reliably, securely, and at scale in production environments.
+幫助您在生產環境中可靠、安全且大規模部署 Domino REST API 的指南。
 
-## [Database](database/index.md)
+## [資料庫](database/index.md)
 
-Guides for working with databases, including enabling and configuring for REST access.
+使用資料庫的指南,包括啟用和配置 REST 存取。
 
-## [Management console](management/index.md)
+## [管理控制台](management/index.md)
 
-Guides to help you complete tasks and achieve goals related to the Domino REST API that require access to the Management console.
+幫助您完成需要存取管理控制台的 Domino REST API 相關任務和目標的指南。
 
-## [Code examples](codesamples/index.md)
+## [程式碼範例](codesamples/index.md)
 
-Code samples to interact with Domino REST API.
+與 Domino REST API 互動的程式碼範例。

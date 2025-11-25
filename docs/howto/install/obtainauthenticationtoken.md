@@ -1,21 +1,21 @@
-# Obtain authentication token from HCL Container Repository
+# 從 HCL Container Repository 取得驗證令牌
 
-## About this procedure
+## 關於此程序
 
-The container images <!--and Helm charts-->for Domino REST API can be pulled from the HCL Container Repository. This requires you to get your authentication token from the HCL Container Repository. This procedure guides you on how to obtain your authentication token or password.
+Domino REST API 的容器映像<!--和 Helm charts-->可以從 HCL Container Repository 拉取。這需要您從 HCL Container Repository 取得驗證令牌。此程序將指導您如何取得驗證令牌或密碼。
 
-## To obtain your authentication token
+## 取得驗證令牌
 
-1. Go to the [HCL Container Repository](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+1. 前往 [HCL Container Repository](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-2. On the login page, click **LOGIN VIA OIDC Provider**, and then login using your corporate email address.
-3. On the **Projects** page, click your username and select **User Profile**.
+2. 在登入頁面上,點擊 **LOGIN VIA OIDC Provider**,然後使用您的公司電子郵件地址登入。
+3. 在 **Projects** 頁面上,點擊您的使用者名稱並選擇 **User Profile**。
 
     ![user profile](../../assets/images/harborproject.png)
 
-4. On the **User Profile** dialog, copy the value of the **CLI secret** by clicking the copy icon.
+4. 在 **User Profile** 對話框中,透過點擊複製圖示來複製 **CLI secret** 的值。
 
     ![user profile dialog](../../assets/images/userprofile.png)
 
-5. Save the **CLI secret** value as you will use it as your authentication token or password when using Docker or Helm CLI to access HCL Container Repository.
-6. Take note of exactly how your email address or username is written in the **User Profile** dialog as authentication is case sensitive on the user email.
+5. 儲存 **CLI secret** 值,因為您將在使用 Docker 或 Helm CLI 存取 HCL Container Repository 時將其用作驗證令牌或密碼。
+6. 記下您的電子郵件地址或使用者名稱在 **User Profile** 對話框中的確切寫法,因為使用者電子郵件的驗證區分大小寫。

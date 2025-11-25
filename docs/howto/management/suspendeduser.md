@@ -1,28 +1,28 @@
-# Release suspended users
+# 釋放暫停的使用者
 
-## About this task
+## 關於此任務
 
-Users who enter incorrect credentials more than a predetermined number of times (the default is five times) when accessing the **Admin UI** are locked out for 60 minutes. This procedure guides you in identifying those users and releasing them from lockout, so they can access the **Admin UI** without waiting for the 60 minutes to pass.
+在存取 **Admin UI** 時輸入錯誤憑證超過預定次數(預設為五次)的使用者將被鎖定 60 分鐘。此程序將指導您識別這些使用者並將他們從鎖定中釋放,以便他們可以存取 **Admin UI** 而無需等待 60 分鐘過去。
 
-## Before you begin
+## 開始之前
 
-You must have access to the **Management console**.
+您必須有權存取 **Management console**。
 
 !!! note
-     - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-     - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+     - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
+     - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
 
-## Procedure
+## 程序
 
-1. Log in to the **Management console** (Port 8889).
+1. 登入 **Management console**(連接埠 8889)。
 
     ![Management console](../../assets/images/mngmntconsole.png)
 
-2. Click **Suspended users**. The **Temporary Suspended Users** page opens.
+2. 點擊 **Suspended users**。**Temporary Suspended Users** 頁面開啟。
 
-    The **Temporary Suspended Users** page shows the username of the suspended user, the date and time of the first failed attempt, and the number of failed attempts.
+    **Temporary Suspended Users** 頁面顯示暫停使用者的使用者名稱、第一次失敗嘗試的日期和時間,以及失敗嘗試的次數。
 
     ![Temporary Suspended Users](../../assets/images/tempuser.png)
 
-3. Click **Release** corresponding to the temporarily suspended user that you want to unban so that user can now access **Admin UI** without waiting for the lockout period to end. 
+3. 點擊與您想要解除封鎖的臨時暫停使用者對應的 **Release**,以便該使用者現在可以存取 **Admin UI** 而無需等待鎖定期結束。 

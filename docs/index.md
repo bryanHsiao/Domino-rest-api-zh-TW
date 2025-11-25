@@ -1,151 +1,98 @@
 ---
-title: Welcome
+title: 歡迎
 template: home-blocks.html
 hide:
   - navigation
   - toc
 ---
-<!--
-# Welcome to {{ variable.drapi }} documentation
 
-{{ variable.drapi }} provides a secure REST API with access to HCL Domino servers and databases while running on HCL Domino and HCL Notes on Windows, Linux, and Mac. Designed to re-establish Domino as a world class, modern, standards-compliant, cloud native and enterprise-level collaboration platform, it adds contemporary REST APIs to Notes and Domino, enabling a modern programming experience with the tools of your choice. For more information, see [Introducing Domino REST API](topicguides/introducingrestapi.md).
-
-<span style="color:darkblue">*Click the topics in the image to learn more.*</span>
-
-<object type="image/svg+xml" data="assets/images/svg/keepblockdiagram.svg" width="90%">
-Open the <a href="assets/images/svg/keepblockdiagram.svg">overview</a>
-</object>
-
----
-
-## Get started
-
-- Get a first idea of what you are dealing with by [understanding how the Domino REST API works](topicguides/understanding.md).
-
-- If you want to start quickly, go to [Quickstart](tutorial/quickstart.md).
-
-- For installation information, see [Installation and configuration](tutorial/installconfig/index.md).
-
-- For the latest release information about HCL Domino REST API, see [What's new](whatsnew/index.md).
-
-- To know features deprecated in the current and earlier releases, see [deprecated features](references/deprecated.md).
-
-- Having trouble running the Domino REST API? Use the [troubleshooting guide](references/troubleshooting.md).
-
-- Are you coming from a Notes client with a Domino server background? You never had to deal with certificates, JSON Web Token, multiple TCP ports, OAuth, and all the fancy new terms of a shiny new web world. Read [the primer](topicguides/notesprimer.md) to get started.
-
-!!! info "API definitions now available"
-
-    The OpenAPI definitions, rendering using [ReDoc](https://github.com/Redocly/redoc), are now [available in the References](references/openapidefinitions.md). **Depending on your server configuration, not all endpoints will be active.**
-
-For everything that admin needs to know, use the [Admin cheat sheet](references/admincheatsheet.md).
----
-
-## How the documentation is organized
-
-The {{ variable.drapi }} documentation is based on the [Diátaxis framework](https://diataxis.fr/), which organizes documentation into the following modes to address users' documentation needs at different times and in different circumstances. Below shows an overview that guides you on where to look for needed information:
-
-**[Tutorials](tutorial/index.md)** - Hands-on introduction to HCL Domino REST API
-
-**[How-to guides](howto/index.md)** - Practical step-by-step guides for performing tasks and operation
-
-**[Topic guides](topicguides/index.md)** - Discussion and explanation of key topics and concepts to give background information
-
-**[References](references/index.md)** - Technical references and descriptions on using HCL Domino REST API
-
----
-
-## Let's connect
-
-"feedback.md"
--->
 
 <div class="grid cards" markdown>
 
--    :material-gesture-tap-button:{ .lg .middle } __Get started__
+-    :material-gesture-tap-button:{ .lg .middle } __開始使用__
 
     ---
 
-    - [Introducing Domino REST API](topicguides/introducingrestapi.md)
+    - [Domino REST API 介紹](topicguides/introducingrestapi.md)
 
-    - [Understanding how Domino REST API works](topicguides/understanding.md)
+    - [了解 Domino REST API 如何運作](topicguides/understanding.md)
 
-    - [Installation and configuration](tutorial/installconfig/index.md)
+    - [安裝與配置](tutorial/installconfig/index.md)
 
-    - [Quickstart](tutorial/quickstart.md)
-
-    ---
-
--   :material-new-box:{ .lg .middle } __What's new__
+    - [快速入門](tutorial/quickstart.md)
 
     ---
 
-    Find out what's new in the latest HCL Domino REST API release.
+-   :material-new-box:{ .lg .middle } __最新消息__
 
     ---
 
-    [:octicons-arrow-right-24: Go to What's new](whatsnew/index.md)
-
-
--   :material-book-open-variant:{ .lg .middle } __Tutorials__
+    了解最新版 HCL Domino REST API 的新功能。
 
     ---
 
-    Hands-on introduction to Domino REST API.
+    [:octicons-arrow-right-24: 前往最新消息](whatsnew/index.md)
+
+
+-   :material-book-open-variant:{ .lg .middle } __教學課程__
+
+    ---
+
+    Domino REST API 的實作入門教學。
     
     ---
 
-    [:octicons-arrow-right-24: Go to Tutorials](tutorial/index.md)
+    [:octicons-arrow-right-24: 前往教學課程](tutorial/index.md)
 
--   :material-server-network:{ .lg .middle } __How-to guides__
-
-    ---
-
-    Practical step-by-step guides for performing tasks and operation.
+-   :material-server-network:{ .lg .middle } __操作指南__
 
     ---
 
-    [:octicons-arrow-right-24: Go to How-to guides](howto/index.md)
-
--   :material-file-document:{ .lg .middle } __Topic guides__
+    執行任務和操作的實用逐步指南。
 
     ---
 
-    High-level discussion and explanation of key topics and concepts to give background information.
+    [:octicons-arrow-right-24: 前往操作指南](howto/index.md)
+
+-   :material-file-document:{ .lg .middle } __主題指南__
 
     ---
 
-    [:octicons-arrow-right-24: Go to Topic guides](./topicguides/index.md)
-
--   :material-code-tags:{ .lg .middle } __References__
+    關鍵主題和概念的高層次討論與解釋，提供背景資訊。
 
     ---
 
-    Technical references and descriptions on using Domino REST API.
+    [:octicons-arrow-right-24: 前往主題指南](./topicguides/index.md)
+
+-   :material-code-tags:{ .lg .middle } __參考資料__
 
     ---
 
-    [:octicons-arrow-right-24: Go to References](./references/index.md)
-
-
--   :material-forum:{ .lg .middle } __Let's connect__
+    使用 Domino REST API 的技術參考和說明。
 
     ---
 
-    - Join the Domino REST API discussion in the HCL Domino forum at the [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"} or join the [OpenNTF Discord channel](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}.
+    [:octicons-arrow-right-24: 前往參考資料](./references/index.md)
 
-    - Learn and understand what information you need to provide to ensure that your support needs are met effectively. For more information, see [Contact support](references/support.md).
 
-    ---
-
--   :material-map:{ .lg .middle } __Guide to documentation__
+-   :material-forum:{ .lg .middle } __保持聯繫__
 
     ---
 
-    Provides information on how documentation is organized and on using the Domino REST API documentation.
+    - 在 [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"} 的 HCL Domino 論壇加入 Domino REST API 討論，或加入 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}。
+
+    - 了解您需要提供哪些資訊以確保您的支援需求得到有效滿足。更多資訊請參閱 [聯繫支援](references/support.md)。
 
     ---
 
-    [:octicons-arrow-right-24: Go to Guide to documentation](references/docguide.md)
+-   :material-map:{ .lg .middle } __文檔指南__
+
+    ---
+
+    提供有關文檔組織方式以及如何使用 Domino REST API 文檔的資訊。
+
+    ---
+
+    [:octicons-arrow-right-24: 前往文檔指南](references/docguide.md)
 
 </div>

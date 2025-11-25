@@ -1,32 +1,32 @@
-# Check Domino REST API settings
+# 檢查 Domino REST API 設定
 
 --8<-- "future.md"
 
-## About this task
+## 關於此任務
 
-The procedure guides you on how to check the Domino REST API settings.
+此程序將指導您如何檢查 Domino REST API 設定。
 
-## Before you begin
+## 開始之前
 
-You must have access to the **Management console**.
+您必須有權存取 **Management console**。
 
 !!! note
 
-         - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-         - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+         - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
+         - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-## Procedure
+## 程序
 
 <!-- prettier-ignore -->
 !!!note
-    Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
+    確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
 
-1. Log in to the **Management console** (Port 8889).
+1. 登入 **Management console**(連接埠 8889)。
 
    ![Management console](../../assets/images/mngmntconsole.png)
 
     <!-- prettier-ignore -->
     !!! note  
-         The credentials for the management console aren't managed by the configured IdP but derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+         management console 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-2. Click **Config**. The config tab opens showing the Domino REST API settings in JSON. 
+2. 點擊 **Config**。config 標籤開啟,以 JSON 格式顯示 Domino REST API 設定。 

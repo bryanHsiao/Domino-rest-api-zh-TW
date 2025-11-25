@@ -1,47 +1,47 @@
-# Configure CORS for Admin UI, OAuth and your applications
+# 為 Admin UI、OAuth 和您的應用程式配置 CORS
 
-## About this task
+## 關於此任務
 
-The [CORS protocol](https://fetch.spec.whatwg.org/#http-cors-protocol) is designed to prevent accidental data leakage. A client, such as a browser, curl, Postman, Bruno, presents an [`origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin) to Domino REST API to gain access to valid responses. Browsers do that automatically when the origin schema, hostname, or **port** differ from Domino REST API. Command line or developer tools like curl or Bruno don't automatically send the `origin` header and thus aren't subject to a CORS check. The same applies to server code like NodeJS, Java, or GO.
+[CORS 協定](https://fetch.spec.whatwg.org/#http-cors-protocol)旨在防止意外的資料洩漏。客戶端(例如瀏覽器、curl、Postman、Bruno)向 Domino REST API 提供 [`origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin) 以獲得對有效回應的存取權限。當來源架構、主機名稱或**連接埠**與 Domino REST API 不同時,瀏覽器會自動執行此操作。命令列或開發者工具(如 curl 或 Bruno)不會自動發送 `origin` 標頭,因此不受 CORS 檢查的約束。這同樣適用於伺服器程式碼,如 NodeJS、Java 或 GO。
 
-!!! tip "You can avoid CORS"
+!!! tip "您可以避免 CORS"
 
-    Domino REST API allows to [host your static applications](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications), which doesn't require additional CORS setup besides your host.
+    Domino REST API 允許[託管您的靜態應用程式](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications),除了您的主機之外,不需要額外的 CORS 設定。
 
-## Procedure
+## 程序
 
-Assuming the following setup:
+假設以下設定:
 
-- Your Domino REST API host is `https://drapi.company.com:8880`.
-- You have multiple servers hosting static applications: `https://sales.company.com` and `https://***.otherdomain.com` (running on different ports).
-- For development, you want to allow `http://localhost:5438`.
+- 您的 Domino REST API 主機是 `https://drapi.company.com:8880`。
+- 您有多個託管靜態應用程式的伺服器:`https://sales.company.com` 和 `https://***.otherdomain.com`(在不同的連接埠上執行)。
+- 對於開發,您想要允許 `http://localhost:5438`。
 
-CORS mapping uses [Java Regular Expressions](https://www.w3schools.com/java/java_regex.asp) (Regex).
+CORS 對應使用 [Java 正規表示式](https://www.w3schools.com/java/java_regex.asp)(Regex)。
 
-!!! tip "Use a Regex tool"
+!!! tip "使用 Regex 工具"
 
-    Regex can be hard to decipher and understand due to their syntax and flexibility. To test if a Regex does what you want, use an [online interactive tool](https://regex101.com/) for validation. Make sure to pick the Java flavor.
+    Regex 可能因其語法和靈活性而難以解讀和理解。要測試 Regex 是否符合您的需求,請使用[線上互動工具](https://regex101.com/)進行驗證。確保選擇 Java 風格。
 
-Create a JSON file in `keepconfig.d`, for example `cors.json`, that contains one element per regex with the value `true`. If you need to temporarily disable an entry, you can set it to false. Make sure you understand [Domino REST API configuration](../../references/configuration/understandingconfig.md).
+在 `keepconfig.d` 中建立一個 JSON 檔案,例如 `cors.json`,其中包含每個 regex 的一個元素,值為 `true`。如果您需要暫時停用某個項目,可以將其設定為 false。確保您了解 [Domino REST API 配置](../../references/configuration/understandingconfig.md)。
 
-The regex for `https://drapi.mycompany.com:8880` is `https:\\/\\/.drapi\\.mycompany\\.com:8880$`
+`https://drapi.mycompany.com:8880` 的 regex 是 `https:\\/\\/drapi\\.mycompany\\.com:8880$`
 
 !!! note
 
-    Inside JSON, the `\` of Regex gets escaped to `\\`.
+    在 JSON 中,Regex 的 `\` 會被轉義為 `\\`。
 
-### A few pointers
+### 一些指標
 
-- `^` &rarr; beginning of the string
-- `http` &rarr; the literal string `http`
-- `s?` &rarr; optional the string `s`
-- `\\/` &rarr; double escape the string `/`
-- `.*` &rarr; one or more characters of any type
-- `\\.` &rarr; double escape the string `.`
-- `(?:\\:\\d+)?` &rarr; double escaped optional colon and port number
-- `$` &rarr; end of string
+- `^` &rarr; 字串的開頭
+- `http` &rarr; 字面字串 `http`
+- `s?` &rarr; 可選的字串 `s`
+- `\\/` &rarr; 雙重轉義字串 `/`
+- `.*` &rarr; 一個或多個任何類型的字元
+- `\\.` &rarr; 雙重轉義字串 `.`
+- `(?:\\:\\d+)?` &rarr; 雙重轉義的可選冒號和連接埠號
+- `$` &rarr; 字串的結尾
 
-## Expected result
+## 預期結果
 
 ```json
 {
@@ -54,21 +54,21 @@ The regex for `https://drapi.mycompany.com:8880` is `https:\\/\\/.drapi\\.mycomp
 }
 ```
 
-!!! tip "You need to include your host"
+!!! tip "您需要包含您的主機"
 
-    The CORS implementation is designed to be restrictive. any HTTP request presenting an `origin` header will be checked against your configuration and denied if no match can be found. The [CORS specification](https://fetch.spec.whatwg.org/#http-cors-protocol) states:
+    CORS 實作設計為限制性的。任何呈現 `origin` 標頭的 HTTP 請求都將根據您的配置進行檢查,如果找不到匹配項則會被拒絕。[CORS 規範](https://fetch.spec.whatwg.org/#http-cors-protocol)指出:
 
-    *Ultimately, server developers have a lot of freedom in how they handle HTTP responses and these tactics can differ between the response to the [CORS-preflight request](https://fetch.spec.whatwg.org/#cors-preflight-request) and the [CORS request](https://fetch.spec.whatwg.org/#cors-request) that follows it.*
+    *最終,伺服器開發人員在處理 HTTP 回應方面有很大的自由度,這些策略在對 [CORS 預檢請求](https://fetch.spec.whatwg.org/#cors-preflight-request)的回應和隨後的 [CORS 請求](https://fetch.spec.whatwg.org/#cors-request)的回應之間可能有所不同。*
 
-    We decided on the side of caution and fail any request that is not a match for a presented `origin` header. As a result, you have to include your Domino REST API host in your CORS setup.
+    我們決定謹慎行事,對於呈現的 `origin` 標頭不匹配的任何請求都會失敗。因此,您必須在 CORS 設定中包含您的 Domino REST API 主機。
 
 !!! tip
 
-    To check Domino REST API settings, see [Check Domino REST API settings](../management/checksettings.md).
+    要檢查 Domino REST API 設定,請參閱[檢查 Domino REST API 設定](../management/checksettings.md)。
 
-## Calling Domino REST API from your browser-based application
+## 從基於瀏覽器的應用程式呼叫 Domino REST API
 
-You can use the browser's build in [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) with a simple function:
+您可以使用瀏覽器內建的 [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) 與一個簡單的函數:
 
 ```js
 const drapiFetch = async (url, method, token, body) => {
@@ -91,7 +91,7 @@ const drapiFetch = async (url, method, token, body) => {
 };
 ```
 
-This is just an example, you need to add error handling. To deal with chunked responses, [check this out](https://www.wissel.net/blog/2023/07/handle-http-chunked-responses.html).
+這只是一個範例,您需要新增錯誤處理。要處理分塊回應,[請查看此內容](https://www.wissel.net/blog/2023/07/handle-http-chunked-responses.html)。
 
 <!--
 ## Let's connect

@@ -1,38 +1,38 @@
-# Configure nginx as HTTPS proxy - single domain
+# 將 nginx 配置為 HTTPS 代理 - 單一網域
 
-## About this task
+## 關於此任務
 
-The information in this section guides you in configuring nginx as an HTTPS proxy - single domain.
+本節中的資訊將指導您將 nginx 配置為 HTTPS 代理 - 單一網域。
 <!--
 !!! tip
 
-    Know more about [Domino REST API and Proxy](../../topicguides/keepasproxy.md).
+    了解更多關於 [Domino REST API 和代理](../../topicguides/keepasproxy.md)。
 -->
-## Configuring nginx as an HTTPS proxy - single domain
+## 將 nginx 配置為 HTTPS 代理 - 單一網域
 
-When the installation requires limiting to a single Domain, routing needs to be configured on a path basis.
-Again, Domino would run on port 81, but this version uses path settings instead of subdomains. When you prefer to use subdomains, check [these instructions](./httpsproxy.md) instead.
+當安裝需要限制為單一網域時,需要基於路徑配置路由。
+同樣,Domino 將在連接埠 81 上執行,但此版本使用路徑設定而不是子網域。如果您更喜歡使用子網域,請改為查看[這些說明](./httpsproxy.md)。
 
-The path assignment looks like this:
+路徑分配如下所示:
 
-- /api: Domino REST API on port 8880
-- /admin/ui/: Domino REST API Admin UI on port 8880
-- /keep: Domino REST API Homepage on port 8880
-- /openapi: OpenAPI spec files and UI on port 8880
-- /EWS: custom app on port 3000
-- /autodiscover: custom app on port 3000
-- /oab: custom app on port 3000
-- /.wellknown/jmap: custom app on port 3001
-- /jmap custom app on port 3001
-- /jmapupload custom app on port 3001
-- /jmapdownload custom app on port 3001
-- All the rest: Domino on port 81
+- /api: 連接埠 8880 上的 Domino REST API
+- /admin/ui/: 連接埠 8880 上的 Domino REST API Admin UI
+- /keep: 連接埠 8880 上的 Domino REST API 首頁
+- /openapi: 連接埠 8880 上的 OpenAPI 規範檔案和 UI
+- /EWS: 連接埠 3000 上的自訂應用程式
+- /autodiscover: 連接埠 3000 上的自訂應用程式
+- /oab: 連接埠 3000 上的自訂應用程式
+- /.wellknown/jmap: 連接埠 3001 上的自訂應用程式
+- /jmap 連接埠 3001 上的自訂應用程式
+- /jmapupload 連接埠 3001 上的自訂應用程式
+- /jmapdownload 連接埠 3001 上的自訂應用程式
+- 所有其他: 連接埠 81 上的 Domino
 
-This example is using [Nginx](https://www.nginx.com/) and [Let's Encrypt](https://letsencrypt.org/). We start with a Port 80 configuration and then let [CertBot](https://certbot.eff.org/) handle the SSL configuration thereafter.
+此範例使用 [Nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
 
-## Initial configuration
+## 初始配置
 
-Depending on your platform, the following `keep.conf` in nginx's configuration directory, typical `conf.d` or `sites-enabled`:
+根據您的平台,在 nginx 的配置目錄中放置以下 `keep.conf`,通常是 `conf.d` 或 `sites-enabled`:
 
 ```bash
 server {
@@ -126,12 +126,12 @@ server {
 }
 ```
 
-Once deployed, use [Certbot](https://certbot.eff.org/) to activate SSL. Remember to adjust your host name.
+部署後,使用 [Certbot](https://certbot.eff.org/) 啟用 SSL。記得調整您的主機名稱。
 
-## Expected result
+## 預期結果
 
-The resulting system layout looks as follows. Domino REST API can also be installed together with Domino directly on the server (or virtual machine), but the diagram still applies.
+結果系統佈局如下所示。Domino REST API 也可以直接與 Domino 一起安裝在伺服器(或虛擬機器)上,但圖表仍然適用。
 
 ![Proxy system diagram](../../assets/images/ProxySetup.png)
 
-As you can see, the flow is the same as [multi-subdomain flow](./httpsproxy.md). The key is the nginx configuration.
+如您所見,流程與[多子網域流程](./httpsproxy.md)相同。關鍵是 nginx 配置。

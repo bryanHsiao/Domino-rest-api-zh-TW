@@ -1,19 +1,19 @@
-# Create symlink for Domino 14 and Domino REST API
+# 為 Domino 14 和 Domino REST API 建立符號連結
 
-When using Domino 14.0 with Domino REST API on Windows, 2 files need to be symbolically linked (symlink) to the `(DominoDir)\jvm\bin` directory.
+在 Windows 上使用 Domino 14.0 與 Domino REST API 時,需要將 2 個檔案符號連結 (symlink) 到 `(DominoDir)\jvm\bin` 目錄。
 
-## About this task
+## 關於此任務
 
-This procedure guides you through creating symbolic links for 2 files on Domino 14 in case there were errors creating these during the installation of Domino REST API.
+此程序將指導您在 Domino 14 上為 2 個檔案建立符號連結,以防在安裝 Domino REST API 期間建立這些連結時出現錯誤。
 
-## Before you begin
+## 開始之前
 
-Domino Rest API v1.0.9 or greater must be installed.
+必須安裝 Domino Rest API v1.0.9 或更高版本。
 
-## Procedure
+## 程序
 
-1. Open an elevated Windows **Command Prompt** (run as administrator).
-2. Run the following commands replacing `c:\domino` with the path to your Domino program directory.
+1. 開啟提升權限的 Windows **命令提示字元**(以系統管理員身分執行)。
+2. 執行以下命令,將 `c:\domino` 替換為您的 Domino 程式目錄的路徑。
 
      ```
           mklink c:\domino\jvm\bin\nskn50en.dll c:\domino\nskn50en.dll

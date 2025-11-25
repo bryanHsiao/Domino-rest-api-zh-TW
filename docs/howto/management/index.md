@@ -2,13 +2,13 @@
 
 --8<-- "future.md"
 
-Topics to guide you in completing goals and tasks about Domino REST API requiring access to the Management console:
+指導您完成需要存取 Management console 的 Domino REST API 相關目標和任務的主題:
 
-- [Check Domino REST API settings](checksettings.md)
-- [Create support package](supportpackage.md)
-- [Disable and enable module in production](disablemodule.md)
-- [Find configuration sources](configsrc.md)
-- [Identify known users with valid JWT token](usersmc.md)
-- [JWT multi server](jwtmultiserver.md)
-- [Release suspended users](suspendeduser.md)
-- [Use Domino console](console.md)
+- [檢查 Domino REST API 設定](checksettings.md)
+- [建立支援套件](supportpackage.md)
+- [在生產環境中停用和啟用模組](disablemodule.md)
+- [尋找配置來源](configsrc.md)
+- [識別具有有效 JWT 令牌的已知使用者](usersmc.md)
+- [JWT 多伺服器](jwtmultiserver.md)
+- [釋放暫停的使用者](suspendeduser.md)
+- [使用 Domino 控制台](console.md)

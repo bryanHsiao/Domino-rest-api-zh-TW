@@ -1,45 +1,45 @@
-# Deploy DRAPI to multiple servers
+# 將 DRAPI 部署到多個伺服器
 
-The Domino REST API is designed to be able to share configuration between multiple servers. To do this succesfully, you need to plan carefully and follow the steps outlined here.
-Sharing configuration works not only for tightly coupled systems, but also for servers that ate just on the same org or even across Domain boundaries (as long as trust and replication are setup correctly and working).
+Domino REST API 設計為能夠在多個伺服器之間共享配置。要成功做到這一點,您需要仔細規劃並遵循此處概述的步驟。
+配置共享不僅適用於緊密耦合的系統,還適用於僅在同一組織中甚至跨網域邊界的伺服器(只要信任和複製設定正確且正常運作)。
 
-!!! warning "Not everything is shared"
+!!! warning "並非所有內容都共享"
 
-    Settings in `KeepConfig.nsf`, mostly scopes and oauth applications replicate. Configuration settings in `keepconfig.d` and `keepweb.d` are per server. When you want to share those, you need to manually copy them over.
+    `KeepConfig.nsf` 中的設定(主要是範圍和 oauth 應用程式)會複製。`keepconfig.d` 和 `keepweb.d` 中的配置設定是針對每個伺服器的。當您想要共享這些設定時,需要手動複製它們。
 
-!!!info "We are working on improving the config sharing."
+!!!info "我們正在努力改進配置共享。"
 
-## Planning
+## 規劃
 
-You need to know the following to plan properly:
+您需要了解以下內容才能正確規劃:
 
-- How are the participating servers replicating? You need to balance timeliness (to avoid replication conflicts) with resource consumption. Revisit [these considerations](https://www.wissel.net/blog/2009/06/picking-your-routing-and-replication-architecture.html).
-- What will be the source of identity: DRAPI's login/Identity Provider or some external one like [Keycloak](https://www.keycloak.org/), [Microsoft Entra](https://www.microsoft.com/en-us/security/business/microsoft-entra) (formerly known as "Azure Active Directory"), [Okta](https://www.okta.com/) or some other [OIDC](https://openid.net/developers/how-connect-works/) compliant identity service?
-- Do you have or plan DRAPI extensions?
-- What [SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA) are you planning to deploy to `keepweb.d`?
+- 參與的伺服器如何複製?您需要平衡及時性(以避免複製衝突)與資源消耗。重新審視[這些考慮因素](https://www.wissel.net/blog/2009/06/picking-your-routing-and-replication-architecture.html)。
+- 身分來源是什麼:DRAPI 的登入/身分提供者還是某些外部提供者,如 [Keycloak](https://www.keycloak.org/)、[Microsoft Entra](https://www.microsoft.com/en-us/security/business/microsoft-entra)(以前稱為 "Azure Active Directory")、[Okta](https://www.okta.com/) 或其他符合 [OIDC](https://openid.net/developers/how-connect-works/) 的身分服務?
+- 您是否有或計劃 DRAPI 擴充功能?
+- 您計劃將哪些 [SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA) 部署到 `keepweb.d`?
 
-## Installation
+## 安裝
 
-- Follow the [steps outlined here](../../tutorial/installconfig/index.md) to install DRAPI on your main server. We shall refer to it as hub henceforth.
-- Start DRAPI on the hub using the Domino console command `load restapi`. This will create the database `KeepConfig.nsf`. When you upgrade DRAPI, you need to refresh the design of `KeepConfig.nsf` from `KeepConfig.ntf`.
-- Use the Domino admin to create replicas of `KeepConfig.nsf` on all participating servers. You must retain the name and location.
-- If one of the participating servers already has a `KeepConfig.nsf` with a divergent replicaId, you must remove it. If it has no configuration entries, just delete it. When there are, or you aren't sure, rename it and deal with it later on.
-- Create and/or verify scheduled (or cluster) replication between the participating servers (henceforth referred to as spokes) and the hub.
-- Now install DRAPI on the spokes.
+- 遵循[此處概述的步驟](../../tutorial/installconfig/index.md)在您的主伺服器上安裝 DRAPI。我們將其稱為中樞(hub)。
+- 使用 Domino 控制台命令 `load restapi` 在中樞上啟動 DRAPI。這將建立資料庫 `KeepConfig.nsf`。當您升級 DRAPI 時,需要從 `KeepConfig.ntf` 重新整理 `KeepConfig.nsf` 的設計。
+- 使用 Domino 管理員在所有參與的伺服器上建立 `KeepConfig.nsf` 的副本。您必須保留名稱和位置。
+- 如果其中一個參與的伺服器已經有一個具有不同複製 ID 的 `KeepConfig.nsf`,您必須移除它。如果它沒有配置項目,只需刪除它。當有配置項目或您不確定時,請重新命名它並稍後處理。
+- 在參與的伺服器(以下稱為分支 spoke)和中樞之間建立和/或驗證排程(或叢集)複製。
+- 現在在分支上安裝 DRAPI。
 
-## Configuration
+## 配置
 
-There are three areas you need to configure:
+您需要配置三個區域:
 
-- TLS to secure web traffic
+- TLS 以保護 Web 流量
 - OIDC/OAuth
-- Shared JWT Keys to login to DRAPI (if not using an external IdP)
+- 共享 JWT 金鑰以登入 DRAPI(如果不使用外部 IdP)
 
-All those will write their configuration entries into `keepconfig.d`. For now, manually copy them between servers until a more convenient solution is available. Be careful to only copy the settings you want to share.
+所有這些都會將其配置項目寫入 `keepconfig.d`。目前,在伺服器之間手動複製它們,直到有更方便的解決方案可用。請小心只複製您想要共享的設定。
 
-### TLS to secure web traffic
+### TLS 以保護 Web 流量
 
-The **strongly** recommended way is to use the [Domino Certificate Manager](../production/dominohttps.md). It's the most secure option and the least work. Create a file `keepconfig.d\DominoCertMgr.json` with the following content:
+**強烈**建議的方式是使用 [Domino Certificate Manager](../production/dominohttps.md)。這是最安全的選項,也是最少的工作量。建立一個檔案 `keepconfig.d\DominoCertMgr.json`,內容如下:
 
 ```json
 {
@@ -47,18 +47,18 @@ The **strongly** recommended way is to use the [Domino Certificate Manager](../p
 }
 ```
 
-Copy the file to all participating servers. This will cause each server to attempt to find a certificate matching its fully qualified domain name as configured in its server document.
+將檔案複製到所有參與的伺服器。這將導致每個伺服器嘗試尋找與其伺服器文件中配置的完全限定網域名稱匹配的憑證。
 
-You have [other options](../production/httpsprod.md), but they require more work.
+您有[其他選項](../production/httpsprod.md),但它們需要更多工作。
 
 ### OIDC/OAuth
 
-- To activate DRAPI's OAuth support, [follow these steps](../IdP/configuredrapiIdP.md). You might want to split the JSON file into two and take out the only server specific entry `url` - unless all participating servers sit behind a proxy serving the same URL.
-- Follow [these steps](../IdP/configuringIdentityProvider.md) for a generic IdP, [these steps](../IdP/configuringAD.md) for Microsoft Entra ID, formerly Azure Active Directory.
+- 要啟用 DRAPI 的 OAuth 支援,[請遵循這些步驟](../IdP/configuredrapiIdP.md)。您可能希望將 JSON 檔案拆分為兩個,並取出唯一的伺服器特定項目 `url` - 除非所有參與的伺服器都位於提供相同 URL 的代理後面。
+- 對於通用 IdP,請遵循[這些步驟](../IdP/configuringIdentityProvider.md),對於 Microsoft Entra ID(以前稱為 Azure Active Directory),請遵循[這些步驟](../IdP/configuringAD.md)。
 
-### Shared JWT Keys to login to DRAPI
+### 共享 JWT 金鑰以登入 DRAPI
 
-When using DRAPI as your JWT provider, as opposed to an external identity provider like Keycloak, it can be useful to share the JWT issuing certificates across servers. The best way to do that is to store them in the Domino Certificate Manager. To do that, create a file `keepconfig.d\DominoCertMgr.json` with the following content:
+當使用 DRAPI 作為您的 JWT 提供者,而不是像 Keycloak 這樣的外部身分提供者時,跨伺服器共享 JWT 發行憑證可能很有用。最好的方法是將它們儲存在 Domino Certificate Manager 中。要做到這一點,建立一個檔案 `keepconfig.d\DominoCertMgr.json`,內容如下:
 
 ```json
 {
@@ -67,19 +67,19 @@ When using DRAPI as your JWT provider, as opposed to an external identity provid
 }
 ```
 
-`MyCertForKeep` needs to match an existing certificate chain in certstore.nsf.
+`MyCertForKeep` 需要與 certstore.nsf 中現有的憑證鏈匹配。
 
-You can generate the certificate chain using DRAPI, use the Management Console to [generate the Keys for JWT](../../references/security/encryption.md#using-the-management-console-for-encryption-operations). As of 2025, you should prefer [EC](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) certificates. This will create certificates in the certificate store using the common name of the Domino server and configure the local server to use it.
+您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來[生成 JWT 的金鑰](../../references/security/encryption.md#using-the-management-console-for-encryption-operations)。截至 2025 年,您應該偏好 [EC](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) 憑證。這將使用 Domino 伺服器的通用名稱在憑證存儲中建立憑證,並配置本地伺服器使用它。
 
-To enable access to this certificate for other servers, open the [certificate store database](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html) and find the newly created certificate document. In that document, modify the **Servers with access\*\*** field to include the other Domino servers that will access it, and click **Submit Request**. This causes the Certificate Manager to encrypt the certificate in a way compatible with each named server.
+要啟用其他伺服器對此憑證的存取,請開啟[憑證存儲資料庫](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html)並找到新建立的憑證文件。在該文件中,修改 **Servers with access\*\*** 欄位以包含將存取它的其他 Domino 伺服器,然後點擊 **Submit Request**。這會導致 Certificate Manager 以與每個命名伺服器相容的方式加密憑證。
 
-Then, set the `KeepCertStoreNameJWT` notes.ini parameter on each server to the common name of the first server, for example `MyServer`.
+然後,在每個伺服器上將 `KeepCertStoreNameJWT` notes.ini 參數設定為第一個伺服器的通用名稱,例如 `MyServer`。
 
-Alternately, to share certificates without the certificate store, follow [the example](../../references/security/encryption.md#example-of-how-to-create-and-set-up-domino-rest-api-on-multiple-domino-servers-to-use-the-same-jwt-keys) and copy the 4 files across servers.
+或者,要在沒有憑證存儲的情況下共享憑證,請遵循[範例](../../references/security/encryption.md#example-of-how-to-create-and-set-up-domino-rest-api-on-multiple-domino-servers-to-use-the-same-jwt-keys)並跨伺服器複製 4 個檔案。
 
-## Limit admin access
+## 限制管理員存取
 
-You don't need access to the Admin UI on your spoke servers, it only increases the possibility of replication conflicts by an absent-minded admin. The capability walkthrough [Lab 11](../../tutorial/walkthrough/lab-11.md#disable-admin-endpoints-and-ui) outlines the steps to disable both the Admin UI and the Admin endpoints. Create a file `keepconfig.d/disableadmin.json` and copy it to all spokes, but not the hub.
+您不需要在分支伺服器上存取 Admin UI,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 [Lab 11](../../tutorial/walkthrough/lab-11.md#disable-admin-endpoints-and-ui) 概述了停用 Admin UI 和 Admin 端點的步驟。建立一個檔案 `keepconfig.d/disableadmin.json` 並將其複製到所有分支,但不要複製到中樞。
 
 ```json
 {
@@ -115,7 +115,7 @@ You don't need access to the Admin UI on your spoke servers, it only increases t
 
 !!! warning "Swagger UI"
 
-    This also disables the Swagger UI. So use a tool like [Bruno](https://www.usebruno.com/) instead.
+    這也會停用 Swagger UI。因此請使用像 [Bruno](https://www.usebruno.com/) 這樣的工具。
 
 <!--## Let's connect
 

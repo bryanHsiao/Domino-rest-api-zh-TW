@@ -1,59 +1,59 @@
-# Use Domino Console
+# 使用 Domino 控制台
 
-The **Domino Console** lets an administrator send commands and listen to messages from the Domino server. The **Domino Console** can be opened from the **Management console** and has a _remote console feature_ that lets the administrator get real-time command responses and logs from the Domino server. The _remote console feature_ also enables sending and receiving messages to and from other Domino consoles in real time and viewing interactions between other Domino consoles and the Domino server.
+**Domino Console** 讓管理員可以向 Domino 伺服器發送命令並監聽來自 Domino 伺服器的訊息。**Domino Console** 可以從 **Management console** 開啟,並具有_遠端控制台功能_,讓管理員可以從 Domino 伺服器取得即時命令回應和日誌。_遠端控制台功能_還可以即時向其他 Domino 控制台發送和接收訊息,並查看其他 Domino 控制台與 Domino 伺服器之間的互動。
 
-## About this task
+## 關於此任務
 
-This topic guides you in using the different features of the Domino console.
+本主題將指導您使用 Domino 控制台的不同功能。
 
-## Before you begin
+## 開始之前
 
-You must enable the remote console feature by adding `DEBUG_ALLOW_REMOTE_CON_SERVER=1` to your server's **notes.ini**.
+您必須透過將 `DEBUG_ALLOW_REMOTE_CON_SERVER=1` 新增到伺服器的 **notes.ini** 來啟用遠端控制台功能。
 
-## Procedures
+## 程序
 
-### Open the Domino Console
+### 開啟 Domino 控制台
 
 <!-- prettier-ignore -->
 !!! note
 
-    Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
+    確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
 
-1. Log in to the **Management console** (Port 8889).
+1. 登入 **Management console**(連接埠 8889)。
 
       ![Management console](../../assets/images/mngmntconsole.png)
 
-      Take note that credentials for the management console aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+      請注意,management console 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-2. Click **Console**. The **Domino Console** opens.
+2. 點擊 **Console**。**Domino Console** 開啟。
 
       ![Console page](../../assets/images/consolepage.png)
 
-### Show the Domino server commands
+### 顯示 Domino 伺服器命令
 
-On the **Domino Console**, enter `help` in the **Enter command** text box, and then press **Enter** or click **Send**.
+在 **Domino Console** 上,在 **Enter command** 文字方塊中輸入 `help`,然後按 **Enter** 或點擊 **Send**。
 
-The command output shows the server commands, their corresponding descriptions, arguments if any, and proper syntax.
+命令輸出顯示伺服器命令、其對應的描述、參數(如果有)和正確的語法。
 
-### See live console output
+### 查看即時控制台輸出
 
-On the **Domino Console**, select the **Live** checkbox.
+在 **Domino Console** 上,選擇 **Live** 核取方塊。
 
-The command output shows a `web socket opened` message. When clearing the **Live** checkbox, the command output shows the `Live connection closed` and `web socket closed` messages.
+命令輸出顯示 `web socket opened` 訊息。當清除 **Live** 核取方塊時,命令輸出顯示 `Live connection closed` 和 `web socket closed` 訊息。
 
-### Send commands to the Domino Server
+### 向 Domino 伺服器發送命令
 
-On the **Domino Console**, enter the Domino server command in the **Enter command** text box, and then press **Enter** or click **Send**.
+在 **Domino Console** 上,在 **Enter command** 文字方塊中輸入 Domino 伺服器命令,然後按 **Enter** 或點擊 **Send**。
 
 <!-- prettier-ignore -->
 !!! note
 
-    The output from an entered command is shown even if you don't select the **Live** checkbox.
+    即使您不選擇 **Live** 核取方塊,也會顯示輸入命令的輸出。
 
-When the _Live_ feature is enabled, the command output shows the corresponding command response from the Domino server. When disabled, the command is executed, but you might not get a command response.
+當啟用 _Live_ 功能時,命令輸出顯示來自 Domino 伺服器的對應命令回應。當停用時,命令會執行,但您可能無法取得命令回應。
 
-### Show and enter previously entered commands
+### 顯示和輸入先前輸入的命令
 
-1. On the **Domino Console** window, click **V** at the end of the **Enter command** text box. A **Command history** dialog opens and shows the list of previously entered commands.
-2. Select a command from the list shown in the **Command history** dialog to enter it in the **Enter command** text box.
-3. Press **Enter** or click **Send**.
+1. 在 **Domino Console** 視窗上,點擊 **Enter command** 文字方塊末尾的 **V**。**Command history** 對話框開啟並顯示先前輸入的命令清單。
+2. 從 **Command history** 對話框中顯示的清單中選擇一個命令,以將其輸入到 **Enter command** 文字方塊中。
+3. 按 **Enter** 或點擊 **Send**。

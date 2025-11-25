@@ -1,48 +1,48 @@
-# Create support package
+# 建立支援套件
 
-## About this task
+## 關於此任務
 
-Guides you on how to create a support package from the **Management console**. The support package can help the support team to better identify, troubleshoot, and resolve encountered issues. The support package is a zip file that includes:
+指導您如何從 **Management console** 建立支援套件。支援套件可以幫助支援團隊更好地識別、疑難排解和解決遇到的問題。支援套件是一個 zip 檔案,包括:
 
-- all files in the `IBM_TECHNICAL_SUPPORT` directory
-- JSON files in the `keepconfig.d` directory
-- text file containing a list of all the files in `keepconfig.d`
-- `config.json` file containing data output from the **Config** in the **Management console** 
-- `configSrc.json` file containing data output from the **Config scr** in the **Management console**
-- `info.json` file containing data output from the **Info** in the **Management console**
-- `threads.json` file containing data output from the **Threads** in the **Management console**
+- `IBM_TECHNICAL_SUPPORT` 目錄中的所有檔案
+- `keepconfig.d` 目錄中的 JSON 檔案
+- 包含 `keepconfig.d` 中所有檔案清單的文字檔案
+- 包含 **Management console** 中 **Config** 的資料輸出的 `config.json` 檔案 
+- 包含 **Management console** 中 **Config scr** 的資料輸出的 `configSrc.json` 檔案
+- 包含 **Management console** 中 **Info** 的資料輸出的 `info.json` 檔案
+- 包含 **Management console** 中 **Threads** 的資料輸出的 `threads.json` 檔案
 
-There is also an option to include `KeepConfig.nsf` in the support package.   
+還有一個選項可以在支援套件中包含 `KeepConfig.nsf`。   
 
-## Before you begin
+## 開始之前
 
-You must have access to the **Management console**.
+您必須有權存取 **Management console**。
 
 !!! note
-     - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-     - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+     - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
+     - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-## Procedure
+## 程序
 
-1. Log in to the **Management console** (Port 8889).
-2. On the **Management console** page, click **Create** in the **Support package** section. 
+1. 登入 **Management console**(連接埠 8889)。
+2. 在 **Management console** 頁面上,點擊 **Support package** 部分中的 **Create**。 
 
     ![Management console](../../assets/images/mngmntconsole.png)
 
     !!!tip
-        The **Include KeepConfig.nsf** checkbox is selected by default to include the `KeepConfig.nsf` in the support package. Clear the checkbox to exclude `KeepConfig.nsf` from the support package.
+        預設選擇 **Include KeepConfig.nsf** 核取方塊以在支援套件中包含 `KeepConfig.nsf`。清除核取方塊以從支援套件中排除 `KeepConfig.nsf`。
 
-    You are then notified that the support package has been created at the `IBM_TECHNICAL_SUPPORT` directory with a specific filename.
+    然後您會收到通知,支援套件已在 `IBM_TECHNICAL_SUPPORT` 目錄中以特定檔案名稱建立。
 
     ![Management console after support package is created](../../assets/images/supportpack1.png)
 
-## Additional information
+## 其他資訊
 
-### Filename
+### 檔案名稱
 
-The support package is a zip file that has the filename format `support-package-<datetime\>.zip`. The `<datetime\>` variable indicates when the support package is created and has the format *YYYYMMDDTHHMMSSZ*. *YYYY* is the four-digit year, *MM* is the two-digit month, *DD* is the two-digit day, *T* is the time indicator, *HH* is the two-digit hour, *MM* is the two-digit minutes, *SS* is the two-digit seconds, and *Z* is the indicator that the time is in Zulu Time or Greenwich Mean Time.
+支援套件是一個 zip 檔案,其檔案名稱格式為 `support-package-<datetime\>.zip`。`<datetime\>` 變數指示支援套件建立的時間,格式為 *YYYYMMDDTHHMMSSZ*。*YYYY* 是四位數年份,*MM* 是兩位數月份,*DD* 是兩位數日期,*T* 是時間指示符,*HH* 是兩位數小時,*MM* 是兩位數分鐘,*SS* 是兩位數秒,*Z* 是時間為 Zulu Time 或格林威治標準時間的指示符。
 
-### Console command
+### 控制台命令
 
-You can also generate the support package by running the console command `tell restapi support` or `tell restapi support -includensf` on the Domino console. The console command `tell restapi support` creates the support package without the `KeepConfig.nsf`, while the `tell restapi support -includensf` creates the support package that includes the `KeepConfig.nsf`.
+您還可以透過在 Domino 控制台上執行控制台命令 `tell restapi support` 或 `tell restapi support -includensf` 來生成支援套件。控制台命令 `tell restapi support` 建立不包含 `KeepConfig.nsf` 的支援套件,而 `tell restapi support -includensf` 建立包含 `KeepConfig.nsf` 的支援套件。
 

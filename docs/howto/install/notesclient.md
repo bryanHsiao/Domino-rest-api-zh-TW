@@ -1,39 +1,39 @@
-# Deploy to HCL Notes Client
+# 部署到 HCL Notes Client
 
 <!-- prettier-ignore -->
-!!! danger "**Domino REST API on Notes Client**"
-    The HCL Domino REST API is designed for use with the HCL Domino server. The ability to deploy it to a Notes client on Windows or macOS is provided for your convenience so you can evaluate and experiment. You can explore the API without setting up an HCL Domino server.<br />
-    **This setup is not supported for any production use**. HCL Support won't entertain tickets for it.
+!!! danger "**Notes Client 上的 Domino REST API**"
+    HCL Domino REST API 專為與 HCL Domino 伺服器一起使用而設計。將其部署到 Windows 或 macOS 上的 Notes 客戶端的功能是為了您的方便而提供的,以便您可以評估和實驗。您可以在不設定 HCL Domino 伺服器的情況下探索 API。<br />
+    **此設定不支援任何生產用途**。HCL 支援不會受理相關的工單。
 
-## About this task
+## 關於此任務
 
-The procedure guides you to try the Domino REST API with a sample demo Notes database with your existing HCL Notes Desktop Client.
+此程序將指導您使用現有的 HCL Notes Desktop Client 嘗試 Domino REST API 與範例示範 Notes 資料庫。
 
-## Prerequisites
+## 先決條件
 
-- HCL Notes Desktop Client installed.
-- Domino REST API installed using the `restapiInstall.jar` from My HCLSoftware Portal.
+- 已安裝 HCL Notes Desktop Client。
+- 使用來自 My HCLSoftware Portal 的 `restapiInstall.jar` 安裝 Domino REST API。
 
     --8<-- "jarfilename.md"
 
-- `Demo.nsf` from [Downloads](../../references/downloads.md).
+- 來自[下載](../../references/downloads.md)的 `Demo.nsf`。
 
-## Procedure
+## 程序
 
-1.  Locate your Notes Data directory:
+1.  找到您的 Notes 資料目錄:
 
-    1. Open the HCL Notes Desktop Client.
-    2. Go to the menu **Preferences**.
-    3. Under **Basic Notes Client Configuration**, look for the Local application folder.
+    1. 開啟 HCL Notes Desktop Client。
+    2. 前往選單 **Preferences**。
+    3. 在 **Basic Notes Client Configuration** 下,尋找 Local application folder。
 
-       For Mac, it's under `/Users/[userid]/Library/Application Support/HCL Notes Data/`.
+       對於 Mac,它位於 `/Users/[userid]/Library/Application Support/HCL Notes Data/`。
 
-2.  Place `Demo.nsf` in the Notes data folder.
-3.  Create a functional users file to specify local Domino REST API Users:
+2.  將 `Demo.nsf` 放在 Notes 資料資料夾中。
+3.  建立功能使用者檔案以指定本地 Domino REST API 使用者:
 
-    1. Locate your Notes Data directory and find the subdirectory named `keepconfig.d`.
-    2. Create a new json file in the `keepconfig.d` directory. You can use any filename as long as the extension is json. As an example, you can use `localusers.json`.
-    3. Copy the following data into the `localusers.json`file:
+    1. 找到您的 Notes 資料目錄並找到名為 `keepconfig.d` 的子目錄。
+    2. 在 `keepconfig.d` 目錄中建立一個新的 json 檔案。您可以使用任何檔案名稱,只要副檔名是 json。例如,您可以使用 `localusers.json`。
+    3. 將以下資料複製到 `localusers.json` 檔案中:
 
     ```json
     {
@@ -61,39 +61,39 @@ The procedure guides you to try the Domino REST API with a sample demo Notes dat
     ```
 
     !!! note 
-        The json file creates temporary users that Domino REST API recognizes while the API is running. The users include a Management API user and 2 local users. To use these users, you may need to add their CN to the Database's ACL. `John Doe/Mauraders` should already be in the `Demo.nsf`'s ACL. The password for each user is `password`. For more information, see [Functional Accounts](../../references/functionalUsers.md).
+        json 檔案建立 Domino REST API 在 API 執行時識別的臨時使用者。使用者包括一個 Management API 使用者和 2 個本地使用者。要使用這些使用者,您可能需要將他們的 CN 新增到資料庫的 ACL 中。`John Doe/Mauraders` 應該已經在 `Demo.nsf` 的 ACL 中。每個使用者的密碼是 `password`。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
 
-4.  Open an elevated terminal and navigate to where Domino REST API was installed.
-5.  Run either the Windows cmd file (`runrestapi.cmd`) or Mac bash script (`runrestapi.sh`) that was installed by the installer.
+4.  開啟提升權限的終端機並導航到 Domino REST API 的安裝位置。
+5.  執行安裝程式安裝的 Windows cmd 檔案 (`runrestapi.cmd`) 或 Mac bash 腳本 (`runrestapi.sh`)。
 
-    On Mac, you may have to change file permission to execute the script. To do that, issue the command:
+    在 Mac 上,您可能需要變更檔案權限以執行腳本。要做到這一點,請發出命令:
 
     > `chmod 755 runrestapi.sh`
 
     <!-- prettier-ignore -->
-    !!! note "Beware of the JRE"
-        For different versions of Notes, the Notes JRE path in the script may vary. You may need to change the path in the script.
+    !!! note "注意 JRE"
+        對於不同版本的 Notes,腳本中的 Notes JRE 路徑可能會有所不同。您可能需要變更腳本中的路徑。
 
-6.  When prompted for a password for your notes.id file in the Java window, enter your password in that Java window. If any error occurs, stop the running process (kill -9 for Mac) and restart the script. For more information, see [Troubleshooting guide](../../references/troubleshooting.md).
+6.  當在 Java 視窗中提示輸入 notes.id 檔案的密碼時,在該 Java 視窗中輸入您的密碼。如果發生任何錯誤,請停止執行的程序(Mac 使用 kill -9)並重新啟動腳本。有關更多資訊,請參閱[疑難排解指南](../../references/troubleshooting.md)。
 
     <!-- prettier-ignore -->
-    !!! tip "Password Prompt"
-        To avoid being prompted for a password each time you start the Domino REST API, go to **File > Security > User Security** in your HCL Notes Client, and then select the *Don't prompt for a password from other Notes-based programs** checkbox in the *Security Basics* tab.
+    !!! tip "密碼提示"
+        要避免每次啟動 Domino REST API 時都被提示輸入密碼,請在 HCL Notes Client 中前往 **File > Security > User Security**,然後在 *Security Basics* 標籤中選擇 *Don't prompt for a password from other Notes-based programs** 核取方塊。
 
     ![OpenAPI](../../assets/images/NotesSecurityPasswordOption.png){: .scale-img-seventy-five-percent }
 
-## Expected result
+## 預期結果
 
-If everything is set up correctly, you should get the following message in the terminal console output:
+如果一切設定正確,您應該在終端機控制台輸出中獲得以下訊息:
 
 ```text
    *** HCL Domino REST API open for business ***
 ```
 
-## Additional details
+## 其他詳細資訊
 
-When run, the Domino REST API starts and checks for any issues. On the first time run, the Domino REST API creates the databases `KeepConfig.nsf` and `KeepAgents.nsf` that are crucial for its operation.
+執行時,Domino REST API 會啟動並檢查是否有任何問題。在第一次執行時,Domino REST API 會建立對其運作至關重要的資料庫 `KeepConfig.nsf` 和 `KeepAgents.nsf`。
 
-For any issues with the installation, see the [Troubleshooting guide](../../references/troubleshooting.md).
+有關安裝的任何問題,請參閱[疑難排解指南](../../references/troubleshooting.md)。
 
-To shutdown the Domino REST API, go to the **Management console** located at `http://localhost:8889`, enter the Management credentials as specified in the `localusers.json` file described above, and click **Shutdown**.
+要關閉 Domino REST API,請前往位於 `http://localhost:8889` 的 **Management console**,輸入上述 `localusers.json` 檔案中指定的 Management 憑證,然後點擊 **Shutdown**。

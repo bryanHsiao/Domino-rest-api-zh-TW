@@ -1,32 +1,32 @@
-# Configure nginx as HTTPS proxy with subdomains
+# 將 nginx 配置為具有子網域的 HTTPS 代理
 
-## About this task
+## 關於此任務
 
-The provided information guides you in configuring nginx as an HTTPS proxy with subdomains.
+提供的資訊將指導您將 nginx 配置為具有子網域的 HTTPS 代理。
 
 <!--
 !!! tip
 
-    Know more about [Domino REST API and Proxy](../../topicguides/keepasproxy.md).
+    了解更多關於 [Domino REST API 和代理](../../topicguides/keepasproxy.md)。
 -->
 
-## Configuring nginx as an HTTPS proxy with subdomains
+## 將 nginx 配置為具有子網域的 HTTPS 代理
 
-A typical deployment using a proxy looks like this:
+使用代理的典型部署如下所示:
 
 ![Nginx Proxy](../../assets/images/NginxProxy.png)
 
-Domino's own http runs on Port 81 and HTTPS is handled by the nginx proxy. The proxy also handles the assignment of subdomains to the correct ports. We will use three domains:
+Domino 自己的 http 在連接埠 81 上執行,HTTPS 由 nginx 代理處理。代理還處理將子網域分配給正確的連接埠。我們將使用三個網域:
 
-- keep.someserver.keep - access to the API
-- domino.someserver.keep - access to Domino
-- quatto.someserver.keep - access to an application
+- keep.someserver.keep - 存取 API
+- domino.someserver.keep - 存取 Domino
+- quatto.someserver.keep - 存取應用程式
 
-Alternatively, the proxy can be configured to use a single Domain and [use location routing](./httpsproxy2.md) to achieve the same result.
+或者,可以將代理配置為使用單一網域並[使用位置路由](./httpsproxy2.md)來實現相同的結果。
 
-We start with a Port 80 configuration and then let [CertBot](https://certbot.eff.org/) handle the SSL configuration thereafter.
+我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
 
-This example is using [Nginx](https://www.nginx.com/) and [Let's Encrypt](https://letsencrypt.org/).
+此範例使用 [Nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。
 
 ```bash
 server {
@@ -137,12 +137,12 @@ server {
 }
 ```
 
-Once deployed, use [Certbot](https://certbot.eff.org/) to activate SSL. Remember to adjust your host name.
+部署後,使用 [Certbot](https://certbot.eff.org/) 啟用 SSL。記得調整您的主機名稱。
 
-## Expected result
+## 預期結果
 
-The resulting system layout looks as follows. Domino REST API can also be installed together with Domino directly on the server (or virtual machine), but the diagram is the same.
+結果系統佈局如下所示。Domino REST API 也可以直接與 Domino 一起安裝在伺服器(或虛擬機器)上,但圖表是相同的。
 
 ![Proxy system diagram](../../assets/images/ProxySetup.png)
 
-The flow is the same as [single domain flow](./httpsproxy2.md). The key is the nginx configuration.
+流程與[單一網域流程](./httpsproxy2.md)相同。關鍵是 nginx 配置。
