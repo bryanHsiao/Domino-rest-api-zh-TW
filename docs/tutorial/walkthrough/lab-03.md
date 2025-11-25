@@ -1,34 +1,34 @@
-# Lab 03 - Schema exploration
+# Lab 03 - Schema 探索
 
-## What you will learn
+## 您將學到什麼
 
-- Understanding a form mode
-- Understanding a field group
-- Formulas to control access
+- 了解表單模式 (form mode)
+- 了解欄位群組 (field group)
+- 用於控制存取權限的公式
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 02 - Quick config](lab-02.md).
-- Your Domino server must be running.
+- 您已完成 [Lab 02 - 快速配置](lab-02.md)。
+- 您的 Domino 伺服器必須正在運行。
 
-## Procedure
+## 程序
 
 !!! note
 
-    Before you start altering the schema, use **Postman**, as outlined in [How to verify](#how-to-verify), to observe the API behavior before and after altering the schema.
+    在開始修改 schema 之前，請使用 **Postman**（如 [如何驗證](#how-to-verify) 中所述）觀察修改 schema 之前和之後的 API 行為。
 
-1. In Admin UI, edit the `default` schema of `ApprovalsCentral.nsf`, and select the Equipment form.
-2. In mode `default`, add the following fields to a `field group` named *stuff*.
+1. 在 Admin UI 中，編輯 `ApprovalsCentral.nsf` 的 `default` schema，並選擇 Equipment 表單。
+2. 在 `default` 模式中，將以下欄位新增到名為 *stuff* 的 `field group` (欄位群組) 中。
 
     - childRN
     - Comments
     - Cost
     - Equipment
 
-3. Add new modes: dql, (needs fields), raw (doesn't need fields).
-4. Add a new mode `decision` with 4 fields:
+3. 新增新模式：dql (需要欄位)，raw (不需要欄位)。
+4. 新增一個名為 `decision` 的新模式，包含 4 個欄位：
 
-    | Name              |  Type  |   Access   |
+    | 名稱              |  類型  |   存取權限   |
     | ----------------- | :----: | :--------: |
     | completedApprover | names  | write-only |
     | newHistory        | string | write-only |
@@ -39,32 +39,32 @@
 
     ![additional modes](img/EquipmentModes1.png){: style="height:50%;width:50%"}
 
-5. Click the **Compute with Form** toggle to the on position. For more information, see [Set compute with form](../../howto/production/computeform.md).
+5. 將 **Compute with Form** 開關切換到開啟位置。有關更多資訊，請參閱 [設定 Compute with Form](../../howto/production/computeform.md)。
 
-6. Save your changes.
+6. 儲存您的變更。
 
-## How to verify
+## 如何驗證
 
-- Use Postman to retrieve a document using the default mode before and after your changes.
-- Try using the `/raw` endpoint before and after creating the "raw" mode.
-- Try a dql query before and after creating the dql mode.
-- Observe the difference before and after the addition of the field groups.
+- 使用 Postman 在變更前後使用預設模式檢索文件。
+- 在建立 "raw" 模式前後嘗試使用 `/raw` 端點。
+- 在建立 dql 模式前後嘗試 dql 查詢。
+- 觀察新增欄位群組前後的差異。
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Change the formula for read/write access to exclude your default user and observe the API reaction in Postman.
-- Try the **Test Formula** button in the mode.
-- Change the write access for default to `Status = "" | Status = "draft"`.
-- Observe the difference when "compute with form" is checked.
-- Modify a field Name, and check if the output changes.
+- 更改讀取/寫入存取權限的公式以排除您的預設使用者，並在 Postman 中觀察 API 反應。
+- 嘗試模式中的 **Test Formula** 按鈕。
+- 將 default 的寫入存取權限更改為 `Status = "" | Status = "draft"`。
+- 觀察勾選 "compute with form" 時的差異。
+- 修改欄位名稱，檢查輸出是否改變。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 04 - Additional scope & schema](lab-04.md).
+前往 [Lab 04 - 額外的 scope 和 schema](lab-04.md)。
 
 <!--
 ## Duration 30 min

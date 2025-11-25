@@ -1,50 +1,50 @@
-# Lab 06 - Create a NodeJS application
+# Lab 06 - 建立 NodeJS 應用程式
 
-## What you will learn
+## 您將學到什麼
 
-How to run a custom NodeJS application that interacts with the Domino REST API.
+如何運行一個與 Domino REST API 互動的自訂 NodeJS 應用程式。
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 05 - Create an application](lab-05.md).
-- Your Domino server must be running.
-- You have NodeJS installed on your machine.
-- You have internet connection.
+- 您已完成 [Lab 05 - 建立應用程式](lab-05.md)。
+- 您的 Domino 伺服器必須正在運行。
+- 您的機器上已安裝 NodeJS。
+- 您擁有網際網路連線。
 
-## Procedure
+## 程序
 
-1. Download and extract the [apps-src.zip](../downloads/apps-src.zip) file from the [source for all apps](downloadindex.md#resource-materials) in a folder.
+1. 從 [所有應用程式的原始碼](downloadindex.md#resource-materials) 下載並解壓縮 [apps-src.zip](../downloads/apps-src.zip) 檔案到一個資料夾中。
 
-    The `apps-src.zip` contains 3 folders. In this activity, you are going to use the *DominoOAuth* folder.
+    `apps-src.zip` 包含 3 個資料夾。在此活動中，您將使用 *DominoOAuth* 資料夾。
 
-2. Open your IDE, such as Visual Studio Code.
-3. Open the folder `src`&rarr;`DominoOAuth` from your IDE.
-4. From the `DominoOAuth` folder, select and edit `package.json`, and then save your changes.
-5. From the `DominoOAuth` folder, select and edit `setup.json`. Add the values from [Lab 04 - Additional scope & schema](lab-04.md) and [Lab 05 - Create an application](lab-05.md), and save your changes.
+2. 開啟您的 IDE，例如 Visual Studio Code。
+3. 從您的 IDE 開啟資料夾 `src`&rarr;`DominoOAuth`。
+4. 從 `DominoOAuth` 資料夾中，選擇並編輯 `package.json`，然後儲存您的變更。
+5. 從 `DominoOAuth` 資料夾中，選擇並編輯 `setup.json`。新增來自 [Lab 04 - 額外的 scope 和 schema](lab-04.md) 和 [Lab 05 - 建立應用程式](lab-05.md) 的值，並儲存您的變更。
 
     !!! note
 
-        As a user, you must know what are the needed fields to be modified to run the `setup.json`.
+        作為使用者，您必須知道運行 `setup.json` 需要修改哪些欄位。
 
-6. On your Terminal in your IDE and run `npm install`.
-7. Run `npm start`. You must start your browser to check.
+6. 在您的 IDE 終端機中運行 `npm install`。
+7. 運行 `npm start`。您必須啟動瀏覽器進行檢查。
 
-## How to verify
+## 如何驗證
 
-- Navigate to http://localhost:3000, and the UI of the app should show.
-- Retrieve data.
+- 導航至 http://localhost:3000，應用程式的 UI 應該會顯示。
+- 檢索資料。
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Check out the source code.
+- 查看原始碼。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 07 - Create an SPA](lab-07.md).
+前往 [Lab 07 - 建立 SPA](lab-07.md)。
 
 <!--
 ## Duration 15 min

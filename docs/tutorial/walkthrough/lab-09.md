@@ -1,18 +1,18 @@
-# Lab 9 - Unlock additional ports
+# Lab 9 - 解鎖額外連接埠
 
-## What you will learn
+## 您將學到什麼
 
-- Understanding of metrics, healthcheck, and management.
-- How to configure functional accounts.
+- 了解指標 (metrics)、健康檢查 (healthcheck) 和管理 (management)。
+- 如何配置功能性帳戶 (functional accounts)。
 
-## Before you begin
+## 開始之前
 
-Your Domino server must be running.
+您的 Domino 伺服器必須正在運行。
 
-## Procedure
+## 程序
 
-1. Create a JSON file in the `keepconfig.d` directory and provide it with any filename, such as `portmagic.json`.
-2. Add the following content in the JSON file:
+1. 在 `keepconfig.d` 目錄中建立一個 JSON 檔案，並為其提供任何檔名，例如 `portmagic.json`。
+2. 在 JSON 檔案中新增以下內容：
 
     ```json
     {
@@ -46,32 +46,32 @@ Your Domino server must be running.
 
     !!! note
 
-        - The secret `FA1D8FC7DAA715F20A3C19F62451DCD011483EFBABE46A1C03F2CF0702365726:0A2AC2338974379073BEF880B2EA9E4FE86651974C83D3958DB73C81047CF3815456678A3EE206975CE17B7874589478A2FC92DCDF2C1794087AED94BF8FD4CA` is the result of salting the password *supersecret*. 
-        - Never use the password *supersecret* in production or externally reachable servers as it is weak and not a good password to use. 
+        - 密鑰 `FA1D8FC7DAA715F20A3C19F62451DCD011483EFBABE46A1C03F2CF0702365726:0A2AC2338974379073BEF880B2EA9E4FE86651974C83D3958DB73C81047CF3815456678A3EE206975CE17B7874589478A2FC92DCDF2C1794087AED94BF8FD4CA` 是對密碼 *supersecret* 進行加鹽 (salting) 的結果。
+        - 切勿在生產環境或可從外部存取的伺服器中使用密碼 *supersecret*，因為它很弱且不是一個好的密碼。
 
-3. Restart Domino REST API.
+3. 重新啟動 Domino REST API。
 
-## How to verify
+## 如何驗證
 
-To verify access using the functional accounts, navigate to the following URLs. You will be prompted for basic authentication. Enter the username corresponding to the key specified in the JSON file and the password *supersecret*.
+要驗證使用功能性帳戶的存取，請導航至以下 URL。系統將提示您進行基本身份驗證 (basic authentication)。輸入 JSON 檔案中指定的鍵對應的使用者名稱和密碼 *supersecret*。
 
-- Healthcheck: [http://localhost:8886/health](http://localhost:8886/health)
+- 健康檢查 (Healthcheck): [http://localhost:8886/health](http://localhost:8886/health)
 
-- Metrics: [http://localhost:8890/metrics](http://localhost:8890/metrics)
+- 指標 (Metrics): [http://localhost:8890/metrics](http://localhost:8890/metrics)
 
-- Management UI: [http://localhost:8889/](http://localhost:8889/)
+- 管理 UI (Management UI): [http://localhost:8889/](http://localhost:8889/)
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- [Configuration management and overlay hierarchy](../../references/configuration/understandingconfig.md)
+- [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)
 
-## Next step
+## 下一步
 
-Proceed to [Lab 10 - Configure JWT](lab-10.md).
+前往 [Lab 10 - 配置 JWT](lab-10.md)。
 
 
 <!--

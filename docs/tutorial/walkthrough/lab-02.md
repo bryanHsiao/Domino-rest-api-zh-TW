@@ -1,42 +1,42 @@
-# Lab 02 - Quick config
+# Lab 02 - 快速配置
 
-## What you will learn
+## 您將學到什麼
 
-- How to navigate the **Admin UI**.
-- How to configure the "Approval Central" database using the **Admin UI**.
-- Understand the difference between a *Schema* and a *Scope*.
+- 如何導航 **Admin UI**。
+- 如何使用 **Admin UI** 配置 "Approval Central" 資料庫。
+- 了解 *Schema* 和 *Scope* 之間的區別。
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 01 - Log in to the REST API](lab-01.md).
-- Your Domino server must be running.
-- You have deployed the database `ApprovalCentral.nsf` on your Domino server.
+- 您已完成 [Lab 01 - 登入 REST API](lab-01.md)。
+- 您的 Domino 伺服器必須正在運行。
+- 您已在 Domino 伺服器上部署資料庫 `ApprovalCentral.nsf`。
 
-## Procedure
+## 程序
 
-The procedure guides you in creating a schema and a scope using **Quick Config** in the Admin UI.
+本程序將引導您使用 Admin UI 中的 **Quick Config** 建立 schema 和 scope。
 
-1. Log in to **Admin UI**.
-2. Expand the side panel and click **Quick Config**.
+1. 登入 **Admin UI**。
+2. 展開側邊面板並點擊 **Quick Config**。
 
     ![Quick config](img/AdminUIExpanded.png){: style="height:70%;width:70%"}
 
-3. Select `ApprovalCentral.nsf` from **Available Databases**, and fill in the form.
+3. 從 **Available Databases** 中選擇 `ApprovalCentral.nsf`，並填寫表單。
 
     - **Schema Name**: default
     - **Scope Name**: approvals
-    - **Description & Schema Icon**: at your discretion
+    - **Description & Schema Icon**: 自行決定
 
     ![Quick config](img/QuickConfig.png){: style="height:70%;width:70%"}
 
-4. Click **Add**.
+4. 點擊 **Add**。
 
-## Alternative procedure
+## 替代程序
 
-The procedure guides you in creating a schema and a scope using curl, Postman, or KEEP CLI.
+本程序將引導您使用 curl、Postman 或 KEEP CLI 建立 schema 和 scope。
 
-- Use the request in Postman's Lab 01 **Create QuickConfig for ApprovalCentral**.
-- Use curl, Postman or the KEEP cli to post this JSON:
+- 使用 Postman 的 Lab 01 中的請求 **Create QuickConfig for ApprovalCentral**。
+- 使用 curl、Postman 或 KEEP cli 發送此 JSON：
 
   ```json
   {
@@ -47,37 +47,37 @@ The procedure guides you in creating a schema and a scope using curl, Postman, o
   }
   ```
 
-## How to verify
+## 如何驗證
 
-In the **Admin UI**, you will find one entry each for schema and scope as shown:
+在 **Admin UI** 中，您將會發現 schema 和 scope 各有一個項目，如下所示：
 
 ![Schema available](img/schemaAvailable.png){: style="height:70%;width:70%"}
 
 ![Scope available](img/scopeAvailable.png){: style="height:70%;width:70%"}
 
-You can also check the following URLs:
+您也可以檢查以下 URL：
 
 - {{HOST}}/api/setup-v1/schemas?nsfPath=ApprovalCentral.nsf
 - {{HOST}}/api/setup-v1/schema?nsfPath=ApprovalCentral.nsf&configName=default
 - {{HOST}}/api/v1/scopes
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Check the Swagger UI to see the newly created entries.
-- Use Postman to create a second quick config using `recipe.nsf`.
-- Open Domino Designer to check resources.
+- 檢查 Swagger UI 以查看新建立的項目。
+- 使用 Postman 使用 `recipe.nsf` 建立第二個快速配置。
+- 開啟 Domino Designer 檢查資源。
 
     ![Schema in Designer](img/schemaInDesigner.png){: style="height:70%;width:70%"}
 
     ![Schema in Designer](img/schemaInDesigner2.png){: style="height:70%;width:70%"}
 
-## Next step
+## 下一步
 
-Proceed to [Lab 03 - Schema exploration](lab-03.md).
+前往 [Lab 03 - Schema 探索](lab-03.md)。
 <!--
 ## Duration 10 min
 

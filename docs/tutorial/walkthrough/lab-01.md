@@ -1,30 +1,30 @@
-# Lab 01 - Log in to the REST API
+# Lab 01 - 登入 REST API
 
-## What you will learn
+## 您將學到什麼
 
-The four different ways to log in to the Domino REST API.
+登入 Domino REST API 的四種不同方式。
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 0 - Overview](lab-00.md).
-- You have a Domino server running with REST API active.
-- You have downloaded the KEEP tool: [`keep`](../downloads/keep) for Mac/Linux or [`keep.cmd`](../downloads/keep.cmd) for Windows.
+- 您已完成 [Lab 0 - 概覽](lab-00.md)。
+- 您有一個正在運行且 REST API 已啟用的 Domino 伺服器。
+- 您已下載 KEEP 工具：Mac/Linux 用 [`keep`](../downloads/keep) 或 Windows 用 [`keep.cmd`](../downloads/keep.cmd)。
 
-## Procedure
+## 程序
 
-### Set permissions
+### 設定權限
 
-The database `KeepConfig.nsf` uses the group `LocalKeepAdmins` for access control. You need to create this group in your Domino directory and assign your user account to this group.
+資料庫 `KeepConfig.nsf` 使用群組 `LocalKeepAdmins` 進行存取控制。您需要在您的 Domino 目錄中建立此群組，並將您的使用者帳戶指派給此群組。
 
-!!! note "Use your own credentials"
+!!! note "使用您自己的憑證"
 
-    The steps below use "KEEP Admin" and "passw0rd" as credentials. Replace those with the admin user on your Domino server.
+    以下步驟使用 "KEEP Admin" 和 "passw0rd" 作為憑證。請將其替換為您 Domino 伺服器上的管理員使用者。
 
-### Log in to the REST API
+### 登入 REST API
 
-#### Log in using the command line
+#### 使用命令列登入
 
-Run the following curl command to log in.
+執行以下 curl 命令進行登入。
 
 ```bash
 curl --location --request POST "http://localhost:8880/api/v1/auth" \
@@ -32,27 +32,25 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
    --data-raw '{"username" : "KEEP Admin", "password" : "passw0rd"}'
 ```
 
-!!! note "All on one line"
+!!! note "全部在同一行"
 
-    The curl command above is one line. To enhance readability, it is broken
-    into multiple lines using the "continuation character". On macOS/Linux
-    that is `\`. On Windows, that is `^`.
+    上面的 curl 命令是一行。為了提高可讀性，使用「續行字元」將其分成多行。在 macOS/Linux 上是 `\`。在 Windows 上是 `^`。
 
-Alternatively, use the `keep login` command.
+或者，使用 `keep login` 命令。
 
-On successful login, you receive a JSON response containing a token that you can verify on [jwt.io](https://jwt.io/).
+登入成功後，您將收到一個包含 token 的 JSON 回應，您可以在 [jwt.io](https://jwt.io/) 上進行驗證。
 
 ![Successful local login](img/localLogin.png){: style="height:70%;width:70%"}
 
-#### Log in using Swagger UI
+#### 使用 Swagger UI 登入
 
-1. Access the second tile on the Domino REST API landing page.
+1. 存取 Domino REST API 登陸頁面上的第二個磚塊。
 
     ![Access to Swagger](img/swagger1.png){: style="height:70%;width:70%"}
 
-2. Make sure you have the correct port, protocol, and host. For a local installation, this is the set-up:
+2. 確保您擁有正確的連接埠、通訊協定和主機。對於本地安裝，設定如下：
 
-    | Variable | required value |
+    | 變數 | 必要值 |
     | -------- | -------------- |
     | port     | 8880           |
     | protocol | http           |
@@ -60,60 +58,60 @@ On successful login, you receive a JSON response containing a token that you can
 
     ![Access to Swagger](img/swagger2.png){: style="height:70%;width:70%"}
 
-3. Scroll down to `authentication` and expand `authLogin`. Fill in the username and password, and click **Execute**.
+3. 向下捲動至 `authentication` 並展開 `authLogin`。填寫使用者名稱和密碼，然後點擊 **Execute**。
 
     ![Access to Swagger](../../assets/images/ApiSwaggerLogin.png){: style="height:70%;width:70%"}
 
-4. Copy the generated bearer token into the following form, which opens after clicking ![Access to Swagger](img/swagger4.png){: style="height:15%;width:15%"} button.
+4. 將生成的 bearer token 複製到點擊 ![Access to Swagger](img/swagger4.png){: style="height:15%;width:15%"} 按鈕後開啟的表單中。
 
     ![Access to Swagger](../../assets/images/TokenJwt1.png){: style="height:70%;width:70%"}
 
-5. Click **Authorize**.
+5. 點擊 **Authorize**。
 
-#### Log in to Admin UI
+#### 登入 Admin UI
 
-1. Access the first tile on the Domino REST API landing page.
+1. 存取 Domino REST API 登陸頁面上的第一個磚塊。
 
     ![Access to Swagger](img/swagger11.png){: style="height:70%;width:70%"}
 
-2. Fill in your username and password, and click **LOGIN**.
+2. 填寫您的使用者名稱和密碼，然後點擊 **LOGIN**。
 
     ![Admin Login](../../assets/images/AdminLogin.png){: style="height:70%;width:70%"}
 
-    A successful login shows the Admin UI.
+    登入成功後將顯示 Admin UI。
 
     ![Admin UI](img/AdminUI.png){: style="height:70%;width:70%"}
 
-### Log in using Postman
+### 使用 Postman 登入
 
 !!! note
 
-    Make sure you have downloaded the Postman [collection](../downloads/dachnug2023.postman_collection.json) and [environment](../downloads/dachnug2023.postman_environment.json), and have imported them into Postman.
+    確保您已下載 Postman [集合](../downloads/dachnug2023.postman_collection.json) 和 [環境](../downloads/dachnug2023.postman_environment.json)，並已將它們匯入 Postman。
 
-- Start Postman, open the Lab1 folder, and execute the first entry labeled *Login*.
+- 啟動 Postman，開啟 Lab1 資料夾，並執行標記為 *Login* 的第一個項目。
 
-    A successful login shows the bearer token and 4 passed tests.
+    登入成功將顯示 bearer token 和 4 個通過的測試。
 
     ![Postman login](img/PostmanLogin.png){: style="height:60%;width:60%"}
 
-## How to verify
+## 如何驗證
 
-For the methods that return a bearer token, copy the token and verify it in the [JWT Token checker](https://jwt.io/). Take note that each token has a different start time and end time.
+對於返回 bearer token 的方法，複製 token 並在 [JWT Token checker](https://jwt.io/) 中進行驗證。請注意，每個 token 都有不同的開始時間和結束時間。
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Call the `/api` endpoint using curl.
-- Check the different OpenAPI collections in the Swagger UI.
-- Check what happens when invalid credentials are provided.
-- Access an endpoint, such as `/api/v1/scopes`, then the logout endpoint and try again.
+- 使用 curl 呼叫 `/api` 端點。
+- 檢查 Swagger UI 中的不同 OpenAPI 集合。
+- 檢查提供無效憑證時會發生什麼。
+- 存取一個端點，例如 `/api/v1/scopes`，然後存取登出端點並重試。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 02 - Quick config](lab-02.md).
+前往 [Lab 02 - 快速配置](lab-02.md)。
 <!--
 ## Duration 10 min
 

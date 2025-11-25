@@ -1,36 +1,36 @@
-# Lab 05 - Create an application
+# Lab 05 - 建立應用程式
 
 !!! tip
 
-    An *Application* is the configuration you need when you want to use Domino's built-in Identity Provider (IdP) functionality. IdP is part of the **OAuth**-based Identity standard.
+    *Application* (應用程式) 是當您想要使用 Domino 內建的 Identity Provider (IdP) 功能時所需的配置。IdP 是基於 **OAuth** 的 Identity 標準的一部分。
 
-## What you will learn
+## 您將學到什麼
 
-How to configure credentials for an app to log in *on your behalf* with a limited set of permissions.
+如何為應用程式配置憑證，以便它能以有限的權限 *代表您* 登入。
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 04 - Additional scope & schema](lab-04.md).
-- Your Domino server must be running.
+- 您已完成 [Lab 04 - 額外的 scope 和 schema](lab-04.md)。
+- 您的 Domino 伺服器必須正在運行。
 
-## Procedure
+## 程序
 
-### Create an app
+### 建立應用程式
 
-1. In the **Admin UI**, select **Application Management - OAUTH** or click **Applications** from the navigation pane.
-2. On the **Application Management**, click **Add Application**.
-3. Fill in the fields as shown in the following image.
+1. 在 **Admin UI** 中，選擇 **Application Management - OAUTH** 或從導航窗格點擊 **Applications**。
+2. 在 **Application Management** 頁面上，點擊 **Add Application**。
+3. 如下圖所示填寫欄位。
 
     ![Create application](img/createApp.png){: style="height:40%;width:40%"}
 
     !!! note
 
-        - The callback URLs must be provided by the developer or the admin, and need to match.
-        - Add scopes as desired. **You can specify one or more scopes that do not currently exist. However, ensure these scopes are created before using the application**.
+        - Callback URLs 必須由開發人員或管理員提供，且必須相符。
+        - 根據需要新增 scopes。**您可以指定一個或多個目前不存在的 scopes。但是，請確保在應用程式使用之前建立這些 scopes**。
 
-4. Click **Add**. The app is saved in the app list.
+4. 點擊 **Add**。應用程式將儲存在應用程式列表中。
 
-Alternatively, you can use `POST` to `/api/setup-v1/admin/application`
+或者，您可以使用 `POST` 到 `/api/setup-v1/admin/application`
 
 ```json
 {
@@ -45,22 +45,22 @@ Alternatively, you can use `POST` to `/api/setup-v1/admin/application`
 }
 ```
 
-### Generate app secret
+### 生成應用程式密鑰 (App Secret)
 
-- Click **Click to Generate Secret**.
+- 點擊 **Click to Generate Secret**。
 
     ![Create a secret](img/Secret01.png)
 
-    The generated secret is shown on the app.
+    生成的密鑰將顯示在應用程式上。
 
     ![See secret](img/Secret02.png)
 
     !!! note
 
-        Write or note the App Secret and App Id.
+        寫下或記下 App Secret 和 App Id。
 
 
-Alternatively, you can use `POST` to `/api/setup-v1/admin/application/{{CLIENT_ID}}/secret?force=true`
+或者，您可以使用 `POST` 到 `/api/setup-v1/admin/application/{{CLIENT_ID}}/secret?force=true`
 
 ```json
 {
@@ -69,28 +69,28 @@ Alternatively, you can use `POST` to `/api/setup-v1/admin/application/{{CLIENT_I
 }
 ```
 
-!!! warning "App Secrets can't be retrieved"
+!!! warning "無法再次檢索 App Secrets"
 
-    Once you leave the app screen where the App Secret is displayed, the generated secret is no longer accessible, as it is securely stored using salted hashing, preventing it from being transformed back to its original form.
+    一旦您離開顯示 App Secret 的應用程式畫面，生成的密鑰將無法再存取，因為它是使用加鹽雜湊 (salted hashing) 安全儲存的，無法還原為原始形式。
 
-## How to verify
+## 如何驗證
 
-- The app appears in the Admin UI.
-- The app appears in the Domino REST API landing screen.
+- 應用程式出現在 Admin UI 中。
+- 應用程式出現在 Domino REST API 登陸畫面上。
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Explore creating and retrieving an app in Postman.
-- Reset the secret.
-- Do the OAuth dance in Postman.
+- 在 Postman 中探索建立/檢索應用程式。
+- 重置密鑰。
+- 在 Postman 中執行 OAuth dance。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 06 - Create a NodeJS application](lab-06.md).
+前往 [Lab 06 - 建立 NodeJS 應用程式](lab-06.md)。
 
 <!--
 Rationale: "Application" is the configuration you need when you want to use Domino's build in Identity Provider (IdP) functionality. IdP is part of the **OAuth** based Identity standard

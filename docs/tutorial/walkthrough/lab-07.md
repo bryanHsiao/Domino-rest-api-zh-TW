@@ -1,41 +1,41 @@
-# Lab 07 - Create an SPA
+# Lab 07 - 建立 SPA
 
-## What you will learn
+## 您將學到什麼
 
-How to create a browser-based Single Page Application (SPA) using just three files.
+如何僅使用三個檔案建立一個基於瀏覽器的單頁應用程式 (Single Page Application, SPA)。
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 06 - Create a NodeJS application](lab-06.md).
-- Your Domino server must be running.
-- You have internet connection.
+- 您已完成 [Lab 06 - 建立 NodeJS 應用程式](lab-06.md)。
+- 您的 Domino 伺服器必須正在運行。
+- 您擁有網際網路連線。
 
-## Procedure
+## 程序
 
-1. On your Domino server, create a new directory `[notesdata]/keepweb.d/approvalspa`.
-2. Download [SPA-source.zip](../downloads/SPA-source.zip)
-3. Extract the contents of `SPA-source.zip` into the `approvalspa` folder.
-4. Reload the Domino REST API landing page.
+1. 在您的 Domino 伺服器上，建立一個新目錄 `[notesdata]/keepweb.d/approvalspa`。
+2. 下載 [SPA-source.zip](../downloads/SPA-source.zip)。
+3. 將 `SPA-source.zip` 的內容解壓縮到 `approvalspa` 資料夾中。
+4. 重新載入 Domino REST API 登陸頁面。
 
-## How to verify
+## 如何驗證
 
-- The aplication should work.
-- The application shows up on the Domino REST API landing page.
+- 應用程式應該可以運作。
+- 應用程式出現在 Domino REST API 登陸頁面上。
 
 ![Approval SPA](img/ApprovalSPA.png){: style="height:70%;width:70%"}
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Create a new directory in `keepweb.d`. Create a `manifest.json` file, place it in the new directory in `keepweb.d`, and then check out the Domino REST API landing page.
-- Check the app source code. There are only 5 files.
+- 在 `keepweb.d` 中建立一個新目錄。建立一個 `manifest.json` 檔案，將其放置在 `keepweb.d` 中的新目錄中，然後查看 Domino REST API 登陸頁面。
+- 檢查應用程式原始碼。只有 5 個檔案。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 08 - Create a Java application](lab-08.md).
+前往 [Lab 08 - 建立 Java 應用程式](lab-08.md)。
 
 <!--
 ## Duration 20 min

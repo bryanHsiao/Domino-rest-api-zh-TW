@@ -1,56 +1,56 @@
-# Domino REST API walkthrough
+# Domino REST API 逐步引導
 
-## Overview
+## 概覽
 
-The walkthrough guides you step-by-step on using and configuring the Domino REST API using:
+本逐步引導將帶領您一步步使用和配置 Domino REST API，使用工具包括：
 
-- Command line
+- 命令列 (Command line)
 - Postman
 - Domino REST API Admin UI
-- code examples
+- 程式碼範例
 
-## Objective
+## 目標
 
-- Understand how to use the Domino REST API via different interfaces.
-- Learn the configuration of Domino REST API.
-- Gain hands-on experience through code exercises.
+- 了解如何透過不同的介面使用 Domino REST API。
+- 學習 Domino REST API 的配置。
+- 透過程式碼練習獲得實作經驗。
 
-## Before you begin
+## 開始之前
 
-Before starting, make sure that you meet the listed prerequisites and skills requirement.
+在開始之前，請確保您符合列出的先決條件和技能要求。
 
-### Prerequisites
+### 先決條件
 
-Make sure you have the following setup:
+請確保您已完成以下設置：
 
-- A running Domino server with the Domino REST API installed. This can be:
-    - On your local machine
-    - On a remote server (must have OS access)
-    - Inside a virtual machine
-    - Inside a Docker container running Domino REST API container image
-- Postman installed for API testing.
-- curl installed for command-line API calls.
-- An IDE, such as Eclipse or Visual Studio Code, is installed for coding exercises.
-- Node.js (LTS version) for JavaScript exercises.
-- Java Development Kit (JDK 8 or higher) for Java exercises.
-- Reliable internet connection.
-- (Optional) Domino Designer if interested in exploring further.
+- 一個已安裝 Domino REST API 且正在運行的 Domino 伺服器。這可以是：
+    - 在您的本地機器上
+    - 在遠端伺服器上（必須擁有 OS 存取權限）
+    - 在虛擬機內
+    - 在運行 Domino REST API 容器映像的 Docker 容器內
+- 已安裝 Postman 用於 API 測試。
+- 已安裝 curl 用於命令列 API 呼叫。
+- 已安裝 IDE，例如 Eclipse 或 Visual Studio Code，用於程式碼練習。
+- Node.js (LTS 版本) 用於 JavaScript 練習。
+- Java Development Kit (JDK 8 或更高版本) 用於 Java 練習。
+- 穩定的網際網路連線。
+- (可選) 如果有興趣進一步探索，可安裝 Domino Designer。
 
-!!! danger "Important"
+!!! danger "重要"
 
-    **Don't use** a production server for this walkthrough as configuration changes will be made. It is recommended to use a temporary local server.
+    **請勿** 使用生產環境伺服器進行此逐步引導，因為將會進行配置更改。建議使用臨時的本地伺服器。
 
-### Skills required
+### 所需技能
 
-- Basic understanding of Domino.
-- Familiarity with Containers (optional).
-- Basic API concepts.
-- Ability to use the command line, preferably with curl.
-- For coding exercises, knowledge of Java programming, JavaScript, and Node.js.
+- 對 Domino 有基本了解。
+- 熟悉容器 (Containers)（可選）。
+- 基本 API 概念。
+- 能夠使用命令列，最好是使用 curl。
+- 對於程式碼練習，需具備 Java 程式設計、JavaScript 和 Node.js 的知識。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 0 - Overview](lab-00.md).
+前往 [Lab 0 - 概覽](lab-00.md)。
 
 <!--
 This workshop is designed for a duration of 3.5 h (210 min) and covers the use and configuration of the Domino REST API using:

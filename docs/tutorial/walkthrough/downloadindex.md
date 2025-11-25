@@ -3,11 +3,11 @@ hide:
   - navigation
 --->
 
-# Downloads
+# 下載
 
-This topic provides all the necessary resource materials required for the capability walkthrough and to complete the exercises.
+本主題提供功能逐步引導所需的所有必要資源材料，以及完成練習所需的檔案。
 
-## Resource materials
+## 資源材料
 
 - [DominoAutoConfig.json](../downloads/DominoAutoConfig.json)
 
@@ -21,13 +21,13 @@ This topic provides all the necessary resource materials required for the capabi
 
 - [SPA-source.zip](../downloads/SPA-source.zip)
 
-- [source for all apps](../downloads/apps-src.zip)
+- [所有應用程式的原始碼](../downloads/apps-src.zip)
 
 - [ApprovalCentral.zip](../downloads/ApprovalCentral.zip)
 
-## Command line utilities
+## 命令列工具
 
-Put the command line utilities somewhere on your path. On Linux/macOS, that's typically `~/bin`. On Windows, you can create `~\cmd` and add it to the path.
+將命令列工具放在您的路徑 (path) 中的某個位置。在 Linux/macOS 上，通常是 `~/bin`。在 Windows 上，您可以建立 `~\cmd` 並將其新增至路徑中。
 
 - [Keep shell script](../downloads/keep) (Linux / macOS)
 
@@ -35,7 +35,7 @@ Put the command line utilities somewhere on your path. On Linux/macOS, that's ty
 
 - [curl](https://curl.se/download.html)
 
-    On Linux/macOS, when it isn't already available, you can use your packet manager to install curl:
+    在 Linux/macOS 上，如果尚未安裝，您可以使用套件管理器安裝 curl：
 
     - `brew install curl` (macOS)
     - `sudo dnf install curl` (Redhat/Centos)

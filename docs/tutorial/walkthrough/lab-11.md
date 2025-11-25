@@ -1,25 +1,25 @@
-# Lab 11 - Domino REST API configuration
+# Lab 11 - Domino REST API 配置
 
-The Domino REST API provides extensive configuration capabilities to cater to different usage scenarios.
+Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景。
 
-## What you will learn
+## 您將學到什麼
 
-- How to fine tune the Domino REST API configuration.
-- How to enable or disable the API endpoints.
+- 如何微調 Domino REST API 配置。
+- 如何啟用或停用 API 端點。
 
-## Before you begin
+## 開始之前
 
-Your Domino server must be running.
+您的 Domino 伺服器必須正在運行。
 
-## Procedure
+## 程序
 
-All configuration settings are stored in JSON files placed in the `keepconfig.d` directory. The files are loaded in alphabetical order, and if there are conflicting settings, the entries in the last loaded file take precedence. After making any changes, you must restart Domino REST API for the updates to take effect. For more information, see [Configuration management and overlay hierarchy](../../references/configuration/understandingconfig.md).
+所有配置設定都儲存在放置於 `keepconfig.d` 目錄中的 JSON 檔案中。檔案按字母順序載入，如果有衝突的設定，最後載入的檔案中的項目優先。進行任何更改後，您必須重新啟動 Domino REST API 才能使更新生效。有關更多資訊，請參閱 [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-### Update CORS settings
+### 更新 CORS 設定
 
-=== "Starting Domino REST API v1.1.3"
+=== "從 Domino REST API v1.1.3 開始"
 
-    **Starting Domino REST API v1.1.3**, CORS uses Regex. For more information, see [CORS is now using Regex](../../whatsnew/v1.1.3.md#cors-is-now-using-regex).
+    **從 Domino REST API v1.1.3 開始**，CORS 使用 Regex。有關更多資訊，請參閱 [CORS 現在使用 Regex](../../whatsnew/v1.1.3.md#cors-is-now-using-regex)。
 
     ```json
     {
@@ -31,21 +31,21 @@ All configuration settings are stored in JSON files placed in the `keepconfig.d`
     }
     ```
 
-    wherein:
+    其中：
 
-    - `^` &rarr; beginning of the string
-    - `http` &rarr; the literal string `http`
-    - `s?` &rarr; optional the string `s`
-    - `\\/` &rarr; double escape the string `/`
-    - `.*` &rarr; one or more characters of any type
-    - `\\.` &rarr; double escape the string `.`
-    - `$` &rarr; end of string
+    - `^` &rarr; 字串開頭
+    - `http` &rarr; 文字字串 `http`
+    - `s?` &rarr; 可選的字串 `s`
+    - `\\/` &rarr; 雙重跳脫字串 `/`
+    - `.*` &rarr; 一個或多個任何類型的字元
+    - `\\.` &rarr; 雙重跳脫字串 `.`
+    - `$` &rarr; 字串結尾
 
     !!! note
 
-        Inside JSON, the `\` of Regex gets escaped to `\\`.
+        在 JSON 內部，Regex 的 `\` 會被跳脫為 `\\`。
 
-=== "From Domino REST API v1.0 to v1.1.2"
+=== "從 Domino REST API v1.0 到 v1.1.2"
 
     ```json
     {
@@ -59,7 +59,7 @@ All configuration settings are stored in JSON files placed in the `keepconfig.d`
 
     ![CORS Settings](img/CORS.png)
 
-### Disable PIM access
+### 停用 PIM 存取
 
 ```json
 {
@@ -81,7 +81,7 @@ All configuration settings are stored in JSON files placed in the `keepconfig.d`
 
 ![PIM disabled](img/DisablePIM.png)
 
-### Disable Admin Endpoints and UI
+### 停用管理端點和 UI
 
 ```json
 {
@@ -108,7 +108,7 @@ All configuration settings are stored in JSON files placed in the `keepconfig.d`
 
 ![Disable Setup](img/DisableSetup.png)
 
-### Enable OAuth
+### 啟用 OAuth
 
 ```json
 {
@@ -125,21 +125,21 @@ All configuration settings are stored in JSON files placed in the `keepconfig.d`
 
 ![Enable OAuth](img/EnableOAuth.png)
 
-## How to verify
+## 如何驗證
 
-- Use Swagger UI to inspect the available API endpoints.
-- Use command-line tools such as curl to test endpoint responses.
+- 使用 Swagger UI 檢查可用的 API 端點。
+- 使用命令列工具（如 curl）測試端點回應。
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Experiment with other configuration parameters, such as:
-    - disabling Domino login
-    - enabling Preview features
-    - updating `nsfExclusions`
+- 嘗試其他配置參數，例如：
+    - 停用 Domino 登入
+    - 啟用預覽功能
+    - 更新 `nsfExclusions`
 
 <!--
 ## Duration 20 min

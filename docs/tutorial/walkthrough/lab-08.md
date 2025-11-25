@@ -1,55 +1,55 @@
-# Lab 08 - Create a Java application
+# Lab 08 - 建立 Java 應用程式
 
-## What you will learn
+## 您將學到什麼
 
-How to use an example that can be some scheduled process to ETL data.
+如何使用一個可能作為排程程序來 ETL (擷取、轉換、載入) 資料的範例。
 
-## Before you begin
+## 開始之前
 
-- You have completed [Lab 07 - Create an SPA](lab-07.md).
-- You have Java installed.
-- You have Maven installed.
-- You have internet connection.
+- 您已完成 [Lab 07 - 建立 SPA](lab-07.md)。
+- 您已安裝 Java。
+- 您已安裝 Maven。
+- 您擁有網際網路連線。
 
-## Procedure
+## 程序
 
-1. Download and extract the [apps-src.zip](../downloads/apps-src.zip) from the [source for all apps](downloadindex.md#resource-materials) in a folder. You get a `src` folder that includes all the source projects that you may work with.
+1. 從 [所有應用程式的原始碼](downloadindex.md#resource-materials) 下載並解壓縮 [apps-src.zip](../downloads/apps-src.zip) 到一個資料夾中。您會得到一個 `src` 資料夾，其中包含您可能使用的所有原始碼專案。
 
-2. Open your IDE such as VS Code or Eclipse.
+2. 開啟您的 IDE，例如 VS Code 或 Eclipse。
 
     !!! note
 
-        The `src` folder contains 2 JavaScript project folders and a Java project folder that you can work with. You need to make the project folder that you will use with your IDE the current or root folder. Since it’s a Java application, use the JavaETL project folder. 
+        `src` 資料夾包含 2 個 JavaScript 專案資料夾和 1 個 Java 專案資料夾供您使用。您需要將您將在 IDE 中使用的專案資料夾設為當前或根資料夾。由於這是一個 Java 應用程式，請使用 JavaETL 專案資料夾。
 
-    **Using VSCode**
+    **使用 VSCode**
 
-    1. Navigate to **File** &rarr; **Open Folder**, and select `src` &rarr; `JavaETL` folder.
-    2. Inside the `JavaETL` folder, locate the `config.json` file.
-    3. Edit `config.json` and click **Save**.
+    1. 導航至 **File** &rarr; **Open Folder**，並選擇 `src` &rarr; `JavaETL` 資料夾。
+    2. 在 `JavaETL` 資料夾內，找到 `config.json` 檔案。
+    3. 編輯 `config.json` 並點擊 **Save**。
 
-    **Using Eclipse**
+    **使用 Eclipse**
 
-    1. Navigate to **File** &rarr; **Open File**, and select `src` &rarr; `JavaETL` folder.
-    2. Inside the `JavaETL` folder, locate the `config.json` file.
-    3. Edit `config.json` and click **Save**.
+    1. 導航至 **File** &rarr; **Open File**，並選擇 `src` &rarr; `JavaETL` 資料夾。
+    2. 在 `JavaETL` 資料夾內，找到 `config.json` 檔案。
+    3. 編輯 `config.json` 並點擊 **Save**。
 
-3. From your **Terminal**, select the folder where your project is located, such as `JavaETL`, and run `mvn clean install` (optional) and `java -jar target/etl.jar`.
+3. 從您的 **終端機**，選擇您的專案所在的資料夾，例如 `JavaETL`，並運行 `mvn clean install` (可選) 和 `java -jar target/etl.jar`。
 
-## How to verify
+## 如何驗證
 
-A file named `sample.csv` is created containing the training requests.
+將建立一個名為 `sample.csv` 的檔案，其中包含訓練請求。
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Modify the app to upload data.
+- 修改應用程式以包含上傳資料。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 9 - Unlock additional ports](lab-09.md).
+前往 [Lab 9 - 解鎖額外連接埠](lab-09.md)。
 <!--
 ## Duration 15 min
 

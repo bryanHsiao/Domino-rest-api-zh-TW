@@ -1,39 +1,39 @@
-# Lab 0 - Overview
+# Lab 0 - 概覽
 
-## What you will learn
+## 您將學到什麼
 
-- How to validate your laptop setup for the workshop.
-- Gain a first overview of the Domino REST API.
+- 如何驗證您的筆記型電腦設置以進行研討會。
+- 獲得 Domino REST API 的初步概覽。
 
-## Before you begin
+## 開始之前
 
-- You must have a laptop.
-- You must have an internet connection to download the necessary files and tools.
-- You have met all the [prerequisites](index.md#prerequisites), such as having Domino REST API installed on a server.
+- 您必須擁有一台筆記型電腦。
+- 您必須擁有網際網路連線以從下載必要的檔案和工具。
+- 您已滿足所有 [先決條件](index.md#prerequisites)，例如在伺服器上安裝了 Domino REST API。
 
-## Procedure
+## 程序
 
-1. Verify the Domino server.
+1. 驗證 Domino 伺服器。
 
-    Confirm you have a running Domino server with admin access. This is mandatory for the exercises.
+    確認您擁有一個具有管理員存取權限的運行中 Domino 伺服器。這是練習所必需的。
 
-2. Download the KEEP tool.
-    - For Mac/Linux, download [`keep`](../downloads/keep).
-    - For Windows, download [`keep.cmd`](../downloads/keep.cmd).
+2. 下載 KEEP 工具。
+    - 對於 Mac/Linux，下載 [`keep`](../downloads/keep)。
+    - 對於 Windows，下載 [`keep.cmd`](../downloads/keep.cmd)。
   
-    This tool is used if you plan to run Domino REST API locally.
+    如果您計劃在本地運行 Domino REST API，則會使用此工具。
 
-3. Download the database file.
+3. 下載資料庫檔案。
 
-    Download `ApprovalCentral.zip`, which contains the needed Domino database file.
+    下載 `ApprovalCentral.zip`，其中包含所需的 Domino 資料庫檔案。
 
-4. Download the Postman [collection](../downloads/dachnug2023.postman_collection.json) & [environment](../downloads/dachnug2023.postman_environment.json).
+4. 下載 Postman [集合](../downloads/dachnug2023.postman_collection.json) 和 [環境](../downloads/dachnug2023.postman_environment.json)。
 
-5. Import the downloaded collection and environment into Postman.
+5. 將下載的集合和環境匯入 Postman。
 
-## How to verify
+## 如何驗證
 
-- The following commands should work successfully on your laptop:
+- 以下命令應在您的筆記型電腦上成功執行：
 
     ```bash
     node -v
@@ -41,28 +41,28 @@
     curl --version
     ```
 
-- Postman is installed and able to start.
+- Postman 已安裝並能夠啟動。
 
-- Domino is running with REST API active.
+- Domino 正在運行且 REST API 已啟用。
 
-    - If using Domino REST API installed locally, open [http://localhost:8880](http://localhost:8880) in your browser.
-    - If connecting to an internet-based Domino REST API server, open your Domino REST API server’s web address.
+    - 如果使用本地安裝的 Domino REST API，請在瀏覽器中開啟 [http://localhost:8880](http://localhost:8880)。
+    - 如果連接到基於網際網路的 Domino REST API 伺服器，請開啟您的 Domino REST API 伺服器的網址。
 
-    You should see a page similar to the following:
+    您應該會看到類似以下的頁面：
 
     ![Landing page](img/landingPage.png){: style="height:75%;width:75%"}
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Open the **OpenAPI v3** tile.
+- 開啟 **OpenAPI v3** 磚塊。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 01 - Login to the REST API](lab-01.md).
+前往 [Lab 01 - 登入 REST API](lab-01.md)。
 
 <!--
 ## Duration 20 min

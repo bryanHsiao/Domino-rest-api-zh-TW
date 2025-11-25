@@ -1,61 +1,61 @@
-# Lab 10 - Configure JWT
+# Lab 10 - 配置 JWT
 
-By default, the Domino REST API uses a random symmetric JWT signing key that’s changed each time the API service restarts. This approach works fine for testing and single-server use. However, it's not suitable for multi-server operation or for IdP use.
+預設情況下，Domino REST API 使用隨機的對稱 JWT 簽署金鑰，該金鑰在每次 API 服務重新啟動時都會變更。這種方法對於測試和單一伺服器使用來說運作良好。但是，它不適合多伺服器操作或 IdP 使用。
 
-## What you will learn
+## 您將學到什麼
 
-- Understanding how Domino REST API configuration works.
-- Additional endpoints other than port 8880
-- How to use the Management console. 
+- 了解 Domino REST API 配置如何運作。
+- 8880 埠以外的額外端點。
+- 如何使用管理控制台 (Management console)。
 
-## Before you begin
+## 開始之前
 
-Your Domino server must be running.
+您的 Domino 伺服器必須正在運行。
 
-## Procedure
+## 程序
 
-1. Access [http://localhost:8889](http://localhost:8889).
+1. 存取 [http://localhost:8889](http://localhost:8889)。
 
     ![Management console](../../assets/images/mngmntconsole.png){: style="height:70%;width:70%"}
 
-2. Enter a name in the **Certificate Name** field, and click **Create IdP Certificate**.
+2. 在 **Certificate Name** 欄位中輸入名稱，然後點擊 **Create IdP Certificate**。
 
     !!! note
 
-        The entered name should have no spaces or special characters.
+        輸入的名稱不應包含空格或特殊字元。
 
-3. Restart Domino REST API.
+3. 重新啟動 Domino REST API。
 
-## How to verify
+## 如何驗證
 
-- Check the `keepconfig.d` directory. You should see new files matching the entered certificate name.
+- 檢查 `keepconfig.d` 目錄。您應該會看到與輸入的憑證名稱相符的新檔案。
 
-    For example, if you entered `KeepLabIdP` as your certificate name, you should see the following files in `keepconfig.d`:
+    例如，如果您輸入 `KeepLabIdP` 作為您的憑證名稱，您應該會在 `keepconfig.d` 中看到以下檔案：
     
     - `KeepLabIdP.json`
     - `KeepLabIdP.cert.pem`
     - `KeepLabIdP.private.key.pem`
     - `KeepLabIdP.public.key.pem`
 
-- After restarting Domino REST API, the JWT provider changes. For more information, see [Log in to the REST API](lab-01.md).
+- 重新啟動 Domino REST API 後，JWT 提供者會變更。有關更多資訊，請參閱 [登入 REST API](lab-01.md)。
 
-When you copy these files to another server, the JWT issued by the first server will be recognized and accepted by the second server as well. This extends to the Domino HTTP task if the core Domino is configured for JWT.
+當您將這些檔案複製到另一台伺服器時，由第一台伺服器簽發的 JWT 也將被第二台伺服器識別並接受。如果核心 Domino 配置為使用 JWT，這也適用於 Domino HTTP 任務。
 
-Check [`http://localhost:8880/.well-known/openid-configuration`](http://localhost:8880/.well-known/openid-configuration).
+檢查 [`http://localhost:8880/.well-known/openid-configuration`](http://localhost:8880/.well-known/openid-configuration)。
 
 ![OpenID config](img/Openidconfig.png){: style="height:70%;width:70%"}
 
-## Things to explore
+## 探索事項
 
-- [Domino REST API documentation](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
+- [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
-- [Discord discussion](https://discord.com/invite/jmRHpDRnH4)
+- [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- Copy the generated files to another server and try cross login.
+- 將生成的檔案複製到另一台伺服器並嘗試跨伺服器登入。
 
-## Next step
+## 下一步
 
-Proceed to [Lab 11 - Domino REST API Configuration](lab-11.md).
+前往 [Lab 11 - Domino REST API 配置](lab-11.md)。
 
 <!--
 
