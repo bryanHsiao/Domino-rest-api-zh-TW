@@ -1,11 +1,11 @@
 nav:
     - index.md
-    - Installation: install
+    - 安裝: install
     - Web: web
     - IdP: IdP
-    - Production: production
-    - Database: database
-    - Management console: management
+    - 生產環境: production
+    - 資料庫: database
+    - 管理控制台: management
 #    - Volt MX: VoltMX
-    - Code examples: codesamples
+    - 程式碼範例: codesamples
 

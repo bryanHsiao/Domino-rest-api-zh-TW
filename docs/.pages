@@ -1,9 +1,9 @@
 nav:
-  - Welcome: index.md
-  - What's new: whatsnew
-  - Tutorials: tutorial
-  - How-to guides: howto
-  - Topic guides: topicguides
-  - References: references
-  - Let's connect: connect.md
+  - 歡迎: index.md
+  - 最新消息: whatsnew
+  - 教學課程: tutorial
+  - 操作指南: howto
+  - 主題指南: topicguides
+  - 參考資料: references
+  - 保持聯繫: connect.md
 

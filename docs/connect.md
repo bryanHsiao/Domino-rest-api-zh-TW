@@ -4,10 +4,10 @@ hide:
   - toc
 ---
 
-# Let's connect
+# 讓我們聯繫
 
-**Your opinion matters!** Share your questions, ideas, discussions, and feedback.
+**您的意見很重要!** 分享您的問題、想法、討論和回饋。
 
-Join the Domino REST API conversation in the HCL Domino forum at the [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}, or connect with the community on the [OpenNTF Discord channel](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}.
+在 [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"} 的 HCL Domino 論壇中加入 Domino REST API 的對話,或在 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}與社群聯繫。
 
-Need customer support? Find out what information to provide to help address your needs quickly and effectively. For details, see [Contact support](references/support.md).
+需要客戶支援?了解應提供哪些資訊以幫助快速有效地解決您的需求。詳情請參閱[聯絡支援](references/support.md)。
