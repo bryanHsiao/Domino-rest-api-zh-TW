@@ -1,16 +1,16 @@
 # webDAV
 
-## Overview
+## 概覽
 
-Domiro REST API implements the [webDAV](../../references/openapidefinitions.md#webdav) HTTP extensions to facilitate the [Office Round Trip Experience](../../howto/production/roundtrip.md).
+Domino REST API 實作 [webDAV](../../references/openapidefinitions.md#webdav) HTTP 擴充功能,以促進 [Office 往返體驗](../../howto/production/roundtrip.md)。
 
-## How it works
+## 運作方式
 
-WebDAV enables user agents to collaboratively create and edit content directly on an HTTP web server. It offers tools for concurrency control and namespace operations, transforming web content into a writable and collaborative medium rather than just a read-only one. The WebDAV protocol provides a framework that allows users to create, modify, and move documents on a server.
+WebDAV 使使用者代理能夠直接在 HTTP Web 伺服器上協作建立和編輯內容。它提供並行控制和命名空間操作的工具,將 Web 內容轉變為可寫入和協作的媒介,而不僅僅是唯讀的。WebDAV 協定提供了一個框架,允許使用者在伺服器上建立、修改和移動文件。
 
-## References
+## 參考資料
 
 - [WebDAV](https://en.wikipedia.org/wiki/WebDAV)
 - [WebDaV Resources]()
-- [OpenAPI definitions and specifications](../../references/openapidefinitions.md#webdav)
-- [RFC 4918](https://datatracker.ietf.org/doc/html/rfc4918) - HTTP Extensions for Web Distributed Authoring and Versioning (WebDAV)
+- [OpenAPI 定義和規範](../../references/openapidefinitions.md#webdav)
+- [RFC 4918](https://datatracker.ietf.org/doc/html/rfc4918) - Web 分散式編寫和版本控制的 HTTP 擴充功能 (WebDAV)

@@ -1,4 +1,4 @@
-title: Topic guides
+title: 主題指南
 
 nav:
   - index.md
@@ -9,7 +9,7 @@ nav:
   - schemabackup.md
   - agents.md
   - configuringPorts.md
-  - Auxiliary services: auxiliary
+  - 輔助服務: auxiliary
   
 #  - howkeepworks.md
 #  - schemabackup.md

@@ -1,28 +1,28 @@
-title: References
+title: 參考資料
 
 nav:
   - index.md
 #  - What's new: whatsnew
-  - System requirements: https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789
-  - Installation and configuration: tutorial/installconfig/index.html
-  - Configuration overview: configuration
+  - 系統需求: https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789
+  - 安裝和配置: tutorial/installconfig/index.html
+  - 配置概覽: configuration
 #  - understandingconfig.md
-  - Functional accounts: functionalUsers.md
+  - 功能帳戶: functionalUsers.md
 #  - hostingstatic.md
   - OpenAPI: openapidefinitions.md
   - accesscontrol.md
-  - Schema and scope overview: schemacomponents
-  - Using Domino REST API: usingdominorestapi
-  - Using Admin UI: usingwebui
-  - Security: security
+  - 架構和範圍概覽: schemacomponents
+  - 使用 Domino REST API: usingdominorestapi
+  - 使用管理 UI: usingwebui
+  - 安全性: security
 #  - User tools: usertools
-  - Extensibility: extensibility
+  - 擴展性: extensibility
 #  - parameters.md
   - sdk.md
   - troubleshooting.md
   - limitation.md
   - richtextension.md
-  - Standards and glossary: standards.md
+  - 標準和詞彙表: standards.md
 #  - Quick reference: quickreference
   - support.md
   - usertools.md

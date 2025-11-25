@@ -1,16 +1,16 @@
 # iCal
 
-## Overview
+## 概覽
 
-iCal allows to read and write calendar information and is part of the fixed [PIM Schema](../../references/openapidefinitions.md#pim).
+iCal 允許讀取和寫入日曆資訊,並且是固定 [PIM Schema](../../references/openapidefinitions.md#pim) 的一部分。
 
-## The iCal standard
+## iCal 標準
 
-The iCalendar Standard is an open standard for exchanging calendar and scheduling information between users and computers. The standard allows products from many vendors to transfer calendar information between each other.
+iCalendar 標準是一個開放標準,用於在使用者和電腦之間交換日曆和排程資訊。該標準允許來自許多供應商的產品彼此傳輸日曆資訊。
 
-## References
+## 參考資料
 
 - [iCalendar.org](https://icalendar.org/)
-- [RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545) - Internet Calendaring and Scheduling Core Object Specification
-- [RFC 7986](https://datatracker.ietf.org/doc/html/rfc7986) - New Properties for iCalendar
+- [RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545) - 網際網路行事曆和排程核心物件規範
+- [RFC 7986](https://datatracker.ietf.org/doc/html/rfc7986) - iCalendar 的新屬性
 
