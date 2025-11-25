@@ -1,37 +1,37 @@
-# Secure ports
+# 安全連接埠
 
-Domino REST API uses four ports which have different purposes and warrant different access/security settings. By dividing Domino REST API access across more than one port, an administrator can take advantage of access security provided by the operating system and/or firewall.
+Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並保證不同的存取/安全性設定。透過將 Domino REST API 存取權限分配到多個連接埠，管理員可以利用作業系統和/或防火牆提供的存取安全性。
 
-|Port|Description|
+|連接埠|描述|
 |:---|:---|
-|Data port (8880)|Main port used by the Domino REST API. Default authentication uses the user name and Internet password of the person document.|
-|Healthcheck port (8886)|Used to verify whether Domino REST API is up using the `/health` endpoint. It has its own functional account that doesn't provide access to other ports.|
-|Management port (8889)|Provides access to the Domino REST API runtime behavior, such as current configuration, runtime information, or Domino REST API shutdown and restart. It's recommended that the port be blocked and accessed only from localhost. It has its own functional account that doesn't provide access to other ports.|
-|Prometheus metrics	port (8890)|Provides metrics in Prometheus format. It has its own functional account that doesn't provide access to other ports.|
+|Data port (8880)|Domino REST API 使用的主要連接埠。預設驗證使用個人文件的使用者名稱和網際網路密碼。|
+|Healthcheck port (8886)|用於使用 `/health` 端點驗證 Domino REST API 是否已啟動。它有自己的功能帳戶，不提供對其他連接埠的存取權限。|
+|Management port (8889)|提供對 Domino REST API 執行環境行為的存取，例如目前的配置、執行環境資訊或 Domino REST API 關閉和重新啟動。建議封鎖該連接埠並僅從 localhost 存取。它有自己的功能帳戶，不提供對其他連接埠的存取權限。|
+|Prometheus metrics	port (8890)|提供 Prometheus 格式的指標。它有自己的功能帳戶，不提供對其他連接埠的存取權限。|
 
-## About this task
+## 關於此任務
 
-The procedure guides you in securing the ports to encrypt the communication between any client and the Domino REST API server in a production environment. You can do this by performing any of the following procedures:
+本程序引導您保護連接埠，以加密生產環境中任何客戶端與 Domino REST API 伺服器之間的通訊。您可以透過執行以下任何程序來完成此操作：
 
-- [Configure the ports for TLS](#configure-the-ports-for-tls)
-- [Enable HTTPS using Domino Certificate Manager](#enable-https-using-domino-certificate-manager)
+- [為 TLS 配置連接埠](#configure-the-ports-for-tls)
+- [使用 Domino Certificate Manager 啟用 HTTPS](#enable-https-using-domino-certificate-manager)
 
-## Configure the ports for TLS
+## 為 TLS 配置連接埠
 
-1. Obtain a certificate.
+1. 獲取憑證。
 
-    For HTTPS traffic, JKS, PEM, and PFX certificate formats are supported.
+    對於 HTTPS 流量，支援 JKS、PEM 和 PFX 憑證格式。
 
-    Get a valid certificate by:
+    透過以下方式獲取有效憑證：
 
-    - Using [Let's Encrypt](https://letsencrypt.org/) with either [Domino cert manager](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html) or a proxy, such as [nginx](../../../howto/web/index.md).
+    - 使用 [Let's Encrypt](https://letsencrypt.org/) 搭配 [Domino cert manager](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html) 或代理，例如 [nginx](../../../howto/web/index.md)。
 
-    - Ask your infrastructure, security, or networking team (if you have one) for a valid certificate.
+    - 向您的基礎架構、安全性或網路團隊（如果您有的話）索取有效憑證。
 
-2. Copy the certificate to your preferred location local to the Domino server where Domino REST API is installed.
-3. On the Domino server where Domino RESR API is installed, create a JSON file in the keepconfig.d directory containing the following information:
+2. 將憑證複製到安裝 Domino REST API 的 Domino 伺服器本地的首選位置。
+3. 在安裝 Domino REST API 的 Domino 伺服器上，在 keepconfig.d 目錄中建立一個包含以下資訊的 JSON 檔案：
 
-    - Use the following to configure TLS for JKS or PFX. make sure to set `TLSType` to the correct type.
+    - 使用以下內容為 JKS 或 PFX 配置 TLS。請務必將 `TLSType` 設定為正確的類型。
 
     ```json
     {
@@ -41,7 +41,7 @@ The procedure guides you in securing the ports to encrypt the communication betw
     }
     ```
 
-    Example:
+    範例：
 
     ```json
     {
@@ -51,7 +51,7 @@ The procedure guides you in securing the ports to encrypt the communication betw
     }
     ```
 
-    - Use the following to configure TLS for PEM.
+    - 使用以下內容為 PEM 配置 TLS。
 
     ```json
     {
@@ -63,29 +63,29 @@ The procedure guides you in securing the ports to encrypt the communication betw
 
     !!! note
 
-        - `TLSfile` must point to private key, while the `PEMCert` must point to the certificate chain. 
-        - If you won't define a password, you must set the value of `TLSPassword` to `""`.
+        - `TLSfile` 必須指向私有金鑰，而 `PEMCert` 必須指向憑證鏈。
+        - 如果您不定義密碼，則必須將 `TLSPassword` 的值設定為 `""`。
 
-4. Open `notes.ini` with a text editor and update the value of `KeepManagementURL` to start with `https://` followed by the server's host name the TLS certificate is issued for.
+4. 使用文字編輯器開啟 `notes.ini`，並將 `KeepManagementURL` 的值更新為以 `https://` 開頭，後跟頒發 TLS 憑證的伺服器主機名稱。
 
-    Example:
+    範例：
 
-    When the server's host name the TLS certificate is issued for is `domino.demo.com`, the new value of `KeepManagementURL` is `https://domino.demo.com:8889`. In case `KeepManagementURL` is missing from notes.ini, add it with the new value.
+    當頒發 TLS 憑證的伺服器主機名稱為 `domino.demo.com` 時，`KeepManagementURL` 的新值為 `https://domino.demo.com:8889`。如果 notes.ini 中缺少 `KeepManagementURL`，請使用新值新增它。
 
-5. On the Domino console, issue `tell restapi reload` to restart Domino REST API with the new configuration.
+5. 在 Domino 控制台上，發出 `tell restapi reload` 以使用新配置重新啟動 Domino REST API。
 
-## Enable HTTPS using Domino Certificate Manager
+## 使用 Domino Certificate Manager 啟用 HTTPS
 
-If you are using Domino 14 or above and your certificates are stored in the Domino Certificate Manager, you may be able to enable HTTPS automatically. For more information, see [Enable HTTPS using the Domino Certificate Manager](../../../howto/production/dominohttps.md).
+如果您使用的是 Domino 14 或更高版本，並且您的憑證儲存在 Domino Certificate Manager 中，您也許能夠自動啟用 HTTPS。有關更多資訊，請參閱[使用 Domino Certificate Manager 啟用 HTTPS](../../../howto/production/dominohttps.md)。
 
-## Additional information
+## 額外資訊
 
-To make all ports accessible on Port 443, you can use an HTTPS proxy server (Ingress on Kubernetes). Check the links for more information:
+要使所有連接埠都可以在 Port 443 上存取，您可以使用 HTTPS 代理伺服器（Kubernetes 上的 Ingress）。查看連結以獲取更多資訊：
 
-- [Proxy using multiple sub-domains](../../../howto/web/httpsproxy.md)
+- [使用多個子網域的代理](../../../howto/web/httpsproxy.md)
 
-- [Proxy using URL path access](../../../howto/web/httpsproxy2.md)
+- [使用 URL 路徑存取的代理](../../../howto/web/httpsproxy2.md)
 
-## Next step
+## 下一步
 
-Proceed to [Set up functional accounts](setupfunctionalaccount.md).
+前往[設定功能帳戶](setupfunctionalaccount.md)。

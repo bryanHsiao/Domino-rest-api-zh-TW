@@ -1,11 +1,11 @@
-# Using Swagger UI 
+# 使用 Swagger UI
 <!--OpenAPI UI (a.k.a. Swagger)-->
 
-## Overview
+## 概覽
 
-This tutorial guides you through using the Swagger UI to visualize and interact with the Domino REST API endpoints.
+本教學將引導您使用 Swagger UI 來視覺化並與 Domino REST API 端點進行互動。
 
-The Swagger UI is an open source component supported and maintained by [SmartBear](https://swagger.io) and packaged into a [WebJar](https://www.webjars.org) to render the collection of definitions that constitute the Domino REST API. It enables you to visualize and interact with APIs without having any of the actual implementation logic in place. The APIs are automatically generated from the [OpenAPI Specification](https://swagger.io/specification/) with the visual documentation making it easier to implement the back end code at a later stage.
+Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源組件，並打包成 [WebJar](https://www.webjars.org) 以渲染構成 Domino REST API 的定義集合。它使您能夠在沒有任何實際實作邏輯的情況下視覺化並與 API 進行互動。這些 API 是從 [OpenAPI 規範](https://swagger.io/specification/) 自動生成的，視覺化的文檔使得在後續階段實作後端程式碼變得更加容易。
 
 <!--
 You can access the Swagger UI for Domino REST API at `http://localhost:8880`.
@@ -28,64 +28,64 @@ The [Swagger UI](https://github.com/swagger-api/swagger-ui) is an OpenSource com
 
     The URLs in this tutorial point to a local instance of the Domino REST API. When you want to follow it on your own remote server, you need to replace `http://localhost` with your server address.
 -->
-## Before you begin
+## 開始之前
 
-- You have created a schema using the `Demo.nsf` database.
-- You have activated the database forms and views of your created schema.
-- You have created a scope.
+- 您已經使用 `Demo.nsf` 資料庫建立了一個架構 (schema)。
+- 您已經啟用了所建立架構的資料庫表單和視圖。
+- 您已經建立了一個範圍 (scope)。
 
-For more information, see [Using Admin UI](../tutorial/adminui.md).
+更多資訊，請參閱 [使用 Admin UI](../tutorial/adminui.md)。
 
-## Video tutorial
+## 影片教學
 
-You can watch the video for a visual walkthrough of using the Swagger UI. The steps in the video closely follow the instructions in this topic and intend to serve as a visual reference to enhance your understanding. The video shows you the instructions for creating a JWT token for authorization, creating a document, listing views, and working with specific Domino REST API databases.
+您可以觀看影片以獲得使用 Swagger UI 的視覺化逐步引導。影片中的步驟與本主題中的說明密切相關，旨在作為視覺參考以增強您的理解。影片展示了建立用於授權的 JWT 權杖、建立文件、列出視圖以及使用特定 Domino REST API 資料庫的說明。
 
 <div class="iframe-container"><iframe width="600" height="400" src="../assets/video/drapivideo2.mp4" title="Using Admin UI"></iframe></div>
 
-## Authorize with JWT token
+## 使用 JWT 權杖進行授權
 
-You need to create a JWT token and use it to get proper authorization to try out the endpoints. Without proper authorization, you can try executing the endpoints, but you will get an access error.
+您需要建立一個 JWT 權杖並使用它來獲得適當的授權以試用端點。如果沒有適當的授權，您可以嘗試執行端點，但會收到存取錯誤。
 
-1. Open Swagger UI by navigating to `http://localhost:8880/openapi/index.html` in your browser.
+1. 在瀏覽器中導航至 `http://localhost:8880/openapi/index.html` 以開啟 Swagger UI。
 
-      The URL points to a local instance of the Domino REST API. To access it from your own remote server, replace `http://localhost` with your server address.
+      該 URL 指向 Domino REST API 的本地實例。要從您自己的遠端伺服器存取它，請將 `http://localhost` 替換為您的伺服器位址。
 
-2. Select your server from the **Servers** drop-down list.
+2. 從 **Servers** 下拉式選單中選擇您的伺服器。
 
       ![JwtToken](../assets/images/TokenJwt.png){: style="height:80%;width:80%"}
 
-3. Go to and expand **authentication**, and then expand the **POST /auth** endpoint.
+3. 前往並展開 **authentication**，然後展開 **POST /auth** 端點。
 
       ![JwtToken](../assets/images/TokenJwt2.png){: style="height:80%;width:80%"}
 
-4. In the **Request body**, replace the `username` and `password` values with your Domino REST API username and password, and then click **Execute**.
+4. 在 **Request body** 中，將 `username` 和 `password` 的值替換為您的 Domino REST API 使用者名稱和密碼，然後點擊 **Execute**。
 
       ![Swagger login](../assets/images/ApiSwaggerLogin.png){: style="height:80%;width:80%"}
 
-      If your credentials are valid, the response will include a JSON object containing the JWT token in the `bearer` key.
+      如果您的憑證有效，回應將包含一個 JSON 物件，其中 `bearer` 鍵包含 JWT 權杖。
 
       ![Bearer](../assets/images/Bearer.png){: style="height:80%;width:80%"}
 
-5. Copy the JWT token string in the `bearer` key.
-6. Go to the top of the page and click **Authorize**.
+5. 複製 `bearer` 鍵中的 JWT 權杖字串。
+6. 回到頁面頂部並點擊 **Authorize**。
 
       ![JwtToken](../assets/images/TokenJwt.png){: style="height:80%;width:80%"}
 
-7. In the **Available authorizations** dialog, paste the copied JWT token in the **Value** field under **jwt (http, Bearer)**, and then click **Authorize**.
+7. 在 **Available authorizations** 對話框中，將複製的 JWT 權杖貼上到 **jwt (http, Bearer)** 下的 **Value** 欄位中，然後點擊 **Authorize**。
 
       ![JwtToken1](../assets/images/TokenJwt1.png){: style="height:60%;width:60%"}
 
-8. Close the **Available authorizations** dialog.
+8. 關閉 **Available authorizations** 對話框。
 
-## Create a document
+## 建立文件
 
-1. Go to and expand **data**, and then go to and expand the **POST /document** endpoint.
+1. 前往並展開 **data**，然後前往並展開 **POST /document** 端點。
 
      ![Data Document](../assets/images/data.png){: style="height:80%;width:80%"}
 
-2. Make sure that the scope name provided for the **dataSource** parameter is the same as the scope name you created for your schema.
+2. 確保為 **dataSource** 參數提供的範圍名稱與您為架構建立的範圍名稱相同。
 
-3. In the **Request body**, enter all the mandatory field values as shown below, and then click **Execute**.
+3. 在 **Request body** 中，輸入所有必填欄位值如下所示，然後點擊 **Execute**。
 
     ```json
     {
@@ -100,55 +100,55 @@ You need to create a JWT token and use it to get proper authorization to try out
 
     ![SwaggerAPI](../assets/images/ApiSwagger.png){: style="height:80%;width:80%"}
 
-4. Observe what happens when you supply less fields.
+4. 觀察當您提供較少欄位時會發生什麼。
 
-## List views
+## 列出視圖
 
-1. Go to and expand **data**, and then go to and expand the **GET /lists** endpoint.
-2. In the **dataSource**, enter the scope name, and then click **Execute**.
+1. 前往並展開 **data**，然後前往並展開 **GET /lists** 端點。
+2. 在 **dataSource** 中，輸入範圍名稱，然後點擊 **Execute**。
 
-      Make sure that the scope name you entered is the same as the scope name you created for your schema.
+      確保您輸入的範圍名稱與您為架構建立的範圍名稱相同。
 
       ![SwaggerAPIViews](../assets/images/ApiSwaggerViews.png){: style="height:80%;width:80%"}
 
-3. Check the **Server Response** to see the information on available views or folders.
+3. 檢查 **Server Response** 以查看有關可用視圖或資料夾的資訊。
 
       ![SwaggerAPIViews](../assets/images/ApiSwaggerViews1.png){: style="height:80%;width:80%"}
 
-## Explore specific Domino REST API databases
+## 探索特定的 Domino REST API 資料庫
 
-1. Select a specific Domino REST API database from the **Select a definition** drop-down list.
+1. 從 **Select a definition** 下拉式選單中選擇一個特定的 Domino REST API 資料庫。
 
       ![SwaggerAPIDatabase](../assets/images/drapidb1.png){: style="height:80%;width:80%"}
 
-      For example purposes, the Domino REST API database `demo` is going to be selected from the list.
+      為了舉例說明，將從清單中選擇 Domino REST API 資料庫 `demo`。
 
-2. Review the endpoints.
+2. 檢視端點。
 
-      1. Expand the endpoint categories, such as **data**, **authentication**.
+      1. 展開端點類別，例如 **data**、**authentication**。
 
          ![SwaggerAPIDatabase](../assets/images/drapidb3.png){: style="height:80%;width:80%"}
 
-      2. Review the endpoints.
+      2. 檢視端點。
 
-         The admin and design APIs aren't included since they're not appropriate for accessing the database's data. The value of the `dataSource` parameter always corresponds to the name of the selected Domino REST API database. Based on the example image, the value of the `dataSource` parameter is "demo" because the OpenAPI specification is for that Domino REST API database.
+         管理 (admin) 和設計 (design) API 不包括在內，因為它們不適合用於存取資料庫的資料。`dataSource` 參數的值始終對應於所選 Domino REST API 資料庫的名稱。根據範例圖片，`dataSource` 參數的值為 "demo"，因為 OpenAPI 規範是針對該 Domino REST API 資料庫的。
 
          ![SwaggerAPIDatabase](../assets/images/ApiSwaggerDatabase.png){: style="height:80%;width:80%"}
 
-3. Review the schemas at the bottom. If you haven't specified read/write fields on a form, you'll see the genericFormResponse/genericFormRequest. If you have specified read or write fields, you'll see a schema for `formName-modeName Responses`/`formName-modeName Requests`.
+3. 檢視底部的架構 (schemas)。如果您尚未在表單上指定讀取/寫入欄位，您將看到 genericFormResponse/genericFormRequest。如果您已指定讀取或寫入欄位，您將看到 `formName-modeName Responses`/`formName-modeName Requests` 的架構。
 
-      In the following example image, the read or write fields have been specified so you can see the schema for `formName-modeName Responses`/`formName-modeName Requests`. Wherein, the `formName` is *Customer* and the `modeName` is *default* and *odata*.
+      在以下範例圖片中，已指定讀取或寫入欄位，因此您可以看到 `formName-modeName Responses`/`formName-modeName Requests` 的架構。其中，`formName` 是 *Customer*，`modeName` 是 *default* 和 *odata*。
 
       ![SwaggerAPIDatabase](../assets/images/drapidb2.png){: style="height:80%;width:80%"}
 
 
-You can share the specific Domino REST API database to other developers who also consume the Domino REST API for that database by copying the URL and then sending it to those developers.
+您可以將特定的 Domino REST API 資料庫分享給其他同樣使用該資料庫 Domino REST API 的開發人員，只需複製 URL 並將其發送給這些開發人員即可。
 
 <!--If you URL encode `/api/v1/openapi?dataSource=demo`, you can create a URL to share with developers who consume the Domino REST API for that database. The URL encoded value should be appended as the "url" querystring parameter. The resulting URL will look like `http://localhost:8880/openapi/index.html?url=/api/v1/openapi%3FdataSource%3Ddemo`, where the Domino REST API database name is after the `%3D` (url encoded "=").
 
 1. In the Explore field in the banner, enter `/api/v1/openapi?dataSource=demo`. This will display the KEEP OpenAPI specification specifically for the demo database.-->
 
-## Additional information
+## 附加資訊
 
-- Swagger UI homepage: <https://swagger.io/tools/swagger-ui/>
-- Swagger UI GitHub page: <https://github.com/swagger-api/swagger-ui>
+- Swagger UI 首頁: <https://swagger.io/tools/swagger-ui/>
+- Swagger UI GitHub 頁面: <https://github.com/swagger-api/swagger-ui>

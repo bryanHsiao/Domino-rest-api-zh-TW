@@ -1,69 +1,69 @@
-# OAuth Consents
+# OAuth 同意
 
-Select **Consents** from the side navigation pane to access the **OAuth Consents** page, which allows the current user to view and revoke available OAuth consents. 
+從側邊導航窗格選擇 **Consents** 以存取 **OAuth Consents** 頁面,該頁面允許當前使用者查看和撤銷可用的 OAuth 同意。
 
-## View OAuth consents
+## 查看 OAuth 同意
 
-The **OAuth Consents** page shows available OAuth consents. 
+**OAuth Consents** 頁面顯示可用的 OAuth 同意。
 
 !!! note
 
-    Users logged into the Admin UI that are in the `LocalKeepAdmins` group or are Managers in the `oauth.nsf` ACL will see all user consents and can revoke them as well.
+    登入 Admin UI 且屬於 `LocalKeepAdmins` 群組或在 `oauth.nsf` ACL 中是管理員的使用者將看到所有使用者同意,並且也可以撤銷它們。
 
 [![OAuth Consent page](../../assets/images/oauthConsent.png)](../../assets/images/oauthConsent.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
 !!! tip
 
-    - Use the **Search User** or **Search App Name** search fields to search a specific OAuth consent.
-    - Use the **User** and **App Name** sorting arrow icons to sort the OAuth consents by user or app name in an alphabetical or reverse alphabetical order. 
-    - Set the number of OAuth consents displayed on the page by selecting a value from **Rows per page**.
-    - Use the pagination arrows to move back and forth through pages.
+    - 使用 **Search User** 或 **Search App Name** 搜尋欄位搜尋特定的 OAuth 同意。
+    - 使用 **User** 和 **App Name** 排序箭頭圖示按使用者或應用程式名稱以字母順序或反向字母順序對 OAuth 同意進行排序。
+    - 透過從 **Rows per page** 中選擇一個值來設定頁面上顯示的 OAuth 同意數量。
+    - 使用分頁箭頭在頁面之間前後移動。
     <!-- Click the **Go to Applications** icon on the upper right side of the **OAuth Consents** page to return to the **Application Management** page.--> 
 
-## View OAuth consent details
+## 查看 OAuth 同意詳細資訊
 
-**To show details of a specific OAuth consent**
+**顯示特定 OAuth 同意的詳細資訊**
 
-- Click the expand arrow icon corresponding to a user in the list to show OAuth consent details, such as scope and URL.
-
-!!! tip
-
-    Clicking the collapse arrow icon corresponding to the user in the list with shown OAuth consent details hides the shown details.
-
-**To show details of all OAuth consents**
-
-- Click **Expand all** to show details of all the OAuth consents.
+- 點擊列表中對應使用者的展開箭頭圖示以顯示 OAuth 同意詳細資訊,例如範圍和 URL。
 
 !!! tip
 
-    Clicking **Collapse all** hides the details of all the OAuth consents. 
+    點擊列表中顯示 OAuth 同意詳細資訊的使用者對應的摺疊箭頭圖示會隱藏顯示的詳細資訊。
 
-## Filter OAuth consents
+**顯示所有 OAuth 同意的詳細資訊**
 
-You can use the filter function to filter which OAuth consents to display.
+- 點擊 **Expand all** 以顯示所有 OAuth 同意的詳細資訊。
 
-**To use the filter**
+!!! tip
 
-1. Click **All filters**. This opens the **Filter** pane.
-2. Use any or all the filters as needed, and then click **Show Results**. 
+    點擊 **Collapse all** 會隱藏所有 OAuth 同意的詳細資訊。
 
-For more information on the filters, refer to the following table:
+## 篩選 OAuth 同意
 
-|Filter|Description
+您可以使用篩選功能來篩選要顯示的 OAuth 同意。
+
+**使用篩選器**
+
+1. 點擊 **All filters**。這會開啟 **Filter** 窗格。
+2. 根據需要使用任何或所有篩選器,然後點擊 **Show Results**。
+
+有關篩選器的更多資訊,請參閱下表:
+
+|篩選器|描述
 |:----|:----|
-|Status| Select **All** to display active and expired OAuth consents.<br/><br/>Select **Active** to show only active OAuth consents.|
-|App name|Click the toggle to show only consents with application.|
-|Expiration|Select **All** to display all OAuth consents regardless of expiration.<br/><br/>Select **None** to display OAuth consents without expiration.<br/><br/>Select **Custom** and then select a specific expiration date from the date picker to show only OAuth consents with expiration matching the selected expiration date.|
-|Token Expiration|Select All to display all OAuth consents regardless of token expiration.<br/><br/>Select **None** to display OAuth consents without token expiration.<br/><br/>Select **Custom** and then select a specific token expiration date from the date picker to show only OAuth consents with token expiration matching the selected token expiration date.|
-|Scopes|Select the scopes to show only OAuth consents with scopes matching the selected scopes.|
+|Status| 選擇 **All** 以顯示活動和過期的 OAuth 同意。<br/><br/>選擇 **Active** 僅顯示活動的 OAuth 同意。|
+|App name|點擊切換以僅顯示具有應用程式的同意。|
+|Expiration|選擇 **All** 以顯示所有 OAuth 同意,無論到期時間如何。<br/><br/>選擇 **None** 以顯示沒有到期時間的 OAuth 同意。<br/><br/>選擇 **Custom** 然後從日期選擇器中選擇特定的到期日期,以僅顯示到期時間與所選到期日期相符的 OAuth 同意。|
+|Token Expiration|選擇 All 以顯示所有 OAuth 同意,無論權杖到期時間如何。<br/><br/>選擇 **None** 以顯示沒有權杖到期時間的 OAuth 同意。<br/><br/>選擇 **Custom** 然後從日期選擇器中選擇特定的權杖到期日期,以僅顯示權杖到期時間與所選權杖到期日期相符的 OAuth 同意。|
+|Scopes|選擇範圍以僅顯示範圍與所選範圍相符的 OAuth 同意。|
 
 !!! tip
 
-    Click **Reset** to clear all filters. 
+    點擊 **Reset** 以清除所有篩選器。
 
-## Revoke authorized user
+## 撤銷授權使用者
 
-1. Click **Revoke** corresponding to the authorized user in the list that you want the authorization revoked.
-2. In the **Revoke Consent** dialog, click **Yes**.
+1. 點擊列表中您要撤銷授權的授權使用者對應的 **Revoke**。
+2. 在 **Revoke Consent** 對話框中,點擊 **Yes**。
 
-The user is now removed from the authorized users list.
+使用者現在已從授權使用者列表中移除。

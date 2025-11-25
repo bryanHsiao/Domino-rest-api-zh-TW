@@ -113,98 +113,98 @@ Based on your interest, start by exploring the following sections of this docume
 - Explore the internal [working of Domino REST API](../references/extensibility/howkeepworks.md) and know more about the [Barbican](../references/extensibility/barbican.md).
 -->
 
-# Quickstart
+# 快速入門
 
-This guide is designed to help users with working experience in HCL Notes and HCL Domino to quickly install, configure, and start using Domino REST API. By following this guide, you'll get the Domino REST API up and running, understand the core concepts, and successfully perform your first API requests using tools like Swagger UI, Postman, or curl.
+本指南旨在幫助具有 HCL Notes 和 HCL Domino 使用經驗的新使用者快速安裝、配置並開始使用 Domino REST API。按照本指南操作，您將能順利運行 Domino REST API，理解核心概念，並使用 Swagger UI、Postman 或 curl 等工具成功執行您的第一個 API 請求。
 
-## Step 1: Download the Domino REST API
+## 步驟 1：下載 Domino REST API
 
-Log in to the [My HCLSoftware Portal](https://my.hcltechsw.com/) and download the latest Domino REST API installer or container (Docker) image. For more information, see [Download Domino REST API](installconfig/install/downloaddrapi.md).
+登入 [My HCLSoftware Portal](https://my.hcltechsw.com/) 並下載最新的 Domino REST API 安裝程式或容器 (Docker) 映像檔。更多資訊請參閱 [下載 Domino REST API](installconfig/install/downloaddrapi.md)。
 
-## Step 2: Install and run the Domino REST API
+## 步驟 2：安裝並運行 Domino REST API
 
-Follow the [installation and configuration guide](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/installconfig/index.html) to install and start the REST API on a Domino server or Notes client.
+請按照 [安裝與配置指南](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/installconfig/index.html) 在 Domino 伺服器或 Notes 客戶端上安裝並啟動 REST API。
 
-After installation, complete the [post-installation steps](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/installconfig/configuration/index.html) to ensure proper operation.
+安裝完成後，請完成 [安裝後步驟](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/installconfig/configuration/index.html) 以確保運作正常。
 
-## Step 3: Learn to use the Domino REST API tools
+## 步驟 3：學習使用 Domino REST API 工具
 
-- Explore the [Admin UI tutorial](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/adminui.html) for web-based API management.
+- 探索 [Admin UI 教學](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/adminui.html) 以了解基於 Web 的 API 管理。
 
-- Understand core concepts such as [schemas and scopes](https://opensource.hcltechsw.com/Domino-rest-api/topicguides/understanding.html).
+- 理解核心概念，例如 [架構 (schemas) 和範圍 (scopes)](https://opensource.hcltechsw.com/Domino-rest-api/topicguides/understanding.html)。
 
-- Familiarize yourself with API testing tools like [Postman and curl](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/postmancurl.html), which are invaluable for working with REST APIs.
+- 熟悉 API 測試工具，如 [Postman 和 curl](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/postmancurl.html)，這些是使用 REST API 的重要工具。
 
-## Step 4: Get started with your first database
+## 步驟 4：開始使用您的第一個資料庫
 
-- Pick a database to work with. You can use the sample [demo.nsf](https://opensource.hcltechsw.com/Domino-rest-api/references/downloads.html).
+- 選擇一個要使用的資料庫。您可以使用範例 [demo.nsf](https://opensource.hcltechsw.com/Domino-rest-api/references/downloads.html)。
 
-- Create a **schema** that defines the data structure and what fields/forms you want to expose via REST. This is done using Domino Designer with appropriate developer access.
+- 建立一個 **架構 (schema)**，定義資料結構以及您希望透過 REST 公開哪些欄位/表單。這需要由具有適當開發者權限的人員使用 Domino Designer 完成。
 
-- Select views you want to expose through REST.
+- 選擇您希望透過 REST 公開的視圖 (views)。
 
-- Optionally, configure agents to be REST accessible.
+- (可選) 配置代理 (agents) 以供 REST 存取。
 
-- Create a **scope** (an externally visible alias for your database/API exposure) via the Domino REST API admin tools by a Domino administrator.
+- 由 Domino 管理員透過 Domino REST API 管理工具建立一個 **範圍 (scope)** (這是您的資料庫/API 公開的外部別名)。
 
     !!! note
     
-        Scopes should be lowercase and are part of your API URLs (`?dataSource=[scopename]`).
+        Scope 名稱應為小寫，並且是 API URL 的一部分 (`?dataSource=[scopename]`)。
 
-## Step 5: Try it out
+## 步驟 5：試用看看
 
-- Use one or more of the following methods to test your API:
+- 使用以下一種或多種方法測試您的 API：
 
-  - The built-in [Swagger UI](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/swagger.html) for exploring available endpoints interactively.
+  - 內建的 [Swagger UI](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/swagger.html)，可互動式地探索可用的端點。
 
-  - Send API requests via [Postman](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/postmancurl.html).
+  - 透過 [Postman](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/postmancurl.html) 發送 API 請求。
 
-  - Use [curl](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/postmancurl.html) commands or the provided [Domino REST API shell script](https://opensource.hcltechsw.com/Domino-rest-api/references/downloads.html) for command-line testing.
+  - 使用 [curl](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/postmancurl.html) 指令或提供的 [Domino REST API shell script](https://opensource.hcltechsw.com/Domino-rest-api/references/downloads.html) 進行命令列測試。
 
-## Additional information
+## 附加資訊
 
-### Understanding Key Roles
+### 理解關鍵角色
 
-- **Domino Developer:** Creates the API schemas defining accessible data in NSF databases.
+- **Domino 開發人員 (Domino Developer):** 建立 API 架構 (schemas)，定義 NSF 資料庫中可存取的資料。
 
-- **Domino Administrator:** Creates and activates scopes and configures OAuth-compatible applications with client IDs and secrets.
+- **Domino 管理員 (Domino Administrator):** 建立並啟用範圍 (scopes)，配置具有 client ID 和 secret 的 OAuth 相容應用程式。
 
-- **Volt MX Administrator:** Configures middleware integration with Volt MX Foundry.
+- **Volt MX 管理員 (Volt MX Administrator):** 配置與 Volt MX Foundry 的中介軟體整合。
 
-- **Application Developer:** Builds applications consuming Domino REST API endpoints via tools like Volt MX Iris, VS Code, or other frameworks.
+- **應用程式開發人員 (Application Developer):** 透過 Volt MX Iris、VS Code 或其他框架等工具，建構使用 Domino REST API 端點的應用程式。
 
-Learn more about [Domino REST API roles](https://opensource.hcltechsw.com/Domino-rest-api/references/usingdominorestapi/roles.html).
+了解更多關於 [Domino REST API 角色](https://opensource.hcltechsw.com/Domino-rest-api/references/usingdominorestapi/roles.html) 的資訊。
 
-### Essential endpoints
+### 重要端點
 
-Ensure your endpoints are secure. Bring up a browser and verify that you can hit these endpoints:
+確保您的端點是安全的。打開瀏覽器並驗證您是否可以訪問這些端點：
 
-| Endpoints | Ports | Details |
+| 端點 | 連接埠 | 詳細資訊 |
 | ---- | ---- | ---- |
-| [Domino REST API Home Page](http://localhost:8880/) | 8880 | Start page |
-| [Live Domino REST API](http://localhost:8880/openapi/index.html?url=/api/v1/schema/openapi.core.json) | 8880 | Interact live with the API |
-| [Admin UI](http://localhost:8880/admin/ui/) | 8880 | Login with an admin user. LocalDomainAdmin member |
-| [Management API](http://localhost:8889/) | 8889 | Access to the log and runtime info |
-| [Prometheus Metrics](http://localhost:8890/) | 8890 | Performance info in Prometheus format. Protected with basic authentication (metrics/metrics) |
-| [Health check endpoint](http://localhost:8886/) | 8886 | Server healthcheck endpoint as used by Kubernetes or Openshift |
-| [Auth](http://localhost:8880/api/v1/auth) | 8880  | The endpoint, `[POST] http/s://${HOST}:8880/api/v1/auth`, is the default end point to exchange Domino web credentials for a JWT access token. For example, use the token in Postman request headers as a Bearer authentication header. You also can use your [own IdP](../howto/IdP/configuringIdentityProvider.md) to gain access tokens |
+| [Domino REST API 首頁](http://localhost:8880/) | 8880 | 起始頁面 |
+| [Live Domino REST API](http://localhost:8880/openapi/index.html?url=/api/v1/schema/openapi.core.json) | 8880 | 與 API 進行即時互動 |
+| [Admin UI](http://localhost:8880/admin/ui/) | 8880 | 使用管理員使用者登入。LocalDomainAdmin 成員 |
+| [管理 API](http://localhost:8889/) | 8889 | 存取日誌和運行時資訊 |
+| [Prometheus 指標](http://localhost:8890/) | 8890 | Prometheus 格式的效能資訊。受基本驗證保護 (metrics/metrics) |
+| [健康檢查端點](http://localhost:8886/) | 8886 | Kubernetes 或 Openshift 使用的伺服器健康檢查端點 |
+| [驗證 (Auth)](http://localhost:8880/api/v1/auth) | 8880  | 此端點 `[POST] http/s://${HOST}:8880/api/v1/auth` 是交換 Domino web 憑證以獲取 JWT 存取權杖的預設端點。例如，在 Postman 請求標頭中使用該權杖作為 Bearer 驗證標頭。您也可以使用 [您自己的 IdP](../howto/IdP/configuringIdentityProvider.md) 來獲取存取權杖 |
 
-## What's Next?
+## 下一步？
 
-Depending on your goals, explore these further resources:
+根據您的目標，探索以下更多資源：
 
-- Dive deeper into [installation and configuration](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/installconfig/index.html)
+- 深入了解 [安裝與配置](https://opensource.hcltechsw.com/Domino-rest-api/tutorial/installconfig/index.html)
 
-- Learn more about [using Domino REST API](https://opensource.hcltechsw.com/Domino-rest-api/references/usingdominorestapi/index.html)
+- 了解更多關於 [使用 Domino REST API](https://opensource.hcltechsw.com/Domino-rest-api/references/usingdominorestapi/index.html) 的資訊
 
-- Explore [internal workings](https://opensource.hcltechsw.com/Domino-rest-api/references/extensibility/howkeepworks.html) and the security layer [Barbican](https://opensource.hcltechsw.com/Domino-rest-api/references/extensibility/barbican.html)
+- 探索 [內部運作原理](https://opensource.hcltechsw.com/Domino-rest-api/references/extensibility/howkeepworks.html) 以及安全層 [Barbican](https://opensource.hcltechsw.com/Domino-rest-api/references/extensibility/barbican.html)
 
-## Join the community and give feedback
+## 加入社群並提供回饋
 
-Your feedback is valuable. Join the conversation and get help via:
+您的回饋非常寶貴。加入對話並透過以下方式獲得幫助：
 
-- [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/)
+- [HCLSoftware Digital Solutions 社群論壇](https://developer.ds.hcl-software.com/)
 
-- [OpenNTF Discord channel](https://discord.com/invite/jmRHpDRnH4)
+- [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4)
 
-- Customer support information: [Contact Support](https://opensource.hcltechsw.com/Domino-rest-api/references/support.html)
+- 客戶支援資訊：[聯繫支援](https://opensource.hcltechsw.com/Domino-rest-api/references/support.html)

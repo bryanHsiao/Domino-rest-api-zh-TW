@@ -1,29 +1,29 @@
-# Health & metrics
+# 健康檢查與指標
 
-## Overview
+## 概覽
 
-Cloud and Kubernetes compatible health monitoring and system metrics in [Prometheus](https://prometheus.io/) format.
+雲端和 Kubernetes 相容的健康監控和系統指標,採用 [Prometheus](https://prometheus.io/) 格式。
 
-## How it works
+## 運作方式
 
-### Health
+### 健康檢查
 
-The operation of Domino REST API is checked via the Healthcheck port 8886. This enables any automated tooling that manages your containers to periodically check and automatically act if Domino REST API is no longer working. It's a standard approach for Docker and Kubernetes environments.
+Domino REST API 的運作透過健康檢查連接埠 8886 進行檢查。這使得管理容器的任何自動化工具能夠定期檢查,並在 Domino REST API 不再運作時自動採取行動。這是 Docker 和 Kubernetes 環境的標準方法。
 
-### Metrics
+### 指標
 
-Metrics are exposed on their own dedicated port, **METRICSPORT** in the config. The default, if not set, is port 8890. Domino REST API supports metrics produced by MicroMeter in a Prometheus compatible format, pollable from the metrics port.
+指標在其專用連接埠上公開,即配置中的 **METRICSPORT**。如果未設定,預設為連接埠 8890。Domino REST API 支援由 MicroMeter 產生的指標,採用 Prometheus 相容格式,可從指標連接埠輪詢。
 
-## Tutorials
+## 教學課程
 
-- [Set up a functional account to access health and metrics ports](../../tutorial/installconfig/configuration/setupfunctionalaccount.md)
+- [設定功能帳戶以存取健康檢查和指標連接埠](../../tutorial/installconfig/configuration/setupfunctionalaccount.md)
 
-## How-to guide
+## 操作指南
 
-- [Configure ports in production](../../howto/production/prodports.md)
+- [在生產環境中配置連接埠](../../howto/production/prodports.md)
 
-## References
+## 參考資料
 
-- [Metrics](../../howto/production/metrics.md)
-- [Healthcheck Port (8886)](../configuringPorts.md#healthcheck-port-8886)
-- [Port for Prometheus metrics (8890)](../configuringPorts.md#port-for-prometheus-metrics-8890)
+- [指標](../../howto/production/metrics.md)
+- [健康檢查連接埠 (8886)](../configuringPorts.md#healthcheck-port-8886)
+- [Prometheus 指標連接埠 (8890)](../configuringPorts.md#port-for-prometheus-metrics-8890)

@@ -3,39 +3,39 @@ hide:
   - toc
 ---
 
-# Topic guides
+# 主題指南
 
 <!--8<-- "feedback.md"-->
 
-This section discusses and explains topics and concepts about HCL Domino REST API to help you gain a better understanding of how HCL Domino REST API works.
+本節討論並解釋有關 HCL Domino REST API 的主題和概念,以幫助您更好地了解 HCL Domino REST API 的運作方式。
 
-## [Introducing Domino REST API](introducingrestapi.md)
+## [Domino REST API 介紹](introducingrestapi.md)
 
-Introduces Domino REST API's ability to facilitate modern, RESTful interactions with Domino data, supporting CRUD operations, security features, and extensive extensibility to re-establish Domino as a world-class, modern, standards-compliant, cloud-native, and enterprise-level collaboration platform.
+介紹 Domino REST API 促進與 Domino 資料進行現代化 RESTful 互動的能力,支援 CRUD 操作、安全功能和廣泛的可擴展性,以重建 Domino 作為世界級、現代化、符合標準、雲原生和企業級協作平台的地位。
 
-## [Use cases](usecases.md)
+## [使用案例](usecases.md)
 
-Highlights some use cases of the Domino REST API.  
+重點介紹 Domino REST API 的一些使用案例。
 
-## [Understanding Domino REST API](understanding.md)
+## [了解 Domino REST API](understanding.md)
 
-Explains how the Domino REST API functions as middleware, connecting Notes and Domino to a contemporary REST like API consuming and producing mostly JSON data. It also covers essential concepts that provide a foundational understanding of how Domino data is securely exposed and managed through the REST API.
+解釋 Domino REST API 如何作為中介軟體運作,將 Notes 和 Domino 連接到現代 REST API,主要消費和生產 JSON 資料。它還涵蓋了基本概念,為了解如何透過 REST API 安全地公開和管理 Domino 資料提供基礎。
 
-## [Schema backup](schemabackup.md)
+## [Schema 備份](schemabackup.md)
 
-Explanatory diagram of how the Domino REST API supports schema backup.
+Domino REST API 如何支援 schema 備份的說明圖。
 
-## [Agent processing](agents.md)
+## [代理程式處理](agents.md)
 
-Explains ways to run an agent via Domino REST API.
+解釋透過 Domino REST API 執行代理程式的方法。
 
-## [Ports](configuringPorts.md)
+## [連接埠](configuringPorts.md)
 
-Discusses the different ports used by the Domino REST API. Each port has a specific purpose, and a specific access and security setting.
+討論 Domino REST API 使用的不同連接埠。每個連接埠都有特定的用途,以及特定的存取和安全設定。
 
-## [Auxiliary services](auxiliary/index.md)
+## [輔助服務](auxiliary/index.md)
 
-Provides details of auxiliary services of Domino REST API.
+提供 Domino REST API 輔助服務的詳細資訊。
 
 <!--
 - [Introducing Domino REST API](introducingrestapi.md)

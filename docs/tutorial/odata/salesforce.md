@@ -1,6 +1,6 @@
-# Domino data with Salesforce
+# 使用 Salesforce 存取 Domino 資料
 
-Domino data can be read/written with Salesforce.
+Domino 資料可以使用 Salesforce 進行讀取/寫入。
 
 ![Salesforce1](../../assets/images/Salesforce1.png)
 ![Salesforce2](../../assets/images/Salesforce2.png)

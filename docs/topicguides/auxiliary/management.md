@@ -1,20 +1,20 @@
-# Management console
+# 管理控制台
 
-## Overview
+## 概覽
 
-System information and interactions conducted through a functional account.
+透過功能帳戶進行的系統資訊和互動。
 
-## Tutorials
+## 教學課程
 
-- [Create user and password to initially access the Management console](../../tutorial/installconfig/configuration/setupfunctionalaccount.md#create-user-and-password-to-initially-access-the-management-console).
-- [Set up a functional account](../../tutorial/installconfig/configuration/setupfunctionalaccount.md)
+- [建立使用者和密碼以初始存取管理控制台](../../tutorial/installconfig/configuration/setupfunctionalaccount.md#create-user-and-password-to-initially-access-the-management-console)。
+- [設定功能帳戶](../../tutorial/installconfig/configuration/setupfunctionalaccount.md)
 
-## How-to guides
+## 操作指南
 
-Check the [Management console](../../howto/management/index.md) how-to guides for completing goals and tasks about Domino REST API requiring access to the Management console.
+查看[管理控制台](../../howto/management/index.md)操作指南,以完成需要存取管理控制台的 Domino REST API 相關目標和任務。
 
-## References
+## 參考資料
 
-- [Using the Management Console for encryption operations](../../references/security/encryption.md#using-the-management-console-for-encryption-operations)
-- [Using Domino Console](../../howto/management/console.md)
-- [Management Port (8889)](../configuringPorts.md#management-port-8889)
+- [使用管理控制台進行加密操作](../../references/security/encryption.md#using-the-management-console-for-encryption-operations)
+- [使用 Domino 控制台](../../howto/management/console.md)
+- [管理連接埠 (8889)](../configuringPorts.md#management-port-8889)

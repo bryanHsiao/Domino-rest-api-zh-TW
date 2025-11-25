@@ -1,83 +1,83 @@
-# Contact support
+# 聯絡支援
 
-## Overview
+## 概覽
 
-The topic helps you understand what information to provide to ensure that your support needs are addressed effectively. This is in addition to the standard details required when [creating a support case](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0010164 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+本主題幫助您了解應提供哪些資訊以確保有效解決您的支援需求。這是[建立支援案例](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0010164 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}時所需標準詳細資訊的補充。
 
-## Details to provide
+## 要提供的詳細資訊
 
-### Issue summary
+### 問題摘要
 
-Provide a clear and concise description that captures the main point of the issue you're experiencing. This enables the customer support team to better understand the nature of the issue.
+提供清晰簡潔的描述,捕捉您遇到的問題的要點。這使客戶支援團隊能夠更好地了解問題的性質。
 
-You usually provide the issue summary in the Subject field of the support case ticket.
+您通常在支援案例票證的主旨欄位中提供問題摘要。
 
-Example:
+範例:
 
-Users can't log in to the Admin UI after upgrading from Domino REST API v1.1.2 to Domino REST API v1.1.3.
+從 Domino REST API v1.1.2 升級到 Domino REST API v1.1.3 後,使用者無法登入 Admin UI。
 
-### Detailed description
+### 詳細描述
 
-Provide a detailed explanation of the issue including:
+提供問題的詳細說明,包括:
 
-- What you were doing when the issue occurred?
+- 問題發生時您在做什麼?
 
-    You should provide a detailed account of your actions leading up to the issue. Describe what you were doing at the time you encountered the issue and clarify the result you anticipated from those actions. Additionally, explain the actual outcome you experienced, including any errors or unexpected results that arose during the process. This information helps in diagnosing the problem accurately.
+    您應該提供導致問題的詳細操作說明。描述您在遇到問題時正在做什麼,並澄清您從這些操作中預期的結果。此外,解釋您實際經歷的結果,包括過程中出現的任何錯誤或意外結果。此資訊有助於準確診斷問題。
 
-- Exact steps you took to encounter the issue
+- 您遇到問題所採取的確切步驟
 
-    You should provide an account of the specific steps you undertook before encountering the issue. By detailing each step, you enable the customer support team to analyze whether any of these steps may have inadvertently caused or contributed to the problem you are experiencing.
+    您應該提供遇到問題之前所採取的具體步驟的說明。透過詳細說明每個步驟,您使客戶支援團隊能夠分析這些步驟中的任何一個是否可能無意中導致或促成您遇到的問題。
 
-- Environment details
+- 環境詳細資訊
 
-    You should provide the details of the environment you are using when you experienced the issue. Details include operating system version, Domino version, Domino REST API version, and any other relevant information.
+    您應該提供遇到問題時所使用環境的詳細資訊。詳細資訊包括作業系統版本、Domino 版本、Domino REST API 版本以及任何其他相關資訊。
 
     !!! note
 
-        Support might require additional information aside from the environment details you provided as needed.
+        支援可能需要您提供的環境詳細資訊之外的其他資訊(根據需要)。
 
-- Changes/updates done before the issue
+- 問題發生前所做的變更/更新
 
-    You should detail any environmental changes or updates made before experiencing the issue. This information helps the customer support team determine if those changes or updates may have caused or contributed to the issue.
+    您應該詳細說明在遇到問題之前所做的任何環境變更或更新。此資訊幫助客戶支援團隊確定這些變更或更新是否可能導致或促成問題。
 
-- Attempts at self-resolution
+- 自行解決的嘗試
 
-    You should clearly outline the efforts you made to resolve the issue you encountered. For each attempt, provide an account of the steps you took, including any specific actions, tools, or resources you utilized, and the outcomes of those actions. This helps the customer support team to better understand the situation, identify any improvements in your approach, and focus on other solutions that you haven't tried.
+    您應該清楚概述您為解決遇到的問題所做的努力。對於每次嘗試,提供您採取的步驟的說明,包括您使用的任何特定操作、工具或資源,以及這些操作的結果。這有助於客戶支援團隊更好地了解情況,識別您方法中的任何改進,並專注於您尚未嘗試的其他解決方案。
 
-    If applicable, **use your browser's developer tools** to inspect and debug the error you encountered, and then share the errors and log messages you found. For more information on using your browser's developer tools, see [Additional information](#additional-information).
+    如果適用,**使用瀏覽器的開發人員工具**檢查和除錯您遇到的錯誤,然後分享您發現的錯誤和日誌訊息。有關使用瀏覽器開發人員工具的更多資訊,請參閱[其他資訊](#additional-information)。
 
-### Desired outcome
+### 期望的結果
 
-Providing a clear, specific, and actionable description of your desired outcome when submitting a support ticket is essential. This clarity helps the customer support team understand exactly what resolution or result you expect, ultimately speeding up the resolution process.
+在提交支援票證時提供清晰、具體和可操作的期望結果描述至關重要。這種清晰度幫助客戶支援團隊準確了解您期望的解決方案或結果,最終加快解決過程。
 
-When stating your needs, specify what you want to achieve or fix, include any particular requirements or conditions to take into account, and describe how you want the software to behave after the issue resolution. Additionally, indicate if the customer support request is urgent or critical to your operations.
+在陳述您的需求時,指定您想要實現或修復的內容,包括要考慮的任何特定要求或條件,並描述您希望軟體在問題解決後如何運作。此外,指出客戶支援請求是否對您的營運緊急或關鍵。
 
-### Support package
+### 支援套件
 
-It's essential that the **support package** be provided to the customer support team when requesting assistance to resolve an encountered issue. The support package can help the customer support team to better identify, troubleshoot, and resolve encountered issues. For more information on what's included in the support package and how to create it, see [Create support package](../howto/management/supportpackage.md).
+在請求協助解決遇到的問題時,向客戶支援團隊提供**支援套件**至關重要。支援套件可以幫助客戶支援團隊更好地識別、疑難排解和解決遇到的問題。有關支援套件中包含的內容以及如何建立它的更多資訊,請參閱[建立支援套件](../howto/management/supportpackage.md)。
 
-## Additional information
+## 其他資訊
 
-You can use your browser's developer tools to inspect and debug the error you encountered, and then you can share the errors and log messages to the customer support team.
+您可以使用瀏覽器的開發人員工具檢查和除錯您遇到的錯誤,然後您可以將錯誤和日誌訊息分享給客戶支援團隊。
 
-**To use the developer tools:**
+**使用開發人員工具:**
 
-1. Access the developer tools.
+1. 存取開發人員工具。
 
-    On your browser, right-click anywhere on the webpage and choose **Inspect** or **Inspect Element** from the context menu. Alternatively, you can use keyboard shortcuts: press **F12** or **Ctrl+Shift+I** on Windows or Linux, or **Cmd+Option+I** on a Mac.
+    在您的瀏覽器上,在網頁的任何位置按右鍵,然後從上下文選單中選擇 **Inspect** 或 **Inspect Element**。或者,您可以使用鍵盤快捷鍵:在 Windows 或 Linux 上按 **F12** 或 **Ctrl+Shift+I**,或在 Mac 上按 **Cmd+Option+I**。
 
-    The following image shows an example of the developer tools open when inspecting the **Admin UI** and with the **Console** tab selected.
+    以下圖片顯示了檢查 **Admin UI** 時開啟開發人員工具並選擇 **Console** 分頁的範例。
 
     ![Developer tools](../assets/images/devtools.png)
 
-2. Examine the **Console**.
+2. 檢查 **Console**。
 
-    Navigate to the **Console** tab within the developer tools. Here, you'll encounter error messages generated by the website's code, warnings, and other crucial information. The **Console** details the type of error, its location, and the specific line number, allowing you to identify the source of the problem. Typically, errors are highlighted in red text for quick recognition.
+    導航到開發人員工具中的 **Console** 分頁。在這裡,您將遇到網站程式碼產生的錯誤訊息、警告和其他重要資訊。**Console** 詳細說明了錯誤類型、其位置和特定行號,使您能夠識別問題的來源。通常,錯誤以紅色文字突出顯示以便快速識別。
 
-3. (Optional) Investigate network errors.
+3. (可選)調查網路錯誤。
 
-    In cases where you suspect that errors may be linked to network requests, it can be helpful to access the **Network** tab within the developer tools. This enables you to filter the displayed requests by their status, making it easier to identify any issues. By clicking on the name of a request that has failed, you can view additional details regarding the error, including the specifics of the response.
+    如果您懷疑錯誤可能與網路請求有關,存取開發人員工具中的 **Network** 分頁可能會有所幫助。這使您能夠按狀態過濾顯示的請求,從而更容易識別任何問題。透過點擊失敗請求的名稱,您可以查看有關錯誤的其他詳細資訊,包括回應的具體內容。
 
-## Customer Support portal
+## 客戶支援入口網站
 
-To open support tickets, go to the [Customer Support](https://support.hcl-software.com/csm "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} portal.
+要開啟支援票證,請前往[客戶支援](https://support.hcl-software.com/csm "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 入口網站。

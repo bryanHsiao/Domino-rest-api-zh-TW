@@ -5,35 +5,35 @@ title: Domino REST API flows
 #nav_order: 2
 ---
 
-## Selected Flows in the Domino REST API Architecture
+## Domino REST API 架構中的選定流程
 
-To fully understand Domino REST API, it's helpful to know the main flows, Domino REST API has three of them:
+要完全了解 Domino REST API,了解主要流程很有幫助,Domino REST API 有三個主要流程:
 
-- Domino REST API Boot
-- Loading of OpenAPI defined routes
-- Serving requests on the loaded routes
+- Domino REST API 啟動
+- 載入 OpenAPI 定義的路由
+- 在載入的路由上提供請求
 
-## Domino REST API Boot
+## Domino REST API 啟動
 
 [![Domino REST API Boot](../../assets/images/LaunchFlow.png){: style="height:40%;width:40%"}](../../assets/images/LaunchFlow.png){: target="_blank" rel="noopener noreferrer"}
 
 [![DBVerticle](../../assets/images/DBVerticleFlow.png){: style="height:40%;width:40%"}](../../assets/images/DBVerticleFlow.png){: target="_blank" rel="noopener noreferrer"}
 
-## Loading of OpenAPI defined routes
+## 載入 OpenAPI 定義的路由
 
 [![OpenAPI](../../assets/images/HttpLaunchFlow.png){: style="height:40%;width:40%"}](../../assets/images/HttpLaunchFlow.png){: target="_blank" rel="noopener noreferrer"}
 
-## Serving requests on the loaded routes
+## 在載入的路由上提供請求
 
-### Accepting requests on HTTP
+### 在 HTTP 上接受請求
 
-Request get put on the EventBus after successful acceptance.
+請求在成功接受後被放到 EventBus 上。
 
 [![HTTPRequest](../../assets/images/HttpRequestFlow.png){: style="height:40%;width:40%"}](../../assets/images/HttpRequestFlow.png){: target="_blank" rel="noopener noreferrer"}
 
-### Processing requests from EventBus
+### 從 EventBus 處理請求
 
-Actual database communication happens here:
+實際的資料庫通訊在這裡發生:
 
 [![DBRequest](../../assets/images/DBRequestFlow.png){: style="height:40%;width:40%"}](../../assets/images/DBRequestFlow.png){: target="_blank" rel="noopener noreferrer"}
 

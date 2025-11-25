@@ -1,15 +1,15 @@
-title: Tutorials
+title: 教學課程
 
 nav:
-  - index.md
-  - quickstart.md
-  - Installation and configuration: installconfig
-  - Capability walkthrough: walkthrough
-  - adminui.md
-  - postmancurl.md
-  - swagger.md
-  - OData: odata
-  - extensibility
-  - Domino ToDo Database tutorial: https://opensource.hcltechsw.com/domino-keep-tutorials/pages/todo/index
-  - New Domino Database tutorial: https://opensource.hcltechsw.com/domino-keep-tutorials/pages/domino-new/index
+  - 教學課程概覽: index.md
+  - 快速入門: quickstart.md
+  - 安裝與配置: installconfig
+  - 功能逐步引導: walkthrough
+  - 使用 Admin UI: adminui.md
+  - 使用 Postman 和 curl: postmancurl.md
+  - 使用 Swagger UI: swagger.md
+  - OData 教學: odata
+  - 擴展性教學: extensibility
+  - Domino ToDo 資料庫教學: https://opensource.hcltechsw.com/domino-keep-tutorials/pages/todo/index
+  - 新 Domino 資料庫教學: https://opensource.hcltechsw.com/domino-keep-tutorials/pages/domino-new/index
   

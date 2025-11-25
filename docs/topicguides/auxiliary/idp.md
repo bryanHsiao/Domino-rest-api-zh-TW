@@ -1,15 +1,15 @@
-# Identity Provider (IdP)
+# 身分提供者 (IdP)
 
-## Overview
+## 概覽
 
-The Domino REST API serves a dual function. It can act as your own [OIDC](../../references/security/authentication.md#oidc)-compliant Identity Provider, and it can be configured to accept authentication from external Identity Providers such as [Keycloak](../../howto/IdP/configuringKeycloak.md), Okta, or [Microsoft Entra ID](../../howto/IdP/configuringAD.md) (formerly Azure Active Directory).
+Domino REST API 具有雙重功能。它可以作為您自己的 [OIDC](../../references/security/authentication.md#oidc) 相容身分提供者,也可以配置為接受來自外部身分提供者的驗證,例如 [Keycloak](../../howto/IdP/configuringKeycloak.md)、Okta 或 [Microsoft Entra ID](../../howto/IdP/configuringAD.md)(以前稱為 Azure Active Directory)。
 
-In theory, any OIDC-compliant Identity Provider should be usable with Domino REST API. If you tried one, [let us know the results](https://discord.com/invite/jmRHpDRnH4).
+理論上,任何符合 OIDC 的身分提供者都應該可以與 Domino REST API 一起使用。如果您嘗試過,請[告訴我們結果](https://discord.com/invite/jmRHpDRnH4)。
 
-## How-to guides
+## 操作指南
 
-See the [Identity Provider](../../howto/IdP/index.md) topic page for a list of how-to guides for configuring IdPs.
+請參閱[身分提供者](../../howto/IdP/index.md)主題頁面,以獲取配置 IdP 的操作指南清單。
 
-## References
+## 參考資料
 
-- [Custom Identity Provider (IdP)](../../references/security/customIdp.md)
+- [自訂身分提供者 (IdP)](../../references/security/customIdp.md)

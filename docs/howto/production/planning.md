@@ -1,54 +1,54 @@
-# Plan you application
+# 規劃您的應用程式
 
-The Domino REST API allows a flexible approach to utilizing Domino as a NoSQL data store. This flexibility requires that you plan well and consider several questions based on the properties of the Domino REST API.
+Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料存儲。這種靈活性要求您根據 Domino REST API 的特性進行周密規劃並考慮幾個問題。
 
-## About this task
+## 關於此任務
 
-The procedure guides you on planning your application by considering the following key criteria:
+本程序將引導您透過考慮以下關鍵標準來規劃您的應用程式:
 
-- application type
-- authentication
-- access management
+- 應用程式類型
+- 身份驗證
+- 存取管理
 
-## Procedure
+## 程序
 
-1. Determine the type of application you want to build. 
+1. 確定您要建立的應用程式類型。
 
-    - If your application is mobile, desktop, including Microsoft Excel[^1], or uses a command line with cURL, it requires direct access to the server.
+    - 如果您的應用程式是行動應用程式、桌面應用程式(包括 Microsoft Excel[^1])或使用 cURL 的命令列,則需要直接存取伺服器。
 
-        [^1]: Microsoft and Microsoft Excel are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
+        [^1]: Microsoft 和 Microsoft Excel 是 Microsoft Corporation 在美國和/或其他國家的註冊商標或商標。
 
-        ![Local applications](../../assets/images/access/LocalApp.png)
+        ![本地應用程式](../../assets/images/access/LocalApp.png)
 
-    - If your application is a web application built with frameworks like ReactJS or Angular, you can host the static files in the `keepweb.d` directory or on your chosen Domino server.
+    - 如果您的應用程式是使用 ReactJS 或 Angular 等框架建立的 Web 應用程式,您可以將靜態檔案託管在 `keepweb.d` 目錄或您選擇的 Domino 伺服器上。
 
-        ![Domino REST API Properties](../../assets/images/access/WebApp-local.png)
+        ![Domino REST API 屬性](../../assets/images/access/WebApp-local.png)
 
-        ![Domino REST API Properties](../../assets/images/access/WebApp-nginx.png)
+        ![Domino REST API 屬性](../../assets/images/access/WebApp-nginx.png)
 
-    - If you are building a server-based application using technologies like NodeJS, Ruby, Spring Boot, PHP, Rust, or Go, it can act as an intermediary between the Domino REST API and another application. Note that this type of application doesn't support open access and requires additional credentials.
+    - 如果您正在使用 NodeJS、Ruby、Spring Boot、PHP、Rust 或 Go 等技術建立基於伺服器的應用程式,它可以充當 Domino REST API 與另一個應用程式之間的中介。請注意,這種類型的應用程式不支援開放存取,需要額外的憑證。
 
-        ![Application server](../../assets/images/access/AppServer-App.png)
+        ![應用程式伺服器](../../assets/images/access/AppServer-App.png)
 
-2. Determine the authentication method you want to implement for your application.
+2. 確定您要為應用程式實作的身份驗證方法。
 
-    - You can use the Domino REST API, which offers an endpoint allowing you to exchange a Domino username and password for a JWT access token.
+    - 您可以使用 Domino REST API,它提供一個端點,允許您將 Domino 使用者名稱和密碼交換為 JWT 存取權杖。
 
-    - For a more robust and flexible authentication method, you can use an external identity provider (IdP) that generates the JWT access token as a result of an OAuth flow. Refer to the following diagram to better understand the OAuth flow.
+    - 對於更強大和靈活的身份驗證方法,您可以使用外部身份提供者 (IdP),它會在 OAuth 流程的結果中產生 JWT 存取權杖。請參考以下圖表以更好地理解 OAuth 流程。
 
-        ![Domino REST API Properties](../../assets/images/OAuthDance.png)
+        ![Domino REST API 屬性](../../assets/images/OAuthDance.png)
 
-3. Fine-tune your access permissions through the Domino REST API configuration. The Domino REST API allows you to:
+3. 透過 Domino REST API 配置微調您的存取權限。Domino REST API 允許您:
 
-    - execute DQL queries. Further access can be fine-tuned using an `@Formula`.
-    - post code snippets (JS or Groovy) for execution.
-    - decrypt encrypted items if the user has a suitable key.
-    - specify which views to expose on the API.
-    - specify which agents to expose on the API.
+    - 執行 DQL 查詢。可以使用 `@Formula` 進一步微調存取權限。
+    - 發布程式碼片段(JS 或 Groovy)以供執行。
+    - 如果使用者擁有合適的金鑰,則解密加密項目。
+    - 指定要在 API 上公開的視圖。
+    - 指定要在 API 上公開的代理程式。
 
-    - specify which forms to expose on the API. Here, [the Barbican's capabilities](../../references/extensibility/barbican.md) are used to tailor field access based on document data and current user, allowing for API-based data integrity.
+    - 指定要在 API 上公開的表單。在這裡,[Barbican 的功能](../../references/extensibility/barbican.md)用於根據文件資料和當前使用者調整欄位存取,允許基於 API 的資料完整性。
 
-    ![Domino REST API Properties](../../assets/images/access/KEEPproperties.png)
+    ![Domino REST API 屬性](../../assets/images/access/KEEPproperties.png)
 
 <!--
 # Planning your application

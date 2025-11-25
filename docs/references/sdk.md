@@ -1,16 +1,15 @@
-# Domino REST API SDKs
-
+# Domino REST API SDK
 
 ## Domino REST API Node.js SDK
 
-Domino REST API Node.js SDK is a library that can help Node.js developers build applications that use Domino REST API. Domino REST API Node.js SDK also supports TypeScript.
+Domino REST API Node.js SDK 是一個可以幫助 Node.js 開發人員建立使用 Domino REST API 的應用程式的函式庫。Domino REST API Node.js SDK 也支援 TypeScript。
 
-For more information, see the [Node.js SDK on GitHub](https://github.com/HCL-TECH-SOFTWARE/domino-rest-sdk-node "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}
+有關更多資訊,請參閱 [GitHub 上的 Node.js SDK](https://github.com/HCL-TECH-SOFTWARE/domino-rest-sdk-node "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}
 
 
 ## Domino REST API Golang SDK
 
-Domino REST Go SDK is a package build designed to assist developers in integrating Domino with their applications.
+Domino REST Go SDK 是一個旨在協助開發人員將 Domino 整合到其應用程式中的套件。
 
-For more information, see the [Golang SDK on GitHub](https://github.com/HCL-TECH-SOFTWARE/domino-rest-sdk-go "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}
+有關更多資訊,請參閱 [GitHub 上的 Golang SDK](https://github.com/HCL-TECH-SOFTWARE/domino-rest-sdk-go "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}
 

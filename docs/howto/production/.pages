@@ -2,12 +2,12 @@ nav:
     - index.md
     - changefilesize.md
     - metrics.md
-    - Configure ports: prodports.md
-    - Customize API schemas and endpoints: customAPI.md
+    - 配置端口: prodports.md
+    - 自訂 API 架構和端點: customAPI.md
     - dominohttps.md
     - hardening.md
     - httpsprod.md
-    - Host SPA with ReactJS: reactjs.md
+    - 使用 ReactJS 託管 SPA: reactjs.md
     - oauthinvstgtn.md
 #    - configparam.md
     - planning.md
@@ -17,9 +17,9 @@ nav:
     - roundtrip.md
     - virtualsheet.md
 #    - roundtripidp.md
-    - Set up for encryption, decryption, signing: signencrypt.md
+    - 設定加密、解密、簽名: signencrypt.md
     - testformulas.md
-    - Update Domino REST API: versionupdate.md
+    - 更新 Domino REST API: versionupdate.md
     
     
     

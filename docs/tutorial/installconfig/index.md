@@ -1,120 +1,91 @@
-# Installation and configuration
-
-The guide outlines the steps to install the Domino REST API and the necessary configuration tasks after installation to complete a production-ready deployment, ensuring full capability and a secure interface for your Domino applications.
-
-## [Installation](install/index.md)
-
-Details the necessary steps to install the Domino REST API, beginning with verifying that your system meets the required specifications, followed by downloading the installers, and concluding with the installation of the Domino REST API on the compatible platform.
-
-## [Post-installation tasks](configuration/index.md)
-
-Details the necessary configuration tasks necessary to complete a production-ready deployment of Domino REST API.
-
-## Additional information
-
-After completing the installation and the post-installation tasks:
-
-- Complete the [walkthrough tutorial](../walkthrough/index.md).
-
-- Learn about the [Swagger UI](../swagger.md).
-
-- Check [Configuration overview](../../references/configuration/understandingconfig.md) once you are ready to tweak the default configuration so that you understand how to do it.
-
-- Learn about [hosting static applications](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications), often referred to as Single Page Applications (SPA) or browser apps. The [tutorial](../walkthrough/index.md) has [an example](../walkthrough/lab-07.md) that you can refer to.
-<!--
-## Installation
-
-!!! note "**System requirements**"
-      Before performing the installation, make sure to check the [System requirements](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789).
-
-### Download Domino REST API
+### 下載 Domino REST API
 
 !!!note
-    **Starting Domino REST API version 1.0.9**, there will be four install files available for download. There will be two install files for Domino 12 and two install files for Domino 14. **For example**:
+    **從 Domino REST API 1.0.9 版本開始**，將有四個安裝檔案可供下載。其中兩個用於 Domino 12，另外兩個用於 Domino 14。**例如**：
 
-    For Domino 12
+    對於 Domino 12
 
     - `Domino_REST_API_V1.0.9_R12_Docker.tar.gz`
     - `Domino_REST_API_V1.0.9_R12_Installer.tar.gz`
     
-    For Domino 14
+    對於 Domino 14
 
     - `Domino_REST_API_V1.0.9_R14_Docker.tar.gz`
     - `Domino_REST_API_V1.0.9_R14_Installer.tar.gz`
 
-!!!warning "Important"
-    - For **Domino customers**, download the Domino REST API via the [My HCLSoftware Portal](#via-my-hclsoftware-portal). 
-    - For **Volt MX Go customers**, download the Domino REST API via [HCL Software License and Download Portal](#via-hcl-software-license-and-download-portal) or via [My HCLSoftware Portal](#via-my-hclsoftware-portal).
+!!!warning "重要"
+    - 對於 **Domino 客戶**，請透過 [My HCLSoftware Portal](#via-my-hclsoftware-portal) 下載 Domino REST API。
+    - 對於 **Volt MX Go 客戶**，請透過 [HCL Software License and Download Portal](#via-hcl-software-license-and-download-portal) 或 [My HCLSoftware Portal](#via-my-hclsoftware-portal) 下載 Domino REST API。
 
-#### via My HCLSoftware Portal
+#### 透過 My HCLSoftware Portal
 
-1. Go to [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+1. 前往 [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-2. On the landing page, click **Sign in**.
-3. On the sign-in page, log in using your credentials. 
-4. On the **Software Downloads** page, click **HCL Domino**. 
-5. On the **HCL Domino** page, go to the **Tools, Connectors, and Integrators** section and click **Domino REST API**.
-6. Under **Releases**, click the release version you want to download. 
-7. Under **Downloads**, click the **Direct download** icon corresponding to the file you want to download. 
+2. 在登陸頁面上，點擊 **Sign in**。
+3. 在登入頁面上，使用您的憑證登入。
+4. 在 **Software Downloads** 頁面上，點擊 **HCL Domino**。
+5. 在 **HCL Domino** 頁面上，前往 **Tools, Connectors, and Integrators** 區段並點擊 **Domino REST API**。
+6. 在 **Releases** 下，點擊您想要下載的版本。
+7. 在 **Downloads** 下，點擊您想要下載的檔案對應的 **Direct download** 圖示。
 
-#### via HCL Software License and Download Portal
+#### 透過 HCL Software License and Download Portal
 
-1. Go to [HCL Software License and Download Portal](https://hclsoftware.flexnetoperations.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+1. 前往 [HCL Software License and Download Portal](https://hclsoftware.flexnetoperations.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-2. On the sign-in page, enter your username and click **Next**. The **License & Download Portal** home page opens.
-3. On the **License & Download Portal** home page, go to **Your Downloads** and search for and click **HCL Domino**. The **Download Packages** page opens.
-4. On the **Download Packages** page under the **New Versions** tab, select the HCL Domino REST API version that you want to download.
-5. On the **Software Terms and Conditions** page, click **I agree** for the **EULA Agreement**.
-6. On the **Downloads** page, select the files to download and then click **Download Selected Files**, or click the file name of the file you want to download in the **File Name** column. 
+2. 在登入頁面上，輸入您的使用者名稱並點擊 **Next**。**License & Download Portal** 首頁將會開啟。
+3. 在 **License & Download Portal** 首頁上，前往 **Your Downloads** 並搜尋並點擊 **HCL Domino**。**Download Packages** 頁面將會開啟。
+4. 在 **Download Packages** 頁面的 **New Versions** 頁籤下，選擇您想要下載的 HCL Domino REST API 版本。
+5. 在 **Software Terms and Conditions** 頁面上，針對 **EULA Agreement** 點擊 **I agree**。
+6. 在 **Downloads** 頁面上，選擇要下載的檔案然後點擊 **Download Selected Files**，或是在 **File Name** 欄位中點擊您想要下載的檔案名稱。
 
     !!!note
-        When downloading files for the first time by clicking **Download Selected Files**, you need to install the **Download Manager Interface** once. Follow the download and installation instructions. After installing the **Download Manager Interface**, you can resume your download.
+        當第一次點擊 **Download Selected Files** 下載檔案時，您需要安裝一次 **Download Manager Interface**。請按照下載和安裝說明進行操作。安裝 **Download Manager Interface** 後，您可以恢復下載。
 
---**Option 2**
+--**選項 2**
 
-1. Go to [HCL Software License and Download Portal](https://hclsoftware.flexnetoperations.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+1. 前往 [HCL Software License and Download Portal](https://hclsoftware.flexnetoperations.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-2. On the sign in page, enter your username and click **Next**. The **License & Download Portal** home page opens.
-1. Go to **Downloads** &rarr; **Search Downloads**.
-2. On the **Download Search** page, enter `HCL Domino REST API` in the **Search for** field, and then click **Search**.
-3. Select the HCL Domino REST API version that you want to download from the search result.
-5. On the **Software Terms and Conditions** page, click **I agree** for the **EULA Agreement**.
-6. On the **Downloads** page, select the files to download and then click **Download Selected Files**, or click the file name of the file you want to download in the **File Name** column.
+2. 在登入頁面上，輸入您的使用者名稱並點擊 **Next**。**License & Download Portal** 首頁將會開啟。
+1. 前往 **Downloads** &rarr; **Search Downloads**。
+2. 在 **Download Search** 頁面上，在 **Search for** 欄位中輸入 `HCL Domino REST API`，然後點擊 **Search**。
+3. 從搜尋結果中選擇您想要下載的 HCL Domino REST API 版本。
+5. 在 **Software Terms and Conditions** 頁面上，針對 **EULA Agreement** 點擊 **I agree**。
+6. 在 **Downloads** 頁面上，選擇要下載的檔案然後點擊 **Download Selected Files**，或是在 **File Name** 欄位中點擊您想要下載的檔案名稱。
 -- 
 
 
 !!! tip
-      If you downloaded the `Domino REST API Installer`, extract the `.tar.gz` file before installing.
+      如果您下載了 `Domino REST API Installer`，請在安裝前解壓縮 `.tar.gz` 檔案。
 
-      Perform the following based on your OS:
+      根據您的作業系統執行以下操作：
 
-      - `macOS` / `linux` - execute the following command:
+      - `macOS` / `linux` - 執行以下命令：
          `tar xvf ./Domino_REST_API_V1_Installer.tar.gz --no-same-owner --no-same-permissions`
 
-      - `Windows` - Newer versions of Windows supports extracting `.tar.gz` through the Explorer, also most 3rd party compression utilities supports extracting `.tar.gz` -- Consult your 3rd party tool documentation for more information.
+      - `Windows` - 較新版本的 Windows 支援透過檔案總管解壓縮 `.tar.gz`，大多數第三方壓縮工具也支援解壓縮 `.tar.gz` -- 請參閱您的第三方工具文件以獲取更多資訊。
 
-      You may ignore any warning starting with `Ignoring unknown extended header keyword` while decompressing the tar.gz file.
+      解壓縮 tar.gz 檔案時，您可以忽略任何以 `Ignoring unknown extended header keyword` 開頭的警告。
 
-Domino REST API can be installed on:
+Domino REST API 可以安裝在：
 
-- Notes Client on [macOS](../installconfig/mac.md)
+- [macOS](../installconfig/mac.md) 上的 Notes Client
 
-- Notes Client on [Windows](../installconfig/win.md)
+- [Windows](../installconfig/win.md) 上的 Notes Client
 
-- Domino Server on [Windows](../installconfig/win.md)
+- [Windows](../installconfig/win.md) 上的 Domino Server
 
-- Domino Server on [Linux](../installconfig/linux.md)
+- [Linux](../installconfig/linux.md) 上的 Domino Server
 
-- Domino Server on [Docker or Kubernetes](../installconfig/docker.md)
--- Domino Server on [Kubernetes](../installconfig/helm.md)--
+- [Docker 或 Kubernetes](../installconfig/docker.md) 上的 Domino Server
+-- [Kubernetes](../installconfig/helm.md) 上的 Domino Server--
 
-All platforms use a Java-based installer, except Kubernetes or Docker, which uses a container (colloquial referred to as Docker) image. You can download the installer and the Docker image from your HCL Software License and Download Portal or My HCLSoftware Portal account. For any questions, contact your HCL reseller.
+除了 Kubernetes 或 Docker 使用容器（俗稱 Docker）映像檔外，所有平台都使用基於 Java 的安裝程式。您可以從您的 HCL Software License and Download Portal 或 My HCLSoftware Portal 帳戶下載安裝程式和 Docker 映像檔。如有任何問題，請聯繫您的 HCL 經銷商。
 
-!!! warning "You did shut down Domino, did you?"
+!!! warning "您確實關閉了 Domino，對吧？"
 
-    It is strongly recommended, that you shut down your Domino server before running the installer. The installer updates the `notes.ini` which could conflict with a running Domino server
+    強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 `notes.ini`，這可能會與正在運行的 Domino 伺服器發生衝突。
 
-The installer requires a series of parameters:
+安裝程式需要一系列參數：
 
 ```bash
 [sudo] java -jar restapiInstall.jar [-ahnsyV] -d=<dataDir> -i=<notesIni> -r=<restapiDir> -p=<programDir>
@@ -124,61 +95,61 @@ The installer requires a series of parameters:
 
 
 !!! tip
-      Notes and Domino install a JVM on your computer. You can and should use it to install.
+      Notes 和 Domino 會在您的電腦上安裝 JVM。您可以並且應該使用它來進行安裝。
 
-      - On Linux, `/opt/hcl/domino/notes/latest/linux/jvm/bin`
-      - On Windows, `<Notes installation directory>/jvm/bin` (example: `Program Files/HCL/Notes/jvm/bin`)
+      - 在 Linux 上，`/opt/hcl/domino/notes/latest/linux/jvm/bin`
+      - 在 Windows 上，`<Notes installation directory>/jvm/bin` (例如：`Program Files/HCL/Notes/jvm/bin`)
 
-      You can also verify the Java version by opening the command prompt, going to the installation location, and then typing `java -version`.
+      您也可以透過開啟命令提示字元，前往安裝位置，然後輸入 `java -version` 來驗證 Java 版本。
 
-### Explanation of parameters
+### 參數說明
 
-| Short | Full parameter | Mandatory | Description |
+| 簡寫 | 完整參數 | 必要 | 描述 |
 | :---: | ----- | :-------: | ----- |
-| `-d`  | `--dataDir=<dataDir>`       |     ✓     | Directory of your HCL Notes or Domino data. |
-| `-i`  | `--ini=<notesIni>`          |     ✓     | HCL Notes/Domino notes.ini file.                                                                                                                                                                                                                                                           |
-| `-r`  | `--restapiDir=<restapiDir>` |     ✓     | Directory to install the Domino REST API files into.                                                                                                                                                                                                                                       |
-| `-p`  | `--programDir=<programDir>` |     ✓     | Directory where HCL Notes or Domino is installed.                                                                                                                                                                                                                                          |
+| `-d`  | `--dataDir=<dataDir>`       |     ✓     | 您的 HCL Notes 或 Domino data 目錄。 |
+| `-i`  | `--ini=<notesIni>`          |     ✓     | HCL Notes/Domino notes.ini 檔案。                                                                                                                                                                                                                                                           |
+| `-r`  | `--restapiDir=<restapiDir>` |     ✓     | 安裝 Domino REST API 檔案的目錄。                                                                                                                                                                                                                                       |
+| `-p`  | `--programDir=<programDir>` |     ✓     | 安裝 HCL Notes 或 Domino 的目錄。                                                                                                                                                                                                                                          |
 |       |                             |           |                                                                                                                                                                                                                                                                                            |
-| `-u`  | `--upgrade`                 |           | Performs an upgrade from a previous version. Upgrade will remove known<br />program files and libraries from the rest API directory and install the new<br />version into the same directory.                                                                                              |
-| `-f`  | `--forceUpgrade`            |           | Performs an upgrade without regard to the previous version. If an unknown<br />version or unexpected files are found in the rest API directory, this option will delete<br />the entire contents of the rest API directory and subdirectories first before installing<br/>the new version. |
-| `-a`  | `--accept`                  |           | Automatically accept terms & conditions.                                                                                                                                                                                                                                                   |
-| `-h`  | `--help`                    |           | Show this help message and exit.                                                                                                                                                                                                                                                           |
-| `-n`  | `--noIniUpdates`            |           | Install the files, show updated ini entries but don't write them out. You are then responsible to update the [`notes.ini`](../../references/usingdominorestapi/restapitask.md) yourself, especially adding `restapi` to `servertasks` to auto-start the REST API                           |
-| `-o`  | `--oneTouchInstall`         |           | If installing restapi as part of a Domino One Touch Install, use this option<br />to prevent checking for Notes / Domino directories and notes.ini.                                                                                                                                        |
-| `-y`  | `--dryRun`                  |           | Do not actually copy or alter files and settings.                                                                                                                                                                                                                                          |
-| `-s`  | `--skipDirectoryCheck`      |           | Skips the checks if the program and data directories<br />contain Notes or Domino.                                                                                                                                                                                                         |
-| `-V`  | `--version`                 |           | Print version information and exit.                                                                                                                                                                                                                                                        |
+| `-u`  | `--upgrade`                 |           | 從舊版本執行升級。升級將從 rest API 目錄中移除已知的<br />程式檔案和函式庫，並將新版本安裝到<br />同一目錄中。                                                                                              |
+| `-f`  | `--forceUpgrade`            |           | 不考慮舊版本強制執行升級。如果在 rest API 目錄中發現未知<br />版本或意外檔案，此選項將在安裝新版本之前<br />先刪除 rest API 目錄及其子目錄的全部內容。 |
+| `-a`  | `--accept`                  |           | 自動接受條款與條件。                                                                                                                                                                                                                                                   |
+| `-h`  | `--help`                    |           | 顯示此說明訊息並退出。                                                                                                                                                                                                                                                           |
+| `-n`  | `--noIniUpdates`            |           | 安裝檔案，顯示更新的 ini 項目但不寫入。您需要負責自行更新 [`notes.ini`](../../references/usingdominorestapi/restapitask.md)，特別是將 `restapi` 添加到 `servertasks` 以自動啟動 REST API                           |
+| `-o`  | `--oneTouchInstall`         |           | 如果將 restapi 作為 Domino One Touch Install 的一部分進行安裝，請使用此選項<br />以防止檢查 Notes / Domino 目錄和 notes.ini。                                                                                                                                        |
+| `-y`  | `--dryRun`                  |           | 不實際複製或更改檔案和設定。                                                                                                                                                                                                                                          |
+| `-s`  | `--skipDirectoryCheck`      |           | 如果程式和資料目錄包含 Notes 或 Domino，則跳過檢查。                                                                                                                                                                                                         |
+| `-V`  | `--version`                 |           | 列印版本資訊並退出。                                                                                                                                                                                                                                                        |
 
-### Installation return codes
+### 安裝回傳代碼
 
-| Code | Explanation                                                    |
+| 代碼 | 說明                                                    |
 | :--: | -------------------------------------------------------------- |
-|  0   | Operation completed with no known error.                       |
-|  1   | License not accepted.                                          |
-|  2   | Installation type could not be determined or is not supported. |
-|  3   | Check for / creation of installation directories failed.       |
-|  4   | Extraction of Domino REST API binaries and JARs failed.        |
-|  5   | Creation of start script/cmd failed.                           |
-|  6   | Update of `notes.ini` failed.                                  |
-|  7   | Upgrade aborted by user (missed the final **A** before proceeding with the upgrade).</br></br>To address the issue, make sure to type **A** before pressing **[Enter]** to proceed with the upgrade.|
+|  0   | 操作完成，無已知錯誤。                       |
+|  1   | 未接受授權。                                          |
+|  2   | 無法確定安裝類型或不支援。 |
+|  3   | 檢查/建立安裝目錄失敗。       |
+|  4   | 解壓縮 Domino REST API 二進位檔和 JAR 失敗。        |
+|  5   | 建立啟動 script/cmd 失敗。                           |
+|  6   | 更新 `notes.ini` 失敗。                                  |
+|  7   | 使用者中止升級（在繼續升級前錯過了最後的 **A**）。</br></br>要解決此問題，請確保在按 **[Enter]** 繼續升級之前輸入 **A**。|
 
 
 !!! tip
-      You can use a response file (see below) to provide the parameters.
+      您可以使用回應檔（見下文）來提供參數。
 
-### Using a response file
+### 使用回應檔
 
-Instead of providing all parameters on the command line, the Domino REST API installer can be called using a [response file](https://picocli.info/#AtFiles):
+除了在命令列上提供所有參數外，還可以使用[回應檔](https://picocli.info/#AtFiles)呼叫 Domino REST API 安裝程式：
 
 ```bash
 [sudo] java -jar restapiInstaller.jar @responses.txt
 ```
 
-The file contains one parameter per line. Lines starting with `#` get ignored. Variables with `\` need to be escaped `\\`:
+該檔案每行包含一個參數。以 `#` 開頭的行會被忽略。帶有 `\` 的變數需要轉義為 `\\`：
 
 ```properties
-# Sample of an installer response file
+# 安裝程式回應檔範例
 --dataDir=D:\\Domino\\data
 --ini=D:\\Domino\\data\\notes.ini
 --restapiDir=C:\\Program Files\\HCL\\restapi
@@ -186,25 +157,24 @@ The file contains one parameter per line. Lines starting with `#` get ignored. V
 --accept
 ```
 
-## Configuration & Security
+## 配置與安全性
 
-Domino REST API is preconfigured with settings that allow you to get started right away. It will run on **http** (not https) on port **8880**. However, you should familiarize yourself with all [configuration parameters](../../references/configuration/parameters.md) and [security](../../references/security/index.md) settings before you deploy into a production environment.
+Domino REST API 預先配置了允許您立即開始使用的設定。它將在連接埠 **8880** 上運行 **http**（非 https）。但是，在部署到生產環境之前，您應該熟悉所有[配置參數](../../references/configuration/parameters.md)和[安全性](../../references/security/index.md)設定。
 
 
 !!!tip
-    Domino REST API honors all Domino access control mechanisms and doesn't allow anonymous access. For more information, see [Access Control](../../references/accesscontrol.md).
+    Domino REST API 遵循所有 Domino 存取控制機制，不允許匿名存取。有關更多資訊，請參閱[存取控制](../../references/accesscontrol.md)。
 
-## Uninstall
+## 解除安裝
 
-Follow this [guide](../../howto/install/uninstall.md) to remove Domino REST API from your system.
+請按照此[指南](../../howto/install/uninstall.md)從您的系統中移除 Domino REST API。
 
-## What to read next
+## 接下來閱讀什麼
 
-- Complete the [walkthrough tutorial](../walkthrough/index.md).
+- 完成 [walkthrough tutorial](../walkthrough/index.md)。
 
-- Learn about the [OpenAPI Swagger UI](../swagger.md).
+- 了解 [OpenAPI Swagger UI](../swagger.md)。
 
-- [Understanding configuration](../../references/understandingconfig.md), Once you are ready to tweak the default configuration, you need to understand how.
+- [了解配置](../../references/understandingconfig.md)，一旦您準備好調整預設配置，您需要了解如何進行。
 
-- [Hosting static applications](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications), often referred to as Single Page Applications (SPA) or browser apps. The [tutorial](../walkthrough/index.md) has [an example](../walkthrough/lab-07.md).
--->
+- [託管靜態應用程式](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications)，通常稱為單頁應用程式 (SPA) 或瀏覽器應用程式。[教學](../walkthrough/index.md)中有[一個範例](../walkthrough/lab-07.md)。

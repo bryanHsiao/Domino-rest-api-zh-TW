@@ -3,14 +3,14 @@ hide:
   - toc
 ---
 
-# Configuration overview
+# 配置概覽
 
-This topic covers the core configuration concepts and parameters that enable effective management and customization of the Domino REST API.
+本主題涵蓋核心配置概念和參數,以實現 Domino REST API 的有效管理和自訂。
 
-## [Configuration management and overlay hierarchy](understandingconfig.md)
+## [配置管理和覆蓋層次結構](understandingconfig.md)
 
-Explains the overlay file system approach used to assemble configuration from multiple sources, including base files, JSON overlays, and environment variables.
+解釋用於從多個來源組裝配置的覆蓋檔案系統方法,包括基礎檔案、JSON 覆蓋和環境變數。
 
-## [Configuration parameters](parameters.md)
+## [配置參數](parameters.md)
 
-Details the extensive set of configuration parameters available in both environment variables and JSON files.
+詳細說明環境變數和 JSON 檔案中可用的廣泛配置參數集。

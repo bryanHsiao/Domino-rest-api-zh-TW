@@ -1,218 +1,218 @@
-# Expose Domino database for REST API access
+# 讓 Domino 資料庫可透過 REST API 存取
 
-By default, no databases are available through the Domino REST API. You decide what Domino databases you want to expose. For those databases you want to expose, you can select specific design elements and define what actions are allowed to prevent potential misuse. Exposing Domino databases for REST API access is a shared activity between an [administrator and a developer](../../../references/usingdominorestapi/roles.md). As shown in the following diagram, the developer creates the schema, while the administrator enables the schema and creates the scope and OAuth application.
+預設情況下，沒有資料庫可透過 Domino REST API 存取。您決定要公開哪些 Domino 資料庫。對於您想要公開的資料庫，您可以選擇特定的設計元素並定義允許的操作，以防止潛在的濫用。讓 Domino 資料庫可透過 REST API 存取是[管理員和開發人員](../../../references/usingdominorestapi/roles.md)之間的共同活動。如下圖所示，開發人員建立 schema，而管理員啟用 schema 並建立 scope 和 OAuth 應用程式。
 
 ![From DB to schema to scope](../../../assets/images/KeepAPISteps.png){: style="height:70%;width:70%"}
 
-## About this task
+## 關於此任務
 
-The procedure guides you in creating the components that expose the Domino database to enable external applications to securely access Domino applications, their data, and design elements.
+本程序引導您建立將 Domino 資料庫公開的元件，以使外部應用程式能夠安全地存取 Domino 應用程式、其資料和設計元素。
 
-## Log in to Admin UI
+## 登入 Admin UI
 
-The **Admin UI** provides an easy-to-use interface for creating and managing schemas, scopes, and OAuth applications for Domino applications to be accessible via Domino REST API.
+**Admin UI** 提供了一個易於使用的介面，用於建立和管理 schema、scope 和 OAuth 應用程式，以便透過 Domino REST API 存取 Domino 應用程式。
 
-1. Using a web browser, go to `http://serverhostname:8880/admin/ui`.
+1. 使用網頁瀏覽器，前往 `http://serverhostname:8880/admin/ui`。
 
-    wherein: `serverhostname` is your Domino server's hostname.
+    其中：`serverhostname` 是您的 Domino 伺服器的主機名稱。
 
-2. On the login page, enter the administrator username and password, and then click **LOG IN WITH PASSWORD**.
+2. 在登入頁面上，輸入管理員使用者名稱和密碼，然後點擊 **LOG IN WITH PASSWORD**。
 
 !!! tip
 
-    For more information on logging in to the Admin UI, see the [other log in options](../../../references/usingwebui/index.md#log-in-options).
+    有關登入 Admin UI 的更多資訊，請參閱[其他登入選項](../../../references/usingwebui/index.md#log-in-options)。
 
-## Create a schema
+## 建立 schema
 
-The schema is created in the Domino database that you want to expose. The Domino database can have multiple schemas to provide different data sets or different levels of access to data.
+Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫可以有多個 schema，以提供不同的資料集或不同層級的資料存取權限。
 
 !!! note
 
-    The schema is created by a developer who has a Designer access level to the Domino database to be exposed.
+    Schema 是由對要公開的 Domino 資料庫具有 Designer 存取層級的開發人員建立的。
 
-### Add schema
+### 新增 schema
 
-1. Select **Database Management - REST API** from the home page or **Schemas** from the side navigation pane to access the **Schema Management** page.
-2. On the **Schema Management** page, click **Add Schema**.
+1. 從首頁選擇 **Database Management - REST API** 或從側邊導航窗格選擇 **Schemas** 以存取 **Schema Management** 頁面。
+2. 在 **Schema Management** 頁面上，點擊 **Add Schema**。
 
       ![Add schema](../../../assets/images/addSchema.png)
 
-3. In the **Add New Schema** dialog, click **Create Schema**.
+3. 在 **Add New Schema** 對話框中，點擊 **Create Schema**。
 
       ![Create a schema ](../../../assets/images/createSchema.png){: style="height:80%;width:80%"}
 
-4. In the **Create Schema** dialog:
+4. 在 **Create Schema** 對話框中：
 
-      1. Select a database from the **Database** drop-down list.
+      1. 從 **Database** 下拉式選單中選擇一個資料庫。
 
-         You can also enter the database name in the **Database** field to filter the list of available databases.
+         您也可以在 **Database** 欄位中輸入資料庫名稱以過濾可用資料庫的清單。
 
-      2. Select an **Icon**.
-      3. Enter a **Schema Name** and a **Schema Description**.
-      4. Click **Save Schema**.
+      2. 選擇一個 **Icon**。
+      3. 輸入 **Schema Name** 和 **Schema Description**。
+      4. 點擊 **Save Schema**。
 
-The new schema is available and visible on the **Schema Management** page. If no visible, make sure to click the **Only show schemas configured with scopes** toggle to the off position. 
-
-!!! tip
-
-    - You also have the option of importing an schema. For more information, see [Import a schema](../../../references/usingwebui/schemaui.md#import-a-schema).
-
-### Activate a form
-
-1. On the **Schema Management** page, click the schema you just created.
-2. On the Database Forms tab, select the form that you want to activate, click the corresponding menu icon beside the form's status, and then select **Activate**.
-3. Repeat the previous step for all the forms that you want to activate.
-
-The activated form or forms now have an **Active** status.
+新 schema 現在可用並顯示在 **Schema Management** 頁面上。如果不可見，請確保將 **Only show schemas configured with scopes** 切換開關切換到關閉位置。
 
 !!! tip
 
-    Click **Activate All** to activate all forms with default settings.
+    - 您也可以選擇匯入 schema。有關更多資訊，請參閱[匯入 schema](../../../references/usingwebui/schemaui.md#import-a-schema)。
 
-### Configure a form
+### 啟用 form
 
-1. On the **Database Forms** tab, click the pencil icon corresponding to the activated form that you want to configure.
+1. 在 **Schema Management** 頁面上，點擊您剛建立的 schema。
+2. 在 Database Forms 頁籤上，選擇您想要啟用的 form，點擊 form 狀態旁邊的相應選單圖示，然後選擇 **Activate**。
+3. 對您想要啟用的所有 form 重複上一步驟。
+
+已啟用的 form 現在具有 **Active** 狀態。
+
+!!! tip
+
+    點擊 **Activate All** 以使用預設設定啟用所有 form。
+
+### 配置 form
+
+1. 在 **Database Forms** 頁籤上，點擊您想要配置的已啟用 form 對應的鉛筆圖示。
 
     [![dbforms](../../../assets/images/dbforms.png)](../../../assets/images/dbforms.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-    The **Access Mode** page opens showing the `default` access mode.
+    **Access Mode** 頁面開啟，顯示 `default` 存取模式。
 
     [![Access mode](../../../assets/images/AccessMode.png)](../../../assets/images/AccessMode.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-2. Under **Show fields from**, hover over a field item and click the **+** icon. This adds the field in the form. Repeat this for all the fields to be added.
+2. 在 **Show fields from** 下，將滑鼠懸停在欄位項目上並點擊 **+** 圖示。這會在 form 中新增欄位。對所有要新增的欄位重複此操作。
 
     [![Add field](../../../assets/images/addfield.png){: style="height:50%;width:50%"}](../../../assets/images/addfield.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
     !!! tip
 
-        - Click **Add All Fields** icon to add all the available fields to the form.
-        - Click **Refresh List of Fields** icon to refresh the list of avaialble fields.
-        - Use the **Search Field** search box to search for a field by field name.
-        - Hover over the **Info** icon beside the field name to show the field property. The field can be *editable*, which means that the field has **Read/Write** access setting. The field can also be either *computed*, *computed when composed*, or *computed for display*, which means that the field has **Read Only** access setting.
-        - Enter a custom field name in the **Add custom field** and click the **+** icon to add a custom field to the form.
-        - Click **Delete Fields**, select the fields to remove, and then click **Remove** to remove the selected fields from the form.
+        - 點擊 **Add All Fields** 圖示以將所有可用欄位新增到 form 中。
+        - 點擊 **Refresh List of Fields** 圖示以重新整理可用欄位清單。
+        - 使用 **Search Field** 搜尋框按欄位名稱搜尋欄位。
+        - 將滑鼠懸停在欄位名稱旁邊的 **Info** 圖示上以顯示欄位屬性。欄位可以是 *editable*，這意味著該欄位具有 **Read/Write** 存取設定。欄位也可以是 *computed*、*computed when composed* 或 *computed for display*，這意味著該欄位具有 **Read Only** 存取設定。
+        - 在 **Add custom field** 中輸入自訂欄位名稱，然後點擊 **+** 圖示以將自訂欄位新增到 form 中。
+        - 點擊 **Delete Fields**，選擇要移除的欄位，然後點擊 **Remove** 以從 form 中移除選定的欄位。
 
-3. Under **Field Setting**, you can set the **Field Name**, **Field Type**, and the read or write access of the field in the form.
+3. 在 **Field Setting** 下，您可以設定 **Field Name**、**Field Type** 以及 form 中欄位的讀取或寫入存取權限。
 
     !!! tip
 
-        - Click the **Multi-Value** toggle to the on position to specify a **Field Group**. The **Multi-Value** toggle isn't clickable to the off position if you specified a field group.
-        - Click the **Required** toggle to the on position to specify that the field is a required field. When set to the on position, the word *Required* is added below the name of the field in the added field list.
+        - 將 **Multi-Value** 切換開關切換到開啟位置以指定 **Field Group**。如果您指定了欄位群組，則 **Multi-Value** 切換開關無法點擊切換到關閉位置。
+        - 將 **Required** 切換開關切換到開啟位置以指定該欄位為必填欄位。當設定為開啟位置時，*Required* 一詞會新增到已新增欄位清單中欄位名稱的下方。
 
-    !!!note "Encryption feature"
+    !!!note "加密功能"
 
-        The encryption feature is available starting from the Domino REST API v1.1.0 release. Make sure to [set up Domino REST API for encryption, decryption, and signing](../../../howto/production/signencrypt.md) before executing the following steps for encryption and signing.
+        加密功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽署步驟之前，請確保[設定 Domino REST API 進行加密、解密和簽署](../../../howto/production/signencrypt.md)。
 
-        Click the **Encrypt** toggle to the on position to enable encryption. For more information on encryption and signing, see [Using encryption, decryption, and signing during development](../../../references/usingdominorestapi/encryptsign.md).
+        將 **Encrypt** 切換開關切換到開啟位置以啟用加密。有關加密和簽署的更多資訊，請參閱[在開發期間使用加密、解密和簽署](../../../references/usingdominorestapi/encryptsign.md)。
 
-4. Under **Mode Settings**:
+4. 在 **Mode Settings** 下：
 
-      1. Click the pencil icon corresponding to a mode formula. A dialog opens.
+      1. 點擊模式公式對應的鉛筆圖示。一個對話框會開啟。
 
-          The following image shows the opened **Formula for Delete Access** dialog.  
+           下圖顯示了開啟的 **Formula for Delete Access** 對話框。
 
-          [![Formula Settings](../../../assets/images/modeformula.png)](../../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+           [![Formula Settings](../../../assets/images/modeformula.png)](../../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-      2. In the text field in the dialog, edit the `@True` or `@False` entry and click **Save** to close the dialog.
+      2. 在對話框中的文字欄位中，編輯 `@True` 或 `@False` 項目，然後點擊 **Save** 以關閉對話框。
 
-    !!! note "Signing feature"
+    !!! note "簽署功能"
 
-        The signing feature is available starting from the Domino REST API v1.1.0 release. Make sure to [set up Domino REST API for encryption, decryption, and signing](../../../howto/production/signencrypt.md) before executing the following steps for encryption and signing.
+        簽署功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽署步驟之前，請確保[設定 Domino REST API 進行加密、解密和簽署](../../../howto/production/signencrypt.md)。
 
-        Click the **Sign Document** toggle to the on position to enable this feature. For more information on encryption and signing, see [Using encryption, decryption, and signing during development](../../../references/usingdominorestapi/encryptsign.md).
+        將 **Sign Document** 切換開關切換到開啟位置以啟用此功能。有關加密和簽署的更多資訊，請參閱[在開發期間使用加密、解密和簽署](../../../references/usingdominorestapi/encryptsign.md)。
 
-5. (**Optional**) Under **Validation Rules**:
+5. (**可選**) 在 **Validation Rules** 下：
 
-      1. Click **Add Rule** if you want to add a validation rule to validate the value of a field. The **Add Rule** dialog opens.
-      2. Enter the validation formula in the **Formula** field and the error message in the **Error Message** field.
-      3. Click **Add**.
+      1. 如果您想新增驗證規則以驗證欄位的值，請點擊 **Add Rule**。**Add Rule** 對話框會開啟。
+      2. 在 **Formula** 欄位中輸入驗證公式，在 **Error Message** 欄位中輸入錯誤訊息。
+      3. 點擊 **Add**。
 
-6. Click **Save**.
+6. 點擊 **Save**。
 
 !!! note
 
-    - Form modes specify what data can be read or written to documents using the form name in their form item. The Admin UI lists four modes that provide a special purpose. They are default, dql, odata and raw. Depending on the use case, the developer may define more than the default mode.
-    - For more information on configuring a form, see [Change form configuration](../../../references/usingwebui/schemaui.md#change-form-configuration).
+    - Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。Admin UI 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。
+    - 有關配置 form 的更多資訊，請參閱[更改 form 配置](../../../references/usingwebui/schemaui.md#change-form-configuration)。
 
-### Activate a view
+### 啟用 view
 
-1. Click the name of your schema from the breadcrumb navigation menu to go back to the Schema Management page. 
-2. Select **Database Views** from the menu bar. This lists all the views for the selected schema.
+1. 從麵包屑導航選單中點擊您的 schema 名稱以返回 Schema Management 頁面。
+2. 從選單欄中選擇 **Database Views**。這會列出所選 schema 的所有 view。
 
       ![List Views](../../../assets/images/ListOfViews1.png)
 
-3. Select the view that you want to activate, and then click the corresponding **Active** option under **Status**.
-4. Repeat the previous step for all the views that you want to activate.
+3. 選擇您想要啟用的 view，然後點擊 **Status** 下相應的 **Active** 選項。
+4. 對您想要啟用的所有 view 重複上一步驟。
 
-### Activate an agent
+### 啟用 agent
 
-1. Select **Database Agents** from the menu bar. This lists all the Agents for the selected database.
+1. 從選單欄中選擇 **Database Agents**。這會列出所選資料庫的所有 Agent。
 
       ![List Agents](../../../assets/images/ListOfAgents.png)
 
-2. Select the agent you want to activate, and then click the corresponding **Active** option under **Status**.
-3. Repeat the previous step for all the agents that you want to activate.
+2. 選擇您想要啟用的 agent，然後點擊 **Status** 下相應的 **Active** 選項。
+3. 對您想要啟用的所有 agent 重複上一步驟。
 
-## Create a scope
+## 建立 scope
 
-The scope configuration is stored in the KeepConfig.nsf database. This separation of scope and schema means multiple scopes can link to a single schema. You use the scope name when performing all CRUD operations.
+Scope 配置儲存在 KeepConfig.nsf 資料庫中。這種 scope 和 schema 的分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時，您使用 scope 名稱。
 
-1. Select **Database Management - Activation** from the home page or **Scopes** from the side navigation pane to access the **Scope Management** page.
-2. On the **Scope Management** page, click **Add Scope**.
+1. 從首頁選擇 **Database Management - Activation** 或從側邊導航窗格選擇 **Scopes** 以存取 **Scope Management** 頁面。
+2. 在 **Scope Management** 頁面上，點擊 **Add Scope**。
 
       ![Create Database Scope](../../../assets/images/CreateDatabaseBlue.png)
 
-3. Under **Available Schema**, select the schema that you created.
-4. Under **Add New Scope**, fill in the form and click **Add**.
+3. 在 **Available Schema** 下，選擇您建立的 schema。
+4. 在 **Add New Scope** 下，填寫表單並點擊 **Add**。
 
-    - For the **Server** field, enter the name of the server the scope is available on, or leave it blank for the current server. The value of the entered name must be either the server's hierarchical name or in canonical format. See the following examples for reference:
+    - 對於 **Server** 欄位，輸入 scope 可用的伺服器名稱，或將其留空以表示目前伺服器。輸入名稱的值必須是伺服器的階層名稱或正規格式。請參閱以下範例以供參考：
 
         - MyServer/MyOrg
         - CN=MyServer/O=MyOrg
 
         --8<-- "scopenote.md"
 
-    - For the **Maximum Access Level**, the default is **Editor**. You can set it to another value to set the scope's maximum access anyone using the scope has.
+    - 對於 **Maximum Access Level**，預設值為 **Editor**。您可以將其設定為其他值，以設定使用該 scope 的任何人所擁有的 scope 最大存取權限。
 
 ![Configure Database](../../../assets/images/AddNewDatabase.png)
 
 !!! note
 
-    The **Maximum Access Level** prevents an app that has inherited a user's access rights when the user grants the app access from unauthorized altering of schemas or access control lists.  To know more about what each access level allows and to whom the access level is assigned, see [Access levels in the ACL](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html).
+    **Maximum Access Level** 可防止應用程式在使用者授予應用程式存取權限時繼承使用者的存取權限，從而防止未經授權更改 schema 或存取控制清單。要了解有關每個存取層級允許的內容以及存取層級分配給誰的更多資訊，請參閱[ ACL 中的存取層級](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html)。
 
-## Create an OAuth application
+## 建立 OAuth 應用程式
 
 !!! note
 
-    This step is optional and is only applicable when you use Domino REST API as your identity provider.
+    此步驟是可選的，僅在您使用 Domino REST API 作為身分提供者時適用。
 
-You can create one or more OAuth applications that can access one or more of the defined scopes.
+您可以建立一個或多個 OAuth 應用程式，這些應用程式可以存取一個或多個已定義的 scope。
 
-### Add application
+### 新增應用程式
 
-1. Select **Application Management - OAUTH** from the home page or **Applications** from the side navigation pane to access the **Application Management** page.
-2. On the **Application Management** page, click **Add Application**.
-3. Under **Add New Application**, fill in the form and click **Add**.
+1. 從首頁選擇 **Application Management - OAUTH** 或從側邊導航窗格選擇 **Applications** 以存取 **Application Management** 頁面。
+2. 在 **Application Management** 頁面上，點擊 **Add Application**。
+3. 在 **Add New Application** 下，填寫表單並點擊 **Add**。
 
       ![Application Form](../../../assets/images/AddApplicationForm.png)
 
-      The new application is now shown on the **Application Management** page.
+      新應用程式現在顯示在 **Application Management** 頁面上。
 
 !!! note
 
-    - When adding a scope, select the scope from the **Scope** drop-down list and click the **Add Scope** icon.
-    - The callback URL will be provided by the external application that will be accessing Domino through Domino REST API, which is the redirect after OAuth authentication. 
-    - **When your app accesses endpoints that run write operations in the `/setup-v1/` URL path, make sure to add the `$SETUP` scope aside from the `$DATA` scope** to enhance access control in relation to the app inheriting a user's access rights when the user grants app access.
-    - Select the **use PKCE** checkbox if you want to use PKCE or Proof Key for Code Exchange, an extension to the authorization code flow to prevent cross-site request forgery and authorization code injection attacks. For more information about how PKCE works and how to implement PKCE, see [Authorization Code Flow with Proof Key for Code Exchange (PKCE)](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+    - 新增 scope 時，從 **Scope** 下拉式選單中選擇 scope，然後點擊 **Add Scope** 圖示。
+    - Callback URL 將由將透過 Domino REST API 存取 Domino 的外部應用程式提供，這是 OAuth 驗證後的重新導向。
+    - **當您的應用程式存取在 `/setup-v1/` URL 路徑中執行寫入操作的端點時，請確保除了 `$DATA` scope 之外還新增 `$SETUP` scope**，以增強與應用程式在使用者授予應用程式存取權限時繼承使用者存取權限相關的存取控制。
+    - 如果您想使用 PKCE 或 Proof Key for Code Exchange（授權碼流程的擴充功能，用於防止跨站請求偽造和授權碼注入攻擊），請選取 **use PKCE** 核取方塊。有關 PKCE 如何運作以及如何實作 PKCE 的更多資訊，請參閱[使用 Proof Key for Code Exchange (PKCE) 的授權碼流程](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-### Generate an app secret
+### 產生應用程式密鑰
 
 !!! note
 
-    This only applies to applications that use app secret as authentication method. This is not needed if you use PKCE as the authentication method. For more information, see [Application Management](../../../references/usingwebui/appui.md).
+    這僅適用於使用應用程式密鑰作為驗證方法的應用程式。如果您使用 PKCE 作為驗證方法，則不需要此操作。有關更多資訊，請參閱[應用程式管理](../../../references/usingwebui/appui.md)。
 
-Click the **Click to Generate Secret** text corresponding to the new OAuth application to generate the **App Secret**.
+點擊新 OAuth 應用程式對應的 **Click to Generate Secret** 文字以產生 **App Secret**。
 
-You will supply the **App ID** and **App Secret** to the external application that will be accessing the related Domino database through the Domino REST API.
+您將向將透過 Domino REST API 存取相關 Domino 資料庫的外部應用程式提供 **App ID** 和 **App Secret**。
 
-Make sure to take note of the **App Secret**. Once you switch away from the **App Management** page, the **App Secret** will be salted and hashed, and then saved. It can't be transformed back. If you forget it, you need to generate a new one.
+請務必記下 **App Secret**。一旦您切換離開 **App Management** 頁面，**App Secret** 將被加鹽和雜湊，然後儲存。它無法轉換回來。如果您忘記了它，則需要產生一個新的。

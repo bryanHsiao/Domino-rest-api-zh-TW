@@ -1,38 +1,38 @@
-# Set compute with form
+# 設定計算表單
 
-## About this task
+## 關於此任務
 
-The procedure guides you on configuring the **Formula for Write Access** under **Mode Settings** in the **Admin UI** with the ComputeWithForm method. For more information about the method, see [ComputeWithForm](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_COMPUTEWITHFORM_METHOD.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} in the *HCL Domino Designer* documentation.
+本程序將引導您使用 ComputeWithForm 方法在 **Admin UI** 的 **Mode Settings** 下配置 **Formula for Write Access**。有關該方法的更多資訊,請參閱 *HCL Domino Designer* 文件中的 [ComputeWithForm](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_COMPUTEWITHFORM_METHOD.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## Before you begin
+## 開始之前
 
-You are aware of how to [change the form configuration](../../references/usingwebui/schemaui.md#change-form-configuration) in the **Admin UI** as it's the starting point of this procedure.
+您了解如何在 **Admin UI** 中[變更表單配置](../../references/usingwebui/schemaui.md#change-form-configuration),因為這是本程序的起點。
 
-## Procedure
+## 程序
 
-1. Under **Mode Settings**, click the pencil icon corresponding to the **Formula for Write Access**.
+1. 在 **Mode Settings** 下,點擊 **Formula for Write Access** 對應的鉛筆圖示。
 
     ![Formula for Write Access dialog](../../assets/images/writeaccess.png){: style="height:70%;width:70%"}
 
-    The **Formula for Write Access** dialog opens.
+    **Formula for Write Access** 對話框開啟。
 
     ![Formula for Write Access dialog](../../assets/images/writeaccess1.png){: style="height:70%;width:70%"}
 
-2. Click the **Compute with Form** toggle to the on position.
-3. Click the **Continue on Error** toggle to the on position.
+2. 將 **Compute with Form** 切換開關切換到開啟位置。
+3. 將 **Continue on Error** 切換開關切換到開啟位置。
 
     !!! note
 
-        - **Continue on Error** toggle is only enabled when the **Compute with Form** toggle is set to the on position. 
-        - The **Continue on Error** toggle is set to the on position by default when the **Compute with Form** toggle is set to the on position.
-        - When **Continue on Error** toggle is set to the on position, the process continues even if the document validation fails. 
+        - **Continue on Error** 切換開關僅在 **Compute with Form** 切換開關設定為開啟位置時才啟用。
+        - 當 **Compute with Form** 切換開關設定為開啟位置時,**Continue on Error** 切換開關預設設定為開啟位置。
+        - 當 **Continue on Error** 切換開關設定為開啟位置時,即使文件驗證失敗,程序也會繼續。
 
-4. Click **Save**.
+4. 點擊 **Save**。
 
-The text *Computed with Form - enabled* in the **Formula for Write Access** card provides a visual indication that the **Formula for Write Access** has been configured to be computed with form.
+**Formula for Write Access** 卡片中的文字 *Computed with Form - enabled* 提供了一個視覺指示,表明 **Formula for Write Access** 已配置為使用表單計算。
 
 ![Formula for Write Access dialog](../../assets/images/writeaccess2.png){: style="height:70%;width:70%"}
 
-## Additional information
+## 其他資訊
 
-Continue with the steps in [changing the form configuration](../../references/usingwebui/schemaui.md#change-form-configuration).
+繼續執行[變更表單配置](../../references/usingwebui/schemaui.md#change-form-configuration)中的步驟。

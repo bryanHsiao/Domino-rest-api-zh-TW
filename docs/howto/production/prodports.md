@@ -1,21 +1,21 @@
-# Configure ports in production
+# 在生產環境中配置端口
 
-Domino REST API uses ports which have different purposes. Each of these ports have a default port number. For example, the main API port has a default port number of 8880 and the port for Prometheus metrics has a default port number of 8890.
+Domino REST API 使用具有不同用途的端口。每個端口都有預設的端口號。例如,主 API 端口的預設端口號為 8880,Prometheus 指標端口的預設端口號為 8890。
 
-## About this task
+## 關於此任務
 
-The procedure guides you on how to create a new configuration setting to change the default port number of the ports.
+本程序將引導您如何建立新的配置設定來變更端口的預設端口號。
 
-## Before you begin
+## 開始之前
 
-Check the [configuration parameters](../../references/configuration/parameters.md) to learn the parameters and allowed port numbers to use in the new configuration setting.
+查看[配置參數](../../references/configuration/parameters.md)以了解在新配置設定中使用的參數和允許的端口號。
 
-## Procedure
+## 程序
 
-1. Create a JSON file using a text editor.
-2. Add a JSON object to the JSON file. The JSON object includes the parameter corresponding to the port to be configured and the new port number.
+1. 使用文字編輯器建立 JSON 檔案。
+2. 將 JSON 物件新增到 JSON 檔案中。JSON 物件包含對應於要配置的端口的參數和新端口號。
 
-    For example:
+    例如:
 
     ```json
     {
@@ -24,15 +24,15 @@ Check the [configuration parameters](../../references/configuration/parameters.m
     }
     ```
 
-    The example JSON object will change the port number of the main API port from 8880, which is the default, to 8857. The example will also change the port number of the port for accessing the Management Console from 8889, which is the default, to 9000.
+    範例 JSON 物件將把主 API 端口的端口號從預設的 8880 變更為 8857。該範例還將把存取管理控制台的端口號從預設的 8889 變更為 9000。
 
-3. Save the JSON file in the `keepconfig.d` directory.
+3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
     !!! tip
 
-        Use a filename for the JSON file that reveals its purpose. To learn more on how JSON files in `keepconfig.d` are processed, see [Configuration management and overlay hierarchy](../../references/configuration/understandingconfig.md).
+        為 JSON 檔案使用能夠顯示其用途的檔案名稱。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-4. Restart Domino REST API on all servers.
+4. 在所有伺服器上重新啟動 Domino REST API。
 
 <!--By default, the [ports](../../topicguides/configuringPorts.md) are set in Domino REST API and there's no supported way to change them other than creating a new configuration setting as specified in the [parameters](../../references/configuration/parameters.md).
 

@@ -3,53 +3,53 @@ hide:
   - toc
 ---
 
-# References
+# 參考資料
 
-This section provides technical descriptions, configuration parameters, access control settings, troubleshooting steps, and other essential information for using HCL Domino REST API. It provides resources to help you effectively configure, manage, and utilize the Domino REST API.<!--This section provides technical references and descriptions for using HCL Domino REST API.-->
+本節提供技術描述、配置參數、存取控制設定、疑難排解步驟以及使用 HCL Domino REST API 的其他重要資訊。它提供資源以幫助您有效地配置、管理和使用 Domino REST API。<!--This section provides technical references and descriptions for using HCL Domino REST API.-->
 
-## [System requirements](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789)
+## [系統需求](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789)
 
-Specifies the minimum system requirements necessary to install and run the Domino REST API, ensuring compatibility and optimal performance.<!--Provides the minimum system requirements for Domino REST API.-->
+指定安裝和執行 Domino REST API 所需的最低系統需求,確保相容性和最佳效能。<!--Provides the minimum system requirements for Domino REST API.-->
 
-## [Installation and configuration](../tutorial/installconfig/index.md)
+## [安裝和配置](../tutorial/installconfig/index.md)
 
-Outlines the steps to install the Domino REST API and the necessary configuration tasks after installation to complete a production-ready deployment, ensuring full capability and a secure interface for your Domino applications.
+概述安裝 Domino REST API 的步驟以及安裝後必要的配置任務,以完成生產就緒的部署,確保 Domino 應用程式的完整功能和安全介面。
 
-## [Configuration overview](configuration/index.md)
+## [配置概覽](configuration/index.md)
 
-Covers the core configuration concepts and parameters that enable effective management and customization of the Domino REST API.
+涵蓋核心配置概念和參數,以實現 Domino REST API 的有效管理和自訂。
 
-## [Functional accounts](functionalUsers.md)
+## [功能帳戶](functionalUsers.md)
 
-Describes functional accounts for accessing Domino REST API ports, each serving different purposes and requiring distinct access controls and security settings.
+描述用於存取 Domino REST API 端口的功能帳戶,每個帳戶服務於不同的目的,並需要不同的存取控制和安全設定。
 
 ## [OpenAPI](openapidefinitions.md)
 
- Discusses OpenAPI definitions and specifications.
+討論 OpenAPI 定義和規範。
 
-## [Access control](accesscontrol.md)
+## [存取控制](accesscontrol.md)
 
-Details responsibilities and access rights of key roles and discusses application access, anonymous access, and access requirements for certain tools.
+詳細說明關鍵角色的責任和存取權限,並討論應用程式存取、匿名存取以及某些工具的存取要求。
 
-## [Schema and scope overview](schemacomponents/index.md)
+## [架構和範圍概覽](schemacomponents/index.md)
 
-Introduces key concepts essential to working with and using the Domino REST API.
+介紹使用 Domino REST API 的關鍵概念。
 
-## [Using Domino REST API](usingdominorestapi/index.md)
+## [使用 Domino REST API](usingdominorestapi/index.md)
 
-Provides essential information for effectively using the Domino REST API.
+提供有效使用 Domino REST API 的重要資訊。
 
-## [Using Admin UI](usingwebui/index.md)
+## [使用 Admin UI](usingwebui/index.md)
 
-Introduces the web-based, intuitive interface that allows users to manage schemas, scopes, and applications.
+介紹基於 Web 的直觀介面,允許使用者管理架構、範圍和應用程式。
 
-## [Security](security/index.md)
+## [安全性](security/index.md)
 
-Describes the multi-layered security measures implemented by the Domino REST API.
+描述 Domino REST API 實施的多層安全措施。
 
-## [Extensibility](extensibility/index.md)
+## [可擴展性](extensibility/index.md)
 
-Introduces the required fundamental understanding of the architecture, tooling, and extension points to ease the extensibility of the Domino REST API.
+介紹對架構、工具和擴展點的基本理解,以簡化 Domino REST API 的可擴展性。
 
 <!--
 - [Security overview](security/index.md)
@@ -80,61 +80,61 @@ List of tools you can use when dealing with REST APIs.
 
 <!-- [Swagger UI](usertools/swagger.md)-->
 
-## [Domino REST API SDKs](sdk.md)
+## [Domino REST API SDK](sdk.md)
 
-List of available Domino REST API SDKs
+可用的 Domino REST API SDK 列表
 
-## [Troubleshooting](troubleshooting.md)
+## [疑難排解](troubleshooting.md)
 
-Details common errors in installing and running the Domino REST API service and their corresponding resolutions.
+詳細說明安裝和執行 Domino REST API 服務時的常見錯誤及其相應的解決方案。
 
-## [Limitations and constraints](limitation.md)
+## [限制和約束](limitation.md)
 
-Outlines known limitations and important considerations for using the Domino REST API.
+概述使用 Domino REST API 的已知限制和重要注意事項。
 
-## [Rich Text extensions](richtextension.md)
+## [富文本擴展](richtextension.md)
 
-Details how users can have or use their own implementation of Rich Text processors to better meet specific needs and enhance Rich Text representation.
+詳細說明使用者如何擁有或使用自己的富文本處理器實作,以更好地滿足特定需求並增強富文本表示。
 
-## [Standards and glossary](standards.md)
+## [標準和詞彙表](standards.md)
 
-List of standards and commonly used terms for the Domino REST API.
+Domino REST API 的標準和常用術語列表。
 
-## [Contact support](support.md)
+## [聯絡支援](support.md)
 
-Helps you understand what information to provide to ensure that your support needs are addressed effectively. 
+幫助您了解應提供哪些資訊以確保有效解決您的支援需求。
 
-## [User tools](usertools.md)
+## [使用者工具](usertools.md)
 
-List of tools you can use when dealing with REST APIs.
+處理 REST API 時可以使用的工具列表。
 
-## [Downloads](downloads.md)
+## [下載](downloads.md)
 
-Downloadable assets to get you started in using the Domino REST API.
+可下載的資源,幫助您開始使用 Domino REST API。
 
 <!--## Admin cheat sheet
 
 For information that administrator users need to know, see [Admin cheat sheet](admincheatsheet.md).
 -->
 
-## [Deprecated features](deprecated.md)
+## [已棄用的功能](deprecated.md)
 
-List of deprecated features along with recommended alternatives to ensure a smooth transition and continued compatibility with current and future versions of the Domino REST API.
+已棄用功能的列表以及建議的替代方案,以確保平穩過渡並繼續與 Domino REST API 當前和未來版本相容。
 
-## [Guide to documentation](docguide.md)
+## [文件指南](docguide.md)
 
-Provides information on using the Domino REST API documentation.
+提供有關使用 Domino REST API 文件的資訊。
 
-## Documentation references
+## 文件參考
 
-[HCL Domino Documentation](https://help.hcl-software.com/domino/14.0.0/admin/index.html)
+[HCL Domino 文件](https://help.hcl-software.com/domino/14.0.0/admin/index.html)
 
-- Provides documentation, release information, and more details on how to install, configure, and manage Domino servers and related components.
+- 提供有關如何安裝、配置和管理 Domino 伺服器及相關元件的文件、發行資訊和更多詳細資訊。
 
-[HCL Volt MX Go Documentation](https://opensource.hcltechsw.com/voltmxgo-documentation/)
+[HCL Volt MX Go 文件](https://opensource.hcltechsw.com/voltmxgo-documentation/)
 
-- Provides documentation and release information about HCL Volt MX Go.
+- 提供有關 HCL Volt MX Go 的文件和發行資訊。
 
-## Acknowledgements
+## 致謝
 
-Database icons by [monkik](https://www.flaticon.com/authors/monkik) from [www.flaticon.com](https://www.flaticon.com/).
+資料庫圖示由 [monkik](https://www.flaticon.com/authors/monkik) 提供,來自 [www.flaticon.com](https://www.flaticon.com/)。

@@ -1,57 +1,57 @@
-# Domino REST API task
+# Domino REST API 任務
 
-On Domino servers, Domino REST API can be loaded using `load restapi` in the Domino server console.
+在 Domino 伺服器上,可以在 Domino 伺服器控制台中使用 `load restapi` 載入 Domino REST API。
 
-To automatically start the Domino REST API on server start, the mode of operation you want for a production system, add `restapi` to the values of the `notes.ini` entry `ServerTasks`.
+要在伺服器啟動時自動啟動 Domino REST API(您希望用於生產系統的操作模式),請將 `restapi` 新增到 `notes.ini` 條目 `ServerTasks` 的值中。
 
-The launch of the Domino REST API is governed by the `notes.ini` key `KeepInstallDir`, which is set by the Domino REST API installer.
+Domino REST API 的啟動由 `notes.ini` 金鑰 `KeepInstallDir` 控制,該金鑰由 Domino REST API 安裝程式設定。
 
 <!-- prettier-ignore -->
 !!! caution
-    If you've configured `https` for the Domino REST API, modify the `notes.ini` setting `KeepManagementURL` to `https`. By default, this setting is `http://localhost:8889`. Not doing so will prevent the restapi task from starting.
+    如果您已為 Domino REST API 配置了 `https`,請將 `notes.ini` 設定 `KeepManagementURL` 修改為 `https`。預設情況下,此設定為 `http://localhost:8889`。不這樣做將阻止 restapi 任務啟動。
 
-## Domino REST API task commands
+## Domino REST API 任務命令
 
-Once the restapi task is loaded in the Domino console, you can use the following commands to interact:
+一旦在 Domino 控制台中載入 restapi 任務,您可以使用以下命令進行互動:
 
-|Command|Effect|
+|命令|效果|
 |:---|:---|
-|`load restapi`|Starts the Domino REST API.|
-|`tell restapi quit`|Ends the Domino REST API.|
-|`tell restapi reload`|Restarts with new configuration.|
-|`tell restapi [show] info`|Shows loaded components.|
-|`tell restapi [show] config`|Shows current configuration.</br></br>You can add a JSON pointer parameter together with the console command to display specific configuration value instead of the entire JSON configuration. The parameter can be any first-level JSON key in the JSON configuration.</br></br>For example, running `tell restapi config oidc`, where `oidc` is the parameter, shows only the effective configuration for the *oidc* section of the configuration.|
-|`tell restapi [show] status`|Shows version information and state.|
-|`tell restapi refresh`|Refreshes Domino REST API with new configuration.<br/><br/> Once this command is issued, new incoming requests will be blocked, returning an HTTP Error 503 response. The existing queue of requests will be processed, and once completed, the new configuration will take effect, allowing new requests to be accepted.|
-|`tell restapi idpstatus`|Shows the state of the configured identity providers.|
-|`tell restapi support`|Creates a support package.|
-|`tell restapi support -includensf`|Creates a support package, including the `KeepConfig.nsf`.|
-|`tell restapi support -includedumps`|Creates a support package, including the Java Dump file, dump file of the active Java heap, and full dump file of the active JVM.|
-|`tell restapi support -includensf -includedumps`|Creates a support package, including the `KeepConfig.nsf`, the Java Dump file, dump file of the active Java heap, and full dump file of the active JVM.|
-|`tell restapi javadump`|Writes a Java Dump file to the data directory. The file contains human-readable information about the state of the Java Virtual Machine (JVM) and active threads, enabling developers and administrators to analyze and troubleshoot JVM behavior.|
-|`tell restapi heapdump`|Writes a dump file of the active Java heap to the data directory. The file is written in IBM's Portable Heap Dump (PHD) format and contains information about all active objects in the JVM.|
-|`tell restapi systemdump`|Writes a full dump file of the active JVM to the data directory. The file contains extensive information about the current Java state.|
+|`load restapi`|啟動 Domino REST API。|
+|`tell restapi quit`|結束 Domino REST API。|
+|`tell restapi reload`|使用新配置重新啟動。|
+|`tell restapi [show] info`|顯示載入的元件。|
+|`tell restapi [show] config`|顯示當前配置。</br></br>您可以將 JSON 指標參數與控制台命令一起新增,以顯示特定配置值而不是整個 JSON 配置。參數可以是 JSON 配置中的任何第一層 JSON 金鑰。</br></br>例如,執行 `tell restapi config oidc`,其中 `oidc` 是參數,僅顯示配置的 *oidc* 部分的有效配置。|
+|`tell restapi [show] status`|顯示版本資訊和狀態。|
+|`tell restapi refresh`|使用新配置重新整理 Domino REST API。<br/><br/> 發出此命令後,新的傳入請求將被阻止,返回 HTTP Error 503 回應。現有的請求佇列將被處理,一旦完成,新配置將生效,允許接受新請求。|
+|`tell restapi idpstatus`|顯示配置的身份提供者的狀態。|
+|`tell restapi support`|建立支援套件。|
+|`tell restapi support -includensf`|建立支援套件,包括 `KeepConfig.nsf`。|
+|`tell restapi support -includedumps`|建立支援套件,包括 Java Dump 檔案、活動 Java 堆的轉儲檔案和活動 JVM 的完整轉儲檔案。|
+|`tell restapi support -includensf -includedumps`|建立支援套件,包括 `KeepConfig.nsf`、Java Dump 檔案、活動 Java 堆的轉儲檔案和活動 JVM 的完整轉儲檔案。|
+|`tell restapi javadump`|將 Java Dump 檔案寫入資料目錄。該檔案包含有關 Java 虛擬機器 (JVM) 和活動執行緒狀態的人類可讀資訊,使開發人員和管理員能夠分析和排除 JVM 行為故障。|
+|`tell restapi heapdump`|將活動 Java 堆的轉儲檔案寫入資料目錄。該檔案以 IBM 的 Portable Heap Dump (PHD) 格式編寫,包含有關 JVM 中所有活動物件的資訊。|
+|`tell restapi systemdump`|將活動 JVM 的完整轉儲檔案寫入資料目錄。該檔案包含有關當前 Java 狀態的廣泛資訊。|
 
 <!--|`tell restapi refresh cache [database] [application]`|Refreshes Domino REST API's database and application cache. Leave off optional parameters for both.|-->
 
-## Domino REST API settings for notes.ini
+## notes.ini 的 Domino REST API 設定
 
-The following are settings that can be set in the notes.ini
+以下是可以在 notes.ini 中設定的設定
 
-| Setting | Requirement | Description |
+| 設定 | 要求 | 描述 |
 | ----------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
-| `KeepInstallDir` | required | Where Domino REST API is installed |
-| `KeepJavaHome` | optional | Use a different Java binary than the one in {dominoBin}/jvm |
-| `KeepManagementURL` | optional | Domino REST API management URL if different than http://localhost:8889 |
-| `KeepNumAttachAttempts` | optional | Number of attempts to get status of Domino REST API launch (default 10). There is a 3-second interval between attempts. |
-| `KeepLaunchWaitSecs` | optional | Number of seconds to wait before executing java command (default 0) |
-| **RESERVED** |             | Only use when directed by support |
-| `KeepLogConfigFile` | optional | Path to an alternate [Log4j2](https://logging.apache.org/log4j/2.x/index.html) configuration file |
-| `KeepCurlLogging` | optional | default `false`, prints curl commands to console |
-| `KeepAddinLogging` | optional | default `false`, prints debug statements for the restapi task |
-| `KeepJavaHeapInMB` | optional | Amount of heap memory in Megabytes that should be allocated to Domino REST API. |
+| `KeepInstallDir` | 必需 | Domino REST API 的安裝位置 |
+| `KeepJavaHome` | 可選 | 使用與 {dominoBin}/jvm 中不同的 Java 二進位檔案 |
+| `KeepManagementURL` | 可選 | Domino REST API 管理 URL,如果與 http://localhost:8889 不同 |
+| `KeepNumAttachAttempts` | 可選 | 獲取 Domino REST API 啟動狀態的嘗試次數(預設 10)。嘗試之間有 3 秒的間隔。 |
+| `KeepLaunchWaitSecs` | 可選 | 執行 java 命令之前等待的秒數(預設 0) |
+| **保留** |             | 僅在支援指示時使用 |
+| `KeepLogConfigFile` | 可選 | 替代 [Log4j2](https://logging.apache.org/log4j/2.x/index.html) 配置檔案的路徑 |
+| `KeepCurlLogging` | 可選 | 預設 `false`,將 curl 命令列印到控制台 |
+| `KeepAddinLogging` | 可選 | 預設 `false`,為 restapi 任務列印除錯語句 |
+| `KeepJavaHeapInMB` | 可選 | 應分配給 Domino REST API 的堆記憶體量(以 MB 為單位)。 |
 
 
-!!! danger "Keep the KeepManagementURL parameter current"
+!!! danger "保持 KeepManagementURL 參數最新"
 
-    When configuring the REST API to use [TLS directly](../../howto/production/httpsprod.md) you need to update `KeepManagementURL` to use `https://` and the domain name your TLS certificate is issued to
+    當配置 REST API 以[直接使用 TLS](../../howto/production/httpsprod.md) 時,您需要將 `KeepManagementURL` 更新為使用 `https://` 和您的 TLS 憑證發給的網域名稱

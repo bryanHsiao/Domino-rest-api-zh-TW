@@ -1,63 +1,63 @@
-# Set up Office Round Trip Experience
+# 設定 Office 往返體驗
 
-Microsoft[^1] Office Round Trip Experience is a feature in Domino REST API that simplifies editing of a supported Microsoft Office file attached to a Domino document. This feature enables you to access, edit, and save the changes to the attached file using the applicable Microsoft Office application without downloading and re-attaching the file to the Domino document.
+Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡化對附加到 Domino 文件的受支援 Microsoft Office 檔案的編輯。此功能使您能夠使用適用的 Microsoft Office 應用程式存取、編輯和儲存對附加檔案的變更,而無需下載並重新附加檔案到 Domino 文件。
 
-[^1]: Microsoft, Windows, Microsoft Office, Office 365, Microsoft Word, Microsoft PowerPoint, Microsoft Excel, Microsoft Visio, Microsoft Access, Microsoft Project, Microsoft Publisher, and Microsoft InfoPath are either registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
+[^1]: Microsoft、Windows、Microsoft Office、Office 365、Microsoft Word、Microsoft PowerPoint、Microsoft Excel、Microsoft Visio、Microsoft Access、Microsoft Project、Microsoft Publisher 和 Microsoft InfoPath 是 Microsoft Corporation 在美國和/或其他國家的註冊商標或商標。
 
-## About this task
+## 關於此任務
 
-The procedure guides you on how to set up and use the Microsoft Office Round Trip Experience in Domino REST API.
+本程序將引導您如何在 Domino REST API 中設定和使用 Microsoft Office 往返體驗。
 
-## Before you begin
+## 開始之前
 
-- Make sure Microsoft Office is installed on your computer or you can access Office 365.
-- Domino REST API must be running over HTTPS.
+- 確保您的電腦上安裝了 Microsoft Office 或您可以存取 Office 365。
+- Domino REST API 必須透過 HTTPS 執行。
 
-## Procedures
+## 程序
 
-### Add an MS Office attachment and create a link
+### 新增 MS Office 附件並建立連結
 
-1. Add a Microsoft Office file as an attachment to a Domino document.
+1. 將 Microsoft Office 檔案作為附件新增到 Domino 文件。
 
     !!! tip
 
-        You can use the `POST /attachments/{unid}` endpoint in the [Swagger UI](../../tutorial/swagger.md) to add the file as attachment.
+        您可以使用 [Swagger UI](../../tutorial/swagger.md) 中的 `POST /attachments/{unid}` 端點將檔案新增為附件。
 
-2. Create a link to access the attached file by either:
+2. 透過以下任一方式建立存取附加檔案的連結:
 
-    - Manually creating the link using the following format:
+    - 使用以下格式手動建立連結:
 
         ```text
         <scheme name>:<command name>|u|<DRAPI HTTPS hostname>/api/webdav-v1/attachment/<dataSource>/<document UNID>/<filename>
         ```
 
-        Where:
+        其中:
 
-        |Property|Description|
+        |屬性|描述|
         |:-----|:--------|
-        |scheme name|Scheme name of Microsoft Office application</br></br>When Microsoft Office is installed, each scheme name is registered with the operating system to be handled by the Office product of the same name. Below is a list of scheme names:</br></br>ms-word</br>ms-powerpoint</br>ms-excel</br>ms-visio</br>ms-access</br>ms-project</br>ms-publisher</br>ms-infopath|
-        |command name|Describes the action that the application should perform.</br></br>**ofv** - to view the file attachment</br>**ofe** - to edit the file attachment</br>|
-        |DRAPI HTTPS hostname| Domino REST API HTTPS hostname|
-        | dataSource | Domino database where your current document is uploaded or attached.|
-        | document UNID| Universal ID of the Domino document.|
-        | filename | Filename of the Microsoft Office file attached to the Domino document.|
+        |scheme name|Microsoft Office 應用程式的方案名稱</br></br>當安裝 Microsoft Office 時,每個方案名稱都會在作業系統中註冊,由同名的 Office 產品處理。以下是方案名稱列表:</br></br>ms-word</br>ms-powerpoint</br>ms-excel</br>ms-visio</br>ms-access</br>ms-project</br>ms-publisher</br>ms-infopath|
+        |command name|描述應用程式應執行的動作。</br></br>**ofv** - 檢視檔案附件</br>**ofe** - 編輯檔案附件</br>|
+        |DRAPI HTTPS hostname| Domino REST API HTTPS 主機名稱|
+        | dataSource | 您當前文件上傳或附加到的 Domino 資料庫。|
+        | document UNID| Domino 文件的通用 ID。|
+        | filename | 附加到 Domino 文件的 Microsoft Office 檔案的檔案名稱。|
 
-        **Example link**:</br>
+        **範例連結**:</br>
         `ms-word:ofv|u|whitepalace.keepproject.io:8880/api/webdav-v1/attachment/attachmentdb/2D88CDF9549379C700258A9F002797CA/sample.docx`
 
         !!! info
 
-            The link format is based on the [Office URI Schemes](https://learn.microsoft.com/en-us/office/client-developer/office-uri-schemes).
+            連結格式基於 [Office URI Schemes](https://learn.microsoft.com/en-us/office/client-developer/office-uri-schemes)。
 
-    - Or using the `GET /attachmentnames/{unid}` endpoint to retrieve URLs to access the attached files.
+    - 或使用 `GET /attachmentnames/{unid}` 端點檢索存取附加檔案的 URL。
 
-        !!! caution "Important"
+        !!! caution "重要"
 
-            Make sure to set the value of the `includeProtocolUrl` query parameter to `true` to include the attachment URLs in the query response.
+            確保將 `includeProtocolUrl` 查詢參數的值設定為 `true`,以在查詢回應中包含附件 URL。
 
-        The query response shows the filenames of the attachments and the URLs of the attachments with supported file extensions. There are two URLs for each attachment, one for viewing as indicated by the `ofv` command name and one for editing as indicated by the `ofe` command name included in the URLs. Attachments with unsupported file extensions will have no URLs.
+        查詢回應顯示附件的檔案名稱以及具有受支援副檔名的附件的 URL。每個附件有兩個 URL,一個用於檢視(由 URL 中包含的 `ofv` 命令名稱指示),一個用於編輯(由 `ofe` 命令名稱指示)。具有不受支援副檔名的附件將沒有 URL。
 
-        The query response example below shows the attachment file named `document.docx` has two URLs, as the file extension `.docx` is supported. However, no URLs are available for the attachment file named `sample.png` as the file extension `.png` isn't yet supported.
+        下面的查詢回應範例顯示名為 `document.docx` 的附件檔案有兩個 URL,因為副檔名 `.docx` 受支援。但是,名為 `sample.png` 的附件檔案沒有可用的 URL,因為副檔名 `.png` 尚未受支援。
 
         ```json
         {
@@ -77,64 +77,64 @@ The procedure guides you on how to set up and use the Microsoft Office Round Tri
         } 
         ```
 
-### Access and edit the MS Office file attachment
+### 存取和編輯 MS Office 檔案附件
 
-??? tip "Recommendation for round-trip editing on Windows"
+??? tip "Windows 上往返編輯的建議"
 
-    For successfully performing round-trip editing on Windows, it's recommended to deactivate the protected view for files originating from the Internet before executing this procedure. To do this:
+    為了在 Windows 上成功執行往返編輯,建議在執行此程序之前停用來自網際網路的檔案的受保護檢視。要執行此操作:
 
-    1. Open the Microsoft application for round-trip editing.
-    2. Go to **File** &rarr; **Options**.
-    3. Select **Trust Center** &rarr; **Trust Center Settings** &rarr; **Protected View**.
-    4. Clear the **Enable Protected View for files originating from the Internet** checkbox, and then click **OK**.
+    1. 開啟用於往返編輯的 Microsoft 應用程式。
+    2. 前往 **File** &rarr; **Options**。
+    3. 選擇 **Trust Center** &rarr; **Trust Center Settings** &rarr; **Protected View**。
+    4. 清除 **Enable Protected View for files originating from the Internet** 核取方塊,然後點擊 **OK**。
 
 
-1. Open the created link to the MS Office file attachment in a web browser.
-2. In the Open MS Office application dialog, click **Open**.
+1. 在網頁瀏覽器中開啟建立的 MS Office 檔案附件連結。
+2. 在 Open MS Office application 對話框中,點擊 **Open**。
 
-    The following image shows an example of the **Open Microsoft Word** dialog when trying to open a Microsoft Word attachment.
+    以下圖片顯示嘗試開啟 Microsoft Word 附件時的 **Open Microsoft Word** 對話框範例。
 
     ![Open MS Office application](../../assets/images/SaveMSW.png){: style="height:50%;width:50%"}
 
-3. In the login dialog, enter your Domino REST API login credentials and click **Login**.
+3. 在登入對話框中,輸入您的 Domino REST API 登入憑證並點擊 **Login**。
 
-    The authentication is based on the [Office Forms Based Authentication (OFBA)](https://learn.microsoft.com/en-us/openspecs/sharepoint_protocols/ms-ofba/30c7bbe9-b284-421f-b866-4e7ed4866027) protocol. This is necessary since browsers and office applications don't currently support cookie and header sharing.
+    身份驗證基於 [Office Forms Based Authentication (OFBA)](https://learn.microsoft.com/en-us/openspecs/sharepoint_protocols/ms-ofba/30c7bbe9-b284-421f-b866-4e7ed4866027) 協定。這是必要的,因為瀏覽器和 Office 應用程式目前不支援 Cookie 和標頭共享。
 
     ![Login dialog](../../assets/images/ofbalogin.png){: style="height:50%;width:50%"}
 
     !!! note
 
-        You might see a different login dialog with less functionality for OFBA when doing this on **Windows**. It's because some Microsoft applications in **Windows** still use **Internet Explorer**, and many of the functionalities we use in the original login dialog are unsupported.
+        在 **Windows** 上執行此操作時,您可能會看到功能較少的不同 OFBA 登入對話框。這是因為 **Windows** 中的某些 Microsoft 應用程式仍在使用 **Internet Explorer**,而我們在原始登入對話框中使用的許多功能都不受支援。
 
-    The MS Office file attachment is now opened in the applicable MS Office application. In the following image, you see an opened MS Word document as an example.
+    MS Office 檔案附件現在在適用的 MS Office 應用程式中開啟。在以下圖片中,您可以看到開啟的 MS Word 文件範例。
 
     ![Example of opened Microsoft Word attachment](../../assets/images/rtmodify.png){: style="height:80%;width:80%"}
 
-4. Edit the attachment as required.
+4. 根據需要編輯附件。
 
     !!! note
 
-        Editing is only possible if the specified command name in the created link is `ofe`.
+        只有在建立的連結中指定的命令名稱為 `ofe` 時才能進行編輯。
 
-    As an example, the content of the opened MS Word document is changed from *Nothing to see here* to *Hello Sprint playback 114!!*.
+    例如,開啟的 MS Word 文件的內容從 *Nothing to see here* 變更為 *Hello Sprint playback 114!!*。
 
-5. Save your changes, and close the application. You have now edited the attachment without downloading and reattaching it to the Domino document.
+5. 儲存您的變更並關閉應用程式。您現在已經編輯了附件,而無需下載並重新附加到 Domino 文件。
 
-### Verify updates to the file attachment
+### 驗證檔案附件的更新
 
-1. Open the created link to the edited MS Office file attachment in a web browser.
-2. In the Open MS Office application dialog, click Open.
-3. In the login dialog, enter your Domino REST API login credentials and click **Login**. The attachment opens in the applicable MS Office application, enabling you to verify the updates.
+1. 在網頁瀏覽器中開啟建立的已編輯 MS Office 檔案附件連結。
+2. 在 Open MS Office application 對話框中,點擊 Open。
+3. 在登入對話框中,輸入您的 Domino REST API 登入憑證並點擊 **Login**。附件在適用的 MS Office 應用程式中開啟,使您能夠驗證更新。
 
-    As an example, the following image shows that the content of the edited Microsoft Word attachment has been updated.  
+    例如,以下圖片顯示已編輯的 Microsoft Word 附件的內容已更新。
 
     ![Example of edited content](../../assets/images/rtsave.png){: style="height:80%;width:80%"}
 
-## Additional information
+## 其他資訊
 
-This section lists filename extensions recognized by the Domino REST API for Office Forms Based Authentication.
+本節列出 Domino REST API 為 Office Forms Based Authentication 識別的副檔名。
 
-|Application|Filename extensions|
+|應用程式|副檔名|
 |:---|:---|
 |Microsoft Word|`.doc`, `.docm`, `.docx`, `.dot`, `.dotm`, `.dotx` |
 |Microsoft PowerPoint|`.pot`, `.potm`, `.potx`, `.ppt`, `.pptm`, `.pptx`, `.pps`, `.ppsm`, `.ppsx`, `.sldm`, `.sldx`|

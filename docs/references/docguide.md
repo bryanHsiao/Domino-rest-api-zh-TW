@@ -1,44 +1,44 @@
-# Guide to documentation
+# 文件指南
 
-## About this guide
+## 關於本指南
 
-This guide provides information on using the Domino REST API documentation.
+本指南提供有關使用 Domino REST API 文件的資訊。
 
-## Documentation sections
+## 文件章節
 
-The Domino REST API documentation is based on the [Diátaxis framework](https://diataxis.fr/ "Link opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"}, which organizes documentation into the following main sections:
+Domino REST API 文件基於 [Diátaxis 框架](https://diataxis.fr/ "Link opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"},該框架將文件組織為以下主要章節:
 
-- Tutorials
-- How-to guides
-- Topic guides
-- References
+- 教學
+- 操作指南
+- 主題指南
+- 參考資料
 
-The sections address different user needs and fulfill different purposes. Below is an overview that guides you on where to look for needed information:
+這些章節滿足不同的使用者需求並實現不同的目的。以下是一個概覽,指導您在哪裡尋找所需的資訊:
 
-**Tutorials** help new users achieve basic competence to use the product. Completing a tutorial enables the user to make sense of the rest of the documentation and the product itself.
+**教學**幫助新使用者獲得使用產品的基本能力。完成教學使使用者能夠理解文件的其餘部分和產品本身。
 
-**How-to guides** give directions for a user to achieve a specific outcome. It also helps frame the capabilities of the product.
+**操作指南**為使用者提供實現特定結果的指導。它還有助於框架產品的功能。
 
-**Topic guides** gives explanations, background, and context to clarify and broaden the user's understanding of a topic. It's not concerned with what the user might be doing as it approaches a topic from a higher perspective and different angles.
+**主題指南**提供解釋、背景和上下文,以澄清和擴大使用者對主題的理解。它不關心使用者可能正在做什麼,因為它從更高的角度和不同的角度接近主題。
 
-**References** give exact and up-to-date product descriptions and how to use the product. It enables users to do their work with confidence by providing factual information.
+**參考資料**提供準確和最新的產品描述以及如何使用產品。它透過提供事實資訊使使用者能夠自信地完成工作。
 
-## Navigating through the documentation
+## 瀏覽文件
 
-The Domino REST API documentation has a top menu bar that includes the main document sections. You can select any section from the top menu bar to open the index page of that section and display all the main topics. You can also open a topic from the right sidebar by choosing it.  
+Domino REST API 文件有一個頂部選單列,包括主要文件章節。您可以從頂部選單列中選擇任何章節以開啟該章節的索引頁面並顯示所有主要主題。您也可以透過從右側邊欄中選擇來開啟主題。
 
-Each topic page has a main body, containing the content, and sidebars. The left sidebar shows all the topics under the selected main document section. The right sidebar shows all the sections in the topic page.
+每個主題頁面都有一個包含內容的主體和側邊欄。左側邊欄顯示所選主要文件章節下的所有主題。右側邊欄顯示主題頁面中的所有章節。
 
-A topic page may include links to other topics within the documentation and links to external references. The links are distinguishable by a different font color. The links that open a new tab are distinguishable by the&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} icon.
+主題頁面可能包括指向文件內其他主題的連結以及指向外部參考的連結。連結可透過不同的字體顏色區分。開啟新分頁的連結可透過&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 圖示區分。
 
-## Searching for information
+## 搜尋資訊
 
-The Domino REST API documentation includes a search feature allowing you to enter search keywords in a search box. While entering the keywords, the search displays the likeliest completion for the last word.
+Domino REST API 文件包含一個搜尋功能,允許您在搜尋框中輸入搜尋關鍵字。在輸入關鍵字時,搜尋會顯示最後一個單字最可能的完成。
 
-The search result shows the number of documents with content matching all or any of the entered keywords and the title of the documents or document sections containing the keywords. You would need to move through the search results to see all the documents with matching content. You can select the document title or document section title to open the document page.
+搜尋結果顯示包含與所有或任何輸入關鍵字相符內容的文件數量,以及包含關鍵字的文件或文件章節的標題。您需要瀏覽搜尋結果以查看所有具有相符內容的文件。您可以選擇文件標題或文件章節標題以開啟文件頁面。
 
-## Support and community
+## 支援和社群
 
-To open support tickets, go to the [Customer Support](https://support.hcltechsw.com/csm "Link opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} portal.  
+要開啟支援票證,請前往[客戶支援](https://support.hcltechsw.com/csm "Link opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 入口網站。
 
-To share information, ask questions, and learn about Domino REST API, go to the HCL Domino forum at the [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} or join the [OpenNTF Discord channel](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"}.
+要分享資訊、提出問題並了解 Domino REST API,請前往 [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 的 HCL Domino 論壇或加入 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"}。

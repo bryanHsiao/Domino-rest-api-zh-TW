@@ -1,16 +1,16 @@
-# Development Container
+# 開發容器 (Development Container)
 
-[Development Containers](https://containers.dev/) is a Microsoft initiated open standard, extending the use case for containers (colloquial Docker) to development environments. Curently, [VSCode](https://code.visualstudio.com/) and [IntelliJ](https://www.jetbrains.com/idea/) are supported.
+[開發容器](https://containers.dev/) 是微軟發起的一項開放標準，將容器（俗稱 Docker）的使用案例擴展到開發環境。目前，[VSCode](https://code.visualstudio.com/) 和 [IntelliJ](https://www.jetbrains.com/idea/) 都支援此標準。
 
-!!! info "In a nutshell"
+!!! info "簡而言之"
 
-    A devcontainer setup allows for a standardized development environment, so all tools and runtimes are available to the developer consistently.
+    devcontainer 設定允許標準化的開發環境，因此所有工具和執行環境都一致地提供給開發人員。
 
-You can walk through the steps required for a consistent DRAPI development experience. This includes a local Domino instance for testing.
+您可以逐步執行所需的步驟，以獲得一致的 DRAPI 開發體驗。這包括用於測試的本機 Domino 實例。
 
-## Prerequisites
+## 先決條件
 
-- A container runtime:
+- 容器執行環境：
 
     - [Docker desktop](https://www.docker.com/products/docker-desktop/) (Win, Mac, Linux)
     - [Rancher desktop](https://rancherdesktop.io/) (Win, Mac, Linux)
@@ -18,18 +18,18 @@ You can walk through the steps required for a consistent DRAPI development exper
     - [MicroK8s](https://microk8s.io/) (Linux)
     - [Orbstack](https://orbstack.dev/) (Mac)
 
-    Depending on your choice, you might need to obtain a license. Be sure to check.
+    根據您的選擇，您可能需要獲取授權。請務必檢查。
 
-- a supported IDE
-- the HCL [Domino Container](https://opensource.hcltechsw.com/domino-container/) repository
-- your HCL credentials to obtain the Domino installer
+- 支援的 IDE
+- HCL [Domino Container](https://opensource.hcltechsw.com/domino-container/) 儲存庫
+- 用於獲取 Domino 安裝程式的 HCL 憑證
 <!-- some patience and a few hours time-->
 
-## Initial image
+## 初始映像檔
 
-We start with a Java development image and add Domino and tooling.
+我們從 Java 開發映像檔開始，並新增 Domino 和工具。
 
-## .devcontainer and scripts
+## .devcontainer 和腳本
 
 ## Side cars anyone?
 

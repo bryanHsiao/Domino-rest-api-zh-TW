@@ -1,6 +1,6 @@
-# Example 1: Outgoing MIME content as MIME
+# 範例 1:傳出 MIME 內容為 MIME
 
-Let's say you want to retrieve the following MIME content as MIME:
+假設您想以 MIME 格式擷取以下 MIME 內容:
 
 ```text
 MIME-Version: 1.0
@@ -24,9 +24,9 @@ this is the attachment text
 --XXXXboundary text--
 ```
 
-You then set the value of `richTextAs` query parameter to `mime`, or leave it as blank since it'll be `mime` by default, and retrieve the document that contains it.
+然後將 `richTextAs` 查詢參數的值設定為 `mime`,或將其留空(因為預設為 `mime`),然後擷取包含它的文件。
 
-You should get a `multipart/mixed` MIME with its `content` encoded in `BASE64` in the `richtext` field response. Decoding it should yield the following:
+您應該會在 `richtext` 欄位回應中獲得一個 `multipart/mixed` MIME,其 `content` 以 `BASE64` 編碼。解碼後應產生以下內容:
 
 ```text
 MIME-Version: 1.0

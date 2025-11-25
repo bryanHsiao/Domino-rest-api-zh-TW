@@ -1,6 +1,6 @@
-# Example 3: Outgoing MIME content as HTML
+# 範例 3:傳出 MIME 內容為 HTML
 
-Let's say you want to retrieve the following MIME content as HTML:
+假設您想以 HTML 格式擷取以下 MIME 內容:
 
 ```text
 MIME-Version: 1.0
@@ -24,17 +24,17 @@ this is the attachment text
 --XXXXboundary text--
 ```
 
-You then set the value of `richTextAs` query parameter to `html`, and retrieve the document that contains it.
+然後將 `richTextAs` 查詢參數的值設定為 `html`,並擷取包含它的文件。
 
-You should get the following in the `richtext` field response:
+您應該會在 `richtext` 欄位回應中獲得以下內容:
 
 ```json
 {
   "type": "text/html",
   "encoding": "PLAIN",
-  "content": "<p><strong>this is the markdown text</strong></p>\n"
+  "content": "<p><strong>this is the markdown text</strong></p>\\n"
 }
 ```
 
 !!!note
-    Since there's no `text/html` part in the stored multipart MIME, it falls back to finding a `text/markdown` part, converting it to HTML, and then returning it as a response.
+    由於儲存的 multipart MIME 中沒有 `text/html` 部分,因此會備援尋找 `text/markdown` 部分,將其轉換為 HTML,然後將其作為回應返回。

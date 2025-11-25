@@ -1,33 +1,32 @@
-# Using encryption, decryption, and signing during development
+# 在開發期間使用加密、解密和簽名
 
 !!!note 
-    - This feature is only available starting from the Domino REST API v1.1.0 release. 
-    - You must configure your Domino server to enable this feature. For more information, see [Set up Domino REST API for encryption, decryption, and signing](../../howto/production/signencrypt.md). 
+    - 此功能僅從 Domino REST API v1.1.0 版本開始提供。
+    - 您必須配置 Domino 伺服器以啟用此功能。有關更多資訊,請參閱[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
 
-## Encryption
+## 加密
 
-When Field items in a Form mode's schema have the **Encrypt** option enabled, the endpoint payload must contain a `@encryption` JSON object to configure the encryption behavior:
+當表單模式架構中的欄位項目啟用了 **Encrypt** 選項時,端點有效負載必須包含 `@encryption` JSON 物件來配置加密行為:
 
-- `keys` can be set to an array of named keys expected to be in the user's ID. These are the keys listed in **File**&nbsp;&rarr;**Security**&nbsp;&rarr;**User Security**&nbsp;&rarr;**Notes Data**&nbsp;&rarr;**Documents** in the Notes client. Developers must know what those key names are to be able to encrypt.
-- `users` can be set to an array of usernames to encrypt the document for. When set, Domino will look up the public keys for those users and encrypt the items in a way they can read. Use the Canonical format of the name, for example `CN=test user/O=myorg`.
+- `keys` 可以設定為預期在使用者 ID 中的命名金鑰陣列。這些是在 Notes 客戶端的 **File**&nbsp;&rarr;**Security**&nbsp;&rarr;**User Security**&nbsp;&rarr;**Notes Data**&nbsp;&rarr;**Documents** 中列出的金鑰。開發人員必須知道這些金鑰名稱才能進行加密。
+- `users` 可以設定為要為其加密文件的使用者名稱陣列。設定後,Domino 將查找這些使用者的公鑰,並以他們可以讀取的方式加密項目。使用名稱的規範格式,例如 `CN=test user/O=myorg`。
 
     !!!note
-        If neither `keys` nor `users` are specified, the items are encrypted for the calling user only, which means only that user can decrypt those fields.
+        如果既未指定 `keys` 也未指定 `users`,則項目僅為呼叫使用者加密,這意味著只有該使用者可以解密這些欄位。
 
-- `options` - (optional) The following options aren't typically necessary to include. For more information, search for these options in the [Domino C API](https://opensource.hcltechsw.com/domino-c-api-docs/).
+- `options` - (可選)通常不需要包含以下選項。有關更多資訊,請在 [Domino C API](https://opensource.hcltechsw.com/domino-c-api-docs/) 中搜尋這些選項。
 
-    - `ENCRYPT_WITH_USER_PUBLIC_KEY` (the default)
+    - `ENCRYPT_WITH_USER_PUBLIC_KEY` (預設)
     - `ENCRYPT_SMIME_IF_MIME_PRESENT`
     - `ENCRYPT_SMIME_NO_SENDER`
     - `ENCRYPT_SMIME_TRUST_ALL_CERTS`
 
-If encryption is set for any items and the `@encryption` object, even an empty one, isn't present in the payload, it will fail with error message **E1130, This form mode requires encryption but no @encryption payload was provided**.
+如果為任何項目設定了加密,並且有效負載中不存在 `@encryption` 物件(即使是空物件),它將失敗並顯示錯誤訊息 **E1130, This form mode requires encryption but no @encryption payload was provided**。
 
-## Decryption
+## 解密
 
-Decryption happens passively and requires no schema configuration or special endpoint request. When a document contains encrypted items, Domino REST API attempts to load the user's ID from the Vault and, if it can, tries to decrypt the document. If the user ID isn't accessible or the user doesn't have the keys to decrypt the document, a warning will be included in the payload's `@warnings` object.
+解密被動發生,不需要架構配置或特殊端點請求。當文件包含加密項目時,Domino REST API 會嘗試從 Vault 載入使用者的 ID,如果可以,則嘗試解密文件。如果使用者 ID 無法存取或使用者沒有解密文件的金鑰,則警告將包含在有效負載的 `@warnings` 物件中。
 
-## Signing
+## 簽名
 
-When a Form mode's schema has the **Sign Document** option enabled, creating or updating a document will result in an attempt to load the user's ID from the Vault and sign the document with the user's ID. If that's not possible, the operation will fail with the error message **E1131, Unable to retrieve user ID from Vault for cryptography operations**.
-
+當表單模式的架構啟用了 **Sign Document** 選項時,建立或更新文件將導致嘗試從 Vault 載入使用者的 ID 並使用使用者的 ID 簽署文件。如果無法做到這一點,操作將失敗並顯示錯誤訊息 **E1131, Unable to retrieve user ID from Vault for cryptography operations**。

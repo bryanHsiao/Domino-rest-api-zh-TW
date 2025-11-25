@@ -3,30 +3,30 @@ hide:
   - toc
 ---
 
-# Auxiliary services
+# 輔助服務
 
-While the main purpose of a REST API is serving data, mostly JSON, over https, any complete system comes with a range of auxiliary services. The HCL Domino REST API is no exception. Check the details. 
+雖然 REST API 的主要目的是透過 https 提供資料(主要是 JSON),但任何完整的系統都附帶一系列輔助服務。HCL Domino REST API 也不例外。請查看詳細資訊。
 
-## [Identity Provider (IdP)](idp.md)
+## [身分提供者 (IdP)](idp.md)
 
-The Domino REST API serves a dual function. It can act as your own [OIDC](../../references/security/authentication.md#oidc)-compliant Identity Provider, and it can be configured to accept authentication from external Identity Providers such as [Keycloak](../../howto/IdP/configuringKeycloak.md), Okta, or [Microsoft Entra ID](../../howto/IdP/configuringAD.md) (formerly Azure Active Directory).
+Domino REST API 具有雙重功能。它可以作為您自己的 [OIDC](../../references/security/authentication.md#oidc) 相容身分提供者,也可以配置為接受來自外部身分提供者的驗證,例如 [Keycloak](../../howto/IdP/configuringKeycloak.md)、Okta 或 [Microsoft Entra ID](../../howto/IdP/configuringAD.md)(以前稱為 Azure Active Directory)。
 
 ## [webDAV](webdav.md)
 
-Domiro REST API implements the [webDAV](../../references/openapidefinitions.md#webdav) HTTP extensions to facilitate the [Office Round Trip Experience](../../howto/production/roundtrip.md).
+Domino REST API 實作 [webDAV](../../references/openapidefinitions.md#webdav) HTTP 擴充功能,以促進 [Office 往返體驗](../../howto/production/roundtrip.md)。
 
 ## [OData](odata.md)
 
-[OData](https://www.odata.org/) or *Open Data Protocol* allows compliant software, for example Excel on Windows, Salesforce, Power BI, to read and potentially write REST data.
+[OData](https://www.odata.org/) 或 *Open Data Protocol* 允許相容軟體(例如 Windows 上的 Excel、Salesforce、Power BI)讀取並可能寫入 REST 資料。
 
 ## [iCal](ical.md)
 
-iCal allows reading and writing calendar information and is part of the fixed [PIM Schema](../../references/openapidefinitions.md#pim).
+iCal 允許讀取和寫入日曆資訊,並且是固定 [PIM Schema](../../references/openapidefinitions.md#pim) 的一部分。
 
-## [Health & metrics](healthmetrics.md)
+## [健康檢查與指標](healthmetrics.md)
 
-Cloud and Kubernetes compatible health monitoring and system metrics in [Prometheus](https://prometheus.io/) format.
+雲端和 Kubernetes 相容的健康監控和系統指標,採用 [Prometheus](https://prometheus.io/) 格式。
 
-## [Management console](management.md)
+## [管理控制台](management.md)
 
-System functions using a protected port and a functional account.
+使用受保護的連接埠和功能帳戶的系統功能。

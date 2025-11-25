@@ -1,12 +1,12 @@
-# Example: Incoming text/html + plain
+# 範例:傳入 text/html + plain
 
-Let's say you want to save the following `text/html` content in a `richtext` field:
+假設您想在 `richtext` 欄位中儲存以下 `text/html` 內容:
 
 ```text
 <b>this is the body text</b>
 ```
 
-Additionally, let's say you also want to create a `plain` alternative of the `text/html` content. You then use the following Rich Text JSON:
+此外,假設您還想建立 `text/html` 內容的 `plain` 替代版本。然後您使用以下 Rich Text JSON:
 
 ```json
 {
@@ -17,7 +17,7 @@ Additionally, let's say you also want to create a `plain` alternative of the `te
 }
 ```
 
-This saves a `multipart/alternative` MIME:
+這會儲存 `multipart/alternative` MIME:
 
 ```text
 MIME-Version: 1.0

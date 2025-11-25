@@ -1,20 +1,20 @@
-# Schema Backup
+# Schema 備份
 
-Domino REST API supports schema backup. The following diagram explains the process flow for different scenarios.
+Domino REST API 支援 schema 備份。以下圖表解釋了不同情境的流程。
 
 ![Schema backup diagram](../assets/images/SchemaBackups.png)
 
-## Create or Edit Schema
+## 建立或編輯 Schema
 
-- Domino REST API saves the schema in the application database and submits the schema to the schema service for backup when a developer creates or edits a schema.
-- The Schema Service computes the checksum per database or template and then saves the schema to the SchemaStore based on the new checksum.
+- 當開發人員建立或編輯 schema 時,Domino REST API 將 schema 儲存在應用程式資料庫中,並將 schema 提交給 schema 服務進行備份。
+- Schema 服務計算每個資料庫或範本的校驗和,然後根據新的校驗和將 schema 儲存到 SchemaStore。
 
-## On Schedule
+## 按計劃
 
-- Domino REST API reads the schema from the application database on a set schedule and then submits the schema to the Schema Service for a check.
-- The Schema Service computes the checksum and then saves the schema to the SchemaStore based on the new checksum.
+- Domino REST API 按設定的計劃從應用程式資料庫讀取 schema,然後將 schema 提交給 Schema 服務進行檢查。
+- Schema 服務計算校驗和,然後根據新的校驗和將 schema 儲存到 SchemaStore。
 
-## Import Schema
+## 匯入 Schema
 
-- Domino REST API reads the schemas from the SchemaStore based on the received list of schemas, and then presents the list of schemas to the developer.
-- Domino REST API then saves the presented schemas in the application database.
+- Domino REST API 根據接收到的 schema 清單從 SchemaStore 讀取 schema,然後向開發人員呈現 schema 清單。
+- 然後,Domino REST API 將呈現的 schema 儲存在應用程式資料庫中。

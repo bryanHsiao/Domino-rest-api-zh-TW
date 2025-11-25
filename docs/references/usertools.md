@@ -1,109 +1,109 @@
-# User tools
+# 使用者工具
 
-## Overview
+## 概覽
 
-This topic introduces the tools you can use for interacting with and testing the HCL Domino REST API. These tools include command-line clients, API testing platforms, data generators, and version-control systems. They support various workflows that enhance your development and integration experience.
+本主題介紹您可以用於與 HCL Domino REST API 互動和測試的工具。這些工具包括命令列客戶端、API 測試平台、資料產生器和版本控制系統。它們支援各種工作流程,增強您的開發和整合體驗。
 
-## Tool list
+## 工具列表
 
-These tools are recommended for individual developers and are not installed on the Domino REST API server. Choose the tool that best fits your workflow and preferences.
+這些工具建議供個別開發人員使用,不會安裝在 Domino REST API 伺服器上。選擇最適合您的工作流程和偏好的工具。
 
-### Command-line tools
+### 命令列工具
 
-| Tool Name | Description |
+| 工具名稱 | 描述 |
 |:---|:---|
-|[curl](https://curl.haxx.se/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|A versatile command-line tool for transferring data with URLs. Ideal for scripting REST API calls and quick testing from terminals.</br></br>For more information, see [Additional information](#curl).|
-|[jq](https://stedolan.github.io/jq/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|A command-line JSON processor that works well with curl for filtering, parsing, and manipulating JSON data.|
+|[curl](https://curl.haxx.se/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個多功能的命令列工具,用於使用 URL 傳輸資料。非常適合從終端機編寫 REST API 呼叫腳本和快速測試。</br></br>有關更多資訊,請參閱[其他資訊](#curl)。|
+|[jq](https://stedolan.github.io/jq/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個命令列 JSON 處理器,與 curl 配合使用效果很好,用於過濾、解析和操作 JSON 資料。|
 
-### API clients
+### API 客戶端
 
-| Tool Name | Description |
+| 工具名稱 | 描述 |
 |:---|:---|
-|[Postman](https://www.postman.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|Cross-platform graphical API client for exploring and testing APIs interactively.</br></br>Sample Domino REST API collections are available. For more information, see [Additional information](#postman).|
-|[Bruno](https://www.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|An open-source, Git-integrated, fully offline API client supporting REST interactions. Available on macOS, Windows, and Linux.<br/><br/>To learn more about Bruno, check the [Bruno documentation](https://docs.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}.<br/><br/>Bruno is available as a native desktop app for macOS, Windows, and Linux. For more information, see [Download Bruno's Desktop Application](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}.|
+|[Postman](https://www.postman.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|跨平台圖形化 API 客戶端,用於互動式探索和測試 API。</br></br>提供範例 Domino REST API 集合。有關更多資訊,請參閱[其他資訊](#postman)。|
+|[Bruno](https://www.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個開源、Git 整合、完全離線的 API 客戶端,支援 REST 互動。適用於 macOS、Windows 和 Linux。<br/><br/>要了解更多關於 Bruno 的資訊,請查看 [Bruno 文件](https://docs.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。<br/><br/>Bruno 可作為 macOS、Windows 和 Linux 的原生桌面應用程式使用。有關更多資訊,請參閱[下載 Bruno 的桌面應用程式](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。|
 
-### Debugging and proxy tools
+### 除錯和代理工具
 
-| Tool Name | Description |
+| 工具名稱 | 描述 |
 |:---|:---|
-|[Charles Proxy](https://www.charlesproxy.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|An HTTP(S) proxy for debugging API traffic, especially useful when the client applications are not browsers.|
+|[Charles Proxy](https://www.charlesproxy.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|用於除錯 API 流量的 HTTP(S) 代理,特別適用於客戶端應用程式不是瀏覽器的情況。|
 
-### Data generation and security
+### 資料產生和安全性
 
-| Tool Name | Description |
+| 工具名稱 | 描述 |
 |:---|:---|
-|[Mockaroo](https://www.mockaroo.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|Online tool for generating sample JSON or CSV data for API testing.|
-|[Let's Encrypt](https://letsencrypt.org/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|Provides free SSL certificates to secure your API endpoints.|
+|[Mockaroo](https://www.mockaroo.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|用於產生範例 JSON 或 CSV 資料以進行 API 測試的線上工具。|
+|[Let's Encrypt](https://letsencrypt.org/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|提供免費的 SSL 憑證以保護您的 API 端點。|
 
-### Version control
+### 版本控制
 
-| Tool Name | Description |
+| 工具名稱 | 描述 |
 |:---|:---|
-|[SourceTree for GIT](https://www.sourcetreeapp.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|Graphical Git version control client to manage code repositories.|
+|[SourceTree for GIT](https://www.sourcetreeapp.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|圖形化 Git 版本控制客戶端,用於管理程式碼儲存庫。|
 
-### Documentation and supporting tools
+### 文件和支援工具
 
-The Domino REST API documentation is rendered using [Markdown](https://en.wikipedia.org/wiki/Markdown "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} on [GitHub Pages](https://pages.github.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}, styled with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}, and enhanced by several plugins. Images are created with various visualization tools such as [OmniGraffle](https://www.omnigroup.com/omnigraffle/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}, [SmartDraw](https://www.smartdraw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}, [PlantUML](https://plantuml.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}, [Balsamiq](https://balsamiq.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}, and [GIMP](https://www.gimp.org/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+Domino REST API 文件使用 [Markdown](https://en.wikipedia.org/wiki/Markdown "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 在 [GitHub Pages](https://pages.github.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 上呈現,使用 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 設計樣式,並由多個外掛程式增強。圖片使用各種視覺化工具建立,例如 [OmniGraffle](https://www.omnigroup.com/omnigraffle/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}、[SmartDraw](https://www.smartdraw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}、[PlantUML](https://plantuml.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}、[Balsamiq](https://balsamiq.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 和 [GIMP](https://www.gimp.org/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## Additional information
+## 其他資訊
 
 ### curl
 
-curl can be used to interact with the Domino REST APIs for hands-on practice. Additionally, the [JSONPlaceholder](https://jsonplaceholder.typicode.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} site offers a safe, online REST API with fake data, allowing you to test and hone your curl skills without any risk.
+curl 可用於與 Domino REST API 互動以進行實作練習。此外,[JSONPlaceholder](https://jsonplaceholder.typicode.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 網站提供了一個安全的線上 REST API,具有假資料,允許您測試和磨練您的 curl 技能而沒有任何風險。
 
-curl is installed by default in the latest Mac and Windows systems. If you have installed **Git Bash** on your system, you can run curl commands directly from the Git Bash window without installing any other applications. In case you need to download curl for Windows, check the [curl download site](https://curl.haxx.se/windows/).
+curl 預設安裝在最新的 Mac 和 Windows 系統中。如果您在系統上安裝了 **Git Bash**,您可以直接從 Git Bash 視窗執行 curl 命令,而無需安裝任何其他應用程式。如果您需要為 Windows 下載 curl,請查看 [curl 下載網站](https://curl.haxx.se/windows/)。
 
-The basic layout of a curl command is `curl [options] [URL]`, where:
+curl 命令的基本佈局是 `curl [options] [URL]`,其中:
 
-- `[options]` - Optional flags that modify the behavior of the curl command.
-- `[URL]` - Specifies one or more URLs from which to retrieve or send data.
+- `[options]` - 修改 curl 命令行為的可選標誌。
+- `[URL]` - 指定一個或多個要從中檢索或發送資料的 URL。
 
-To see all the options, use `curl --help`.
+要查看所有選項,請使用 `curl --help`。
 
-??? tip "Commonly-used options"
+??? tip "常用選項"
 
-    | Command Option               | Description                                                           |
+    | 命令選項                     | 描述                                                          |
     | :--------------------------- | :-------------------------------------------------------------------- |
-    | -d, --data \<data\>          | HTTP POST data (that is the data payload for a post request)          |
-    | -i, --include                | Include response headers in the output                                |
-    | -I, --head                   | Show document info only (that is just the header)                     |
-    | -K, --config \<file\>        | Read config from a file (that is to get options from a file)          |
-    | -o, --output \<file\>        | Write response to a file instead of stdout                            |
-    | -O, --remote-name            | Write output to a file named as the remote file (that is to download a file) |
-    | -u, --user \<user:password\> | Server user and password (authentication)                             |
-    | -v, --verbose                | Make the operation more talkative                                     |
-    | -X, --request \<command\>    | Specify request command to use (that is a PUT command is: -X PUT)     |
+    | -d, --data \<data\>          | HTTP POST 資料(即 post 請求的資料有效負載)                    |
+    | -i, --include                | 在輸出中包含回應標頭                                          |
+    | -I, --head                   | 僅顯示文件資訊(即僅標頭)                                      |
+    | -K, --config \<file\>        | 從檔案讀取配置(即從檔案獲取選項)                              |
+    | -o, --output \<file\>        | 將回應寫入檔案而不是 stdout                                   |
+    | -O, --remote-name            | 將輸出寫入以遠端檔案命名的檔案(即下載檔案)                    |
+    | -u, --user \<user:password\> | 伺服器使用者和密碼(身份驗證)                                  |
+    | -v, --verbose                | 使操作更詳細                                                  |
+    | -X, --request \<command\>    | 指定要使用的請求命令(即 PUT 命令是: -X PUT)                   |
 
-You can also check the following links to learn more about curl:
+您也可以查看以下連結以了解更多關於 curl 的資訊:
 
-- [curl Home Page](https://curl.se/)
+- [curl 首頁](https://curl.se/)
 
-- [curl Documentation Page](https://curl.se/docs/)
+- [curl 文件頁面](https://curl.se/docs/)
 
-- [Basic cURL Tutorial](https://www.youtube.com/watch?v=7XUibDYw4mc)
+- [基本 cURL 教學](https://www.youtube.com/watch?v=7XUibDYw4mc)
 
-- [Testing APIs with the cURL Command](https://www.youtube.com/watch?v=iLVoA1DTE60)
+- [使用 cURL 命令測試 API](https://www.youtube.com/watch?v=iLVoA1DTE60)
 
 ### Postman
 
-After installing Postman, you need to configure it to use the Domino REST APIs by importing the Collection and the Environment files.
+安裝 Postman 後,您需要透過匯入 Collection 和 Environment 檔案來配置它以使用 Domino REST API。
 
-Download the Collection and Environment files from the [Downloads](downloads.md#postman) page, and then import them into Postman. For more information on importing to Postman, see [Data import and export in Postman](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-and-exporting-overview/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}. After importing the files, you need to get authenticated as most Domino REST API calls require authentication. To do that:
+從[下載](downloads.md#postman)頁面下載 Collection 和 Environment 檔案,然後將它們匯入 Postman。有關匯入到 Postman 的更多資訊,請參閱 [Postman 中的資料匯入和匯出](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-and-exporting-overview/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。匯入檔案後,您需要進行身份驗證,因為大多數 Domino REST API 呼叫都需要身份驗證。要執行此操作:
 
-- Go to the **Collections** tab, and then select **Domino REST API** &rarr; **Authentication** &rarr; **Admin Login**.
+- 前往 **Collections** 分頁,然後選擇 **Domino REST API** &rarr; **Authentication** &rarr; **Admin Login**。
 
     ![Auth Example](../assets/images/AuthExample.png)
 
-- In the **Body** section, enter *John Doe* as the value of `"username"` and *password* as the value of `"password"`, then click **Send** to log in.
+- 在 **Body** 部分中,輸入 *John Doe* 作為 `"username"` 的值,輸入 *password* 作為 `"password"` 的值,然後點擊 **Send** 登入。
 
-Alternatively, you can set your credentials using the environment variables `AdminName` and `AdminPassword`. For more information on, see [Reuse data with variables and environments in Postman](https://learning.postman.com/docs/sending-requests/variables/variables-intro/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+或者,您可以使用環境變數 `AdminName` 和 `AdminPassword` 設定您的憑證。有關更多資訊,請參閱 [在 Postman 中使用變數和環境重複使用資料](https://learning.postman.com/docs/sending-requests/variables/variables-intro/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-You can also check the following links to learn more about Postman:
+您也可以查看以下連結以了解更多關於 Postman 的資訊:
 
-- [Postman Homepage](https://www.postman.com/)
+- [Postman 首頁](https://www.postman.com/)
 
-- [Postman Learning Center](https://learning.postman.com/)
+- [Postman 學習中心](https://learning.postman.com/)
 
-- [Postman Key Concepts](https://learning.postman.com/concepts/)
+- [Postman 關鍵概念](https://learning.postman.com/concepts/)
 
-- [The Basics of Using Postman for API Testing](https://www.youtube.com/watch?v=t5n07Ybz7yI)
+- [使用 Postman 進行 API 測試的基礎知識](https://www.youtube.com/watch?v=t5n07Ybz7yI)

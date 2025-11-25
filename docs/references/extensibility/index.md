@@ -1,70 +1,69 @@
-# Extensibility
+# 可擴展性
 
-The Domino REST API has been designed from ground up to be extensible. While effort has been spend to ease extensibility, some fundamental understanding of the architecture, the tooling and the extension points is required. This page will serve as the introduction.
+Domino REST API 從一開始就被設計為可擴展的。雖然已經花費了努力來簡化可擴展性,但仍需要對架構、工具和擴展點有一些基本的了解。本頁將作為介紹。
 
-## Components involved
+## 涉及的元件
 
-DRAPI is written in [Java](https://www.java.com/en/) running on the [JVM that is part](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0037886) of your Domino installation: Java8 for Domino 12, Java17 for Domino 14 and Java 21 for Domino 14.5.
+DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 JVM 是](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0037886) Domino 安裝的一部分:Domino 12 使用 Java8,Domino 14 使用 Java17,Domino 14.5 使用 Java 21。
 
-It connects to Domino's core C libraries using [DominoJNX](https://opensource.hcltechsw.com/domino-jnx/) and a server task `restapi` written in RUST.
+它使用 [DominoJNX](https://opensource.hcltechsw.com/domino-jnx/) 和用 RUST 編寫的伺服器任務 `restapi` 連接到 Domino 的核心 C 函式庫。
 
-Network connectivity, application logic, access control and eventing are provided by the [Eclipse vert.x](https://vertx.io/) framework (which also underpins [Quarkus](https://quarkus.io/)). Important concepts to understand are [Verticles](https://vertx.io/docs/vertx-core/java/#_verticles), [The Event Bus](https://vertx.io/docs/vertx-core/java/#event_bus) and asynchronous programming with [Futures](https://vertx.io/docs/vertx-core/java/#_future_results).
+網路連接、應用程式邏輯、存取控制和事件處理由 [Eclipse vert.x](https://vertx.io/) 框架提供(該框架也支援 [Quarkus](https://quarkus.io/))。需要了解的重要概念是 [Verticles](https://vertx.io/docs/vertx-core/java/#_verticles)、[The Event Bus](https://vertx.io/docs/vertx-core/java/#event_bus) 和使用 [Futures](https://vertx.io/docs/vertx-core/java/#_future_results) 的非同步程式設計。
 
-!!! note "Domino's C API is strictly synchronous"
+!!! note "Domino 的 C API 是嚴格同步的"
 
-    We solved the transition between the event loop based high performance
-    asynchronous model of vert.x to and from synchronous calls into the Domino API for you
+    我們為您解決了 vert.x 的基於事件循環的高效能非同步模型與 Domino API 的同步呼叫之間的轉換
 
-The code style used leans heavily on modern Java, using [functional interfaces](https://www.baeldung.com/java-8-functional-interfaces), [Optional](https://www.baeldung.com/java-optional) and the [Stream API](https://www.baeldung.com/java-8-streams)
+程式碼風格大量依賴現代 Java,使用[函數式介面](https://www.baeldung.com/java-8-functional-interfaces)、[Optional](https://www.baeldung.com/java-optional) 和 [Stream API](https://www.baeldung.com/java-8-streams)
 
-Testing is done using [JUnit5](https://www.baeldung.com/junit-5), [Mockito](https://site.mockito.org/), the vert.x test extensions and [Rest-assured](https://rest-assured.io/)
+測試使用 [JUnit5](https://www.baeldung.com/junit-5)、[Mockito](https://site.mockito.org/)、vert.x 測試擴展和 [Rest-assured](https://rest-assured.io/) 完成
 
-Last, not least, all interface definitions are maintained as [OpenAPI 3.0.x](https://spec.openapis.org/oas/v3.0.4.html) specification in JSON format.
+最後但同樣重要的是,所有介面定義都以 JSON 格式維護為 [OpenAPI 3.0.x](https://spec.openapis.org/oas/v3.0.4.html) 規範。
 
 ![Keep block layout](../../assets/images/KEEPLayout.png)
 
-## Skills and tools you need
+## 您需要的技能和工具
 
-- Java skills, good ones
-- Understanding of OpenAPI (I like [APIGit](https://apigit.com/) as tool)
-- Familiarity with Domino
-- An IDE. Our team works with VSCode, IntelliJ or Eclipse
-- Optional, but strongly recommended: Container (a.k.a Docker) skills
+- Java 技能,良好的技能
+- 了解 OpenAPI(我喜歡 [APIGit](https://apigit.com/) 作為工具)
+- 熟悉 Domino
+- IDE。我們的團隊使用 VSCode、IntelliJ 或 Eclipse
+- 可選,但強烈建議:容器(又名 Docker)技能
 
-## Planning your extension
+## 規劃您的擴展
 
-There are three starting poin to write an extension (with increasing complexity):
+有三個起點可以編寫擴展(複雜性遞增):
 
-- Create a custom [RichText processor](../../references/richtextension.md) (everyone has their own view on RichText, so we built an extension point)
-- create your own API endpoints. E.g. you want an endpoint for approvals `/api/v1-workflow/approve`.
-- create a custom [Verticle](https://vertx.io/docs/vertx-core/java/#_verticles) that could do anything, e.g. periodically call a web service.
+- 建立自訂 [RichText 處理器](../../references/richtextension.md)(每個人對 RichText 都有自己的看法,所以我們建立了一個擴展點)
+- 建立您自己的 API 端點。例如,您想要一個用於批准的端點 `/api/v1-workflow/approve`。
+- 建立可以執行任何操作的自訂 [Verticle](https://vertx.io/docs/vertx-core/java/#_verticles),例如定期呼叫 Web 服務。
 
-### RichText processors
+### RichText 處理器
 
-TCreating your own RichText processor is covered in [this reference entry](../../references/richtextension.md). In a nutshell: you create a `jar` file to be placed into DRAPI's `libs/` directory implementing the interfaces `IncomingRichtextProcessor` and `OutgoingRichtextProcessor` and declaring them in `resources/META-INF/services`
+建立您自己的 RichText 處理器在[此參考條目](../../references/richtextension.md)中介紹。簡而言之:您建立一個 `jar` 檔案放入 DRAPI 的 `libs/` 目錄,實作介面 `IncomingRichtextProcessor` 和 `OutgoingRichtextProcessor`,並在 `resources/META-INF/services` 中宣告它們
 
-### API Endpoints
+### API 端點
 
-Creating your own API Endpoints requires more planning and a few more steps:
+建立您自己的 API 端點需要更多規劃和更多步驟:
 
-1. Create your OpenAPI 3.0.x specification in JSON format. Be careful, the latest version of the OpenAPI specification is 3.1.x, which is due to Java8 limitations currently not supported in DRAPI 1.1.x. You need to save the specification in JSON format, we don't support YAML. Details about file location and naming can be found [in the tutorial](../../tutorial/extensibility/index.md).
-2. Create a Java [Maven](https://maven.apache.org/) project following the standard Maven layout. You will use the [parent module provided by JNX](https://central.sonatype.com/artifact/com.hcl.domino/domino-jnx-parent). Details can be found [in the tutorial](../../tutorial/extensibility/index.md)
-3. Create `src/main/resources/config/config.json`. In that file you point to your OpenAPI file, specify how endpoints get processed. While you can overwrite the configuration later in `keepconfig.d`, you want sensible defaults in that `config.json`. Make sure you understand [how configuration works](../../references/configuration/understandingconfig.md). Details can be found [in the tutorial](../../tutorial/extensibility/index.md)
-4. Implement the class(es) that execute your business logic. As long as your API only sends JSON in and out, you will need to implement just one class that extends the abstract class `AsyncDominoJNXJson` and in that class a single method `process` which gives you access to a session, the database and the incoming request. You can use `@Annotations` to define access requirements. Details can be found [in the tutorial](../../tutorial/extensibility/index.md)
-5. Deployment is as simple as putting your jar into the `libs/` directory. For containerized deployments you can use a custom Domino container leveraging [jib](https://github.com/GoogleContainerTools/jib). Details can be found [in the tutorial](../../tutorial/extensibility/index.md)
+1. 以 JSON 格式建立您的 OpenAPI 3.0.x 規範。請注意,OpenAPI 規範的最新版本是 3.1.x,由於 Java8 限制,DRAPI 1.1.x 目前不支援該版本。您需要以 JSON 格式儲存規範,我們不支援 YAML。有關檔案位置和命名的詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到。
+2. 建立遵循標準 Maven 佈局的 Java [Maven](https://maven.apache.org/) 專案。您將使用 [JNX 提供的父模組](https://central.sonatype.com/artifact/com.hcl.domino/domino-jnx-parent)。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
+3. 建立 `src/main/resources/config/config.json`。在該檔案中,您指向您的 OpenAPI 檔案,指定端點如何處理。雖然您可以稍後在 `keepconfig.d` 中覆寫配置,但您希望在該 `config.json` 中有合理的預設值。確保您了解[配置如何運作](../../references/configuration/understandingconfig.md)。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
+4. 實作執行您的業務邏輯的類別。只要您的 API 只發送和接收 JSON,您只需要實作一個擴展抽象類別 `AsyncDominoJNXJson` 的類別,並在該類別中實作單個方法 `process`,該方法使您可以存取會話、資料庫和傳入請求。您可以使用 `@Annotations` 來定義存取要求。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
+5. 部署就像將您的 jar 放入 `libs/` 目錄一樣簡單。對於容器化部署,您可以使用利用 [jib](https://github.com/GoogleContainerTools/jib) 的自訂 Domino 容器。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
 
-### Custom Verticles
+### 自訂 Verticle
 
-The [vert.x](https://vertx.io/) runtime allows to deploy your own [verticles](https://vertx.io/docs/vertx-core/java/#_verticles) as unit of compute. You can implement functionality that is even unrelated to core REST capabilities. A few examples:
+[vert.x](https://vertx.io/) 執行時允許部署您自己的 [verticle](https://vertx.io/docs/vertx-core/java/#_verticles) 作為計算單元。您可以實作甚至與核心 REST 功能無關的功能。一些範例:
 
-- Custom caches
-- Scheduled processing like Agtmgr
-- Calling web services (REST / SOAP)
-- Websocket based functions
+- 自訂快取
+- 排程處理,如 Agtmgr
+- 呼叫 Web 服務 (REST / SOAP)
+- 基於 Websocket 的功能
 
-## Tutorial
+## 教學
 
-The [tutorial](../../tutorial/extensibility/index.md) walks you through the example of a foundational approval service that can work on multiple, data compatible, databases.
+[教學](../../tutorial/extensibility/index.md)引導您完成基礎批准服務的範例,該服務可以在多個資料相容的資料庫上工作。
 
 <!--## Let's connect
 

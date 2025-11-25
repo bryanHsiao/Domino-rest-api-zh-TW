@@ -1,17 +1,17 @@
-# Custom Identity Provider (IdP)
+# 自訂身份提供者 (IdP)
 
-Domino REST API requires an access token in [JWT](https://jwt.io/) ([RFC 7519](https://tools.ietf.org/html/rfc7519)) format. As long as Domino REST API trusts the signature of the presented token, it does not matter how the token was obtained.
+Domino REST API 需要 [JWT](https://jwt.io/)([RFC 7519](https://tools.ietf.org/html/rfc7519))格式的存取權杖。只要 Domino REST API 信任所呈現權杖的簽名,權杖如何獲得並不重要。
 
 <!-- prettier-ignore -->
-!!! error "Caution"
+!!! error "注意"
 
-    Check carefully which systems you trust to provide identity. They hold the key to data access.
+    仔細檢查您信任哪些系統來提供身份。它們掌握著資料存取的鑰匙。
 
-When none of the existing IdP solutions fit your needs, you can use a custom provider that generates your JWT token. Just make sure, such code isn't accessible for abuse as unauthorized impersonation.
+當現有的 IdP 解決方案都不符合您的需求時,您可以使用產生 JWT 權杖的自訂提供者。只要確保這樣的程式碼不會被濫用為未經授權的冒充。
 
-## Sample function
+## 範例函數
 
-This function turns a given user name and scope into a signed JWT token.
+此函數將給定的使用者名稱和範圍轉換為簽名的 JWT 權杖。
 
 ```js
 const template = require('./template.json');
@@ -34,9 +34,9 @@ const renderJwt = (sub, scope) => {
 module.export = { renderJwt };
 ```
 
-Error handling omitted for clarity.
+為了清晰起見,省略了錯誤處理。
 
-## The template
+## 範本
 
 ```json
 {
@@ -46,9 +46,9 @@ Error handling omitted for clarity.
 }
 ```
 
-## Dependencies
+## 相依性
 
-This the relevant part of the `package.json`.
+這是 `package.json` 的相關部分。
 
 ```json
 "dependencies": {
@@ -56,9 +56,9 @@ This the relevant part of the `package.json`.
   }
 ```
 
-## Keys you need
+## 您需要的金鑰
 
-You need to generate a public/private key pair.
+您需要產生公鑰/私鑰對。
 
 ```shell
 ssh-keygen -t rsa -b 4096 -m PEM -f private.key

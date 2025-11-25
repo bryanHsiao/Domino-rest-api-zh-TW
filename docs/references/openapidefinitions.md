@@ -1,91 +1,91 @@
-# OpenAPI definitions and specifications
+# OpenAPI 定義和規範
 
-The Domino REST API is driven by multiple OpenAPI 3.0.2 specifications. Every Domino server is surfacing the specifications according to its configuration. Additionally each configured access to a database (referred to as scope) is available on your server.
+Domino REST API 由多個 OpenAPI 3.0.2 規範驅動。每個 Domino 伺服器都根據其配置顯示規範。此外,每個配置的資料庫存取(稱為範圍)都可在您的伺服器上使用。
 
-The definitions below serve as reference and guide, so you can learn about the API without having the API installed.
+以下定義作為參考和指南,因此您可以在未安裝 API 的情況下了解 API。
 
-!!! info "API definitions are individual"
+!!! info "API 定義是個別的"
 
-    Depending on your server configuration, not all endpoints will be active. Custom access definitions are not visible here
+    根據您的伺服器配置,並非所有端點都將處於活動狀態。自訂存取定義在此處不可見
 
 ## Basis
 
-The main API of the Domino REST API. It allows access to documents, views, folders, and agents. An external application will only need this specification.
+Domino REST API 的主要 API。它允許存取文件、視圖、資料夾和代理程式。外部應用程式只需要此規範。
 
-[Explore the basis API using the ReDoc viewer](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json)
+[使用 ReDoc 檢視器探索 basis API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json)
 
-[Open the `openapi.basis.json` file](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json)
+[開啟 `openapi.basis.json` 檔案](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json)
 
 ## Admin
 
-Access to administrative functions allowing to manage:
+存取管理功能,允許管理:
 
-- Users
-- Groups
-- Access control lists (ACL)
+- 使用者
+- 群組
+- 存取控制清單 (ACL)
 
-[Explore the admin API using the ReDoc viewer](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.admin.json)
+[使用 ReDoc 檢視器探索 admin API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.admin.json)
 
-[Open the `openapi.admin.json` file](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.admin.json)
+[開啟 `openapi.admin.json` 檔案](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.admin.json)
 
 ## Setup
 
-The setup API provides endpoints to configure access to databases. You can specify what documents, views, folders, agents, and items are made available in the REST API. Requires designer access to databases and `LocalKeepAdmins` membership.
+setup API 提供端點來配置對資料庫的存取。您可以指定在 REST API 中提供哪些文件、視圖、資料夾、代理程式和項目。需要對資料庫的設計者存取權限和 `LocalKeepAdmins` 成員資格。
 
-[Explore the setup API using the ReDoc viewer](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.setup.json)
+[使用 ReDoc 檢視器探索 setup API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.setup.json)
 
-[Open the `openapi.setup.json` file](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.setup.json)
+[開啟 `openapi.setup.json` 檔案](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.setup.json)
 
 ## PIM
 
-PIM stands for "Personal Information Management" and includes access to mail, calendar, contacts, todos, and notebook. Access is based on users ownership of mail resources.
+PIM 代表「個人資訊管理」,包括對郵件、日曆、聯絡人、待辦事項和筆記本的存取。存取基於使用者對郵件資源的所有權。
 
-[Explore the PIM API using the ReDoc viewer](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.pim.json)
+[使用 ReDoc 檢視器探索 PIM API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.pim.json)
 
-[Open the `openapi.pim.json` file](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.pim.json)
+[開啟 `openapi.pim.json` 檔案](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.pim.json)
 
 ## POI
 
-We named this API in honor of an [Apache project](https://poi.apache.org/) that enables the access to Microsoft office formats.
+我們以 [Apache 專案](https://poi.apache.org/)的名義命名此 API,該專案可以存取 Microsoft office 格式。
 
-[Explore the POI API using the ReDoc viewer](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json)
+[使用 ReDoc 檢視器探索 POI API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json)
 
-[Open the `openapi.poi.json` file](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json)
+[開啟 `openapi.poi.json` 檔案](https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json)
 
 ## WebDAV
 
-*Web Distributed Authoring and Versioning* or WebDAV API provides endpoints to perform remote Web content authoring operations that support the Office Round Trip Experience and Virtual Spreadsheet features of Domino REST API.  
+*Web 分散式製作和版本控制*或 WebDAV API 提供端點來執行遠端 Web 內容製作操作,支援 Domino REST API 的 Office 往返體驗和虛擬試算表功能。
 
 !!!note
-    `PROPFIND`, `LOCK`, and `UNLOCK` methods aren't included since these aren't supported by OpenAPI.
+    不包括 `PROPFIND`、`LOCK` 和 `UNLOCK` 方法,因為 OpenAPI 不支援這些方法。
 
-[Open the `openapi.webdav.json` file](../assets/downloads/openapi.webdav.json)
+[開啟 `openapi.webdav.json` 檔案](../assets/downloads/openapi.webdav.json)
 
 ## WOPI
 
-*Web Application Open Platform Interface* or WOPI protocol provides a set of endpoints that enable online collaborative editing of document attachments in Domino. WOPI is a well documented open protocol, for more information, see the [WOPI documentation](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/).
+*Web 應用程式開放平台介面*或 WOPI 協定提供一組端點,可在 Domino 中對文件附件進行線上協作編輯。WOPI 是一個有詳細文件的開放協定,有關更多資訊,請參閱 [WOPI 文件](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/)。
 
-[Open the `openapi.wopi.json` file](../assets/downloads/openapi.wopi.json)
+[開啟 `openapi.wopi.json` 檔案](../assets/downloads/openapi.wopi.json)
 
-## OpenAPI extensions
+## OpenAPI 擴展
 
-The OpenAPI specification is extensible, for one you can define new data types beyond [the default types](https://spec.openapis.org/oas/v3.0.3#schema-object) and you can introduce new method attributes prefixed with `x-`.
-We added the following data types:
+OpenAPI 規範是可擴展的,一方面您可以定義超出[預設類型](https://spec.openapis.org/oas/v3.0.3#schema-object)的新資料類型,另一方面您可以引入以 `x-` 為前綴的新方法屬性。
+我們新增了以下資料類型:
 
-- Names : translate from/to a Domino names item
-- Authors: translate from/to a Domino authors item
-- Readers: translate from/to a Domino readers item
+- Names : 從/到 Domino names 項目轉換
+- Authors: 從/到 Domino authors 項目轉換
+- Readers: 從/到 Domino readers 項目轉換
 - RichText
 
-### Custom attributes
+### 自訂屬性
 
-| Name                  | Value                    | Purpose                                                 |
+| 名稱                  | 值                       | 目的                                                    |
 | --------------------- | ------------------------ | ------------------------------------------------------- |
-| x-keep-version        | number                   | active since which API version, governed by config.json |
-| x-keep-nofly          | enum (SERVER,CLIENT,EOS) | In which mode client, server, light is this unavailable |
-| x-preview             | boolean                  | Is the endpoint available as preview only               |
-| x-keep-scope          | string                   | ANY, $SETUP -> scope requirements for endpoint          |
-| x-content-disposition | string                   | specify content use (attachment vs. inline)             |
+| x-keep-version        | number                   | 自哪個 API 版本起處於活動狀態,由 config.json 管理      |
+| x-keep-nofly          | enum (SERVER,CLIENT,EOS) | 在哪種模式 client、server、light 中此功能不可用         |
+| x-preview             | boolean                  | 端點是否僅作為預覽版可用                                |
+| x-keep-scope          | string                   | ANY, $SETUP -> 端點的範圍要求                           |
+| x-content-disposition | string                   | 指定內容使用(附件 vs. 內嵌)                             |
 
 <!--## Let's connect
 

@@ -1,23 +1,23 @@
-# HTTPS for production
+# 生產環境的 HTTPS
 
-Best practice for any REST API access is to secure the connection using TLS (colloquial, still referred to as SSL). This applies to the Domino REST API too. In general you have two options:
+任何 REST API 存取的最佳實踐是使用 TLS(俗稱 SSL)來保護連線。這也適用於 Domino REST API。一般來說,您有兩個選項:
 
-## Use a Reverse Proxy
+## 使用反向代理
 
-Terminate your TLS connection at a proxy. When the proxy runs on the same "machine", this is a common and accepted practice. We have [outlined the steps using nginx](../../howto/web/httpsproxy.md) as reference.
+在代理處終止您的 TLS 連線。當代理在同一「機器」上執行時,這是一種常見且被接受的做法。我們已經[概述了使用 nginx 的步驟](../../howto/web/httpsproxy.md)作為參考。
 
-## Enable HTTPS using the Domino Certificate Manager
+## 使用 Domino Certificate Manager 啟用 HTTPS
 
-If you are using Domino 14 or above and your certificates are stored in the Domino Certificate Manager, you may be able to enable HTTPS automatically. For more information, see [Enable HTTPS using the Domino Certificate Manager](../production/dominohttps.md).
+如果您使用的是 Domino 14 或更高版本,並且您的憑證儲存在 Domino Certificate Manager 中,您可能能夠自動啟用 HTTPS。有關更多資訊,請參閱[使用 Domino Certificate Manager 啟用 HTTPS](../production/dominohttps.md)。
 
-To learn more about Domino Certificate Manager, see [Managing TLS certificates with Certificate Manager](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html?hl=certificate%2Cmanager).
+要了解更多關於 Domino Certificate Manager 的資訊,請參閱[使用 Certificate Manager 管理 TLS 憑證](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html?hl=certificate%2Cmanager)。
 
-## Use a TLS Certificate
+## 使用 TLS 憑證
 
-The REST API can directly use TLS and is HTTP 1.1 and HTTP/2 compliant. You would obtain a TLS certificate from your IT security team or your favorite supplier (We like [LetsEncypt](https://letsencrypt.org), it's free) and set the configuration parameters in a json file.
+REST API 可以直接使用 TLS,並且符合 HTTP 1.1 和 HTTP/2 標準。您可以從 IT 安全團隊或您喜歡的供應商獲取 TLS 憑證(我們喜歡 [LetsEncypt](https://letsencrypt.org),它是免費的),並在 json 檔案中設定配置參數。
 
 --8<-- "tlssettings.md"
 
 --8<-- "tlssettings1.md"
 
-Read the details here: [configure certificate](../../howto/IdP/configuringCertificates.md).
+在此處閱讀詳細資訊:[配置憑證](../../howto/IdP/configuringCertificates.md)。

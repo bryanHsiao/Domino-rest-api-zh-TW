@@ -1,7 +1,7 @@
 nav:
     - index.md
-    - System requirements: https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789
-    - Download Domino REST API: downloaddrapi.md
+    - 系統需求: https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789
+    - 下載 Domino REST API: downloaddrapi.md
     - Linux: linux.md
     - Windows: win.md
     - macOS: mac.md

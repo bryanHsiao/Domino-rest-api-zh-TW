@@ -1,86 +1,86 @@
-# Standards and Glossary
+# 標準和詞彙表
 
-Provides a reference of standards and commonly used terms for the Domino REST API.
+提供 Domino REST API 的標準和常用術語參考。
 
-## Standards
+## 標準
 
-Open standards are implemented whenever possible because they are more thoroughly scrutinized, have broader support, and facilitate easier interaction.
+盡可能實施開放標準,因為它們經過更徹底的審查,擁有更廣泛的支援,並促進更容易的互動。
 
 <!--We love open standards, there are [so many to pick from](https://xkcd.com/927/).
 When possible, we implement those since they are better scrutinized, have wider support, and make interaction easier.
 
 In alphabetical order:-->
 
-- [ECMA-404](https://www.json.org/json-en.html): The JSON Data Interchange Standard (since XML is old and binary formats...)
+- [ECMA-404](https://www.json.org/json-en.html): JSON 資料交換標準(因為 XML 已經過時,而二進位格式...)
 
-- [ISO 10646 / RFC 2277](https://tools.ietf.org/html/rfc2277): Unicode UTF-8, working with all languages
+- [ISO 10646 / RFC 2277](https://tools.ietf.org/html/rfc2277): Unicode UTF-8,支援所有語言
 
-- [ISO/IEC 20802-1:2016](https://www.iso.org/standard/69208.html): Open data protocol (OData) v4.0 — Part 1: Core
+- [ISO/IEC 20802-1:2016](https://www.iso.org/standard/69208.html): 開放資料協定 (OData) v4.0 — 第 1 部分:核心
 
-- [ISO/IEC 20802-2:2016](https://www.iso.org/standard/69209.html): Open data protocol (OData) v4.0 — Part 2: OData JSON
+- [ISO/IEC 20802-2:2016](https://www.iso.org/standard/69209.html): 開放資料協定 (OData) v4.0 — 第 2 部分:OData JSON
 
-- [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601): Date and Time information, timezone aware
+- [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601): 日期和時間資訊,時區感知
 
-- [JSON Schema](https://datatracker.ietf.org/doc/draft-handrews-json-schema/): The upcoming standard for JSON structure specifications
+- [JSON Schema](https://datatracker.ietf.org/doc/draft-handrews-json-schema/): 即將推出的 JSON 結構規範標準
 
-- [OpenAPI](http://spec.openapis.org/oas/v3.0.3): The REST API standard provided by [the Linux Foundation](https://www.linuxfoundation.org/)
+- [OpenAPI](http://spec.openapis.org/oas/v3.0.3): 由 [Linux 基金會](https://www.linuxfoundation.org/)提供的 REST API 標準
 
-- [RFC 3886](https://tools.ietf.org/html/rfc3986): URI Generic Syntax
+- [RFC 3886](https://tools.ietf.org/html/rfc3986): URI 通用語法
 
-- [RFC 5246](https://tools.ietf.org/html/rfc5246): TLS 1.2 (soon [RFC8446](https://tools.ietf.org/html/rfc8446))
+- [RFC 5246](https://tools.ietf.org/html/rfc5246): TLS 1.2(即將推出 [RFC8446](https://tools.ietf.org/html/rfc8446))
 
-- [RFC 6797](https://tools.ietf.org/html/rfc6797): HTTP Strict Transport Security
+- [RFC 6797](https://tools.ietf.org/html/rfc6797): HTTP 嚴格傳輸安全
 
-- [RFC 6838](https://tools.ietf.org/html/rfc6838): Media type definitions, such as header accepts applications/json
+- [RFC 6838](https://tools.ietf.org/html/rfc6838): 媒體類型定義,例如標頭接受 applications/json
 
 - [RFC 7230](https://tools.ietf.org/html/rfc7230): HTTP/1.1
 
-- [RFC 7231](https://httpwg.org/specs/rfc7231.html): HTTP Status Codes
+- [RFC 7231](https://httpwg.org/specs/rfc7231.html): HTTP 狀態碼
 
-- [RFC 7235](https://httpwg.org/specs/rfc7235.html): HTTP/1.1 Authentication
+- [RFC 7235](https://httpwg.org/specs/rfc7235.html): HTTP/1.1 身份驗證
 
-- [RFC 7517](https://tools.ietf.org/html/rfc7517): Json Web Key (JWK).
+- [RFC 7517](https://tools.ietf.org/html/rfc7517): Json Web Key (JWK)
 
-- [RFC 7519](https://tools.ietf.org/html/rfc7519): Json Web Token (JWT). All our endpoints short of login and OData (OData needs basic, Excel can't handle JWT)
+- [RFC 7519](https://tools.ietf.org/html/rfc7519): Json Web Token (JWT)。我們除了登入和 OData 之外的所有端點(OData 需要基本驗證,Excel 無法處理 JWT)
 
 - [RFC 7540](https://tools.ietf.org/html/rfc7540): HTTP/2
 
-- [RFC 7807](https://tools.ietf.org/html/rfc7807): Problem details for HTTP APIs
+- [RFC 7807](https://tools.ietf.org/html/rfc7807): HTTP API 的問題詳細資訊
 
-- [RFC 8681](https://jmap.io/spec-mail.html): JSON implementation of mail and others
+- [RFC 8681](https://jmap.io/spec-mail.html): 郵件和其他的 JSON 實作
 
-## Glossary
+## 詞彙表
 
-Commonly used terms for the Domino REST API.
+Domino REST API 的常用術語。
 
 ### JKS
 
-Java KeyStore, a repository of security certificates used for SSL encryption. Includes authorization and public and private keys.
+Java KeyStore,用於 SSL 加密的安全憑證儲存庫。包括授權和公鑰和私鑰。
 
 ### JWT
 
-JSON Web Token, used for authentication between two trusted systems.
+JSON Web Token,用於兩個受信任系統之間的身份驗證。
 
 ### NSF
 
-Notes file system
+Notes 檔案系統
 
 ### PEM
 
-Base64 ASCII encoding security certificates used for SSL encryption. Includes authorization and public, private, and root keys.
+Base64 ASCII 編碼安全憑證,用於 SSL 加密。包括授權和公鑰、私鑰和根金鑰。
 
 ### PIM
 
-Personal Information Management such as mail calendar, contact, notebook/journals, tasks/todo's
+個人資訊管理,例如郵件日曆、聯絡人、筆記本/日誌、任務/待辦事項
 
 ### PKS
 
-Security certificates used for SSL encryption.
+用於 SSL 加密的安全憑證。
 
 ### keepconfig.d
 
-Directory where you can modify some of Domino REST API's settings. Located in your Domino data directory for all platforms. For example, in Linux, it's in **`/local/notesdata/keepconfig.d`**. In Windows, it's in **`C:\Domino\Data\keepconfig.d`**.
+您可以修改 Domino REST API 某些設定的目錄。位於所有平台的 Domino 資料目錄中。例如,在 Linux 中,它位於 **`/local/notesdata/keepconfig.d`**。在 Windows 中,它位於 **`C:\Domino\Data\keepconfig.d`**。
 
 ### domino-keep.log
 
-The default file for storing logs. It's stored in the subdirectory `IBM_TECHNICAL_SUPPORT` of your `Notes/Domino` data directory. For more information, see [Logging](../howto/production/logging.md).
+儲存日誌的預設檔案。它儲存在 `Notes/Domino` 資料目錄的 `IBM_TECHNICAL_SUPPORT` 子目錄中。有關更多資訊,請參閱[日誌記錄](../howto/production/logging.md)。

@@ -1,6 +1,6 @@
-# Example: Incoming multipart/mixed 
+# 範例:傳入 multipart/mixed 
 
-Let's say you want to save the following `multipart/mixed` MIME in a `richtext` field:
+假設您想在 `richtext` 欄位中儲存以下 `multipart/mixed` MIME:
 
 ```text
 MIME-Version: 1.0
@@ -24,7 +24,7 @@ this is the attachment text
 --XXXXboundary text--
 ```
 
-You first convert it to `BASE64` encoding and use that as the `content` in the following Rich Text JSON:
+您首先將其轉換為 `BASE64` 編碼,並將其用作以下 Rich Text JSON 中的 `content`:
 
 ```json
 {
@@ -34,7 +34,7 @@ You first convert it to `BASE64` encoding and use that as the `content` in the f
 }
 ```
 
-Using the mentioned Rich Text JSON, it will then save the following MIME:
+使用上述 Rich Text JSON,它將儲存以下 MIME:
 
 ```text
 MIME-Version: 1.0
@@ -58,4 +58,4 @@ this is the attachment text
 --XXXXboundary text--
 ```
 
-The saved MIME is the `1:1` version of the MIME you want to save.
+儲存的 MIME 是您想要儲存的 MIME 的 `1:1` 版本。

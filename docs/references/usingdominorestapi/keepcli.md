@@ -1,14 +1,14 @@
 # Domino REST API CLI
 
-## Overview
+## 概覽
 
-A simple shell script using the curl command is all you need to interact with Domino REST API.
+使用 curl 命令的簡單 shell 腳本就是您與 Domino REST API 互動所需的全部。
 
-Create the following shell script <!--(macOS, Linux, Windows version below)--> in your `~/bin` directory and enable it using `chmod +x Domino REST API`.
+在您的 `~/bin` 目錄中建立以下 shell 腳本<!--(macOS, Linux, Windows version below)-->,並使用 `chmod +x Domino REST API` 啟用它。
 
-<!--I like to-->Skip the `.sh` extension to make calling the command similar to Windows `.cmd` files.
+<!--I like to-->跳過 `.sh` 擴展名,使呼叫命令類似於 Windows `.cmd` 檔案。
 
-### For Linux or macOS
+### 適用於 Linux 或 macOS
 
 ```bash
 #!/bin/bash
@@ -30,7 +30,7 @@ execute_login() {
    echo
    echo accessing $server as $uservar
    echo
-   dataraw="{\"username\" : \"${uservar}\", \"password\" : \"${passvar}\"}"
+   dataraw="{\\\"username\\\" : \\\"${uservar}\\\", \\\"password\\\" : \\\"${passvar}\\\"}"
    token=$(curl --location --request POST "${server}/api/v1/auth" \
    --header 'Content-Type: application/json' \
    --data-raw "${dataraw}" |  jq -r  '.bearer')
@@ -102,21 +102,21 @@ execute_http $@
 
 ```
 
-### For Windows
+### 適用於 Windows
 
 ```bash
 @ECHO OFF
 REM Poor man's keep command line
 SETLOCAL EnableDelayedExpansion
 
-SET K_tempfile=%TEMP%\keep.login
+SET K_tempfile=%TEMP%\\keep.login
 
 WHERE /Q curl
 IF %ERRORLEVEL% NEQ 0 GOTO needcurl
 WHERE /Q powershell
 IF %ERRORLEVEL% NEQ 0 GOTO needps
 
-SET "K_ps=powershell -Command "\"%1\".ToLower()""
+SET "K_ps=powershell -Command \"\"%1\"\".ToLower()\""
 FOR /F "usebackq delims=" %%p IN (`%K_ps%`) DO SET K_httpcommand=%%p
 
 SET K_keep=http://localhost:8880
@@ -135,17 +135,17 @@ SET /P K_server=server [%K_keep%]: %=%
 IF "%K_server%"=="" SET K_server=%K_keep%
 SET /P K_uservar=Username [%K_user%]: %=% 
 IF "%K_uservar%"=="" SET K_uservar=%K_user%
-SET "K_ps2=powershell -Command "$pword = read-host 'Password' -AsSecureString ; ^
+SET "K_ps2=powershell -Command \"$pword = read-host 'Password' -AsSecureString ; ^
     $BSTR=[System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($pword); ^
-        [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)""
+        [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)\""
 FOR /F "usebackq delims=" %%p IN (`%K_ps2%`) DO SET K_passvar=%%p
 ECHO accessing %K_server% as %K_uservar%
 ECHO.
 
-SET K_dataraw={\"username\":\"%K_uservar%\",\"password\":\"%K_passvar%\"}
+SET K_dataraw={\\\"username\\\":\\\"%K_uservar%\\\",\\\"password\\\":\\\"%K_passvar%\\\"}
 
-REM ECHO Performing 'curl --location --request POST %K_server%/api/v1/auth --header "Content-Type: application/json" --data-raw "%K_dataraw%"'
-FOR /F "delims=" %%i in ('curl --silent --location --request POST %K_server%/api/v1/auth --header "Content-Type: application/json" --data-raw "%K_dataraw%"') DO SET K_curlout=%%i
+REM ECHO Performing 'curl --location --request POST %K_server%/api/v1/auth --header \"Content-Type: application/json\" --data-raw \"%K_dataraw%\"'
+FOR /F "delims=" %%i in ('curl --silent --location --request POST %K_server%/api/v1/auth --header \"Content-Type: application/json\" --data-raw \"%K_dataraw%\"') DO SET K_curlout=%%i
 
 FOR /F "tokens=1,2 delims=:{}, " %%A IN ("%K_curlout%") DO (
     IF "%%~A"=="bearer" SET K_token=%%~B
@@ -155,8 +155,8 @@ ECHO %K_token%
 ECHO.
 ECHO Login successful
 ECHO.
-ECHO token=%K_token%>%TEMP%\keep.login
-ECHO server=%K_server%>>%TEMP%\keep.login
+ECHO token=%K_token%>%TEMP%\\keep.login
+ECHO server=%K_server%>>%TEMP%\\keep.login
 GOTO end
 
 :execute_logout
@@ -174,16 +174,16 @@ FOR /F "tokens=1,2 delims==" %%a IN (%K_tempfile%) DO (
   IF %%a==server SET K_server=%%b
 )
 
-SET "K_ps3=powershell -Command "\"%K_httpcommand%\".ToUpper()""
+SET "K_ps3=powershell -Command \"\"%K_httpcommand%\"\".ToUpper()\""
 FOR /F "usebackq delims=" %%p IN (`%K_ps3%`) DO SET K_httpcommand=%%p
 
-SET K_curloutfile=%TEMP%\keep.curlout
+SET K_curloutfile=%TEMP%\\keep.curlout
 IF EXIST %K_curloutfile% DEL /Q %K_curloutfile%
 
 FOR /F "tokens=1,*" %%a in ("%*") do set K_allbutfirstparm=%%b
-REM ECHO Performing `curl --silent -X %K_httpcommand% --fail --show-error --insecure -H "Authorization: Bearer %K_token%" -H "Content-Type: application/json" %K_server%/%K_apipath%/%K_allbutfirstparm%'
+REM ECHO Performing `curl --silent -X %K_httpcommand% --fail --show-error --insecure -H \"Authorization: Bearer %K_token%\" -H \"Content-Type: application/json\" %K_server%/%K_apipath%/%K_allbutfirstparm%'
 
-curl --silent -X %K_httpcommand% --fail --show-error --insecure -H "Authorization: Bearer %K_token%" -H "Content-Type: application/json" %K_server%/%K_apipath%/%K_allbutfirstparm% >> %K_curloutfile%
+curl --silent -X %K_httpcommand% --fail --show-error --insecure -H \"Authorization: Bearer %K_token%\" -H \"Content-Type: application/json\" %K_server%/%K_apipath%/%K_allbutfirstparm% >> %K_curloutfile%
 IF NOT EXIST %K_curloutfile% goto error_executing
 TYPE %K_curloutfile%
 ECHO.
@@ -198,15 +198,15 @@ ECHO e.g.  keep login
 ECHO       keep get v1/scopes
 ECHO       keep get pim-v1/inbox
 ECHO Hints:
-ECHO       "keep get" without parameters - returns list of APIs"
+ECHO       \"keep get\" without parameters - returns list of APIs\"
 ECHO       common APIs: v1,admin-v1,pim-v1,poi-v1,setup-v1
-ECHO       "keep get [api]/schema/[schema-json-fiel from keep get]" returns the OpenAPI spec for that API
+ECHO       \"keep get [api]/schema/[schema-json-fiel from keep get]\" returns the OpenAPI spec for that API
 ECHO  e.g. keep get v1/schema/openapi.basis.json
-ECHO       to use a body in a request #1, use --data-binary "@pathToYourJsonFile"
+ECHO       to use a body in a request #1, use --data-binary \"@pathToYourJsonFile\"
 ECHO       to use a body in a request #2, use --data-raw and enclose your data in double quotes
-ECHO            for Windows, you must escape all commas (^^,) and quotes (\") in the json
-ECHO            example: --data-raw "{\"Form\":\"Customer\"^,\"First_Name\":\"Joe\"^,\"last_name\":\"Notesguy\"}"
-ECHO       using "| jq" after a command returns pretty printed JSON (jq installed separately)
+ECHO            for Windows, you must escape all commas (^^,) and quotes (\\\") in the json
+ECHO            example: --data-raw \"{\\\"Form\\\":\\\"Customer\\\"^,\\\"First_Name\\\":\\\"Joe\\\"^,\\\"last_name\\\":\\\"Notesguy\\\"}\"
+ECHO       using \"| jq\" after a command returns pretty printed JSON (jq installed separately)
 ECHO.
 GOTO end
 
@@ -260,6 +260,6 @@ SET K_ps3=
 
 ```
 
-## Using the CLI
+## 使用 CLI
 
-You need to log in using the call `keep login`. Use "keep HTTPKEYWORD urlpath" for example `keep get databases` or `keep pim get inbox` to access the API. For the http keywords `POST`, `PUT` and `PATCH`, you must provide the `Content-Type` header and a body. See `man curl` for details.
+您需要使用呼叫 `keep login` 登入。使用「keep HTTPKEYWORD urlpath」,例如 `keep get databases` 或 `keep pim get inbox` 來存取 API。對於 http 關鍵字 `POST`、`PUT` 和 `PATCH`,您必須提供 `Content-Type` 標頭和主體。有關詳細資訊,請參閱 `man curl`。

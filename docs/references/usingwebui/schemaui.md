@@ -1,350 +1,350 @@
-# Schema Management
+# 架構管理
 
-Select **Database Management - REST API** from the home page or **Schemas** from the side navigation pane to access the **Schema Management** page.
+從首頁選擇 **Database Management - REST API** 或從側邊導航窗格選擇 **Schemas** 以存取 **Schema Management** 頁面。
 
-## View available database schemas
+## 查看可用的資料庫架構
 
-The **Schema Management** page shows the available schemas.
+**Schema Management** 頁面顯示可用的架構。
 
 ![List Database](../../assets/images/ListSchemas.PNG)
 
-You can arrange the schemas in **Stack View**, **Card View**, **Alphabetical View**, or **NSF View**. There is also a provision to search through the list either via **Schema Name** or **NSF Name**.
+您可以以 **Stack View**、**Card View**、**Alphabetical View** 或 **NSF View** 排列架構。還提供透過 **Schema Name** 或 **NSF Name** 搜尋列表的功能。
 
-## Add a schema
+## 新增架構
 
-The shape of data available is referred to as a schema. The schema is a JSON file in the design resources of the database. It gets created by a developer with Designer access to the NSF.
+可用資料的形狀稱為架構。架構是資料庫設計資源中的 JSON 檔案。它由具有 NSF Designer 存取權限的開發人員建立。
 
-This creates an alias to the schema. This, along with a scope, provides access to the database via the Domino REST API. One NSF can have multiple schemas, which is useful to provide different data sets or different levels of access to data.
+這會建立架構的別名。這與範圍一起,透過 Domino REST API 提供對資料庫的存取。一個 NSF 可以有多個架構,這對於提供不同的資料集或不同層級的資料存取很有用。
 
-You can add a schema by [creating your own schema](#create-a-schema) or [importing a schema](#import-a-schema).
+您可以透過[建立自己的架構](#create-a-schema)或[匯入架構](#import-a-schema)來新增架構。
 
-### Create a schema
+### 建立架構
 
-1. On the **Schema Management** page, click **Add Schema**.
+1. 在 **Schema Management** 頁面上,點擊 **Add Schema**。
 
       ![Add schema](../../assets/images/addSchema.png)
 
-2. In the **Add New Schema** dialog, click **Create Schema**.
+2. 在 **Add New Schema** 對話框中,點擊 **Create Schema**。
 
       ![Create a schema ](../../assets/images/createSchema.png){: style="height:80%;width:80%"}
 
-3. In the **Create Schema** dialog:
+3. 在 **Create Schema** 對話框中:
 
-      1. Select a database from the **Database** drop-down list.
+      1. 從 **Database** 下拉列表中選擇資料庫。
 
-         You can also enter the database name in the **Database** field to filter the list of available databases.
+         您也可以在 **Database** 欄位中輸入資料庫名稱以篩選可用資料庫列表。
 
-      2. Select an **Icon**.
-      3. Enter a **Schema Name** and a **Schema Description**.
-      4. Click **Save Schema**.
+      2. 選擇 **Icon**。
+      3. 輸入 **Schema Name** 和 **Schema Description**。
+      4. 點擊 **Save Schema**。
 
-### Import a schema
+### 匯入架構
 
-Use this option if you want to import a new schema from a JSON file produced by [exporting database schema as JSON file](../../howto/database/exportsourcejson.md).
+如果您想從透過[將資料庫架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)產生的 JSON 檔案匯入新架構,請使用此選項。
 
-1. On the **Schema management page**, click **Add Schema**.
-2. In the **Add New Schema** dialog, click **Import Schema**.
-3. Select the JSON database file and click **Open**. The JSON database file is the exported file from another database or within your server.
+1. 在 **Schema management page** 上,點擊 **Add Schema**。
+2. 在 **Add New Schema** 對話框中,點擊 **Import Schema**。
+3. 選擇 JSON 資料庫檔案並點擊 **Open**。JSON 資料庫檔案是從另一個資料庫或伺服器內匯出的檔案。
 
-4. In the **Import Schema** dialog:
-      1. Choose the `.nsf` database from the **Import Into Database** dropdown list. The default `.nsf` is from the imported database JSON file.
-      2. Update the **Icon**, **Schema Name**, **Schema Description**, and **Formula Engine** as needed. 
-      3. Click **Save Schema**. 
+4. 在 **Import Schema** 對話框中:
+      1. 從 **Import Into Database** 下拉列表中選擇 `.nsf` 資料庫。預設 `.nsf` 來自匯入的資料庫 JSON 檔案。
+      2. 根據需要更新 **Icon**、**Schema Name**、**Schema Description** 和 **Formula Engine**。
+      3. 點擊 **Save Schema**。
 
-The `nsf` database file and schema are added to the schema list.
+`nsf` 資料庫檔案和架構已新增到架構列表中。
 
 !!! note
 
-    The imported schema name must be unique. You'll be warned if you try to save a schema to a database that already has a schema with the same name.
+    匯入的架構名稱必須是唯一的。如果您嘗試將架構儲存到已經具有相同名稱架構的資料庫,您將收到警告。
 
-## Edit a schema
+## 編輯架構
 
-1. On the **Schema Management** page, select the schema you want to edit.
-2. In the schema details card, click the edit icon.
+1. 在 **Schema Management** 頁面上,選擇您要編輯的架構。
+2. 在架構詳細資訊卡中,點擊編輯圖示。
 
       ![Edit icon](../../assets/images/editschema.png){: style="height:50%;width:50%"}
 
-3. In the **Edit Schema** dialog:
+3. 在 **Edit Schema** 對話框中:
 
-      - You can select a new icon from the drop-down icon list.
-      - You can update the description of the schema in the **Description**.
-      - You can update the configuration by clicking the toggles to enable or disable the configuration settings. For more information, refer to the following table:
+      - 您可以從下拉圖示列表中選擇新圖示。
+      - 您可以在 **Description** 中更新架構的描述。
+      - 您可以透過點擊切換按鈕來啟用或停用配置設定來更新配置。有關更多資訊,請參閱下表:
 
-      |Configuration setting|Description|
-      |----|----|
-      |DQL Access|Enable the setting to allows DQL queries to run against the elements of the schema. A mode named `dql` must be created on each form specifying the fields allowed for that form.|
-      |In $DATA Scope|Enable the setting to make schema available in the system `$DATA` scope. Disable the setting to limit access to the schema to those with the specific scope. |
-      |Enable Code|*feature under development*|
-      |Require Revision|Enable the setting to require the provision of the correct revision version of the document to update the document through an update endpoint.|
-      |Prevent Design Refresh|Enable the setting to flag the schema written to the database, so the Domino design task won't replace or delete the schema.|
+      |配置設定|描述|
+      |----|---|
+      |DQL Access|啟用此設定以允許 DQL 查詢針對架構的元素執行。必須在每個表單上建立名為 `dql` 的模式,指定該表單允許的欄位。|
+      |In $DATA Scope|啟用此設定以使架構在系統 `$DATA` 範圍中可用。停用此設定以將對架構的存取限制為具有特定範圍的使用者。|
+      |Enable Code|*功能開發中*|
+      |Require Revision|啟用此設定以要求提供正確的文件修訂版本,以透過更新端點更新文件。|
+      |Prevent Design Refresh|啟用此設定以標記寫入資料庫的架構,以便 Domino 設計任務不會替換或刪除架構。|
 
       <!--|Allow Decryption|*feature under development*|-->
 
-      - You can enter a valid Notes formula in **DQL Formula** to limit DQL usage. The formula must evaluate to `@True` for DQL to be allowed. The default is `@True`, which means no limitations.
+      - 您可以在 **DQL Formula** 中輸入有效的 Notes 公式以限制 DQL 使用。公式必須評估為 `@True` 才能允許 DQL。預設為 `@True`,這意味著沒有限制。
 
         ![Edit schema dialog](../../assets/images/editschema1.png){: style="height:80%;width:80%"}
 
-4. Click **Save**.
+4. 點擊 **Save**。
 
-## List available database forms
+## 列出可用的資料庫表單
 
-1. Select a schema from the list of schemas to load the details.
-2. Select **Database Forms** from the menu bar to show the list of all the forms for the selected database schema.
+1. 從架構列表中選擇架構以載入詳細資訊。
+2. 從選單列中選擇 **Database Forms** 以顯示所選資料庫架構的所有表單列表。
 
     !!! tip
 
-        Click the **Show Active** toggle to the on position to only show active forms.
+        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動表單。
 
       ![List Forms](../../assets/images/ListOfForms2.png){: style="height:70%;width:70%"}
 
-## Add new form schema
+## 新增新表單架構
 
-The **Add New Form Schema** feature enables the creation of a new custom form through which you can set up a schema. The feature doesn't create a new form on the backend, so it won't exist in the database. Everything related to the new form is contained within the schema. Therefore, if you delete the form, it's only removed from the list of forms on the **Database Forms** tab.
+**Add New Form Schema** 功能使您能夠建立新的自訂表單,透過該表單您可以設定架構。該功能不會在後端建立新表單,因此它不會存在於資料庫中。與新表單相關的所有內容都包含在架構中。因此,如果您刪除表單,它只會從 **Database Forms** 分頁上的表單列表中移除。
 
-1. Click **Add New Form Schema**.
-2. In the **Add New Form Schema** dialog, enter your schema name and click **Create**.
-3. On the **Schema Management - <schema name\>** page, select a form from the **Show fields from** dropdown field to display the fields of the selected form. You can also select **All Fields** from the dropdown field to display all the fields from all the available forms.
-4. Select the fields that you want to add to the mode.
-5. Configure the **Field Setting** and **Mode Settings** as needed for each added field.
-6. Click **Save**.
+1. 點擊 **Add New Form Schema**。
+2. 在 **Add New Form Schema** 對話框中,輸入您的架構名稱並點擊 **Create**。
+3. 在 **Schema Management - <schema name\>** 頁面上,從 **Show fields from** 下拉欄位中選擇表單以顯示所選表單的欄位。您也可以從下拉欄位中選擇 **All Fields** 以顯示所有可用表單的所有欄位。
+4. 選擇您要新增到模式的欄位。
+5. 根據需要為每個新增的欄位配置 **Field Setting** 和 **Mode Settings**。
+6. 點擊 **Save**。
 
-The new form is now added to the list of forms and has an **Active** status.
+新表單現在已新增到表單列表中,並具有 **Active** 狀態。
 
 !!!note
-     - The form created using this feature can't be deactivated and can only be deleted. To delete the form, click the menu icon beside the form's status and select **Delete**. In the **WARNING: Deleting Custom Form** dialog, click **Yes** to confirm.
-     - You can identify a custom form by the marker beside the form name and by the *custom form* text below the form name.
+     - 使用此功能建立的表單無法停用,只能刪除。要刪除表單,請點擊表單狀態旁邊的選單圖示並選擇 **Delete**。在 **WARNING: Deleting Custom Form** 對話框中,點擊 **Yes** 確認。
+     - 您可以透過表單名稱旁邊的標記和表單名稱下方的 *custom form* 文字來識別自訂表單。
 
-## Activate a form
+## 啟動表單
 
-**To activate a specific form or forms**
+**啟動特定表單或多個表單**
 
-- Select the form that you want to activate, click the corresponding menu icon beside the form's status, and then select **Activate**.
+- 選擇您要啟動的表單,點擊表單狀態旁邊對應的選單圖示,然後選擇 **Activate**。
 
-The activated form now has an **Active** status.
-
-!!! tip
-    Clicking the menu icon and selecting **Deactivate** corresponding to a form deactivates the form. In the **Reset Form** dialog, click **Yes** to confirm. The form now has an **Inactive** status.
-
-**To activate all forms**
-
-- Click **Activate All**.
-
-All forms are now activated with default settings and have **Active** status.
+啟動的表單現在具有 **Active** 狀態。
 
 !!! tip
+    點擊選單圖示並選擇對應表單的 **Deactivate** 會停用該表單。在 **Reset Form** 對話框中,點擊 **Yes** 確認。表單現在具有 **Inactive** 狀態。
 
-    - Clicking **Deactivate All** deactivates all active forms and removes all the configurations you have made to each of the forms. In the confirmation dialog, click **Yes** to confirm. All forms now have an **Inactive** status.
+**啟動所有表單**
 
-    - Clicking **Deactivate All** won't deactivate forms created using the [Add New Form Schema](#add-new-form-schema) feature.  
+- 點擊 **Activate All**。
 
-## Change form configuration
+所有表單現在都以預設設定啟動,並具有 **Active** 狀態。
 
-1. On the **Database Forms** tab, click the pencil icon corresponding to the activated form that you want to edit.
+!!! tip
+
+    - 點擊 **Deactivate All** 會停用所有活動表單,並移除您對每個表單所做的所有配置。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
+
+    - 點擊 **Deactivate All** 不會停用使用 [Add New Form Schema](#add-new-form-schema) 功能建立的表單。
+
+## 變更表單配置
+
+1. 在 **Database Forms** 分頁上,點擊對應您要編輯的已啟動表單的鉛筆圖示。
 
     [![dbforms](../../assets/images/dbforms.png)](../../assets/images/dbforms.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
     !!!note
-        Clicking the pencil icon corresponding to an inactive form shows the **Activate Form** dialog, which requires you to confirm the activation of the form. If you click **OK**, the form is activated, and you are directed to the form **Access Mode** page. 
+        點擊對應非活動表單的鉛筆圖示會顯示 **Activate Form** 對話框,要求您確認啟動表單。如果您點擊 **OK**,表單將被啟動,您將被導向到表單 **Access Mode** 頁面。
 
-    The **Access Mode** page opens showing the `default` access mode.
+    **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 
     [![Access mode](../../assets/images/AccessMode.png)](../../assets/images/AccessMode.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-2. Under **Show fields from**, hover over a field item and click the **+** icon. This adds the field in the form. Repeat this for all the fields to be added.
+2. 在 **Show fields from** 下,將滑鼠懸停在欄位項目上並點擊 **+** 圖示。這會在表單中新增欄位。對所有要新增的欄位重複此操作。
 
     [![Add field](../../assets/images/addfield.png){: style="height:50%;width:50%"}](../../assets/images/addfield.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
     !!! tip
 
-        - Click **Add All Fields** icon to add all the available fields to the form.
-        - Click **Refresh List of Fields** icon to refresh the list of avaialble fields.
-        - Use the **Search Field** search box to search for a field by field name.
-        - Hover over the **Info** icon beside the field name to show the field property. The field can be *editable*, which means that the field has **Read/Write** access setting. The field can also be either *computed*, *computed when composed*, or *computed for display*, which means that the field has **Read Only** access setting.
-        - Enter a custom field name in the **Add custom field** and click the **+** icon to add a custom field to the form.
-        - Click **Delete Fields**, select the fields to remove, and then click **Remove** to remove the selected fields from the form.
+        - 點擊 **Add All Fields** 圖示以將所有可用欄位新增到表單。
+        - 點擊 **Refresh List of Fields** 圖示以重新整理可用欄位列表。
+        - 使用 **Search Field** 搜尋框按欄位名稱搜尋欄位。
+        - 將滑鼠懸停在欄位名稱旁邊的 **Info** 圖示上以顯示欄位屬性。欄位可以是 *editable*,這意味著欄位具有 **Read/Write** 存取設定。欄位也可以是 *computed*、*computed when composed* 或 *computed for display*,這意味著欄位具有 **Read Only** 存取設定。
+        - 在 **Add custom field** 中輸入自訂欄位名稱,然後點擊 **+** 圖示以將自訂欄位新增到表單。
+        - 點擊 **Delete Fields**,選擇要移除的欄位,然後點擊 **Remove** 以從表單中移除所選欄位。
 
-3. Under **Field Setting**, you can set the **Field Name**, **Field Type**, and the read or write access of the field in the form.
+3. 在 **Field Setting** 下,您可以設定表單中欄位的 **Field Name**、**Field Type** 以及讀取或寫入存取權限。
 
     !!! tip
 
-        - Click the **Multi-Value** toggle to the on position to specify a **Field Group**. The **Multi-Value** toggle isn't clickable to the off position if you specified a field group.
-        - Click the **Required** toggle to the on position to specify that the field is a required field. When set to the on position, the word *Required* is added below the name of the field in the added field list.
+        - 將 **Multi-Value** 切換按鈕切換到開啟位置以指定 **Field Group**。如果您指定了欄位群組,則 **Multi-Value** 切換按鈕無法切換到關閉位置。
+        - 將 **Required** 切換按鈕切換到開啟位置以指定該欄位是必填欄位。設定為開啟位置時,*Required* 一詞會新增到新增欄位列表中欄位名稱下方。
 
-    !!!note "Encryption feature"
+    !!!note "加密功能"
 
-        The encryption feature is available starting from the Domino REST API v1.1.0 release. Make sure to [set up Domino REST API for encryption, decryption, and signing](../../howto/production/signencrypt.md) before executing the following steps for encryption and signing.
+        加密功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽名步驟之前,請確保[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
 
-        Click the **Encrypt** toggle to the on position to enable encryption. For more information on encryption and signing, see [Using encryption, decryption, and signing during development](../usingdominorestapi/encryptsign.md).
+        將 **Encrypt** 切換按鈕切換到開啟位置以啟用加密。有關加密和簽名的更多資訊,請參閱[在開發期間使用加密、解密和簽名](../usingdominorestapi/encryptsign.md)。
 
-4. Under **Mode Settings**:
+4. 在 **Mode Settings** 下:
 
-      1. Click the pencil icon corresponding to a mode formula. A dialog opens.
+      1. 點擊對應模式公式的鉛筆圖示。對話框開啟。
 
-          The following image shows the opened **Formula for Delete Access** dialog.  
+          以下圖片顯示開啟的 **Formula for Delete Access** 對話框。
 
           [![Formula Settings](../../assets/images/modeformula1.png)](../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
           <!--[![Formula Settings](../../assets/images/modeformula.png)](../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}-->
 
-      2. In the text field in the dialog, edit the `@True` or `@False` entry and click **Save** to close the dialog.
+      2. 在對話框的文字欄位中,編輯 `@True` 或 `@False` 條目並點擊 **Save** 以關閉對話框。
 
     !!! tip
 
-        - You can configure the **Formula for Write Access** to be computed with form. For more information, see [Set computed with form](../../howto/production/computeform.md).
-        - As a provided option, you may test the formula using the [Test Formulas](../../howto/production/testformulas.md).
+        - 您可以將 **Formula for Write Access** 配置為使用表單計算。有關更多資訊,請參閱[設定使用表單計算](../../howto/production/computeform.md)。
+        - 作為提供的選項,您可以使用[測試公式](../../howto/production/testformulas.md)測試公式。
 
-    !!! note "Signing feature"
+    !!! note "簽名功能"
 
-        The signing feature is available starting from the Domino REST API v1.1.0 release. Make sure to [set up Domino REST API for encryption, decryption, and signing](../../howto/production/signencrypt.md) before executing the following steps for encryption and signing.
+        簽名功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽名步驟之前,請確保[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
 
-        Click the **Sign Document** toggle to the on position to enable this feature. For more information on encryption and signing, see [Using encryption, decryption, and signing during development](../usingdominorestapi/encryptsign.md).
+        將 **Sign Document** 切換按鈕切換到開啟位置以啟用此功能。有關加密和簽名的更多資訊,請參閱[在開發期間使用加密、解密和簽名](../usingdominorestapi/encryptsign.md)。
 
-5. (**Optional**) Under **Validation Rules**:
+5. (**可選**) 在 **Validation Rules** 下:
 
-      1. Click **Add Rule** if you want to add a validation rule to validate the value of a field. The **Add Rule** dialog opens.
-      2. Enter the validation formula in the **Formula** field and the error message in the **Error Message** field.
-      3. Click **Add**.
+      1. 如果您想新增驗證規則來驗證欄位的值,請點擊 **Add Rule**。**Add Rule** 對話框開啟。
+      2. 在 **Formula** 欄位中輸入驗證公式,在 **Error Message** 欄位中輸入錯誤訊息。
+      3. 點擊 **Add**。
 
-    ??? example "Example of validation rule"  
+    ??? example "驗證規則範例"
 
-        The image shows an example of an added validation rule requiring that the value of the `first_name` field must be *Adam*.
+        圖片顯示了一個新增的驗證規則範例,要求 `first_name` 欄位的值必須是 *Adam*。
 
         ![validation rule](../../assets/images/validationrule.png){: style="height:70%;width:70%"}
 
-    ??? tip "Tips for validation rules"
+    ??? tip "驗證規則提示"
 
-        - You can add a validation rule for each field you added to the database form. 
-        - To delete a validation rule, select the validation rule and then click **Delete Rule**. In the confirmation dialog, click **Delete**.
-        - You can go to [OpenAPI](../../tutorial/swagger.md) to check if the added validation rule works. As an example, an error occurs showing the provided error message when creating a document with the `first_name` field having a value of *George* since it is not equal to the value set by the formula, which is *Adam*.
+        - 您可以為新增到資料庫表單的每個欄位新增驗證規則。
+        - 要刪除驗證規則,請選擇驗證規則,然後點擊 **Delete Rule**。在確認對話框中,點擊 **Delete**。
+        - 您可以前往 [OpenAPI](../../tutorial/swagger.md) 檢查新增的驗證規則是否有效。例如,當建立 `first_name` 欄位值為 *George* 的文件時會發生錯誤,顯示提供的錯誤訊息,因為它不等於公式設定的值 *Adam*。
 
-            The image shows the document being created with an incorrect value for the first_name field. Click the image for better viewing.
+            圖片顯示正在建立的文件,first_name 欄位的值不正確。點擊圖片以獲得更好的檢視。
 
             [![validation rule](../../assets/images/validationrule1.png){: style="height:75%;width:75%"}](../../assets/images/validationrule1.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-            The image shows the error message. Click the image for better viewing
+            圖片顯示錯誤訊息。點擊圖片以獲得更好的檢視
 
             [![validation rule](../../assets/images/validationrule2.png){: style="height:75%;width:75%"}](../../assets/images/validationrule2.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-6. Click **Save**.
+6. 點擊 **Save**。
 
-## Add a mode
+## 新增模式
 
-1. On the **Database Forms** tab, click the pencil icon corresponding to the activated form that you want to add a mode. The form **Access Mode** page opens showing the `default` access mode.
-2. Click **Add Mode**.
-3. In the **Add New Mode** dialog, enter the name of the new mode and click **Save**. The new mode has been added to the `Mode`list.
+1. 在 **Database Forms** 分頁上,點擊對應您要新增模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
+2. 點擊 **Add Mode**。
+3. 在 **Add New Mode** 對話框中,輸入新模式的名稱並點擊 **Save**。新模式已新增到 `Mode` 列表中。
 
-      The following image shows an example of the added mode, which is the `dql`.
+      以下圖片顯示新增模式的範例,即 `dql`。
 
       [![mode list](../../assets/images/modeList.png)](../../assets/images/modeList.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-4. Add fields and set the read or write access formula for each of the added fields. 
-5. Click **Save**.
+4. 新增欄位並為每個新增的欄位設定讀取或寫入存取公式。
+5. 點擊 **Save**。
 
-## Clone a mode
+## 複製模式
 
-Use **Clone Mode** to add a new mode based on an existing mode in the same schema.
+使用 **Clone Mode** 根據同一架構中的現有模式新增新模式。
 
-1. On the **Database Forms** tab, click the pencil icon corresponding to the activated form that you want to clone a mode. The form **Access Mode** page opens showing the `default` access mode.
-2. From the **Mode** dropdown list, choose the mode you want to clone, for example the `default` mode.
-3. Click **Clone Mode**.
-4. In the **Clone <mode name\>** dialog, enter the name of the mode and click **Save**. 
+1. 在 **Database Forms** 分頁上,點擊對應您要複製模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
+2. 從 **Mode** 下拉列表中,選擇您要複製的模式,例如 `default` 模式。
+3. 點擊 **Clone Mode**。
+4. 在 **Clone <mode name\>** 對話框中,輸入模式的名稱並點擊 **Save**。
 
-      The new mode cloned from an existing mode is now available. You can remove or add fields to the new mode and read or write access formula for each of the fields.
+      從現有模式複製的新模式現在可用。您可以移除或新增欄位到新模式,以及為每個欄位設定讀取或寫入存取公式。
 
-5. Click **Save**.
+5. 點擊 **Save**。
 
-## Compare modes
+## 比較模式
 
-Use this function to see the differences between the modes of a selected form. To use this function, you must have at least two modes in your selected form.
+使用此功能查看所選表單模式之間的差異。要使用此功能,您的所選表單中必須至少有兩個模式。
 
-1. On the **Database Forms** tab, click the pencil icon corresponding to the activated form that you want to compare the modes. The form **Access Mode** page opens showing the `default` access mode.
-2. Click **Open Mode Compare**. The **Mode Compare - <form name\>** page opens.
-3. Select the modes to compare from the drop-down lists in the comparison columns. The comparison result is displayed.
+1. 在 **Database Forms** 分頁上,點擊對應您要比較模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
+2. 點擊 **Open Mode Compare**。**Mode Compare - <form name\>** 頁面開啟。
+3. 從比較欄中的下拉列表中選擇要比較的模式。顯示比較結果。
 
 ![Compare Mode](../../assets/images/compareMode.png)
 
 !!! note
 
-    - A field available in only one mode is highlighted, and then indicated as **Field not existing** in the other mode. 
-    - Fields with differences are highlighted. 
+    - 僅在一個模式中可用的欄位會被突出顯示,然後在另一個模式中指示為 **Field not existing**。
+    - 有差異的欄位會被突出顯示。
 
 !!! tip
-    - Click the **Show only fields with differences** toggle to only show fields with differences.
-    - In case there are too many fields, and you want to find a specific field, you can enter the field name in the **Search Field** to only display the specific field if available.
-    - Click **Add New Column** to add more modes in the comparison.
-    - Click the close icon to close the **Mode Compare - <form name\>** page.
+    - 點擊 **Show only fields with differences** 切換按鈕以僅顯示有差異的欄位。
+    - 如果欄位太多,並且您想查找特定欄位,可以在 **Search Field** 中輸入欄位名稱,以僅顯示特定欄位(如果可用)。
+    - 點擊 **Add New Column** 以在比較中新增更多模式。
+    - 點擊關閉圖示以關閉 **Mode Compare - <form name\>** 頁面。
 
-## List available database views
+## 列出可用的資料庫視圖
 
-1. Select a schema from the list of schemas to load the details.
-2. Select **Database Views** from the menu bar. This lists all the views for the selected schema.
+1. 從架構列表中選擇架構以載入詳細資訊。
+2. 從選單列中選擇 **Database Views**。這會列出所選架構的所有視圖。
 
     !!! tip
 
-        Click the **Show Active** toggle to the on position to only show active views.
+        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動視圖。
 
       ![List Views](../../assets/images/ListOfViews1.png){: style="height:70%;width:70%"}
 
-## Activate a view
+## 啟動視圖
 
-**To activate a specific view or views**:
+**啟動特定視圖或多個視圖**:
 
-- Select the view that you want to activate, and then click the corresponding **Active** option under **Status**.
-
-!!! tip
-
-    Clicking the **Inactive** option corresponding to a view deactivates the view. On the **Reset Views Columns** dialog, click **Yes** to confirm deactivation of the view. 
-
-**To activate all views**:
-
-- Click **Activate All**.
+- 選擇您要啟動的視圖,然後點擊 **Status** 下對應的 **Active** 選項。
 
 !!! tip
 
-    Clicking **Deactivate All** deactivates all active views and removes all configurations you have made to each of the views. On the **Reset ALL View Columns** dialog, click **Yes** to confirm deactivation of all views.
+    點擊對應視圖的 **Inactive** 選項會停用該視圖。在 **Reset Views Columns** 對話框中,點擊 **Yes** 確認停用視圖。
 
-## Edit a view
+**啟動所有視圖**:
 
-See [Edit a database view of a schema](../../howto/database/editviewcolumn.md) for more information.
+- 點擊 **Activate All**。
 
-## List available database agents
+!!! tip
 
-1. Select a schema from the list of schemas to load the details.
-2. Select **Database Agents** from the menu bar. This lists all the Agents for the selected database.
+    點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有配置。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
+
+## 編輯視圖
+
+有關更多資訊,請參閱[編輯架構的資料庫視圖](../../howto/database/editviewcolumn.md)。
+
+## 列出可用的資料庫代理程式
+
+1. 從架構列表中選擇架構以載入詳細資訊。
+2. 從選單列中選擇 **Database Agents**。這會列出所選資料庫的所有代理程式。
 
     !!! tip
 
-        Click the **Show Active** toggle to the on position to only show active agents.
+        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動代理程式。
 
       ![List Agents](../../assets/images/ListOfAgents.png){: style="height:70%;width:70%"}
 
-## Activate an agent
+## 啟動代理程式
 
-**To activate a specific agent or agents**
+**啟動特定代理程式或多個代理程式**
 
-- Select the agent you want to activate, and then click the corresponding **Active** option under **Status**.
-
-!!! tip
-
-      Clicking the **Inactive** option corresponding to an agent deactivates the agent.
-
-**To activate all agents**
-
-- Click **Activate All**.
+- 選擇您要啟動的代理程式,然後點擊 **Status** 下對應的 **Active** 選項。
 
 !!! tip
-      Clicking **Deactivate All** deactivates all active agents. On the **Reset ALL Agents** dialog, click **Yes** to confirm the deactivation of all agents.
 
-## View Source
+      點擊對應代理程式的 **Inactive** 選項會停用該代理程式。
 
-The **Source** tab allows you to view the database schema details in JSON format.
+**啟動所有代理程式**
 
-1. Select a schema from the list of schemas to load the schema details.
-2. Select **Source** from the menu bar to show the details for the selected schema in the following view mode:
+- 點擊 **Activate All**。
 
-      - **Text View** - shows the text view of the details of the selected schema in JSON format
-      - **Tree View** - shows the collapsible view of the details of the selected schema in JSON format
+!!! tip
+      點擊 **Deactivate All** 會停用所有活動代理程式。在 **Reset ALL Agents** 對話框中,點擊 **Yes** 確認停用所有代理程式。
+
+## 查看來源
+
+**Source** 分頁允許您以 JSON 格式查看資料庫架構詳細資訊。
+
+1. 從架構列表中選擇架構以載入架構詳細資訊。
+2. 從選單列中選擇 **Source** 以在以下檢視模式中顯示所選架構的詳細資訊:
+
+      - **Text View** - 以 JSON 格式顯示所選架構詳細資訊的文字檢視
+      - **Tree View** - 以 JSON 格式顯示所選架構詳細資訊的可摺疊檢視
 
 !!!note
-      - To edit the database schema JSON details, see [Edit database schema JSON](../../howto/database/editsourcejson.md).
+      - 要編輯資料庫架構 JSON 詳細資訊,請參閱[編輯資料庫架構 JSON](../../howto/database/editsourcejson.md)。
 
-      - To export the schema in a JSON file, see [Export schema as JSON file](../../howto/database/exportsourcejson.md).
+      - 要將架構匯出為 JSON 檔案,請參閱[將架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)。

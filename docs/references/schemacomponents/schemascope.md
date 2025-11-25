@@ -1,56 +1,56 @@
-# Schema and Scope
+# 架構和範圍
 
-To use the Domino REST API effectively, it’s important to understand a few key concepts, how they apply, and who is responsible for managing them.
+要有效使用 Domino REST API,了解一些關鍵概念、它們如何應用以及誰負責管理它們非常重要。
 
-To effectively operate Domino REST API, you needs to be familiar with a the following terms, their application, and the range of responsibility.
+要有效操作 Domino REST API,您需要熟悉以下術語、它們的應用和責任範圍。
 
-## Schema
+## 架構
 
-A Schema is a design element located inside an NSF database. It defines what data is accessible via the REST API for reading and writing. For Views, Folders, and Agents, the schema narrows down from the existing Domino design elements.
+架構是位於 NSF 資料庫內部的設計元素。它定義了透過 REST API 可以讀取和寫入哪些資料。對於視圖、資料夾和代理程式,架構從現有的 Domino 設計元素中縮小範圍。
 
-### Form Item, Not Form Design Element
+### 表單項目,而非表單設計元素
 
-When referring to a **Form** in a schema, this is different. A **Form** definition applies to documents that have a form item with the specified value. The REST API functions even if there are no Form design elements present in the NSF, which would otherwise be challenging to use in a Notes client or with nhttp.
+在架構中提到**表單**時,這是不同的。**表單**定義適用於具有指定值的表單項目的文件。即使 NSF 中沒有表單設計元素,REST API 也能運作,否則在 Notes 客戶端或使用 nhttp 時將難以使用。
 
-In other words:
+換句話說:
 
-- What a form design element is to a document in a client, is the form schema in the REST API.
-- The form schema can do more, see [The Barbican](../extensibility/barbican.md#form-modes) for more information.
-- The schema is the responsibility of the Domino developer.
+- 表單設計元素對於客戶端中的文件,就像表單架構對於 REST API 一樣。
+- 表單架構可以做更多,有關更多資訊,請參閱 [The Barbican](../extensibility/barbican.md#form-modes)。
+- 架構是 Domino 開發人員的責任。
 
-## Scope
+## 範圍
 
-The scope is the name under which a database is presented to REST API consumers. Once published, changing the scope is difficult because all API consumers would need to update their references. This makes the scope a more stable and manageable identifier compared to using the NSF file path or replica ID.
+範圍是資料庫呈現給 REST API 使用者的名稱。一旦發布,變更範圍就很困難,因為所有 API 使用者都需要更新其參考。這使得範圍成為比使用 NSF 檔案路徑或副本 ID 更穩定和可管理的識別碼。
 
-Each scope is mapped to an NSF database, which is currently `KeepConfig.nsf`, through an entry in the REST directory. Managing scopes is the responsibility of the Domino administrator.
+每個範圍都透過 REST 目錄中的條目映射到 NSF 資料庫,目前是 `KeepConfig.nsf`。管理範圍是 Domino 管理員的責任。
 
-## Useful links
+## 有用的連結
 
-Tutorials
+教學
 
-- [Using Admin UI](../../tutorial/adminui.md)
-- [Lab 03 - Schema exploration](../../tutorial/walkthrough/lab-03.md)
-- [Lab 04 - Additional scope & schema](../../tutorial/walkthrough/lab-04.md)
-- [Using Postman and curl to create a scope](../../tutorial/postmancurl.md#create-a-scope)
-- [Using Postman and curl to create a schema](../../tutorial/postmancurl.md#create-a-schema)
-- [Steps in creating a schema and scope in Quick Config](../../tutorial/walkthrough/lab-02.md#procedure)
+- [使用 Admin UI](../../tutorial/adminui.md)
+- [Lab 03 - 架構探索](../../tutorial/walkthrough/lab-03.md)
+- [Lab 04 - 其他範圍和架構](../../tutorial/walkthrough/lab-04.md)
+- [使用 Postman 和 curl 建立範圍](../../tutorial/postmancurl.md#create-a-scope)
+- [使用 Postman 和 curl 建立架構](../../tutorial/postmancurl.md#create-a-schema)
+- [在 Quick Config 中建立架構和範圍的步驟](../../tutorial/walkthrough/lab-02.md#procedure)
 
-How-to guides
+操作指南
 
-- [Use external names in schema definitions](../../howto/database/externalnames.md)
-- [The Domino REST API Schema](../../howto/database/enablingadb.md#the-domino-rest-api-schema)
-- [Enabling a database via Schema and Scope](../../howto/database/enablingadb.md#enabling-a-database-via-schema-and-scope)
-- [Add a mode](../usingwebui/schemaui.md#add-a-mode)
-- [Clone a mode](../usingwebui/schemaui.md#clone-a-mode)
-- [Compare modes](../usingwebui/schemaui.md#compare-modes)
+- [在架構定義中使用外部名稱](../../howto/database/externalnames.md)
+- [Domino REST API 架構](../../howto/database/enablingadb.md#the-domino-rest-api-schema)
+- [透過架構和範圍啟用資料庫](../../howto/database/enablingadb.md#enabling-a-database-via-schema-and-scope)
+- [新增模式](../usingwebui/schemaui.md#add-a-mode)
+- [複製模式](../usingwebui/schemaui.md#clone-a-mode)
+- [比較模式](../usingwebui/schemaui.md#compare-modes)
 
-References
+參考資料
 
-- [Schema Management](../usingwebui/schemaui.md)
-- [Scopes](../schemacomponents/scopes.md)
-- [Scope Management](../usingwebui/scopeui.md)
-- [Databases, schemas and scopes](../../topicguides/understanding.md#databases-schemas-and-scopes)
-- [Form and Alias handling](../usingdominorestapi/formnames.md)
+- [架構管理](../usingwebui/schemaui.md)
+- [範圍](../schemacomponents/scopes.md)
+- [範圍管理](../usingwebui/scopeui.md)
+- [資料庫、架構和範圍](../../topicguides/understanding.md#databases-schemas-and-scopes)
+- [表單和別名處理](../usingdominorestapi/formnames.md)
 
 <!--## Let's Connect
 

@@ -1,41 +1,41 @@
-# Customize available API schemas and endpoints
+# 自訂可用的 API 架構和端點
 
-## About this task
+## 關於此任務
 
-Guides you on how to customize which API schemas and endpoints are available or visible to meet your specific requirements or use cases. 
+引導您如何自訂哪些 API 架構和端點可用或可見,以滿足您的特定需求或使用案例。
 
-## Before you begin
+## 開始之前
 
 !!!note
-    This prerequisite is applicable to [Customize available endpoints in a specific API schema](#customize-available-endpoints-in-a-specific-api-schema).
+    此先決條件適用於[自訂特定 API 架構中的可用端點](#customize-available-endpoints-in-a-specific-api-schema)。
 
-You have to take note of the `operationId` of the endpoints in a specific API schema that you want to be unavailable. 
+您必須記下特定 API 架構中您希望不可用的端點的 `operationId`。
 
-**To know the operationId**:
+**要了解 operationId**:
 
-1. Go to [OpenAPI (Swagger UI)](http://localhost:8880/openapi/index.html).
-2. Select the API schema that contains the endpoints that you don't want to be available.
+1. 前往 [OpenAPI (Swagger UI)](http://localhost:8880/openapi/index.html)。
+2. 選擇包含您不希望可用的端點的 API 架構。
 
     ![API schemas](../../assets/images/apischema2.png)
 
-    As an example, **basis** API schema is selected.
+    例如,選擇了 **basis** API 架構。
 
-3. Select the endpoint or endpoints that you don't want to be available. You will see the value of the `operationId` after the endpoint description.
+3. 選擇您不希望可用的一個或多個端點。您將在端點描述後看到 `operationId` 的值。
 
-    In the example image, the `operationId` of each listed endpoint is enclosed in the red box. 
+    在範例圖片中,每個列出的端點的 `operationId` 都用紅框框起來。
 
     ![API endpoint operationId](../../assets/images/opID.png)
 
-4. Take note of the `operationId` of each endpoint you don't want to be available. 
+4. 記下您不希望可用的每個端點的 `operationId`。
 
-## Procedure
+## 程序
 
-### Customize available API schemas
+### 自訂可用的 API 架構
 
-This procedure enables you customize which API schemas are unavailable to end users. 
+此程序使您能夠自訂哪些 API 架構對最終使用者不可用。
 
-1. Create a JSON file using a text editor.
-2. Add the `versions` JSON object with the entry name of the API schema you want to be unavailable and the `active` property.
+1. 使用文字編輯器建立 JSON 檔案。
+2. 新增 `versions` JSON 物件,包含您希望不可用的 API 架構的條目名稱和 `active` 屬性。
 
     ``` json
     {
@@ -48,7 +48,7 @@ This procedure enables you customize which API schemas are unavailable to end us
     }
     ```
 
-    Refer to the table for the entry name of the API schema:
+    請參考表格以了解 API 架構的條目名稱:
 
     |entry name|API schema|
     |:---|:---|
@@ -61,7 +61,7 @@ This procedure enables you customize which API schemas are unavailable to end us
     |webdav|HCL Domino REST API webdav|
     |wopi|Online collaborative editing|
 
-3. Set the value of the `active` property to `false` to make the API schema unavailable.
+3. 將 `active` 屬性的值設定為 `false` 以使 API 架構不可用。
 
     ``` json
     {
@@ -74,7 +74,7 @@ This procedure enables you customize which API schemas are unavailable to end us
     }
     ```
 
-    For example, if you want to make the *HCL Domino REST API admin 1.0.2* API schema unavailable, you will add the following to the JSON file:
+    例如,如果您想使 *HCL Domino REST API admin 1.0.2* API 架構不可用,您將在 JSON 檔案中新增以下內容:
 
     ``` json
     {
@@ -87,23 +87,23 @@ This procedure enables you customize which API schemas are unavailable to end us
     }
     ```
 
-4. Save the JSON file in the `keepconfig.d` directory.
-5. Restart Domino REST API on all servers.
+4. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
+5. 在所有伺服器上重新啟動 Domino REST API。
 
-The following image shows the available API schemas **before** saving the example JSON file, which makes the *HCL Domino REST API admin* API schema unavailable, in the `keepconfig.d` directory.
+以下圖片顯示在將使 *HCL Domino REST API admin* API 架構不可用的範例 JSON 檔案儲存到 `keepconfig.d` 目錄**之前**的可用 API 架構。
 
 ![API schemas before admin is unavailable](../../assets/images/apischema2.png)
 
-The following image shows the available API schemas **after** saving the example JSON file, which makes the *HCL Domino REST API admin* API schema unavailable, in the `keepconfig.d` directory.
+以下圖片顯示在將使 *HCL Domino REST API admin* API 架構不可用的範例 JSON 檔案儲存到 `keepconfig.d` 目錄**之後**的可用 API 架構。
 
 ![API schemas after admin is unavailable](../../assets/images/apischema1.png)
 
-### Customize available endpoints in a specific API schema
+### 自訂特定 API 架構中的可用端點
 
-This procedure enables you to customize which endpoints in a specific API schema are unavailable to end users by using the endpoint's `operationId`.
+此程序使您能夠透過使用端點的 `operationId` 來自訂特定 API 架構中哪些端點對最終使用者不可用。
 
-1. Create a JSON file using a text editor.
-2. Add the `versions` JSON object with the entry name of the API schema you want to customize and the `disabledOperationIds` property.
+1. 使用文字編輯器建立 JSON 檔案。
+2. 新增 `versions` JSON 物件,包含您要自訂的 API 架構的條目名稱和 `disabledOperationIds` 屬性。
 
     ``` json
     {
@@ -117,11 +117,11 @@ This procedure enables you to customize which endpoints in a specific API schema
     ```
 
     !!!note 
-        `disabledOperationIds` is an array.
+        `disabledOperationIds` 是一個陣列。
 
-3.	Enter the `operationID` of each endpoint you want to be unavailable as an array value for the `disabledOperationIds` property.
+3. 將您希望不可用的每個端點的 `operationID` 作為 `disabledOperationIds` 屬性的陣列值輸入。
 
-    For example, if you want to make the `POST v1/document` and `GET v1/document/{unid}` endpoints on the *HCL Domino REST API basis* API schema, and the `GET setup-v1/schema` endpoint on the *HCL Domino REST API setup* API schema to be unavailable, add the `operationId` of each of those endpoints in the JSON file as array values of the `disabledOperationIds` property. 
+    例如,如果您想使 *HCL Domino REST API basis* API 架構上的 `POST v1/document` 和 `GET v1/document/{unid}` 端點,以及 *HCL Domino REST API setup* API 架構上的 `GET setup-v1/schema` 端點不可用,請在 JSON 檔案中將這些端點的 `operationId` 新增為 `disabledOperationIds` 屬性的陣列值。
 
     ``` json
     {
@@ -137,34 +137,34 @@ This procedure enables you to customize which endpoints in a specific API schema
     }
     ```
 
-4. Save the JSON file in the `keepconfig.d` directory.
-5. Restart Domino REST API on all servers.
+4. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
+5. 在所有伺服器上重新啟動 Domino REST API。
 
-The following images show the availability of the `POST v1/document` and `GET v1/document/{unid}` endpoints on the *HCL Domino REST API basis* API schema, and the `GET setup-v1/schema` endpoint on the *HCL Domino REST API setup* API schema **before** saving the example JSON file in the `keepconfig.d` directory.
+以下圖片顯示在將範例 JSON 檔案儲存到 `keepconfig.d` 目錄**之前**,*HCL Domino REST API basis* API 架構上的 `POST v1/document` 和 `GET v1/document/{unid}` 端點,以及 *HCL Domino REST API setup* API 架構上的 `GET setup-v1/schema` 端點的可用性。
 
-???example "Example images before making the endpoints unavailable"
+???example "使端點不可用之前的範例圖片"
 
     ![API schemas before admin is unavailable](../../assets/images/apischema4.png)
 
     ![API schemas before admin is unavailable](../../assets/images/apischema6.png)
 
-The following images show the availability of the `POST v1/document` and `GET v1/document/{unid}` endpoints on the *HCL Domino REST API basis* API schema, and the `GET setup-v1/schema` endpoint on the *HCL Domino REST API setup* API schema **after** saving the example JSON file in the `keepconfig.d` directory.
+以下圖片顯示在將範例 JSON 檔案儲存到 `keepconfig.d` 目錄**之後**,*HCL Domino REST API basis* API 架構上的 `POST v1/document` 和 `GET v1/document/{unid}` 端點,以及 *HCL Domino REST API setup* API 架構上的 `GET setup-v1/schema` 端點的可用性。
 
-???example "Example images after making the endpoints unavailable"
+???example "使端點不可用之後的範例圖片"
 
     ![API schemas before admin is unavailable](../../assets/images/apischema3.png)
 
     ![API schemas before admin is unavailable](../../assets/images/apischema5.png)
 
-### Customize accessible endpoints according to the API version
+### 根據 API 版本自訂可存取的端點
 
-This procedure enables you to make endpoints in API schemas available to end users according to the `keepVersion` parameter. Each endpoint in an API schema has an `x-keep-version` attribute whose value corresponds to the supported API version defined by the `keepVersion` parameter. By modifying the value of the `keepVersion` parameter, you can make endpoints that are experimental or endpoints under development that might be supported in future releases available to meet your specific use case.  
+此程序使您能夠根據 `keepVersion` 參數使 API 架構中的端點對最終使用者可用。API 架構中的每個端點都有一個 `x-keep-version` 屬性,其值對應於由 `keepVersion` 參數定義的受支援 API 版本。透過修改 `keepVersion` 參數的值,您可以使實驗性端點或正在開發中可能在未來版本中受支援的端點可用,以滿足您的特定使用案例。
 
-!!!warning "Important"
-    Even if experimental endpoints or endpoints to be supported in future releases can be made available, there is no guarantee that they will function as expected.
+!!!warning "重要"
+    即使可以使實驗性端點或未來版本中將受支援的端點可用,也不能保證它們會按預期運作。
 
-1. Create a JSON file using a text editor.
-2. Add the `keepVersion` parameter with a value of `5`.
+1. 使用文字編輯器建立 JSON 檔案。
+2. 新增 `keepVersion` 參數,值為 `5`。
 
     ``` json
     {
@@ -172,14 +172,14 @@ This procedure enables you to make endpoints in API schemas available to end use
     }
     ```
 
-3. Save the JSON file in the `keepconfig.d` directory.
-4. Restart Domino REST API on all servers.
+3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
+4. 在所有伺服器上重新啟動 Domino REST API。
 
-The following image shows the currently supported endpoints for running code against data **before** making experimental endpoints or endpoints under development available.
+以下圖片顯示在使實驗性端點或正在開發中的端點可用**之前**,目前支援的針對資料執行程式碼的端點。
 
  ![Supported endpoints for running code against data](../../assets/images/apischema7.png)
 
-The following image shows some supported and experimental endpoints for running code against data **after** making the experimental endpoints or endpoints under development available.
+以下圖片顯示在使實驗性端點或正在開發中的端點可用**之後**,一些受支援和實驗性的針對資料執行程式碼的端點。
 
  ![Supported and experimental endpoints for running code against data](../../assets/images/apischema8.png)
 

@@ -2,50 +2,50 @@
 title: Securing Domino REST API endpoints
 ---
 
-Domino REST API uses three endpoints:
+Domino REST API 使用三個端點:
 
 ![Domino REST API Endpoints](../../assets/images/PortUse.png)
 
-Only one must be reachable by users (humans or servers). Configure your firewall accordingly and eventually use [a proxy](../../howto/web/httpsproxy.md).
+只有一個必須可供使用者(人類或伺服器)訪問。相應地配置您的防火牆,並最終使用[代理](../../howto/web/httpsproxy.md)。
 
-To be able to securely and efficiently deploy Domino REST API into a production environment, you must understand how Domino REST API configuration works. See [Configuration overview](../configuration/index.md) for a deeper dive.
+要能夠安全有效地將 Domino REST API 部署到生產環境中,您必須了解 Domino REST API 配置的工作原理。有關更深入的了解,請參閱[配置概覽](../configuration/index.md)。
 
-The Domino REST API configuration includes the Domino REST API binary directory, `keepconfig.d`, and environment variables.
+Domino REST API 配置包括 Domino REST API 二進位目錄、`keepconfig.d` 和環境變數。
 
 ![The call hierarchy](../../assets/images/ActualConfiguration.png)
 
-Examples of the default configuration settings are here, [config.json](../configuration/parameters.md). Whenever you do a new Domino REST API install, these settings and the `projectkeep.jar` file are overwritten, but any change made in `keepconfig.d` stays untouched.
+預設配置設定的範例在這裡,[config.json](../configuration/parameters.md)。每當您進行新的 Domino REST API 安裝時,這些設定和 `projectkeep.jar` 檔案都會被覆寫,但在 `keepconfig.d` 中所做的任何變更都保持不變。
 
-So it's necessary that your configuration changes reside in the `keepconfig.d` directory so that they persist when you reinstall or update your Domino REST API version.
+因此,您的配置變更必須位於 `keepconfig.d` 目錄中,以便在重新安裝或更新 Domino REST API 版本時保持不變。
 
-### Endpoint auth
+### 端點驗證
 
-- The REST API endpoint (8880) is secured, requiring a valid JWT token for access. This token needs to be obtained from an IdP. For easy configuration Domino can act as this IdP.
-- The metrics endpoint (8890) uses BASIC authentication with the user name set in the configuration variable `metrics/metricsUser` and the salted and encrypted password in the configuration variable `metrics/metricsPassword`. It's strongly recommended to update these values and only share with the metrics owner. The metrics endpoint is read only.
-- The management endpoint (8889) uses basic authentication. it can serve multiple users configured in the `managementAPI` key of the configuration.
+- REST API 端點 (8880) 是安全的,需要有效的 JWT 權杖才能存取。此權杖需要從 IdP 獲得。為了方便配置,Domino 可以充當此 IdP。
+- 指標端點 (8890) 使用 BASIC 身份驗證,使用者名稱設定在配置變數 `metrics/metricsUser` 中,加鹽和加密的密碼設定在配置變數 `metrics/metricsPassword` 中。強烈建議更新這些值,並僅與指標擁有者共享。指標端點是唯讀的。
+- 管理端點 (8889) 使用基本身份驗證。它可以為配置的 `managementAPI` 鍵中配置的多個使用者提供服務。
 
-The credentials for the management endpoint are **deliberately NOT** retrieved from a directory service (Domino or otherwise) to be able to access the management API on failure of individual components (last code standing). Trying to link this API to a directory service would defeat the purpose of the management endpoint.
+管理端點的憑證**故意不**從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(最後的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。
 {: .alert .alert-danger}
 
-### Areas of security to assess and implement
+### 要評估和實作的安全領域
 
-- Which ports to open and close:
+- 要開啟和關閉哪些端口:
 
-    - You must secure your admin port 8889 and metrics port 8890 from the outside world.
+    - 您必須保護管理端口 8889 和指標端口 8890 免受外部世界的影響。
 
-- How to handle HTTPS (via proxy or let Domino REST API handle it):
+- 如何處理 HTTPS(透過代理或讓 Domino REST API 處理):
 
-    - For configuring HTTPS via proxy, see the example under [HTTPS via Proxy](../../howto/web/httpsproxy.md).
+    - 有關透過代理配置 HTTPS 的資訊,請參閱 [HTTPS via Proxy](../../howto/web/httpsproxy.md) 下的範例。
 
-    - Domino REST API supports three different types of certificates: PEM, JKS, and PKS.
+    - Domino REST API 支援三種不同類型的憑證:PEM、JKS 和 PKS。
 
-- How to handle JWT authentication token:
+- 如何處理 JWT 身份驗證權杖:
 
-    - Single server built-in, where each server issues and uses their own JWT token.
-    - Multi-server built-in, where a multi-server environment reacts to the same JWT token.
+    - 單伺服器內建,其中每個伺服器發出並使用自己的 JWT 權杖。
+    - 多伺服器內建,其中多伺服器環境對相同的 JWT 權杖做出反應。
 
-    - External identify provider, for example, Active Directory, [Keycloak](https://www.keycloak.org/), etc.
+    - 外部身份提供者,例如 Active Directory、[Keycloak](https://www.keycloak.org/) 等。
 
-- Domino REST API can access encrypted resources when Domino's ID vault is deployed and the [KEEP SAML](../../howto/IdP/keepsaml.md) configuration is set up correctly.
+- 當部署 Domino 的 ID vault 並正確設定 [KEEP SAML](../../howto/IdP/keepsaml.md) 配置時,Domino REST API 可以存取加密資源。
     
-    - Details are still being ironed out on how to do this. This will be updated as soon as we have a solution.
+    - 有關如何執行此操作的詳細資訊仍在完善中。一旦我們有解決方案,這將立即更新。

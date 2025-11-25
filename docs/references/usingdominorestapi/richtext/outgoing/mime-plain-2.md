@@ -1,6 +1,6 @@
-# Example 2: Outgoing MIME content as plain
+# 範例 2:傳出 MIME 內容為純文字
 
-Let's say you want to retrieve the following MIME content as plain:
+假設您想以純文字格式擷取以下 MIME 內容:
 
 ```text
 MIME-Version: 1.0
@@ -22,9 +22,9 @@ this is the plain text
 --XXXXboundary text--
 ```
 
-Set the value of `richTextAs` query parameter to `plain`, and retrieve the document that contains it.
+將 `richTextAs` 查詢參數的值設定為 `plain`,然後擷取包含它的文件。
 
-You should get the following in the `richtext` field response:
+您應該會在 `richtext` 欄位回應中獲得以下內容:
 
 ```json
 {
@@ -35,4 +35,4 @@ You should get the following in the `richtext` field response:
 ```
 
 !!!note
-    Since you have a `text/plain` part in the stored multipart MIME, it gets that and returns it as a response.
+    由於儲存的 multipart MIME 中有 `text/plain` 部分,因此會取得該部分並將其作為回應返回。

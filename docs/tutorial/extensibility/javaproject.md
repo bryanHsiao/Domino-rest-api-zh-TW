@@ -1,37 +1,37 @@
-# Set up the Java Maven project
+# 設定 Java Maven 專案
 
-You will install the Domino REST API dependencies, configure a `pom.xml` and the Maven standard directory structure. The manual steps are outlined. Your IDE might have some automation that works faster.
+您將安裝 Domino REST API 依賴項，配置 `pom.xml` 和 Maven 標準目錄結構。手動步驟如下所述。您的 IDE 可能有一些自動化功能可以更快地完成工作。
 
-## Prerequisites
+## 先決條件
 
-- You need a matching JDK installed as Domino doesn't ship a JDK;
-  - Java 8 for Domino 12
-  - Java 17 for Domino 14
-  - Java 21 for Domino 14.5
-- Apache [Maven](https://maven.apache.org/) latest 3.9 edition
-- Version control, we presume `Git` for this tutorial
-- An IDE, but you could just use `vi` if you know how to exit it
+- 您需要安裝相符的 JDK，因為 Domino 不附帶 JDK；
+  - Domino 12 使用 Java 8
+  - Domino 14 使用 Java 17
+  - Domino 14.5 使用 Java 21
+- Apache [Maven](https://maven.apache.org/) 最新 3.9 版本
+- 版本控制，本教學假設使用 `Git`
+- 一個 IDE，但如果您知道如何退出 `vi`，也可以使用它
 
-Be careful when installing a JDK, it might have license requirements, such as the Oracle version, so stick with OpenJDK.
+安裝 JDK 時請小心，它可能有授權要求，例如 Oracle 版本，因此請堅持使用 OpenJDK。
 
-## Locate and install DRAPI dependencies
+## 尋找並安裝 DRAPI 依賴項
 
-Maven at compile time relies on dependencies in the `~/.m2` directory structure, so you need to install DRAPI's jar files there manually since they're not published to Maven central and can't be automagically downloaded.
+Maven 在編譯時依賴於 `~/.m2` 目錄結構中的依賴項，因此您需要手動將 DRAPI 的 jar 檔案安裝到那裡，因為它們沒有發布到 Maven central，無法自動下載。
 
-Locate the DRAPI installation directory and change into it. It typically is something like `/opt/hcl/keep` or `C:\Program files\HCL\restapi`. Make sure you see the following files:
+找到 DRAPI 安裝目錄並進入該目錄。它通常類似於 `/opt/hcl/keep` 或 `C:\Program files\HCL\restapi`。確保您看到以下檔案：
 
 - keep-core-\*.jar
 - keep-extension-\*.jar
 - keep-core-\*-javadoc.jar
 - keep-extension-\*-javadoc.jar
 
-where `*` stands for the internal build number, such as `1.38.0` for DRAPI v1.1.2.
+其中 `*` 代表內部組建編號，例如 DRAPI v1.1.2 的 `1.38.0`。
 
-!!! tip "You can use the installer"
+!!! tip "您可以使用安裝程式"
 
-    An easy way to get the files is to [run the installer](../installconfig/index.md) using the parameters `-a -n -s` to "install" the files to a temp directory. Make sure you have the matching installer for your Domino version.
+    獲取檔案的一種簡單方法是使用參數 `-a -n -s` [執行安裝程式](../installconfig/index.md)，將檔案「安裝」到暫存目錄。確保您擁有與您的 Domino 版本相符的安裝程式。
 
-Install the jars to `~/.m2` using this command (all OS):
+使用此指令（所有作業系統）將 jar 安裝到 `~/.m2`：
 
 ```bash
 mvn install:install-file -dfile=keep-core-1.38.0.jar
@@ -40,17 +40,15 @@ mvn install:install-file -dfile=keep-extension-1.38.0.jar
 mvn install:install-file -dfile=keep-extension-1.38.0-javadoc.jar
 ```
 
-## Create the directory structure
+## 建立目錄結構
 
-Keep all the code in `~/Code` (`%HOME%\Code` for Windows). Don't put files under version control in your `Documents` or `Desktop` folder. You only risk conflicts between version control and cloud sync (Google Drive, OneDrive, iCloud, etc.).
+將所有程式碼保存在 `~/Code`（Windows 為 `%HOME%\Code`）中。不要將受版本控制的檔案放在 `Documents` 或 `Desktop` 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。
 
-Decide on your organization, usually it's the reverse URL, so when your url is `acme.com`, you use `com.acme` as org, which is the entry to your packet hierarchy, for the purpose of this tutorial we will use `io.projectkeep`. Please **do not** use it for your actual code.
-
-Decide on your organization. Usually, it's the reverse URL, so when your URL is `acme.com`, you use `com.acme` as org, which is the entry to your packet hierarchy. For the purpose of this tutorial, `io.projectkeep` is used. **Do not** use it for your actual code.
+決定您的組織，通常是反向 URL，因此當您的網址是 `acme.com` 時，您使用 `com.acme` 作為組織，這是您的封包層次結構的入口。為了本教學的目的，我們將使用 `io.projectkeep`。請**不要**在您的實際程式碼中使用它。
 
 ![Directory Structure](../../assets/images/DirectoryStructure.png)
 
-For macOS or Linux:
+對於 macOS 或 Linux：
 
 ```bash
 mkdir -p extension-tutorial/src/main/java/io/projectkeep/domino/keep/dbrequests/approvals
@@ -60,7 +58,7 @@ mkdir -p extension-tutorial/src/test/java/io/projectkeep/domino/keep/dbrequests/
 mkdir -p extension-tutorial/src/test/resources
 ```
 
-For Windows:
+對於 Windows：
 
 ```cmd
 mkdir "extension-tutorial\src\main\java\io\projectkeep\domino\keep\dbrequests\approvals"
@@ -70,11 +68,11 @@ mkdir "extension-tutorial\src\test\java\io\projectkeep\domino\keep\dbrequests\ap
 mkdir "extension-tutorial\src\test\resources"
 ```
 
-The structure follows the Maven defaults and the package naming used in DRAPI.
+該結構遵循 Maven 預設值和 DRAPI 中使用的套件命名。
 
-## Add the `pom.xml`
+## 新增 `pom.xml`
 
-In this tutorial, only the absolutely needed pieces are added. Depending on your corporate standards, you might add additional entries, listing developers, version control, check style, documentation creation, etc.
+在本教學中，僅新增絕對必要的部分。根據您的企業標準，您可能會新增其他項目，列出開發人員、版本控制、檢查樣式、文件建立等。
 
 ??? info "pom.xml"
 
@@ -199,9 +197,9 @@ In this tutorial, only the absolutely needed pieces are added. Depending on your
     </project>
     ```
 
-## Configure version control
+## 配置版本控制
 
-Create the file `.gitignore` in the root of your project. Take inspiration from existing files [here](https://github.com/github/gitignore/blob/main/Maven.gitignore) or [here](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore). It's also **strongly** recommended to create the file [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes). Once created, you initialize and populate the repository:
+在專案的根目錄中建立檔案 `.gitignore`。從[這裡](https://github.com/github/gitignore/blob/main/Maven.gitignore)或[這裡](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore)的現有檔案中獲取靈感。也**強烈**建議建立檔案 [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes)。建立後，初始化並填充儲存庫：
 
 ```bash
 git init
@@ -209,11 +207,11 @@ git add --all
 git commit -m 'initial creation'
 ```
 
-By frequently committing to your local Git, you work with the assurance that you can respawn in the event of any issues or errors.
+透過頻繁地提交到您的本機 Git，您可以確保在發生任何問題或錯誤時可以恢復。
 
-## Next
+## 下一步
 
-Proceed to [OpenAPI specification](openapi.md).
+前往[OpenAPI 規範](openapi.md)。
 
 <!--## Let's connect
 

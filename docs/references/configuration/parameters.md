@@ -1,16 +1,16 @@
-# Configuration parameters
+# 配置參數
 
-The topic details the wide range of configuration parameters available, as well as a set of environment parameters. Understanding these parameters and their usage is essential for customizing, securing, and optimizing the Domino REST API.
+本主題詳細說明了可用的廣泛配置參數範圍,以及一組環境參數。了解這些參數及其用法對於自訂、保護和優化 Domino REST API 至關重要。
 
-<!--The configuration is assembled from JSON files and a few selected environment parameters.-->Environment parameters are used because they're a common and convenient method for configuring instances in virtual environments such as Docker, IBM Cloud, and Kubernetes.
+<!--The configuration is assembled from JSON files and a few selected environment parameters.-->環境參數被使用是因為它們是在虛擬環境(如 Docker、IBM Cloud 和 Kubernetes)中配置實例的常見且方便的方法。
 
-The Domino REST API comes with default settings stored in internal files `config.json` and `security.json`. **These files are not subject to user modifications**.
+Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` 中的預設設定。**這些檔案不受使用者修改**。
 
-To change a configuration parameter, you can either set an environment parameter or create a JSON file in the `keepconfig.d` directory. For detailed instructions, refer to [Modify configuration of Domino REST API](../../howto/install/configparam.md).
+要變更配置參數,您可以設定環境參數或在 `keepconfig.d` 目錄中建立 JSON 檔案。有關詳細說明,請參閱[修改 Domino REST API 的配置](../../howto/install/configparam.md)。
 
 !!! warning
 
-    Parameters are case sensitive. 
+    參數區分大小寫。
 
 <!--
 The configuration is assembled from JSON files and a few selected environment parameters. We use those environment parameters because they're a commonly used way to configure instances in virtual environments such as Docker, IBM Cloud, and Kubernetes.
@@ -23,81 +23,81 @@ The Domino REST API ships with default settings in internal files `config.json` 
 
 To alter a parameter, either set an environment parameter, if one exists (there aren't that many) or create a JSON file in `keepconfig.d` by following the the steps in [Modify configuration of Domino REST API](../howto/install/configparam.md).
 -->
-## Environment
+## 環境
 
 --8<-- "environmentparam.md"
 
-## Parameters in JSON files
+## JSON 檔案中的參數
 
-A configuration can have the following top-level properties. These properties are case-sensitive.
+配置可以具有以下頂層屬性。這些屬性區分大小寫。
 
-| Property                 | Type                                              | Description                                                                                                                                                                                                             |
+| 屬性                     | 類型                                              | 描述                                                                                                                                                                                                             |
 | :----------------------- | :------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| HOST                     | String                                            | Hostname or IP address to bind to, default is not set                                                                                                                                                                   |
-| MANAGEMENTPORT           | int (0 to 65353)                                  | (default 8889) Commands regarding the runtime, for example config and shutdown, should only be exposed to an admin network workstation.                                                                                 |
-| METRICSPORT              | int (0 to 65353)                                  | (default 8890) Port for Prometheus metrics.                                                                                                                                                                             |
-| Firehoseport             | int (0 to 65353)                                  | (default 42424) Port for Firehose to successfully deliver data to custom HTTP endpoints.                                                                                                                                |
-| PORT                     | int (0 to 65353)                                  | (default 8880) The port for regular API access.                                                                                                                                                                         |
-| prometheusMetrics        | [prometheusParameters](#prometheus-parameters)    | Parameters to hand over to the Prometheus task from vert.x.                                                                                                                                                             |
-| versions                 | [versionParameters](#version-parameters)          | List of the OpenAPI definition files to load.                                                                                                                                                                           |
-| verticles                | [verticlesParameters](#restapi-verticle)          | The verticles to load.                                                                                                                                                                                                  |
-| vertx                    | [vertxParameters](#vertx-parameters)              | Parameters to hand to the start of vert.x, see [the vert.x documentation](https://vertx.io/docs/apidocs/io/vertx/core/VertxOptions.html) for details.                                                                   |
-| ServerDirectDBAccess     | Boolean                                           | Set to `true` to allow Direct Database access for server.                                                                                                                                                               |
-| createKeepDBfromTemplate | Boolean                                           | Set to `true` to allow create Domino REST API Database from template.                                                                                                                                                   |
-| useJnxDesigns            | Boolean                                           | Set to `false` to stop the use of Jnx Designs.                                                                                                                                                                          |
-| AllowJwtMail             | Boolean                                           | Set to `true` to allow email to be sent via a JWT token.                                                                                                                                                                |
-| AllowLocalMailFile       | Boolean                                           | Set to `true` to allow local mail file                                                                                                                                                                                  |
-| ⁠showDeprecatedEndpoints | Boolean                                           | True to allow access to deprecated endpoints / APIs                                                                                                                                                                     |
-| ⁠showPreviewFeatures     | Boolean                                           | True to allow preview access to new features, endpoints, or APIs                                                                                                                                                        |
-| bodyHandler              | [bodyHandler parameters](#bodyhandler-parameters) | Handles HTTP file uploads and used to limit body sizes                                                                                                                                                                  |
-| webAuthnActive           | Boolean                                           | Set to `true` to enable WebAuthn to be active.                                                                                                                                                                          |
-| jwt                      | [JWT parameters](#jwt-parameters)                 | Parameters for enabling Domino REST API to accept JWT tokens from external providers                                                                                                                                    |
-| LandingPageRedirect      | String                                            | Alternative landing page for those who prefer a different layout than the tiled landing page. Ensure the URL provided is valid and complete.                                                                            |
-| TokenCookie              | Boolean                                           | (default `false`) Set to `true` to allow Domino REST API to send back JWT as cookie named `KeepToken`. The cookie expiry is the same as the JWT expiry. It immediately expires when logout is called.                   |
-| AdminUIKeepLogin         | Boolean                                           | (default `true`) If set to `true`, displays the username and password login in the Admin UI login page. If this and `AdminUIOIDCLogin` are set to `false`, the Admin UI login page behaves as if this is set to `true`. |
-| AdminUIOIDCLogin         | Boolean                                           | (default `true`) If set to `true`, displays the IdP logins in the Admin UI login page.                                                                                                                                  |
-| WopiSessionSeconds       | int                                               | Duration of WOPI session in seconds. Default is `36000` (10 hours).                                                                                                                                                     |
-| WebdavSessionSeconds     | int                                               | Duration of Webdav session in seconds. Default is `300` (5 minutes).                                                                                                                                                    |
-| WopiLockSeconds          | int                                               | Duration of WOPI lock in seconds. Should be less than or the same as `WopiSessionSeconds`. Default is `1800` (15 minutes).                                                                                              |
-| WebdavLockSeconds        | int                                               | Duration of Webdav lock in seconds. Should be less than or the same as `WebdavSessionSeconds`. Default is `300` (5 minutes).                                                                                            |
+| HOST                     | String                                            | 要綁定的主機名稱或 IP 位址,預設未設定                                                                                                                                                                                   |
+| MANAGEMENTPORT           | int (0 to 65353)                                  | (預設 8889) 有關執行時的命令,例如配置和關閉,應僅向管理網路工作站公開。                                                                                 |
+| METRICSPORT              | int (0 to 65353)                                  | (預設 8890) Prometheus 指標的端口。                                                                                                                                                                             |
+| Firehoseport             | int (0 to 65353)                                  | (預設 42424) Firehose 成功將資料傳遞到自訂 HTTP 端點的端口。                                                                                                                                |
+| PORT                     | int (0 to 65353)                                  | (預設 8880) 常規 API 存取的端口。                                                                                                                                                                                         |
+| prometheusMetrics        | [prometheusParameters](#prometheus-parameters)    | 從 vert.x 傳遞給 Prometheus 任務的參數。                                                                                                                                                             |
+| versions                 | [versionParameters](#version-parameters)          | 要載入的 OpenAPI 定義檔案列表。                                                                                                                                                                           |
+| verticles                | [verticlesParameters](#restapi-verticle)          | 要載入的 verticle。                                                                                                                                                                                                  |
+| vertx                    | [vertxParameters](#vertx-parameters)              | 傳遞給 vert.x 啟動的參數,詳細資訊請參閱 [vert.x 文件](https://vertx.io/docs/apidocs/io/vertx/core/VertxOptions.html)。                                                                   |
+| ServerDirectDBAccess     | Boolean                                           | 設定為 `true` 以允許伺服器的直接資料庫存取。                                                                                                                                                               |
+| createKeepDBfromTemplate | Boolean                                           | 設定為 `true` 以允許從範本建立 Domino REST API 資料庫。                                                                                                                                                   |
+| useJnxDesigns            | Boolean                                           | 設定為 `false` 以停止使用 Jnx 設計。                                                                                                                                                                          |
+| AllowJwtMail             | Boolean                                           | 設定為 `true` 以允許透過 JWT 權杖發送電子郵件。                                                                                                                                                                                |
+| AllowLocalMailFile       | Boolean                                           | 設定為 `true` 以允許本地郵件檔案                                                                                                                                                                                  |
+| ⁠showDeprecatedEndpoints | Boolean                                           | True 以允許存取已棄用的端點 / API                                                                                                                                                                                     |
+| ⁠showPreviewFeatures     | Boolean                                           | True 以允許預覽存取新功能、端點或 API                                                                                                                                                                        |
+| bodyHandler              | [bodyHandler parameters](#bodyhandler-parameters) | 處理 HTTP 檔案上傳並用於限制主體大小                                                                                                                                                                  |
+| webAuthnActive           | Boolean                                           | 設定為 `true` 以啟用 WebAuthn。                                                                                                                                                                          |
+| jwt                      | [JWT parameters](#jwt-parameters)                 | 用於啟用 Domino REST API 接受來自外部提供者的 JWT 權杖的參數                                                                                                                                    |
+| LandingPageRedirect      | String                                            | 適用於偏好不同於平鋪登陸頁面佈局的使用者的替代登陸頁面。確保提供的 URL 有效且完整。                                                                            |
+| TokenCookie              | Boolean                                           | (預設 `false`) 設定為 `true` 以允許 Domino REST API 將 JWT 作為名為 `KeepToken` 的 cookie 發送回來。cookie 到期時間與 JWT 到期時間相同。呼叫登出時立即到期。                   |
+| AdminUIKeepLogin         | Boolean                                           | (預設 `true`) 如果設定為 `true`,在 Admin UI 登入頁面中顯示使用者名稱和密碼登入。如果此項和 `AdminUIOIDCLogin` 都設定為 `false`,Admin UI 登入頁面的行為就像此項設定為 `true`。 |
+| AdminUIOIDCLogin         | Boolean                                           | (預設 `true`) 如果設定為 `true`,在 Admin UI 登入頁面中顯示 IdP 登入。                                                                                                                                  |
+| WopiSessionSeconds       | int                                               | WOPI 會話持續時間(秒)。預設為 `36000`(10 小時)。                                                                                                                                                                     |
+| WebdavSessionSeconds     | int                                               | Webdav 會話持續時間(秒)。預設為 `300`(5 分鐘)。                                                                                                                                                                    |
+| WopiLockSeconds          | int                                               | WOPI 鎖定持續時間(秒)。應小於或等於 `WopiSessionSeconds`。預設為 `1800`(15 分鐘)。                                                                                                              |
+| WebdavLockSeconds        | int                                               | Webdav 鎖定持續時間(秒)。應小於或等於 `WebdavSessionSeconds`。預設為 `300`(5 分鐘)。                                                                                                            |
 
-## Backpressure handling parameters
+## 背壓處理參數
 
-These parameters control the flow of requests to Domino, to shape acceptable load
+這些參數控制對 Domino 的請求流,以塑造可接受的負載
 
-| Property                  | Type | Description                                                                  |
+| 屬性                      | 類型 | 描述                                                                  |
 | :------------------------ | :--- | :--------------------------------------------------------------------------- |
-| concurrentRequestMaxCount | int  | How many requests can concurrently be opened to Domino core `-1` = unlimited |
-| concurrentRequestDelay    | int  | Number of milli seconds to retry an operation (default = `42`)               |
-| concurrentRequestRetries  | int  | number of retries before rejecting a request (default = `100`)               |
+| concurrentRequestMaxCount | int  | 可以同時向 Domino 核心開啟多少個請求 `-1` = 無限制 |
+| concurrentRequestDelay    | int  | 重試操作的毫秒數(預設 = `42`)               |
+| concurrentRequestRetries  | int  | 拒絕請求之前的重試次數(預設 = `100`)               |
 
-## Prometheus parameters
+## Prometheus 參數
 
-| Property         | Type    | Description                        |
+| 屬性             | 類型    | 描述                        |
 | :--------------- | :------ | :--------------------------------- |
-| Endpoint         | String  | Route path to metrics.             |
-| enabled          | Boolean | true to enable metrics collection. |
-| publishQuantiles | Boolean | true to publish Quantiles.         |
+| Endpoint         | String  | 指標的路由路徑。             |
+| enabled          | Boolean | true 以啟用指標收集。 |
+| publishQuantiles | Boolean | true 以發布分位數。         |
 
-## Version parameters
+## 版本參數
 
-Versions has a named list of entries with two parameters:
+版本具有帶有兩個參數的命名條目列表:
 
-| Property             | Type    | Description                                                                                                                                                                       |
+| 屬性                 | 類型    | 描述                                                                                                                                                                       |
 | :------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| path                 | String  | Path used by [`getResourceAsStream`](https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getResourceAsStream-java.lang.String-) to load an OpenAPI specification file. |
-| active               | Boolean | Whether the spec is loaded.                                                                                                                                                       |
-| disabledOperationIds | Array   | Receives the `operationID` of an endpoint or endpoints in an API schema as value to make those endpoints unavailable                                                              |
+| path                 | String  | [`getResourceAsStream`](https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getResourceAsStream-java.lang.String-) 用於載入 OpenAPI 規範檔案的路徑。 |
+| active               | Boolean | 是否載入規範。                                                                                                                                                       |
+| disabledOperationIds | Array   | 接收 API 架構中端點或多個端點的 `operationID` 作為值,以使這些端點不可用                                                              |
 
-The name of the entries must match the name used in versions of the [RestAPI verticle](#restapi-verticle).
+條目的名稱必須與 [RestAPI verticle](#restapi-verticle) 的版本中使用的名稱相符。
 
-## Vert.x parameters
+## Vert.x 參數
 
-| Property | Type                                     | Description                   |
+| 屬性     | 類型                                     | 描述                   |
 | :------- | :--------------------------------------- | :---------------------------- |
-| metric   | [metricsParameters](#metrics-parameters) | Parameter for vert.x metrics. |
+| metric   | [metricsParameters](#metrics-parameters) | vert.x 指標的參數。 |
 
-### Metrics parameters
+### 指標參數
 <!--
 Here is a JSON representation of the resource:
 
@@ -108,103 +108,103 @@ Here is a JSON representation of the resource:
 }
 ```
 -->
-| Property                  | Type             | Description                                                                                                                                                                                        |
+| 屬性                      | 類型             | 描述                                                                                                                                                                                        |
 | :------------------------ | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| disabledMetricsCategories | Array of Strings | Specified in the [MetricsDomain Java class](https://github.com/vert-x3/vertx-micrometer-metrics/blob/master/src/main/java/io/vertx/micrometer/MetricsDomain.java), for example `vertx.http.server` |
-| enabled                   | Boolean          | Whether metrics are enabled on the Vert.x instance.                                                                                                                                                |
-| jvmMetricsEnabled         | Boolean          | Whether JVM metrics are collected.                                                                                                                                                                 |
-| labels                    | Array of Strings | List of labels to enable / disable.                                                                                                                                                                |
-| labelMatches              | Array of Match   | List of rules for label matching.                                                                                                                                                                  |
-| registryName              | String           | Name for the metrics registry, so that a new registry is created and associated with this name. Leave blank for default.                                                                           |
+| disabledMetricsCategories | Array of Strings | 在 [MetricsDomain Java 類別](https://github.com/vert-x3/vertx-micrometer-metrics/blob/master/src/main/java/io/vertx/micrometer/MetricsDomain.java)中指定,例如 `vertx.http.server` |
+| enabled                   | Boolean          | 是否在 Vert.x 實例上啟用指標。                                                                                                                                                                |
+| jvmMetricsEnabled         | Boolean          | 是否收集 JVM 指標。                                                                                                                                                                 |
+| labels                    | Array of Strings | 要啟用/停用的標籤列表。                                                                                                                                                                |
+| labelMatches              | Array of Match   | 標籤匹配規則列表。                                                                                                                                                                  |
+| registryName              | String           | 指標註冊表的名稱,以便建立新註冊表並與此名稱關聯。留空表示預設。                                                                           |
 
-## Verticle parameters
+## Verticle 參數
 
-Verticles defines a separate unit of work for particular tags. For the Rest API verticle, see [below](#restapi-verticle). The rest have a standard set of parameters:
+Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,請參閱[下文](#restapi-verticle)。其餘的具有一組標準參數:
 
-| Property       | Type    | Description                                                                                                                                                                                                                                                                                                                      |
+| 屬性           | 類型    | 描述                                                                                                                                                                                                                                                                                                                      |
 | :------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| active         | Boolean | Whether to load this verticle. This can be used to limit available operations. For example, on an external facing server set all but the [`basis`](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json) API to false                                       |
-| className      | String  | Class to use for the verticle. Typically this is `com.hcl.domino.keep.verticles.DominoDefaultVerticle`, unless you need to extend that class.                                                                                                                                                                                    |
-| tags           | Object  | Tags from OpenAPI specs to allocate to this verticle and the package in which to find the NSFHandlers.                                                                                                                                                                                                                           |
-| instances      | int     | Relevant only for RestAPI verticle, loads multiple instances that each use a thread pool. You will need to be aware of the number of cores available and scalability, see the [Vert.x documentation](https://vertx.io/docs/vertx-core/java/#_specifying_number_of_verticle_instances).                                           |
-| threadPoolName | String  | When a verticle should use a dedicated pool for the `executeBlocking` operations (a.k.a all calls into the Domino C API), the name for thread pool. By default, it's assigned 10 threads, but this can be overwritten with `threadPoolSize`. Don't use the same `threadPoolName` by multiple verticles, sharing isn't supported. |
-| threads        | int     | Only used for worker threads with a specific `threadPoolName`. The default is 10, but this can be overwritten.                                                                                                                                                                                                                   |
-| worker         | Boolean | To make this a [worker verticle](https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab). Worker verticles run on their own event loop thread, pulled from a preconfigured pool of 20 threads. Use for heavy-duty verticles.                                                                 |
-| threadTimeout  | long    | defaults to 2. Number of minutes for an [`executeBlocking`](https://vertx.io/docs/vertx-core/java/#blocking_code) to time out. Only in effect when a `threadPoolName` is specified.                                                                                                                                              |
+| active         | Boolean | 是否載入此 verticle。這可用於限制可用操作。例如,在面向外部的伺服器上,將除 [`basis`](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json) API 之外的所有 API 設定為 false                                       |
+| className      | String  | 用於 verticle 的類別。通常這是 `com.hcl.domino.keep.verticles.DominoDefaultVerticle`,除非您需要擴展該類別。                                                                                                                                                                                    |
+| tags           | Object  | 從 OpenAPI 規範分配給此 verticle 的標籤以及用於查找 NSFHandler 的套件。                                                                                                                                                                                                           |
+| instances      | int     | 僅與 RestAPI verticle 相關,載入每個使用執行緒池的多個實例。您需要了解可用核心數和可擴展性,請參閱 [Vert.x 文件](https://vertx.io/docs/vertx-core/java/#_specifying_number_of_verticle_instances)。                                           |
+| threadPoolName | String  | 當 verticle 應該為 `executeBlocking` 操作(即對 Domino C API 的所有呼叫)使用專用池時,執行緒池的名稱。預設情況下,它分配 10 個執行緒,但這可以用 `threadPoolSize` 覆寫。不要讓多個 verticle 使用相同的 `threadPoolName`,不支援共享。 |
+| threads        | int     | 僅用於具有特定 `threadPoolName` 的工作執行緒。預設為 10,但可以覆寫。                                                                                                                                                                                                   |
+| worker         | Boolean | 使其成為 [worker verticle](https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab)。Worker verticle 在自己的事件循環執行緒上執行,從預配置的 20 個執行緒池中提取。用於重型 verticle。                                                                 |
+| threadTimeout  | long    | 預設為 2。[`executeBlocking`](https://vertx.io/docs/vertx-core/java/#blocking_code) 逾時的分鐘數。僅在指定 `threadPoolName` 時有效。                                                                                                                                              |
 
-The following are types of verticles with additional parameters:
+以下是具有其他參數的 verticle 類型:
 
 ### AsyncAgentScheduler verticle
 
-This is the verticle for running async agents - calls to `/run/agent` with `async` set to `true` in the payload. In the Notes client you can look at `KeepAgents.nsf` for the asynchronous agents that are running or have run. This properties for this verticle include the [above](#verticle-parameters), plus these:
+這是用於執行非同步代理程式的 verticle - 在有效負載中將 `async` 設定為 `true` 的 `/run/agent` 呼叫。在 Notes 客戶端中,您可以查看 `KeepAgents.nsf` 以了解正在執行或已執行的非同步代理程式。此 verticle 的屬性包括[上述](#verticle-parameters),以及這些:
 
-| Property                       | Type | Description                                                                                                        |
+| 屬性                           | 類型 | 描述                                                                                                        |
 | :----------------------------- | :--- | :----------------------------------------------------------------------------------------------------------------- |
-| agentDefaultMaxDurationSeconds | int  | Timeout for asynchronous agents, in seconds. A value of -1 allows all agents to run to completion without timeout. |
-| logFrequencyMs                 | int  | Frequency to log messages of running async agents to the console.                                                  |
+| agentDefaultMaxDurationSeconds | int  | 非同步代理程式的逾時時間(秒)。值為 -1 允許所有代理程式執行完成而不逾時。 |
+| logFrequencyMs                 | int  | 將執行中的非同步代理程式的訊息記錄到控制台的頻率。                                                  |
 
 ### RestAPI verticle
 
-This is the verticle for managing WebHandlers. `worker`, `threadPoolName`, `threadPoolSize`, `className` and `active` parameters are as for the other verticles. This verticle also has a `versions` parameter. This maps to the top-level `versions` parameter and has the following properties:
+這是用於管理 WebHandler 的 verticle。`worker`、`threadPoolName`、`threadPoolSize`、`className` 和 `active` 參數與其他 verticle 相同。此 verticle 還有一個 `versions` 參數。這映射到頂層 `versions` 參數,並具有以下屬性:
 
-| Property        | Type   | Description                                                                                                                                                                                                                                                                        |
+| 屬性            | 類型   | 描述                                                                                                                                                                                                                                                                        |
 | :-------------- | :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| defaultClass    | String | Class to use for the WebHandler if no class is defined. `com.hcl.domino.keep.handlers.v1.DefaultJsonHandler` handles any authenticated endpoint that receives either no body or a body with ContentType as `application/json` and responds with ContentType as `application/json`. |
-| defaultDatabase | String | Domino REST API Database to use if there is no query parameter for "db" passed.                                                                                                                                                                                                    |
-| package         | String | Package in which to find the WebHandlers for this version.                                                                                                                                                                                                                         |
-| route           | String | URL path for all OpenAPI endpoints for this spec.                                                                                                                                                                                                                                  |
+| defaultClass    | String | 如果未定義類別,則用於 WebHandler 的類別。`com.hcl.domino.keep.handlers.v1.DefaultJsonHandler` 處理任何經過身份驗證的端點,該端點不接收主體或接收 ContentType 為 `application/json` 的主體,並以 ContentType 為 `application/json` 回應。 |
+| defaultDatabase | String | 如果沒有傳遞 "db" 的查詢參數,則使用的 Domino REST API 資料庫。                                                                                                                                                                                                    |
+| package         | String | 用於查找此版本的 WebHandler 的套件。                                                                                                                                                                                                                         |
+| route           | String | 此規範的所有 OpenAPI 端點的 URL 路徑。                                                                                                                                                                                                                  |
 
 <!--
 | filesBodyLimit  | int    | Maximum size of the body if including files. |
 | jsonBodyLimit   | int    | Maximum size of the request body as JSON.|
 -->
 
-## BodyHandler parameters
+## BodyHandler 參數
 
-| Property         | Type   | Description                                                                    |
+| 屬性             | 類型   | 描述                                                                    |
 | :--------------- | :----- | :----------------------------------------------------------------------------- |
-| uploadsDirectory | String | Sets the uploads directory to use. Default value is `keep-file-uploads.d`      |
-| bodyLimit        | int    | Sets the maximum body size in bytes. Setting the value to `-1` means no limit. |
+| uploadsDirectory | String | 設定要使用的上傳目錄。預設值為 `keep-file-uploads.d`      |
+| bodyLimit        | int    | 設定最大主體大小(位元組)。將值設定為 `-1` 表示無限制。 |
 
-## JWT parameters
+## JWT 參數
 
-| Property        | Type                                                | Description                                                                                                                                                                                                   |
+| 屬性            | 類型                                                | 描述                                                                                                                                                                                                   |
 | :-------------- | :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| active          | Boolean                                             | Set to `true` to load the JWT                                                                                                                                                                                 |
-| providerURL     | String                                              | Base or full URI to the endpoint of the external JWT provider                                                                                                                                                 |
-| algorithm / alg | String                                              | Signing algorithm being used                                                                                                                                                                                  |
-| kid             | String                                              | Stands for _key ID_ and is a hint indicating which key was used to secure the JWS.                                                                                                                            |
-| keyFile         | String                                              | Path to the JWT public key                                                                                                                                                                                    |
-| iss             | String                                              | Identifies the principal that issued the JWT. The value is a case-sensitive string containing a string or URI value.                                                                                          |
-| aud             | String                                              | Identifies the recipient that the JWT is intended for. When configuring Microsoft Entra ID, formerly Azure Active Directory, as an IdP, the value of this parameter is the Application ID URI you configured. |
-| adminui         | [JWT Admin UI parameters](#jwt-admin-ui-parameters) | Parameters for enabling this external IdP to use for Admin UI login.                                                                                                                                          |
-| ofba            | [JWT OFBA parameters](#jwt-ofba-parameters)         | Parameters for enabling this external IdP to use for OFBA.                                                                                                                                                    |
+| active          | Boolean                                             | 設定為 `true` 以載入 JWT                                                                                                                                                                                 |
+| providerURL     | String                                              | 外部 JWT 提供者端點的基本或完整 URI                                                                                                                                                                                 |
+| algorithm / alg | String                                              | 正在使用的簽名演算法                                                                                                                                                                                  |
+| kid             | String                                              | 代表 _key ID_,是一個提示,指示使用哪個金鑰來保護 JWS。                                                                                                                            |
+| keyFile         | String                                              | JWT 公鑰的路徑                                                                                                                                                                                    |
+| iss             | String                                              | 識別發出 JWT 的主體。該值是包含字串或 URI 值的區分大小寫的字串。                                                                                          |
+| aud             | String                                              | 識別 JWT 的預期接收者。將 Microsoft Entra ID(以前稱為 Azure Active Directory)配置為 IdP 時,此參數的值是您配置的應用程式 ID URI。 |
+| adminui         | [JWT Admin UI parameters](#jwt-admin-ui-parameters) | 用於啟用此外部 IdP 用於 Admin UI 登入的參數。                                                                                                                                          |
+| ofba            | [JWT OFBA parameters](#jwt-ofba-parameters)         | 用於啟用此外部 IdP 用於 OFBA 的參數。                                                                                                                                                    |
 
-## JWT Admin UI parameters
+## JWT Admin UI 參數
 
-| Property           | Type    | Description                                                                                                                  |
+| 屬性               | 類型    | 描述                                                                                                                  |
 | ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| active             | Boolean | Set to `true` to enable the use of external IdP in Admin UI login.                                                           |
-| client_id          | String  | External IdP client ID to use for Admin UI login, defaults to `keepadminui`.                                                 |
-| application_id_uri | String  | An optional property. Required when external IdP is **Microsoft Entra ID, formerly Azure Active Directory**. End with a `/`. |
+| active             | Boolean | 設定為 `true` 以啟用在 Admin UI 登入中使用外部 IdP。                                                           |
+| client_id          | String  | 用於 Admin UI 登入的外部 IdP 客戶端 ID,預設為 `keepadminui`。                                                 |
+| application_id_uri | String  | 可選屬性。當外部 IdP 是 **Microsoft Entra ID(以前稱為 Azure Active Directory)** 時需要。以 `/` 結尾。 |
 
-## JWT OFBA parameters
+## JWT OFBA 參數
 
-| Property           | Type    | Description                                                                                                                  |
+| 屬性               | 類型    | 描述                                                                                                                  |
 | ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| active             | Boolean | Set to `true` to enable the use of external IdP in OFBA.                                                                     |
-| client_id          | String  | External IdP client ID to use for OFBA, defaults to `keepofba`.                                                              |
-| application_id_uri | String  | An optional property. Required when external IdP is **Microsoft Entra ID, formerly Azure Active Directory**. End with a `/`. |
+| active             | Boolean | 設定為 `true` 以啟用在 OFBA 中使用外部 IdP。                                                                     |
+| client_id          | String  | 用於 OFBA 的外部 IdP 客戶端 ID,預設為 `keepofba`。                                                              |
+| application_id_uri | String  | 可選屬性。當外部 IdP 是 **Microsoft Entra ID(以前稱為 Azure Active Directory)** 時需要。以 `/` 結尾。 |
 
-## Additional information
+## 其他資訊
 
-### Named elements vs. arrays
+### 命名元素與陣列
 
-All configuration entries are **named** entries and not arrays, since named entries can be merged in the configuration while arrays can only be overwritten.
+所有配置條目都是**命名**條目而不是陣列,因為命名條目可以在配置中合併,而陣列只能被覆寫。
 
-### Deactivation of entries
+### 停用條目
 
-The `config.json` in the Jar has the entry for the `setup` API as:
+Jar 中的 `config.json` 具有 `setup` API 的條目,如下所示:
 
 ```json
     "versions": {
@@ -215,7 +215,7 @@ The `config.json` in the Jar has the entry for the `setup` API as:
     }
 ```
 
-When you supply your own `some.json` in the `config.d` directory:
+當您在 `config.d` 目錄中提供自己的 `some.json` 時:
 
 ```json
     "versions": {
@@ -225,7 +225,7 @@ When you supply your own `some.json` in the `config.d` directory:
     }
 ```
 
-the resulting configuration available to Domino REST API is:
+Domino REST API 可用的結果配置為:
 
 ```json
     "versions": {
@@ -236,15 +236,15 @@ the resulting configuration available to Domino REST API is:
     }
 ```
 
-In summary, the `setup` API isn't loaded. This is the mechanism to disable default components without having to update the Jar.
+總之,`setup` API 未載入。這是在不必更新 Jar 的情況下停用預設元件的機制。
 
-### Overwriting the values
+### 覆寫值
 
-All values can be [over written](https://vertx.io/docs/vertx-config/java/#_overloading_rules) by entries in the `keepconfig.d` located in your Notes/Domino Data directory. If this directory doesn't exist, create it. The structure needs to be the same as in the default file, but only needs the entries you want to change.
+所有值都可以透過位於 Notes/Domino 資料目錄中的 `keepconfig.d` 中的條目[覆寫](https://vertx.io/docs/vertx-config/java/#_overloading_rules)。如果此目錄不存在,請建立它。結構需要與預設檔案中的相同,但只需要您要變更的條目。
 
-### Making excluded database files and directories available
+### 使排除的資料庫檔案和目錄可用
 
-To learn more, see [Enable excluded database files and directories](../../howto/database/excludeddb.md).
+要了解更多資訊,請參閱[啟用排除的資料庫檔案和目錄](../../howto/database/excludeddb.md)。
 
 <!--
 `config.json` includes the following JSON object that defines the excluded NSF files and directories.

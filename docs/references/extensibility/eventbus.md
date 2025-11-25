@@ -1,17 +1,17 @@
 # EventBus
 
-The [Vert.x](https://vertx.io) EventBus is the nervous system of Domino REST API. Vert.x relies on an internal EventBus that can operate in a request/reply or a broadcast mode. For simulating a flowable (from reactive principles), we follow a pattern:
+[Vert.x](https://vertx.io) EventBus 是 Domino REST API 的神經系統。Vert.x 依賴於可以在請求/回覆或廣播模式下運作的內部 EventBus。為了模擬 flowable(來自反應式原則),我們遵循一個模式:
 
-- When the HttpListener receives a request from the HttpClient, it forwards it to the WebHandler based on the OperationId.
-- The WebHandler generates a temporary address to listen for results and forwards the request to the EventBus.
-- The EventBus relays the request to the WorkerVerticle.
-- The WorkerVerticle sends an acknowledgment to the EventBus and requests the DbHandler to perform an action.
-- The DbHandler sends data to the temporary address in batches, until all the data is sent to the HttpListener.
-- The HttpClient starts interacting with data as soon as it receives it. The data is received in batches.
-- The header determines if it is Data, Error, or completion. (See below.)
-- Once all the data is sent, the DbHandler sends 'end of data' notification back to the EventBus.
+- 當 HttpListener 從 HttpClient 接收請求時,它根據 OperationId 將其轉發到 WebHandler。
+- WebHandler 產生一個臨時位址來監聽結果,並將請求轉發到 EventBus。
+- EventBus 將請求中繼到 WorkerVerticle。
+- WorkerVerticle 向 EventBus 發送確認,並請求 DbHandler 執行操作。
+- DbHandler 以批次方式將資料發送到臨時位址,直到所有資料都發送到 HttpListener。
+- HttpClient 一旦接收到資料就開始與資料互動。資料以批次方式接收。
+- 標頭確定它是資料、錯誤還是完成。(見下文。)
+- 一旦發送了所有資料,DbHandler 就會將「資料結束」通知發送回 EventBus。
 
-## Flowchart
+## 流程圖
 
 ![FlowChart of our Eventbus](../../assets/images/EventBus.png)
 
@@ -56,47 +56,46 @@ WebHandler->HttpListener: notify end
 HttpListener->HttpClient: response end
 ```
 
-### Anatomy of the EventBus message
+### EventBus 訊息的結構
 
-EventBus uses header values to transport the meta data.
-The body (usually JSON) has a "payload" property with the requested data.
+EventBus 使用標頭值來傳輸中繼資料。
+主體(通常是 JSON)具有包含請求資料的「payload」屬性。
 
 ![FlowChart of our Eventbus](../../assets/images/HTTPtoEventBus.png)
 
-## Initial request header
+## 初始請求標頭
 
-Below are the values in the initial request sent over the EventBus
-using [`EventBus.request()`](https://vertx.io/docs/apidocs/io/vertx/core/eventbus/EventBus.html#request-java.lang.String-java.lang.Object-io.vertx.core.eventbus.DeliveryOptions-io.vertx.core.Handler-)
+以下是使用 [`EventBus.request()`](https://vertx.io/docs/apidocs/io/vertx/core/eventbus/EventBus.html#request-java.lang.String-java.lang.Object-io.vertx.core.eventbus.DeliveryOptions-io.vertx.core.Handler-) 透過 EventBus 發送的初始請求中的值
 
-- db: The Domino REST API alias name of the requested database (`MAIL` for Quattro)
-- jwtclaim: The JWT string the user authenticated with
-- appId: (Optional) Id of the calling server app
-- appSecret: (Optional) secret of the calling server app
-- operationId: The operationId as defined in OpenApiSpec
-- replyAddress: Address the handler will listen for replies
+- db: 請求資料庫的 Domino REST API 別名名稱(Quattro 為 `MAIL`)
+- jwtclaim: 使用者進行身份驗證的 JWT 字串
+- appId: (可選) 呼叫伺服器應用程式的 ID
+- appSecret: (可選) 呼叫伺服器應用程式的密鑰
+- operationId: OpenApiSpec 中定義的 operationId
+- replyAddress: 處理器將監聽回覆的位址
 
-## Initial reply
+## 初始回覆
 
-- status: Could be "failure" or "success"
-- cause: String with explanation of potential failure
-- statuscode: Suggested HTTP Response code
-- ErrorClass: Type of error based on `com.hcl.domino.keep.exceptions`
+- status: 可以是「failure」或「success」
+- cause: 解釋潛在失敗的字串
+- statuscode: 建議的 HTTP 回應代碼
+- ErrorClass: 基於 `com.hcl.domino.keep.exceptions` 的錯誤類型
 
-See also the `DeliveryOpts` class
+另請參閱 `DeliveryOpts` 類別
 
-## Data replies
+## 資料回覆
 
-Data reply is similar to the initial reply but with more options in `status`:
+資料回覆類似於初始回覆,但 `status` 中有更多選項:
 
-- `data`: Actual data in body
-- `complete`: No more data to expect, no data in body
-- `failure` : as above, stating what went wrong
+- `data`: 主體中的實際資料
+- `complete`: 不再期待更多資料,主體中沒有資料
+- `failure` : 如上所述,說明出了什麼問題
 
-## Reactive wrapper
+## 反應式包裝器
 
-To simplify the creation of handler and requesters, helper classes are built.
-They encapsulate the process back and forth on the EventBus following the [Reactive](http://reactivex.io/) pattern. This allows for flexible pre/post processing of data sent over the EventBus.
+為了簡化處理器和請求者的建立,建立了輔助類別。
+它們封裝了 EventBus 上來回的過程,遵循 [Reactive](http://reactivex.io/) 模式。這允許靈活地對透過 EventBus 發送的資料進行前/後處理。
 
-## TODO: more on the wrapper
+## TODO: 更多關於包裝器的資訊
 
-The wrapper classes can be found in the package `com.hcl.domino.keep.eventbus`
+包裝器類別可以在套件 `com.hcl.domino.keep.eventbus` 中找到

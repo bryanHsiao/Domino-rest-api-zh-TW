@@ -1,12 +1,12 @@
-# Example: Incoming text/markdown
+# 範例:傳入 text/markdown
 
-Let's say you want to save the following `text/markdown` content in a `richtext` field:
+假設您想在 `richtext` 欄位中儲存以下 `text/markdown` 內容:
 
 ```text
 **this is the body text**
 ```
 
-You use that as the `content` in the following Rich Text JSON:
+您將其用作以下 Rich Text JSON 中的 `content`:
 
 ```json
 {
@@ -16,7 +16,7 @@ You use that as the `content` in the following Rich Text JSON:
 }
 ```
 
-This saves a `text/markdown` MIME:
+這會儲存 `text/markdown` MIME:
 
 ```text
 MIME-Version: 1.0

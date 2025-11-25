@@ -1,16 +1,16 @@
 # JavaScript
 
-Sample code to interact with the Domino REST API in JavaScript. No additional libraries have been harmed.
+在 JavaScript 中與 Domino REST API 互動的範例程式碼。沒有使用額外的函式庫。
 
-!!! note "Know your runtime"
+!!! note "了解您的執行時環境"
 
-    The [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) API is ubiquitous in browsers, but available only in current versions of server side JavaScript environments like NodeJS (so check your documentation).
+    [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) API 在瀏覽器中無處不在,但僅在伺服器端 JavaScript 環境(如 NodeJS)的當前版本中可用(因此請查看您的文件)。
 
-We will look at three functions that can give you a head start.
+我們將查看三個可以讓您快速入門的函數。
 
-## URL collection
+## URL 集合
 
-Instead of sprinkling URLs across the JS functions, use global objects to abstract them away:
+與其在 JS 函數中散佈 URL,不如使用全域物件將它們抽象化:
 
 ```js
 const urls = {
@@ -19,11 +19,11 @@ const urls = {
 };
 ```
 
-You want to adjust the list to your needs.
+您需要根據需要調整清單。
 
-## Login function
+## 登入函數
 
-The function returns the bearer or throws an error.
+該函數返回 bearer 或拋出錯誤。
 
 ```js
 const login = async (user, pwd) => {
@@ -47,9 +47,9 @@ const login = async (user, pwd) => {
 };
 ```
 
-## Calling an API
+## 呼叫 API
 
-In this example, you call the query endpoint and return the JSON when successful.
+在此範例中,您呼叫查詢端點並在成功時返回 JSON。
 
 ```js
 const loadApprovals = async (bearer, status) => {
@@ -85,26 +85,26 @@ const loadApprovals = async (bearer, status) => {
 };
 ```
 
-## Processing list results
+## 處理清單結果
 
-The Domino REST API uses chunked returns ([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1)) for anything that returns an array and thus could return a lot of data. Instead of calling `await response.json()`, we use the [http stream API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API). Browsers implement that API in native code for speedy processing. A fetch request returns a [readable stream](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream) that can be processed using a [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream) (a stream that is both readable and writable) to then be consumed by a [writeable stream](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream). There are a few steps involved:
+Domino REST API 對任何返回陣列的內容使用分塊返回([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1)),因此可能返回大量資料。我們不使用 `await response.json()`,而是使用 [http stream API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)。瀏覽器在原生程式碼中實作該 API 以實現快速處理。fetch 請求返回一個[可讀流](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),可以使用 [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)(既可讀又可寫的流)進行處理,然後由[可寫流](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)使用。涉及幾個步驟:
 
 ![Stream Steps](../../assets/images/StreamSteps.jpg)
 
-All of these steps get tied together using the `pipeThrough` method calls. Lets look at it step by step:
+所有這些步驟都使用 `pipeThrough` 方法呼叫綁定在一起。讓我們逐步查看:
 
-### Byte to String
+### 位元組到字串
 
-The first part "**Byte to String**" is build-in using a [`TextDecoderStream`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream). As a result, we get a stream of characters and we now chop into parts.
+第一部分「**Byte to String**」是使用 [`TextDecoderStream`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream) 內建的。結果,我們得到一個字元流,現在我們將其切成部分。
 
-### String to lines
+### 字串到行
 
-String to lines is our first [`TransformStream`](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream). An instance needs to implement two methods:
+字串到行是我們的第一個 [`TransformStream`](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)。實例需要實作兩個方法:
 
-- `transform(imcoming, controlle)` reads incoming data and eventually call the controller's `enqueue(output)` method 0:n times
-- `flush(controller)` called for cleanup
+- `transform(imcoming, controlle)` 讀取傳入資料並最終呼叫控制器的 `enqueue(output)` 方法 0:n 次
+- `flush(controller)` 呼叫以進行清理
 
-In our case, the incoming character stream is chopped into lines.
+在我們的情況下,傳入的字元流被切成行。
 
 ```js
 /* Chops arriving chunks along new lines,
@@ -126,9 +126,9 @@ const splitStream = () => {
 };
 ```
 
-### String to JSON
+### 字串到 JSON
 
-We chop of the leading `[` and trailing `]` and user `JSON.parse()`. In production code, you could pack the parsing in a try/catch block.
+我們切掉前導 `[` 和尾隨 `]` 並使用 `JSON.parse()`。在生產程式碼中,您可以將解析打包在 try/catch 區塊中。
 
 ```js
 /* Parses JSON if row looks like JSON (with eventual comma at end of line) */
@@ -146,10 +146,10 @@ const parseJSON = () => {
 };
 ```
 
-### JSON to HTML
+### JSON 到 HTML
 
-This depends very much on your intended output, a table, cards, graphics etc. For our example, we create table rows.
-You could use a more sophisticated approach using parameters to drive the table shape, your JS skills will help.
+這在很大程度上取決於您的預期輸出,表格、卡片、圖形等。對於我們的範例,我們建立表格行。
+您可以使用更複雜的方法,使用參數來驅動表格形狀,您的 JS 技能將有所幫助。
 
 ```js
 const rowMaker = () => {
@@ -171,9 +171,9 @@ const rowMaker = () => {
 };
 ```
 
-### Update the UI
+### 更新 UI
 
-We use a [`WritableStream`](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream) to update the UI.
+我們使用 [`WritableStream`](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream) 來更新 UI。
 
 ```js
 const updateUI = (parent) => {
@@ -185,9 +185,9 @@ const updateUI = (parent) => {
 };
 ```
 
-### Putting it all together
+### 將所有內容組合在一起
 
-With the object instances in place, we can stick the pipe together to execute the flow
+有了物件實例,我們可以將管道粘在一起以執行流程
 
 ```js
 const insertPoint = document.getElementById('resultTableBody');
@@ -200,16 +200,16 @@ await httpResponse.body
   .pipeTo(updateUI(insertPoint));
 ```
 
-based on [this article](https://wissel.net/blog/2023/07/handle-http-chunked-responses.html).
+基於[這篇文章](https://wissel.net/blog/2023/07/handle-http-chunked-responses.html)。
 
-## Considerations
+## 考慮因素
 
-- Once you retrieve the bearer, you need to keep it somewhere. A simple, but not very secure option is to save it into `window.bearer`.
+- 一旦您檢索到 bearer,您需要將其儲存在某個地方。一個簡單但不太安全的選項是將其儲存到 `window.bearer` 中。
 
-  - Advantage: goes away when window closes
-  - Challenge: can be read from elsewhere unless your [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) is tightly managed
+  - 優點:視窗關閉時消失
+  - 挑戰:除非您的 [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) 受到嚴格管理,否則可以從其他地方讀取
 
-    A common way is to use [local storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), which also needs to be handled [carefully](https://auth0.com/docs/secure/security-guidance/data-security/token-storage).
+    一種常見的方法是使用[本地儲存](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage),這也需要[小心](https://auth0.com/docs/secure/security-guidance/data-security/token-storage)處理。
 
-- Tighten your [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) and **please** only HTTP**S**.
-- Besides extracting the bearer, you could grab the expiry time and create a function that first validates the token's lifespan before making a call.
+- 加強您的 [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP),並且**請**僅使用 HTTP**S**。
+- 除了提取 bearer 之外,您還可以獲取到期時間並建立一個函數,在進行呼叫之前首先驗證令牌的生命週期。

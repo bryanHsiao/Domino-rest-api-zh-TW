@@ -1,44 +1,44 @@
-# Download Domino REST API
+# 下載 Domino REST API
 
-## Overview
+## 概覽
 
-Domino REST API uses a Java-based installer, except for Docker, which uses a container image. You can download the installer and the Docker image from the **My HCLSoftware Portal**.
+Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器映像檔外。您可以從 **My HCLSoftware Portal** 下載安裝程式和 Docker 映像檔。
 <!--
 - For **Domino customers**, download the Domino REST API via [My HCLSoftware Portal](#download-via-my-hclsoftware-portal).
  For **Volt MX Go customers**, download the Domino REST API via [HCL Software License and Download Portal](#download-via-hcl-software-license-and-download-portal) or via [My HCLSoftware Portal](#download-via-my-hclsoftware-portal).
 -->
 
-## Installation files
+## 安裝檔案
 
-**Starting Domino REST API v1.1.5**, there are 6 installation files available for download. Two files each for Domino 12, Domino 14, and Domino 14.5.
+**從 Domino REST API v1.1.5 開始**，有 6 個安裝檔案可供下載。Domino 12、Domino 14 和 Domino 14.5 各有兩個檔案。
 
-*For example*:
+*例如*：
 
-For Domino 14.5
+對於 Domino 14.5
 
 - `Domino_REST_API_V1.1.5_R14.5_Docker.tar.gz`
 - `Domino_REST_API_V1.1.5_R14.5_Installer.tar.gz`
 
-For Domino 14
+對於 Domino 14
 
 - `Domino_REST_API_V1.1.5_R14_Docker.tar.gz`
 - `Domino_REST_API_V1.1.5_R14_Installer.tar.gz`
 
-For Domino 12
+對於 Domino 12
 
 - `Domino_REST_API_V1.1.5_R12_Docker.tar.gz`
 - `Domino_REST_API_V1.1.5_R12_Installer.tar.gz`
 
-## Procedure <!--Download via My HCLSoftware Portal-->
+## 程序 <!--Download via My HCLSoftware Portal-->
 
-1. Go to [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+1. 前往 [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-2. On the landing page, click **Sign in**.
-3. On the sign-in page, log in using your credentials.
-4. On the **Software Downloads** page, click **HCL Domino**.
-5. On the **HCL Domino** page, go to the **Tools, Connectors, and Integrators** section and click **Domino REST API**.
-6. Under **Releases**, click the release version you want to download.
-7. Under **Downloads**, click the **Direct download** icon corresponding to the file you want to download.
+2. 在登陸頁面上，點擊 **Sign in**。
+3. 在登入頁面上，使用您的憑證登入。
+4. 在 **Software Downloads** 頁面上，點擊 **HCL Domino**。
+5. 在 **HCL Domino** 頁面上，前往 **Tools, Connectors, and Integrators** 區段並點擊 **Domino REST API**。
+6. 在 **Releases** 下，點擊您想要下載的版本。
+7. 在 **Downloads** 下，點擊您想要下載的檔案對應的 **Direct download** 圖示。
 <!--
 ## Download via HCL Software License and Download Portal
 
@@ -53,11 +53,11 @@ For Domino 12
     !!!note
         When downloading files for the first time by clicking **Download Selected Files**, you need to install the **Download Manager Interface** once. Follow the download and installation instructions. After installing the **Download Manager Interface**, you can resume your download.
 -->
-## Next step
+## 下一步
 
-Install Domino REST API on:
+安裝 Domino REST API 於：
 
-- Domino Server on [Linux](linux.md)
-- Domino Server or Notes Client on [Windows](win.md)
-- Notes Client on [macOS](mac.md)
-- Domino Server on [Docker](docker.md)
+- [Linux](linux.md) 上的 Domino Server
+- [Windows](win.md) 上的 Domino Server 或 Notes Client
+- [macOS](mac.md) 上的 Notes Client
+- [Docker](docker.md) 上的 Domino Server

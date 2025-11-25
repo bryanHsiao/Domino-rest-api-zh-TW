@@ -1,59 +1,59 @@
-# Configure JWT
+# 配置 JWT
 
-All actions in Domino REST API are secured with JSON Web Token (JWT). Domino REST API offers a built-in endpoint to exchange your Domino credentials for a valid JWT.
+Domino REST API 中的所有操作都使用 JSON Web Token (JWT) 進行保護。Domino REST API 提供了一個內建端點，用於將您的 Domino 憑證交換為有效的 JWT。
 
-The Domino generated JWT:
+Domino 產生的 JWT：
 
-- uses a random symmetric key that changes on every Domino REST API restart and is stored only in memory.
-- works with one Domino server.
-- can be disabled in Domino REST API configuration with `"disableDominoLogin" :true`.
+- 使用隨機對稱金鑰，該金鑰在每次 Domino REST API 重新啟動時都會更改，並且僅儲存在記憶體中。
+- 適用於單個 Domino 伺服器。
+- 可以在 Domino REST API 配置中使用 `"disableDominoLogin" :true` 停用。
 
-Domino REST API can also accept JWT tokens from multiple external providers.
+Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
-## About this task
+## 關於此任務
 
-This task guides you in configuring Domino REST API to
+此任務引導您配置 Domino REST API 以：
 
-- use a permanent JWT after authentication with Domino credentials
+- 在使用 Domino 憑證驗證後使用永久 JWT
 
-    OR
+    或
 
-- accept and use JWT tokens from multiple external providers
+- 接受並使用來自多個外部提供者的 JWT token
 
-## Procedures
+## 程序
 
-### Use a permanent JWT key
+### 使用永久 JWT 金鑰
 
-This procedure enables you to use a public/private key pair and add it to the Domino REST API configuration to use a permanent JWT key.
+此程序使您能夠使用公開/私有金鑰對，並將其新增到 Domino REST API 配置中以使用永久 JWT 金鑰。
 
-1. Log in to the **Management console**.
-2. On the **Management console**, enter a name that you want to call the IdP certificate into the **Certificate Name** field. There should be no spaces or special characters.
+1. 登入 **Management console**。
+2. 在 **Management console** 上，在 **Certificate Name** 欄位中輸入您想要稱呼 IdP 憑證的名稱。不應有空格或特殊字元。
 
-    Example: MultiDomain
+    範例：MultiDomain
 
-3. Select the **Algorithm**, either **RSA** or **Elliptic Curve**, and then click **Create IdP Certificate**.
+3. 選擇 **Algorithm**，**RSA** 或 **Elliptic Curve**，然後點擊 **Create IdP Certificate**。
 
-    Domino REST API generates an IdP certificate, a public/private key pair, and a configuration file in the `keepconfig.d` directory. Using the provided example name, the following files are generated:
+    Domino REST API 會產生一個 IdP 憑證、一個公開/私有金鑰對，以及 `keepconfig.d` 目錄中的一個配置檔案。使用提供的範例名稱，將產生以下檔案：
 
     - MultiDomain.cert.pem
     - MultiDomain.json
     - MultiDomain.private.key.pem
     - MultiDomain.public.key.pem
 
-4. Restart Domino REST API.
+4. 重新啟動 Domino REST API。
 
-### Use JWT tokens from external providers
+### 使用來自外部提供者的 JWT token
 
 !!! note
 
-    This configuration is strongly recommended for outward facing Domino servers.
+    強烈建議對面向外部的 Domino 伺服器使用此配置。
 
-To use JWT tokens from an external provider, Domino REST API requires access to the provider’s public key. This can be done in two ways:
+要使用來自外部提供者的 JWT token，Domino REST API 需要存取提供者的公開金鑰。這可以透過兩種方式完成：
 
-- One way is to provide the base URI or the full URI to the [`/.well-known/openid-configuration` endpoint](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"} in the configuration, if your external provider supports the [`/.well-known/openid-configuration` endpoint](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"}.
+- 一種方式是在配置中提供 [`/.well-known/openid-configuration` 端點](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"} 的基本 URI 或完整 URI，如果您的外部提供者支援 [`/.well-known/openid-configuration` 端點](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"}。
 
-    1. Create a JSON file using a text editor.
-    2. Copy the JSON object to the JSON file and update it with the correct values to provide the base URI or the full URI to the endpoint.
+    1. 使用文字編輯器建立一個 JSON 檔案。
+    2. 將 JSON 物件複製到 JSON 檔案中，並使用正確的值更新它，以提供端點的基本 URI 或完整 URI。
 
         ```json
         {
@@ -66,12 +66,12 @@ To use JWT tokens from an external provider, Domino REST API requires access to 
         }
         ```
 
-    3. Save the JSON file in the `keepconfig.d` directory.
-    4. Restart Domino REST API.
+    3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
+    4. 重新啟動 Domino REST API。
 
-    During initialization, Domino REST API will query this endpoint for issuer and key information to trust public keys from that service.
+    在初始化期間，Domino REST API 將查詢此端點以獲取發行者和金鑰資訊，以信任來自該服務的公開金鑰。
 
-    Some IdP, such as [Microsoft Entra ID formerly Azure Active Directory](../../../howto/IdP/configuringAD.md), don't provide full information, missing algorithm or accurate issuer info. For them, additional parameters `aud`, `iss` and `algoritm` can be specified as shown below:
+    某些 IdP，例如 [Microsoft Entra ID（前身為 Azure Active Directory）](../../../howto/IdP/configuringAD.md)，不提供完整資訊，缺少演算法或準確的發行者資訊。對於它們，可以指定額外的參數 `aud`、`iss` 和 `algoritm`，如下所示：
 
     ```json
     {
@@ -87,10 +87,10 @@ To use JWT tokens from an external provider, Domino REST API requires access to 
     }
     ```
 
-- The other way is to directly add the public key and issuer information to the configuration.
+- 另一種方式是直接將公開金鑰和發行者資訊新增到配置中。
 
-    1. Create a JSON file using a text editor.
-    2. Copy the JSON object to the JSON file and update it with the correct values to public key and issuer information.
+    1. 使用文字編輯器建立一個 JSON 檔案。
+    2. 將 JSON 物件複製到 JSON 檔案中，並使用正確的值更新公開金鑰和發行者資訊。
 
         ```json
         {
@@ -106,27 +106,27 @@ To use JWT tokens from an external provider, Domino REST API requires access to 
         }
         ```
 
-    3. Save the JSON file in the `keepconfig.d` directory.
-    4. Restart Domino REST API.
+    3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
+    4. 重新啟動 Domino REST API。
 
 !!! tip
 
-    It's the responsibility of the administrator to save key files in secure locations.
+    管理員有責任將金鑰檔案儲存在安全位置。
 
-## Additional information
+## 額外資訊
 
-### Sharing JWT between servers
+### 在伺服器之間共享 JWT
 
-If you used [the permanent JWT key](#use-a-permanent-jwt-key), you can copy the 4 generated files to your other Domino servers in the `keepconfig.d` directory to set up Domino REST API on multiple Domino servers to use the same JWT keys and achieve single login and decryption capabilities.
+如果您使用了[永久 JWT 金鑰](#use-a-permanent-jwt-key)，您可以將 4 個產生的檔案複製到其他 Domino 伺服器的 `keepconfig.d` 目錄中，以在多個 Domino 伺服器上設定 Domino REST API 使用相同的 JWT 金鑰，並實現單一登入和解密功能。
 
-### Related information
+### 相關資訊
 
-- To learn more about *JWT payload*, *distinguished names*, and *name resolution*, see [Auth*](../../../references/security/authentication.md).
-- To learn more about areas in Domino REST APi that need encryption keys and how to generate those keys, see [Encryption Keys](../../../references/security/encryption.md).
+- 要了解有關 *JWT payload*、*distinguished names* 和 *name resolution* 的更多資訊，請參閱 [Auth*](../../../references/security/authentication.md)。
+- 要了解有關 Domino REST API 中需要加密金鑰的區域以及如何產生這些金鑰的更多資訊，請參閱[加密金鑰](../../../references/security/encryption.md)。
 
-## Next step
+## 下一步
 
-Proceed to [Manage databases](admingroup.md).
+前往[管理資料庫](admingroup.md)。
 <!--
 ### JWT Payload
 

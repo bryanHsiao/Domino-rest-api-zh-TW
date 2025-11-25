@@ -1,38 +1,38 @@
-# Domino REST API roles
+# Domino REST API 角色
  
-Every organization's size and structure vary and it's up to the organization whether multiple roles can be held by one person or team, or the organization might have specialized teams representing each role (or it's a mix of both).
+每個組織的規模和結構各不相同,由組織決定一個人或團隊是否可以擔任多個角色,或者組織可能有代表每個角色的專業團隊(或兩者兼而有之)。
 
 ![Roles in Domino REST API](../../assets/images/DominoAdminDeveloperMXDeveloper.png)
 
-## Domino developer
+## Domino 開發人員
 
-This role creates the **schema** that defines what data can be accessed in a nsf database. Schemas can be created using the Domino REST API, the Domino REST API GUI (Admin UI) or Domino designer editing the schema JSON file. Schemas are subject to standard inheritance rules, so a schema in a template will be inherited by databases derived from it.
-To create, update, or delete a schema, the Domino developer must have a _Designer_ access or higher roles to the application database.
+此角色建立**架構**,定義可以在 nsf 資料庫中存取哪些資料。架構可以使用 Domino REST API、Domino REST API GUI(Admin UI)或 Domino designer 編輯架構 JSON 檔案來建立。架構遵循標準繼承規則,因此範本中的架構將由從中衍生的資料庫繼承。
+要建立、更新或刪除架構,Domino 開發人員必須對應用程式資料庫具有 _Designer_ 存取權限或更高角色。
 
-## Domino/Domino REST API administrator
+## Domino/Domino REST API 管理員
 
-This role creates and activates the **scope** that defines how the data can be accessed. Also creates (optional) OAuth compatible applications with `client_id` and `client_secret` properties. These activities can be completed using the Domino REST API or the Domino REST API GUI. The administrator needs `Editor` (or at least `Author` with the `[KeepAdmin]` role) to the `KeepConfig.nsf` database.
+此角色建立並啟動**範圍**,定義如何存取資料。還建立(可選)具有 `client_id` 和 `client_secret` 屬性的 OAuth 相容應用程式。這些活動可以使用 Domino REST API 或 Domino REST API GUI 完成。管理員需要對 `KeepConfig.nsf` 資料庫具有 `Editor`(或至少具有 `[KeepAdmin]` 角色的 `Author`)權限。
 
-## Volt MX administrator
+## Volt MX 管理員
 
-This role configures Volt MX's foundry middleware to interact with Domino REST API using the foundry Domino REST API adapter. Needs to be able to read data from a Domino REST API scope, so minimum access is `Reader`. The Domino adapter marshals user permissions to Domino REST API. There is no "database user" that holds all connections, but individual user permission.
+此角色配置 Volt MX 的 foundry 中介軟體,以使用 foundry Domino REST API 適配器與 Domino REST API 互動。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 `Reader`。Domino 適配器將使用者權限編組到 Domino REST API。沒有保存所有連接的「資料庫使用者」,而是個別使用者權限。
 
-## Volt MX developer
+## Volt MX 開發人員
 
-This role develops applications leveraging Domino REST API Endpoints, Volt MX services with the Volt MX Iris IDE. Needs to be able to read data from a Domino REST API scope, so minimum access is `Reader`. When the application wants to update data in Notes, higher access will be required.
+此角色使用 Volt MX Iris IDE 開發利用 Domino REST API 端點、Volt MX 服務的應用程式。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 `Reader`。當應用程式想要更新 Notes 中的資料時,將需要更高的存取權限。
 
-You are not limited to Domino and Volt MX specific roles. Classical development is possible too!
+您不僅限於 Domino 和 Volt MX 特定角色。傳統開發也是可能的!
 
 <!-- {: .alert .alert-info} -->
 
-## Web developer
+## Web 開發人員
 
-This role develops applications leveraging Domino REST API Endpoints, Volt MX services using front-end tools like VSCode, Bootstrap or any tools and framework of choice. Needs to be able to read data from a Domino REST API scope, so minimum access is `Reader`. When the application wants to update data in Notes, higher access will be required.
+此角色使用前端工具(如 VSCode、Bootstrap 或任何選擇的工具和框架)開發利用 Domino REST API 端點、Volt MX 服務的應用程式。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 `Reader`。當應用程式想要更新 Notes 中的資料時,將需要更高的存取權限。
 
-## Mobile developer
+## 行動開發人員
 
-This role develops applications using the SDKs native to the mobile OS like XCode or Android studio. Needs to be able to read data from a Domino REST API scope, so minimum access is `Reader`. When the application wants to update data in Notes, higher access will be required.
+此角色使用行動作業系統原生的 SDK(如 XCode 或 Android studio)開發應用程式。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 `Reader`。當應用程式想要更新 Notes 中的資料時,將需要更高的存取權限。
 
-The **Volt MX Iris IDE** allows to create multi-device experiences without getting lost in device specifics.
+**Volt MX Iris IDE** 允許建立多裝置體驗,而不會迷失在裝置細節中。
 
 <!-- {: .alert .alert-danger} -->

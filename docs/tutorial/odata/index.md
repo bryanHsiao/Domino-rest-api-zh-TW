@@ -1,35 +1,35 @@
 # OData
 
-[OData](https://www.odata.org), an [open standard](https://www.iso.org/standard/69208.html) protocol for [REST](https://www.tutorialspoint.com/restful/restful_introduction.htm). It has been adopted by:
+[OData](https://www.odata.org) 是一個用於 [REST](https://www.tutorialspoint.com/restful/restful_introduction.htm) 的[開放標準](https://www.iso.org/standard/69208.html)協定。它已被以下組織採用：
 
 - SAP
 - Salesforce
 - Microsoft
 
-    - MS Excel (Windows and Mac)
+    - MS Excel (Windows 和 Mac)
     - MS PowerBI
 
 - [HCL Volt MX](https://opensource.hcltechsw.com/volt-mx-docs/index.html)
 
-The Domino REST API allows Domino data to be exposed following the OData standard. These are the preparation steps required.
+Domino REST API 允許按照 OData 標準公開 Domino 資料。以下是所需的準備步驟。
 
-## Prepare OData access
+## 準備 OData 存取
 
-Access is on a per form basis
+存取是基於每個表單的
 
-- create schema & scope
-- pick form in schema
-- create mode `odata`
+- 建立 schema 和 scope
+- 在 schema 中選擇表單
+- 建立模式 `odata`
 
-## Validate OData access
+## 驗證 OData 存取
 
-- Landing page
-- postman endpoints
+- 登陸頁面
+- postman 端點
 
-## What's next
+## 下一步
 
-Continue this tutorial for your use case:
+根據您的使用案例繼續本教學：
 
-- [OData in Excel](excel.md)
+- [Excel 中的 OData](excel.md)
 
-- [OData in Salesforce](salesforce.md)
+- [Salesforce 中的 OData](salesforce.md)

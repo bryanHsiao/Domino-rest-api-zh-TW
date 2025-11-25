@@ -1,32 +1,32 @@
 <!--# Windows-->
 
-# Install on Windows
+# 在 Windows 上安裝
 
 <!-- prettier-ignore -->
 !!! caution
 
-    - Domino REST API is supported for installation on Windows with an *HCL Notes client* or an *HCL Domino server*, **but not both on the same machine**. 
-    - Notes client support is experimental and not supported for any production use. It is provided to ease evaluation of the Domino REST API and experimentation without the need to configure a Domino server.
+    - Domino REST API 支援安裝在 Windows 上的 *HCL Notes client* 或 *HCL Domino server*，**但不能同時安裝在同一台機器上**。
+    - Notes 客戶端支援是實驗性的，不支援任何生產用途。提供它是為了方便評估 Domino REST API 和進行實驗，而無需配置 Domino 伺服器。
 
-## Before you begin
+## 開始之前
 
-- Domino must be [installed](https://www.hcltechsw.com/domino).
+- Domino 必須已[安裝](https://www.hcltechsw.com/domino)。
 
-- Domino REST API installer needs to be run as administrator.
+- Domino REST API 安裝程式需要以管理員身分執行。
 
-- Extract the installer jar file from the downloaded tar file. Newer versions of Windows support the extraction through the Windows File Explorer. Also, most third-party compression utilities support extracting a tar file. Consult your third-party tool documentation for more information.
+- 從下載的 tar 檔案中解壓縮安裝程式 jar 檔案。較新版本的 Windows 支援透過 Windows 檔案總管進行解壓縮。此外，大多數第三方壓縮工具也支援解壓縮 tar 檔案。請參閱您的第三方工具文件以獲取更多資訊。
 
-  You may ignore any warning starting with `Ignoring unknown extended header keyword` while decompressing the tar file.
+  解壓縮 tar 檔案時，您可以忽略任何以 `Ignoring unknown extended header keyword` 開頭的警告。
 
 --8<-- "jarfilename.md"
 
-## Install on Windows Domino server
+## 在 Windows Domino 伺服器上安裝
 
-!!! warning "Important"
+!!! warning "重要"
 
-    It is strongly recommended to shut down your Domino server before running the installer. The installer updates the `notes.ini`, which could conflict with a running Domino server.
+    強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 `notes.ini`，這可能會與正在運行的 Domino 伺服器發生衝突。
 
-To install, run the following commands:
+要進行安裝，請執行以下命令：
 
 ```bash
 java -jar <installer jar filename> ^
@@ -37,7 +37,7 @@ java -jar <installer jar filename> ^
  -a
 ```
 
-Example:
+範例：
 
 ```bash
 java -jar restapiInstall-r14.jar ^
@@ -48,47 +48,47 @@ java -jar restapiInstall-r14.jar ^
  -a
 ```
 
-??? tip "Expand to see the explanation of the installation command parameters"
+??? tip "展開以查看安裝命令參數的說明"
 
     --8<-- "installparameters.md"
 
-The installer adds the `restapi` task to the automatically starting tasks. If opted out using `-n`, you must manually add the `KeepInstallDir` key into your `notes.ini` and then can subsequently issue `load restapi` manually in the Domino console.
+安裝程式會將 `restapi` 任務添加到自動啟動任務中。如果使用 `-n` 選擇退出，您必須手動將 `KeepInstallDir` 鍵值添加到您的 `notes.ini` 中，然後可以在 Domino 控制台中手動發出 `load restapi` 命令。
 
-For more information, see [Domino REST API task](../../../references/usingdominorestapi/restapitask.md).
+有關更多資訊，請參閱 [Domino REST API 任務](../../../references/usingdominorestapi/restapitask.md)。
 
-!!! note "Domino REST API and Domino 14"
+!!! note "Domino REST API 和 Domino 14"
 
-    The Domino REST API installer starting with v1.0.9 has a workaround for an issue between Domino REST API and Domino 14.0 on Windows. For more information or if you receive an error during installation, see [Create symlink for Domino 14 and Domino Rest API](../../../howto/install/symlink.md).
+    從 v1.0.9 開始，Domino REST API 安裝程式針對 Windows 上 Domino REST API 和 Domino 14.0 之間的問題提供了解決方法。有關更多資訊或如果在安裝過程中收到錯誤，請參閱[為 Domino 14 和 Domino Rest API 建立符號連結](../../../howto/install/symlink.md)。
 
 <!--
 ### Verify the installation
+ 
+ On a new Domino REST API installation, the following actions are performed:
+ 
+ - create the Domino REST API directory (if necessary)
+ - copy all binary files needed by Domino REST API to that directory
+ - copy `restapi` into the Domino directory
+ - update the `ServerTasks` variable in `notes.ini` with `restapi`
+ - add a variable `KeepInstallDir` to the `notes.ini` pointing to the Domino REST API directory
+ 
+ If an existing installation is found at the location you specified as the restapi directory, the following additional actions are performed:
+ 
+ - The installer checks for a file in your Domino REST API directory named `installerFiles.txt`.
+   - If this file exists, the installer uses this list as the list of files to remove before proceeding.
+     - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
+     - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed.
+   - If this file doesn't exist (which it didn't with `Domino REST API V1`), the installer checks if this is V1 by checking for the existence of the `keep-core-1.9.5.jar` file in the Domino REST API directory.
+     - If this is V1, the installer will use the list of known V1 files before proceeding.
+         - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
+         - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed. Pressing any other key aborts.
+     - If this isn't V1, you will be notified that an unknown version has been found and if you want to proceed you will need to force an upgrade to continue. Forcing an upgrade removes ALL files from the Domino REST API directory and it's subdirectories, so take care that any files you may have put there will be removed. Domino REST API doesn't store any configuration or user files in the Domino REST API directory, only it's runtime and libraries.
+         - If you specified `-f` on the command line, all files in the Domino REST API directory structure are removed and installation of the new version is performed.
+         - If you didn't specify `-f`, you will be asked if you want to force an upgrade. Answering `A <enter>` continues, all files in the REST API directory structure are removed and installation of the new is performed. Pressing any other key aborts.
+ -->
 
-On a new Domino REST API installation, the following actions are performed:
+## 在 Windows Notes 客戶端上安裝
 
-- create the Domino REST API directory (if necessary)
-- copy all binary files needed by Domino REST API to that directory
-- copy `restapi` into the Domino directory
-- update the `ServerTasks` variable in `notes.ini` with `restapi`
-- add a variable `KeepInstallDir` to the `notes.ini` pointing to the Domino REST API directory
-
-If an existing installation is found at the location you specified as the restapi directory, the following additional actions are performed:
-
-- The installer checks for a file in your Domino REST API directory named `installerFiles.txt`.
-  - If this file exists, the installer uses this list as the list of files to remove before proceeding.
-    - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-    - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed.
-  - If this file doesn't exist (which it didn't with `Domino REST API V1`), the installer checks if this is V1 by checking for the existence of the `keep-core-1.9.5.jar` file in the Domino REST API directory.
-    - If this is V1, the installer will use the list of known V1 files before proceeding.
-        - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-        - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed. Pressing any other key aborts.
-    - If this isn't V1, you will be notified that an unknown version has been found and if you want to proceed you will need to force an upgrade to continue. Forcing an upgrade removes ALL files from the Domino REST API directory and it's subdirectories, so take care that any files you may have put there will be removed. Domino REST API doesn't store any configuration or user files in the Domino REST API directory, only it's runtime and libraries.
-        - If you specified `-f` on the command line, all files in the Domino REST API directory structure are removed and installation of the new version is performed.
-        - If you didn't specify `-f`, you will be asked if you want to force an upgrade. Answering `A <enter>` continues, all files in the REST API directory structure are removed and installation of the new is performed. Pressing any other key aborts.
--->
-
-## Install on Windows Notes client
-
-To install, run the following commands:
+要進行安裝，請執行以下命令：
 
 ```bash
 java -jar <installer jar filename> ^
@@ -99,7 +99,7 @@ java -jar <installer jar filename> ^
  -a
 ```
 
-Example:
+範例：
 
 ```bash
 java -jar restapiInstall-r14.jar ^
@@ -110,179 +110,71 @@ java -jar restapiInstall-r14.jar ^
  -a
 ```
 
-The installer creates a `runrestapi.cmd` script in the Domino REST API installation directory. Run the script to launch the Domino REST API.
+安裝程式會在 Domino REST API 安裝目錄中建立一個 `runrestapi.cmd` 腳本。執行該腳本以啟動 Domino REST API。
 <!--
 ### Verify the client installation
-
-The installer conducts a series of actions:
-
-- Create the Domino REST API directory.
-- Copy all binary files needed by Domino REST API to that directory.
-- Create `runrestapi.cmd` in the Domino REST API directory.
--->
-### Limitations to client use
+ 
+ The installer conducts a series of actions:
+ 
+ - Create the Domino REST API directory.
+ - Copy all binary files needed by Domino REST API to that directory.
+ - Create `runrestapi.cmd` in the Domino REST API directory.
+ -->
+### 客戶端使用的限制
 
 --8<-- "limitclientuse.md"
 
-For more information, see [Deploy HCL Domino REST API to HCL Notes Client](../../../howto/install/notesclient.md) for additional steps required to use the Notes client.
+有關更多資訊，請參閱[將 HCL Domino REST API 部署到 HCL Notes Client](../../../howto/install/notesclient.md) 以了解使用 Notes 客戶端所需的額外步驟。
 
-## Check that Domino REST API is running
+## 檢查 Domino REST API 是否正在運行
 
 --8<-- "iskeeprunning.md"
 
-## Additional information
+## 額外資訊
 
-### Installation explanation on Windows Domino server
+### Windows Domino 伺服器上的安裝說明
 
-The following details explain what happens when installing Domino REST API.
+以下詳細資訊解釋了安裝 Domino REST API 時會發生什麼。
 
-A new Domino REST API installation
+新的 Domino REST API 安裝會：
 
-- creates the Domino REST API directory (if necessary).
-- copies all binary files needed by Domino REST API to that directory.
-- copies `restapi` into the Domino directory.
-- updates the `ServerTasks` variable in `notes.ini` with `restapi`.
-- adds the variable `KeepInstallDir` to the `notes.ini` pointing to the Domino REST API directory.
+- 建立 Domino REST API 目錄（如有必要）。
+- 將 Domino REST API 所需的所有二進位檔案複製到該目錄。
+- 將 `restapi` 複製到 Domino 目錄中。
+- 使用 `restapi` 更新 `notes.ini` 中的 `ServerTasks` 變數。
+- 在 `notes.ini` 中添加變數 `KeepInstallDir`，指向 Domino REST API 目錄。
 
-If there is an existing installation at the location you specified as the `restapi` directory:
+如果在您指定為 `restapi` 目錄的位置發現現有安裝：
 
-- The installer checks for a file in your Domino REST API directory named `installerFiles.txt`.
+- 安裝程式會檢查您的 Domino REST API 目錄中是否存在名為 `installerFiles.txt` 的檔案。
   
-  - If this file exists, the installer uses this list as the list of files to remove before proceeding.
+  - 如果此檔案存在，安裝程式將使用此清單作為在繼續之前要刪除的檔案清單。
 
-    - If you specified `-u` on the command line, removal of the old files and installation of the new version are performed.
-    - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues the removal of the old files and the installation of the new version.
+    - 如果您在命令列上指定了 `-u`，則會執行舊檔案的移除和新版本的安裝。
+    - 如果您沒有指定 `-u`，系統會詢問您是否要升級。回答 `A <enter>` 繼續移除舊檔案並安裝新版本。
 
-  - If this file doesn't exist, which it didn't with `Domino REST API V1`, the installer checks if this is V1 by checking for the existence of the `keep-core-1.9.5.jar` file in the Domino REST API directory.
+  - 如果此檔案不存在（`Domino REST API V1` 中沒有此檔案），安裝程式會透過檢查 Domino REST API 目錄中是否存在 `keep-core-1.9.5.jar` 檔案來檢查這是否為 V1。
 
-    - If this is V1, the installer will use the list of known V1 files before proceeding.
+    - 如果這是 V1，安裝程式會在繼續之前使用已知的 V1 檔案清單。
 
-        - If you specified `-u` on the command line, removal of the old files and installation of the new version are performed.
-        - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new version. Pressing any other key aborts.
+        - 如果您在命令列上指定了 `-u`，則會移除舊檔案並執行新版本的安裝。
+        - 如果您沒有指定 `-u`，系統會詢問您是否要升級。回答 `A <enter>` 繼續移除舊檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-    - If this isn't V1, you will be notified that an unknown version has been found, and if you want to proceed, you will need to force an upgrade to continue. Forcing an upgrade removes ALL files from the Domino REST API directory and it's subdirectories, so take care that any files you may have put there will be removed. Domino REST API doesn't store any configuration or user files in the Domino REST API directory, only it's runtime and libraries.
+    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案，因此請注意，您放在那裡的任何檔案都將被移除。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。
 
-        - If you specified `-f` on the command line, all files in the Domino REST API directory structure are removed and installation of the new version is performed.
-        - If you didn't specify `-f`, you will be asked if you want to force an upgrade. Answering `A <enter>` continues removal of all files in the REST API directory structure and the installation of the new version. Pressing any other key aborts.
+        - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
+        - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-### Installation explanation on Windows Notes client
+### Windows Notes 客戶端上的安裝說明
 
-The following details explain what happens when installing Domino REST API.
+以下詳細資訊解釋了安裝 Domino REST API 時會發生什麼。
 
-The installer conducts a series of actions:
+安裝程式執行一系列操作：
 
-- Create the Domino REST API directory.
-- Copy all binary files needed by Domino REST API to that directory.
-- Create `runrestapi.cmd` in the Domino REST API directory.
+- 建立 Domino REST API 目錄。
+- 將 Domino REST API 所需的所有二進位檔案複製到該目錄。
+- 在 Domino REST API 目錄中建立 `runrestapi.cmd`。
 
-## Next step
+## 下一步
 
-Perform [post-installation tasks](../configuration/index.md).
-
-<!--
-# Windows
-
-# Install on Windows
-
-
-!!! caution
-
-    - Domino REST API is supported for installation on Windows with an **HCL Notes client** or an **HCL Domino server**, but not both on the same machine. Should you install both on the same machine, you are on your own.
-    - Notes client support is experimental and not supported for any production use. It is provided to ease evaluation of the Domino REST API and experimentation without the need to configure a Domino server.
-
-## Install on a Windows Domino Server
-
-### Before you begin
-
-- Domino must be [installed](https://www.hcltechsw.com/domino).
-
-- Domino REST API installer needs to be run as administrator.
-
-To install, follow the example below:
-
- "jarfilename.md"
-
-```bash
-java -jar restapiInstall.jar ^
- -d="C:\Program Files\HCL\Domino\Data" ^
- -i="C:\Program Files\HCL\Domino\notes.ini" ^
- -p="C:\Program Files\HCL\Domino" ^
- -r="C:\Program Files\HCL\Domino\restapi" ^
- -a
-```
-
-!!!note "Domino REST API and Domino 14" 
-    The Domino REST API installer starting with v1.0.9 has a workaround for an issue between Domino REST API and Domino 14.0 on Windows. For more information or if you receive an error during installation, see [Create symlink for Domino 14 and Domino Rest API](../../howto/install/symlink.md).
-
-### All parameters
-
- "installparameters.md"
-
-
-The installer adds the `restapi` task to the automatically starting tasks. If opted out using `-n`, you must manually add the `KeepInstallDir` key into your `notes.ini` and then can subsequently issue `load restapi` manually in the Domino console.
-
-For more information, see [Domino REST API task](../../references/usingdominorestapi/restapitask.md).
-
-## Verify the installation
-
-On a new Domino REST API installation, the following actions are performed:
-
-- create the Domino REST API directory (if necessary)
-- copy all binary files needed by Domino REST API to that directory
-- copy `restapi` into the Domino directory
-- update the `ServerTasks` variable in `notes.ini` with `restapi`
-- add a variable `KeepInstallDir` to the `notes.ini` pointing to the Domino REST API directory
-
-If an existing installation is found at the location you specified as the restapi directory, the following additional actions are performed:
-
-- The installer checks for a file in your Domino REST API directory named `installerFiles.txt`.
-
-  - If this file exists, the installer uses this list as the list of files to remove before proceeding.
-
-    - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-    - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed.
-
-  - If this file doesn't exist (which it didn't with `Domino REST API V1`), the installer checks if this is V1 by checking for the existence of the `keep-core-1.9.5.jar` file in the Domino REST API directory.
-
-    - If this is V1, the installer will use the list of known V1 files before proceeding.
-
-      - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-      - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed. Pressing any other key aborts.
-
-    - If this isn't V1, you will be notified that an unknown version has been found and if you want to proceed you will need to force an upgrade to continue. Forcing an upgrade removes ALL files from the Domino REST API directory and it's subdirectories, so take care that any files you may have put there will be removed. Domino REST API doesn't store any configuration or user files in the Domino REST API directory, only it's runtime and libraries.
-
-      - If you specified `-f` on the command line, all files in the Domino REST API directory structure are removed and installation of the new version is performed.
-      - If you didn't specify `-f`, you will be asked if you want to force an upgrade. Answering `A <enter>` continues, all files in the REST API directory structure are removed and installation of the new is performed. Pressing any other key aborts.
-
-## Install on a Windows Notes Client
-
-Run the installer:
-
- "jarfilename.md"
-
-```bash
-java -jar restapiInstall.jar ^
- -d="C:\Program Files\HCL\Notes\Data" ^
- -i="C:\Program Files\HCL\Notes\notes.ini" ^
- -r="C:\Program Files\HCL\Notes\restapi" ^
- -p="C:\Program Files\HCL\Notes" ^
- -a
-```
-
-The installer creates a `runrestapi.cmd` script in the Domino REST API installation directory, run it to launch the Domino REST API.
-
-## Verify the client installation
-
-The installer conducts a series of actions:
-
-- Create the Domino REST API directory.
-- Copy all binary files needed by Domino REST API to that directory.
-- Create `runrestapi.cmd` in the Domino REST API directory.
-
- "limitclientuse.md"
-
-For more information, see [Deploy HCL Domino REST API to HCL Notes Client](../../../howto/install/notesclient.md) for additional steps required to use the Notes client.
-
- "iskeeprunning.md"
-
--->
+執行[安裝後任務](../configuration/index.md)。

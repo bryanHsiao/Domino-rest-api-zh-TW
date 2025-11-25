@@ -1,20 +1,20 @@
-# Auth\*
+# Auth*
 
 --8<-- "pickYourAuth.md"
 
-Domino REST API offers a built-in endpoint to exchange your Domino credentials for a valid JSON Web Token (JWT). This page describes the setup of **external JWT identity providers** (IdP).
+Domino REST API 提供內建端點,用於將您的 Domino 憑證交換為有效的 JSON Web Token (JWT)。本頁描述**外部 JWT 身份提供者** (IdP) 的設定。
 
-## JWT Authorization
+## JWT 授權
 
-All actions in Domino REST API are secured with JWT. For starters, Domino provides a login endpoint that issues a valid JWT token to access Domino REST API in exchange for Domino credentials (user name and http password).
+Domino REST API 中的所有操作都使用 JWT 保護。對於初學者,Domino 提供登入端點,該端點發出有效的 JWT 權杖以存取 Domino REST API,以交換 Domino 憑證(使用者名稱和 http 密碼)。
 
-The Domino generated JWT:
+Domino 產生的 JWT:
 
-- Uses a random symmetric key that changes on every Domino REST API restart and is stored only in memory.
-- Works with one Domino server.
-- Can be disabled in Domino REST API configuration with `"disableDominoLogin" :true` .
+- 使用隨機對稱金鑰,該金鑰在每次 Domino REST API 重新啟動時變更,並且僅儲存在記憶體中。
+- 與一個 Domino 伺服器一起使用。
+- 可以在 Domino REST API 配置中使用 `"disableDominoLogin" :true` 停用。
 
-Should Domino use a permanent JWT Key, we can use a public/private key pair and add it to the Domino REST API configuration:
+如果 Domino 使用永久 JWT 金鑰,我們可以使用公鑰/私鑰對並將其新增到 Domino REST API 配置中:
 
 ```json
 {
@@ -27,19 +27,19 @@ Should Domino use a permanent JWT Key, we can use a public/private key pair and 
 }
 ```
 
-!!! tip "Pro tip"
+!!! tip "專業提示"
 
-    The management UI (Port 8889) provides a one click option to create such key pairs and configuration entry stored in `keepconfig.d`
+    管理 UI(端口 8889)提供一鍵選項來建立此類金鑰對和儲存在 `keepconfig.d` 中的配置條目
 
-    These keys can be shared between Domino servers, allowing, for example, redirects to a different mail server.
+    這些金鑰可以在 Domino 伺服器之間共享,例如允許重新導向到不同的郵件伺服器。
 
-### External JWT/OIDC providers
+### 外部 JWT/OIDC 提供者
 
-This is the configuration we would strongly suggest for outward facing Domino servers. Domino REST API can accept JWT tokens from multiple external providers.
+這是我們強烈建議用於面向外部的 Domino 伺服器的配置。Domino REST API 可以接受來自多個外部提供者的 JWT 權杖。
 
-To enable an external provider, Domino REST API requires access to the provider’s public key, which can be configured in two ways.
+要啟用外部提供者,Domino REST API 需要存取提供者的公鑰,可以透過兩種方式配置。
 
-If your provider supports the [`/.well-known/openid-configuration` endpoint](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="\_blank"}, you can provide the base URI or the full URI to that endpoint in the configuration:
+如果您的提供者支援 [`/.well-known/openid-configuration` 端點](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"},您可以在配置中提供基本 URI 或該端點的完整 URI:
 
 ```json
 {
@@ -52,9 +52,9 @@ If your provider supports the [`/.well-known/openid-configuration` endpoint](htt
 }
 ```
 
-During initialization, Domino REST API will query this endpoint for issuer and key information to trust public keys from that service.
+在初始化期間,Domino REST API 將查詢此端點以獲取發行者和金鑰資訊,以信任來自該服務的公鑰。
 
-Some IdP, such as [Microsoft Entra ID formerly Azure Active Directory](../../howto/IdP/configuringAD.md), don't provide full information, missing algorithm or accurate issuer info. For them, additional parameters `aud`, `iss` and `algoritm` can be specified.
+某些 IdP,例如 [Microsoft Entra ID(以前稱為 Azure Active Directory)](../../howto/IdP/configuringAD.md),不提供完整資訊,缺少演算法或準確的發行者資訊。對於它們,可以指定額外的參數 `aud`、`iss` 和 `algoritm`。
 
 ```json
 {
@@ -70,7 +70,7 @@ Some IdP, such as [Microsoft Entra ID formerly Azure Active Directory](../../how
 }
 ```
 
-Alternatively, the public key and issuer information can be added to the configuration directly:
+或者,公鑰和發行者資訊可以直接新增到配置中:
 
 ```json
 {
@@ -86,14 +86,14 @@ Alternatively, the public key and issuer information can be added to the configu
 }
 ```
 
-!!! warning "Keep the certs secure"
+!!! warning "保持憑證安全"
 
-    It's the responsibility of the administrator to save key files in secure locations.
-    The better way is to [use the certstore.nsf](../../howto/install/multiserver.md#shared-jwt-keys-to-login-to-drapi)
+    管理員有責任將金鑰檔案儲存在安全位置。
+    更好的方法是[使用 certstore.nsf](../../howto/install/multiserver.md#shared-jwt-keys-to-login-to-drapi)
 
-### JWT Payload
+### JWT 有效負載
 
-The JWT requires the following format (Additional entries get ignored):
+JWT 需要以下格式(額外條目將被忽略):
 
 ```json
 {
@@ -106,16 +106,16 @@ The JWT requires the following format (Additional entries get ignored):
 }
 ```
 
-All elements need to be present. “Audience” must be set to “Domino” and “scope” must be a space-separated list of database aliases, MAIL, and/or $DATA.
+所有元素都需要存在。「Audience」必須設定為「Domino」,「scope」必須是資料庫別名、MAIL 和/或 $DATA 的空格分隔列表。
 
-- MAIL allows a request to attempt to access the mail file of a given user. Access is limited by Domino’s ACL entries.
-- $DATA allows a request to attempt to access any database configured for Domino REST API access. Access is limited by Domino’s ACL entries. Users can only access databases that grant them access in the ACL.
+- MAIL 允許請求嘗試存取給定使用者的郵件檔案。存取受 Domino 的 ACL 條目限制。
+- $DATA 允許請求嘗試存取為 Domino REST API 存取配置的任何資料庫。存取受 Domino 的 ACL 條目限制。使用者只能存取在 ACL 中授予他們存取權限的資料庫。
 <!-- - $DECRYPT (WIP) Allow to decrypt documents secured with encryption. Without that parameter no access to an ID in the ID vault is attempted. -->
-- [KeepDBAliasName] allows a request to attempt to access a database configured under that alias name. Access is limited by Domino’s ACL.
+- [KeepDBAliasName] 允許請求嘗試存取在該別名名稱下配置的資料庫。存取受 Domino 的 ACL 限制。
 
-### Distinguished Names
+### 專有名稱
 
-By default, Domino REST API will expect that incoming tokens contain a Domino-format distinguished name, for example `CN=John Doe/O=SomeOrg`, in either the `CN` or `sub` claims of the token payload. This can be configured in Domino REST API's JWT configuration to use an alternative property and to accept LDAP-format, for example `cn=John Doe,o=SomeOrg` names:
+預設情況下,Domino REST API 將期望傳入權杖在權杖有效負載的 `CN` 或 `sub` 聲明中包含 Domino 格式的專有名稱,例如 `CN=John Doe/O=SomeOrg`。這可以在 Domino REST API 的 JWT 配置中配置為使用替代屬性並接受 LDAP 格式,例如 `cn=John Doe,o=SomeOrg` 名稱:
 
 ```json
 {
@@ -130,9 +130,9 @@ By default, Domino REST API will expect that incoming tokens contain a Domino-fo
 }
 ```
 
-### Name resolution
+### 名稱解析
 
-The Domino REST API probes for the existence of various claims in the JWT token to determine the user name. The claims are probed in the following sequence. On the first available claim, the probing stops.
+Domino REST API 探測 JWT 權杖中各種聲明的存在以確定使用者名稱。聲明按以下順序探測。在第一個可用的聲明上,探測停止。
 
 1. keep.user.attr.dominoDn
 2. CN
@@ -143,9 +143,9 @@ The Domino REST API probes for the existence of various claims in the JWT token 
 
 ## OIDC
 
-OIDC (OpenID Connect) support lets you point at a standard OIDC provider like [Microsoft Entra ID formerly Azure Active Directory](../../howto/IdP/configuringAD.md) or [Keycloak](../../howto/IdP/configuringKeycloak.md). It's similar to the [External JWT/OIDC provider configuration](#external-jwtoidc-providers) when using `providerUrl`, but follows OIDC semantics a bit more internally - namely, it needs a client ID and client secret.
+OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Entra ID(以前稱為 Azure Active Directory)](../../howto/IdP/configuringAD.md) 或 [Keycloak](../../howto/IdP/configuringKeycloak.md)。它類似於使用 `providerUrl` 時的[外部 JWT/OIDC 提供者配置](#external-jwtoidc-providers),但在內部更遵循 OIDC 語義 - 即,它需要客戶端 ID 和客戶端密鑰。
 
-It can be configured like:
+它可以配置為:
 
 ```json
 {
@@ -162,23 +162,23 @@ It can be configured like:
 }
 ```
 
-The "oidc" is similar to "oidc-idpcat" or "jwt". The keys can be anything, like "any-name". This is the same idea as documented in [External JWT Provider configuration](#external-jwtoidc-providers).
+「oidc」類似於「oidc-idpcat」或「jwt」。金鑰可以是任何內容,如「any-name」。這與[外部 JWT 提供者配置](#external-jwtoidc-providers)中記錄的想法相同。
 
-| Items                                             | Description                                                                                                                 |
+| 項目                                             | 描述                                                                                                                 |
 | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------- |
-| `active`                                          | **Optional**, and can be useful for setting to false to temporarily disable something without deleting the config entirely. |
-| `providerURL`                                     | It's the OIDC-provider-specific URL. It's in a form common for Keycloak, but Azure and others look different.               |
-| `clientId`                                        | It's the configured client ID from the OIDC provider. It is strongly recommended to use `Domino` as client name.                  |
-| `clientSecret`                                    | It's the generated client secret from the OIDC provider, usually a randomly-generated hex string.                           |
-| `userIdentifier` and `userIdentifierInLdapFormat` | **Optional**                                                                                                                |
+| `active`                                          | **可選**,可用於設定為 false 以暫時停用某些內容而不完全刪除配置。 |
+| `providerURL`                                     | 這是 OIDC 提供者特定的 URL。它是 Keycloak 的常見形式,但 Azure 和其他形式看起來不同。               |
+| `clientId`                                        | 這是來自 OIDC 提供者的配置客戶端 ID。強烈建議使用 `Domino` 作為客戶端名稱。                  |
+| `clientSecret`                                    | 這是來自 OIDC 提供者的產生客戶端密鑰,通常是隨機產生的十六進位字串。                           |
+| `userIdentifier` and `userIdentifierInLdapFormat` | **可選**                                                                                                                |
 
-### OIDC with idpcat authentication
+### 使用 idpcat 身份驗證的 OIDC
 
-!!! tip "We strongly recommend this option"
+!!! tip "我們強烈建議使用此選項"
 
-    The `OIDC idpcat` support lets you use providers configured in `idpcat.nsf` ("IdP Catalog") starting with Domino 14. To know more about creating `idpcat.nsf`, see [Configuring trusted OIDC providers](https://help.hcltechsw.com/domino/14.0.0/admin/secu_config_http_bearer_auth_t.html?hl=idp%2Ccatalog)
+    `OIDC idpcat` 支援讓您使用從 Domino 14 開始在 `idpcat.nsf`(「IdP Catalog」)中配置的提供者。要了解有關建立 `idpcat.nsf` 的更多資訊,請參閱[配置受信任的 OIDC 提供者](https://help.hcltechsw.com/domino/14.0.0/admin/secu_config_http_bearer_auth_t.html?hl=idp%2Ccatalog)
 
-The configuration is as follows in Domino REST API:
+Domino REST API 中的配置如下:
 
 ```json
 {
@@ -198,46 +198,46 @@ The configuration is as follows in Domino REST API:
 }
 ```
 
-| Items                                             | Description                                                                                                                               |
+| 項目                                             | 描述                                                                                                                               |
 | :------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------- |
-| `active`                                          | **Optional** - Can be useful for setting to `false` to temporarily disable something without deleting the config entirely.                |
-| `providerUrl`                                     | It's the OIDC-provider-specific URL. It's in a form common for Keycloak, but Azure and others look different.                             |
-| `scope`                                           | A scope that is expected to be included in the token from the OIDC provider.                                                              |
-| `aud`                                             | A string or array of strings of audiences expected to be included in the token.                                                           |
-| `additionalClientIds`                             | **Optional** - Can be a string or array of strings of client IDs beyond the one configured in `idpcat.nsf` that will be considered valid. |
-| `userIdentifier` and `userIdentifierInLdapFormat` | **Optional**                                                                                                                              |
-| `microsoft`                                       | **Optional** - Can be used to enable MS-Azure-specific workarounds internally                                                             |
-| `allowExpired`                                    | **Optional**- Can be used to consider even expired tokens valid. This should generally only be used during development.                   |
+| `active`                                          | **可選** - 可用於設定為 `false` 以暫時停用某些內容而不完全刪除配置。                |
+| `providerUrl`                                     | 這是 OIDC 提供者特定的 URL。它是 Keycloak 的常見形式,但 Azure 和其他形式看起來不同。                             |
+| `scope`                                           | 期望包含在來自 OIDC 提供者的權杖中的範圍。                                                              |
+| `aud`                                             | 期望包含在權杖中的受眾字串或字串陣列。                                                           |
+| `additionalClientIds`                             | **可選** - 可以是字串或字串陣列,除了在 `idpcat.nsf` 中配置的客戶端 ID 之外,將被視為有效的客戶端 ID。 |
+| `userIdentifier` and `userIdentifierInLdapFormat` | **可選**                                                                                                                              |
+| `microsoft`                                       | **可選** - 可用於在內部啟用 MS-Azure 特定的解決方法                                                             |
+| `allowExpired`                                    | **可選**- 可用於將過期的權杖視為有效。這通常應僅在開發期間使用。                   |
 
 !!! note 
 
-    - You can use `oidc-idpcat` authentication in the same places that "JWT" config blocks were used previously, just with some coordination with core Domino. 
-    - "JWT" will work the same on Domino 14. There's no conflict if Domino REST API and Domino have completely distinct authentication providers. 
-    - "oidc-idpcat" comes into play if you:
+    - 您可以在以前使用「JWT」配置區塊的相同位置使用 `oidc-idpcat` 身份驗證,只需與核心 Domino 進行一些協調。
+    - 「JWT」在 Domino 14 上的工作方式相同。如果 Domino REST API 和 Domino 具有完全不同的身份驗證提供者,則沒有衝突。
+    - 如果您:
 
-        - want both Domino REST API and core Domino to use the same provider.
-        - are on Domino 14 or greater. There's no harm if you use "jwt" or "oidc" without configuring Domino, or even if they happen to point to the same location.
+        - 希望 Domino REST API 和核心 Domino 使用相同的提供者。
+        - 在 Domino 14 或更高版本上,則「oidc-idpcat」發揮作用。如果您使用「jwt」或「oidc」而不配置 Domino,或者即使它們碰巧指向同一位置,也沒有害處。
 
-### Differences between `oidc` and `oidc-idpcat`
+### `oidc` 和 `oidc-idpcat` 之間的差異
 
-In general, `oidc` and `oidc-idpcat` achieve the same goal, which is to use a complete OIDC provider. The advantages of using the "oidc-idpcat" variation are as follows:
+一般來說,`oidc` 和 `oidc-idpcat` 實現相同的目標,即使用完整的 OIDC 提供者。使用「oidc-idpcat」變體的優點如下:
 
-- If you've previously configured OIDC for standard Domino, you may reuse parts of the configuration, such as putting the client ID and client secret in a single location.
-- Since Domino handles contacting the OIDC provider and caching keys, you benefit from that shared cache as well as shared diagnostics (for example, using notes.ini options for extra logging on the console).
+- 如果您以前為標準 Domino 配置了 OIDC,您可以重複使用配置的部分,例如將客戶端 ID 和客戶端密鑰放在單個位置。
+- 由於 Domino 處理聯繫 OIDC 提供者和快取金鑰,您將受益於該共享快取以及共享診斷(例如,使用 notes.ini 選項在控制台上進行額外記錄)。
 
 !!! note
 
-    In general, you'd use any of these ("jwt", "oidc", "oidc-idpcat") when you either want to or have to have an external identity provider like Keycloak or Microsoft Entra ID, formerly Azure Active Directory, and have those tokens be usable for Domino REST API calls. Using either "jwt"-with-providerUrl or either of the "oidc" ones will let Domino REST API use standard OIDC endpoints to handle key lookup, avoiding the need to copy and paste signer keys into the Domino REST API config.
+    一般來說,當您想要或必須擁有外部身份提供者(如 Keycloak 或 Microsoft Entra ID,以前稱為 Azure Active Directory)並且這些權杖可用於 Domino REST API 呼叫時,您會使用其中任何一個(「jwt」、「oidc」、「oidc-idpcat」)。使用「jwt」-with-providerUrl 或任何一個「oidc」將讓 Domino REST API 使用標準 OIDC 端點來處理金鑰查找,避免需要將簽名者金鑰複製並貼上到 Domino REST API 配置中。
 
-Check [Configure Domino REST API to use an OIDC provider](../../howto/IdP/configureoidc.md).
+查看[配置 Domino REST API 以使用 OIDC 提供者](../../howto/IdP/configureoidc.md)。
 
-### Domino as an OIDC provider
+### Domino 作為 OIDC 提供者
 
-!!! note "This is a preview feature in the Domino REST API v1.1.4 release, and applies to HCL Domino v14.5 or later only."
+!!! note "這是 Domino REST API v1.1.4 版本中的預覽功能,僅適用於 HCL Domino v14.5 或更高版本。"
 
-Starting with HCL Domino v14.5, the Domino HTTP task can act as an OIDC identity provider. This feature allows administrators to leverage their existing Domino HTTP authentication experience to authenticate end users with applications, servers, and services that support OIDC.
+從 HCL Domino v14.5 開始,Domino HTTP 任務可以充當 OIDC 身份提供者。此功能允許管理員利用其現有的 Domino HTTP 身份驗證體驗來驗證支援 OIDC 的應用程式、伺服器和服務的最終使用者。
 
-The following configuration allows Domino REST API to use Domino as an OIDC provider:
+以下配置允許 Domino REST API 使用 Domino 作為 OIDC 提供者:
 
 ```json
 {
@@ -252,24 +252,24 @@ The following configuration allows Domino REST API to use Domino as an OIDC prov
   }
 ```
 
-| Items | Description |
+| 項目 | 描述 |
 | :--- | :--- |
-| `active` | **Optional** - Can be useful for setting to `false` to temporarily disable something without deleting the config entirely. |
-| `providerUrl` | The base URL that includes the name of the OIDC Domino server.<br/><br/>For example: `https://auth.mydomains.com/auth/protocol/oidc`|
-| `clientId` | It's the configured client ID from the OIDC provider. It's strongly recommended to use `Domino` as client name. |
-| `clientSecret` | It's the generated client secret from the OIDC provider, usually a randomly generated hex string. |
-| `scope` | A scope that is expected to be included in the token from the OIDC provider. The scopes are `openid`, `email`, `profile`, `$DATA`, `Domino.user.all`. `Domino.user.all` is used for Domino HTTP. |
-| `aud` | A string or array of strings of audiences expected to be included in the token. The value of the `aud` key is set to `https://<Domino REST API DNS name>` to match what Domino HTTP expects.|
+| `active` | **可選** - 可用於設定為 `false` 以暫時停用某些內容而不完全刪除配置。 |
+| `providerUrl` | 包含 OIDC Domino 伺服器名稱的基本 URL。<br/><br/>例如:`https://auth.mydomains.com/auth/protocol/oidc`|
+| `clientId` | 這是來自 OIDC 提供者的配置客戶端 ID。強烈建議使用 `Domino` 作為客戶端名稱。 |
+| `clientSecret` | 這是來自 OIDC 提供者的產生客戶端密鑰,通常是隨機產生的十六進位字串。 |
+| `scope` | 期望包含在來自 OIDC 提供者的權杖中的範圍。範圍為 `openid`、`email`、`profile`、`$DATA`、`Domino.user.all`。`Domino.user.all` 用於 Domino HTTP。 |
+| `aud` | 期望包含在權杖中的受眾字串或字串陣列。`aud` 金鑰的值設定為 `https://<Domino REST API DNS name>` 以符合 Domino HTTP 的期望。|
 
 !!! caution
 
-    The Domino REST API configuration **MUST NOT** specify `additionalClientIds`. 
+    Domino REST API 配置**不得**指定 `additionalClientIds`。
 
 --8<-- "onclientids.md"
 
-## Domino REST API and OAuth
+## Domino REST API 和 OAuth
 
-Domino REST API is designed to consume an access token. This token can be the result of an OAuth dance or simply the result of an exchange of Domino credentials. The Domino REST API provides an IdP that does the OAuth dance.
+Domino REST API 旨在使用存取權杖。此權杖可以是 OAuth 舞蹈的結果,或僅僅是交換 Domino 憑證的結果。Domino REST API 提供執行 OAuth 舞蹈的 IdP。
 
 ![Flow Diagram](../../assets/images/WebAuth.png)
 

@@ -1,21 +1,21 @@
-# Limitations and considerations
+# 限制和注意事項
 
-This section outlines known limitations and important considerations for using the Domino REST API.
+本節概述了使用 Domino REST API 的已知限制和重要注意事項。
 
-- The Domino REST API uses Forms as a data schema. So, access to a document is determined by the value of the form item.
-- The Domino REST API configuration determines what items can be read or written per form and mode.
-- The Admin UI provides access to the field names of the form, but the API lets you specify any field name.
-- If an item doesn't exist in a document, it doesn't get returned.
-- When you have multiple forms with the same name, the Admin UI selects one without any guarantee which one.
-- When you have multiple views with the same name, the Admin UI selects the first one found. Unique aliases or names help to avoid ambiguity.
-- When an item name isn't specified in the configuration, you can't read or write it.
-- The Domino REST API translates Rich Text to HTML/MIME. This is one way. The Domino REST API doesn't translate MIME back to Rich Text.
+- Domino REST API 使用表單作為資料架構。因此,對文件的存取由表單項目的值決定。
+- Domino REST API 配置決定了每個表單和模式可以讀取或寫入哪些項目。
+- Admin UI 提供對表單欄位名稱的存取,但 API 允許您指定任何欄位名稱。
+- 如果項目在文件中不存在,則不會返回該項目。
+- 當您有多個同名表單時,Admin UI 會選擇一個,但不保證選擇哪一個。
+- 當您有多個同名視圖時,Admin UI 會選擇找到的第一個。唯一的別名或名稱有助於避免歧義。
+- 當項目名稱未在配置中指定時,您無法讀取或寫入它。
+- Domino REST API 將富文本轉換為 HTML/MIME。這是單向的。Domino REST API 不會將 MIME 轉換回富文本。
 
-- Documents can only be read when they have a Form item configured in `KeepConfig` to allow access.
-- Only configured fields can be created, read, or updated.
+- 只有當文件具有在 `KeepConfig` 中配置的表單項目以允許存取時,才能讀取文件。
+- 只能建立、讀取或更新已配置的欄位。
 
     !!! note
 
-        If no fields are configured in `KeepConfig`, no fields on the form can be accessed. As a best practice, define fields to constitute the schema for the document at this mode. A warning is logged to the console if fields are not set. On write access, this ensures unexpected fields are not submitted.
+        如果在 `KeepConfig` 中未配置任何欄位,則無法存取表單上的任何欄位。作為最佳實踐,定義欄位以構成此模式下文件的架構。如果未設定欄位,則會在控制台記錄警告。在寫入存取時,這可確保不會提交意外的欄位。
 
-- An item in a document can be accessed only if there is a matching field on the form or a field configured in `KeepConfig`.
+- 只有當表單上有相符的欄位或在 `KeepConfig` 中配置了欄位時,才能存取文件中的項目。

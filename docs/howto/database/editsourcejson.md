@@ -1,126 +1,126 @@
-# Edit database schema JSON
+# 編輯資料庫 schema JSON
 
-## About this task
+## 關於此任務
 
-The procedures guide you in editing the database schema JSON in the **Tree View** mode and **Text view** mode in the **Source** tab under **Schema Management** so you can:
+這些程序將指導您在 **Schema Management** 下 **Source** 標籤的 **Tree View** 模式和 **Text view** 模式中編輯資料庫 schema JSON,以便您可以:
 
-- add a new JSON object to the database schema
-- add a JSON object to an existing JSON object
-- edit the value and data type of JSON object
-- delete a JSON object from the database schema
-- duplicate a JSON object
+- 將新的 JSON 物件新增到資料庫 schema
+- 將 JSON 物件新增到現有的 JSON 物件
+- 編輯 JSON 物件的值和資料類型
+- 從資料庫 schema 中刪除 JSON 物件
+- 複製 JSON 物件
 
-## Before you begin
+## 開始之前
 
-- You have selected a schema on the **Schema Management** page.
-- You have selected **Source** from the menu bar and is in the **Tree View** mode.  
+- 您已在 **Schema Management** 頁面上選擇了一個 schema。
+- 您已從選單列中選擇 **Source** 並處於 **Tree View** 模式。  
 
-## Tree View procedures
+## Tree View 程序
 
-### To add a JSON object to the database schema
+### 將 JSON 物件新增到資料庫 schema
 
-1. Hover over any JSON object and then click the down arrow icon to open the context menu.
+1. 將滑鼠懸停在任何 JSON 物件上,然後點擊向下箭頭圖示以開啟內容選單。
 
     ![Source tab context menu](../../assets/images/SrcCntxtMenu.png)
 
     !!! tip
-        You can also right-click in the value of the JSON object to open the context menu. This option isn't applicable for JSON objects whose data type is *Object* or *Array*. 
+        您也可以在 JSON 物件的值中按右鍵以開啟內容選單。此選項不適用於資料類型為 *Object* 或 *Array* 的 JSON 物件。 
 
-2. Select **Add**. 
+2. 選擇 **Add**。 
 
-3. Enter a **Key**, select a **Type**, and then enter a **Value**.
+3. 輸入 **Key**,選擇 **Type**,然後輸入 **Value**。
 
     ![Insert Object](../../assets/images/insertjsonobject1.png)
  
     !!!note
-        - The available value **Types** are *String*, *Boolean*, *Number*, *Array*, and *Object*.
-        - If you are adding an *Array* or an *Object*, you must enter a key-value pair in the **Value** text box.
-        - The entered value is validated according to the selected type. If the value doesn't match the expected format for that type, the **Value** field is highlighted in red. An error message appears, guiding you to follow the correct format and providing an example for clarification.
+        - 可用的值 **Types** 為 *String*、*Boolean*、*Number*、*Array* 和 *Object*。
+        - 如果您要新增 *Array* 或 *Object*,則必須在 **Value** 文字方塊中輸入鍵值對。
+        - 輸入的值會根據選定的類型進行驗證。如果值與該類型的預期格式不匹配,**Value** 欄位會以紅色突出顯示。會出現錯誤訊息,指導您遵循正確的格式並提供範例以進行澄清。
 
-            The following images show examples of correct and incorrect entered values.
+            以下圖片顯示了正確和不正確輸入值的範例。
 
             ![Correct value format](../../assets/images/validate2.png)
 
             ![Incorrect value format](../../assets/images/validate1.png)
 
-3. Click **Insert**. The added JSON object is placed at the end of the list. 
+3. 點擊 **Insert**。新增的 JSON 物件會放置在清單的末尾。 
 
-4. Click the **Save** icon to save the changes. 
+4. 點擊 **Save** 圖示以儲存變更。 
 
     ![Save icon in the Source tab](../../assets/images/SrcSaveIcn.png)
 
 
-### To add a JSON object to an existing JSON object
+### 將 JSON 物件新增到現有的 JSON 物件
 
 !!!note
-    You can only add a new JSON object to existing JSON object whose data type is either an *Object* or an *Array*. 
+    您只能將新的 JSON 物件新增到資料類型為 *Object* 或 *Array* 的現有 JSON 物件。 
 
-1. Hover over the object you want to add a new object to and then click the down arrow icon to open the context menu.
+1. 將滑鼠懸停在您想要新增新物件的物件上,然後點擊向下箭頭圖示以開啟內容選單。
 
-2. Select **Add**. 
+2. 選擇 **Add**。 
 
-3. Enter a **Key**, select a **Type**, and then enter a **Value**.
+3. 輸入 **Key**,選擇 **Type**,然後輸入 **Value**。
 
     !!!note
-        - If you are adding an *Array* or an *Object*, you must enter a key-value pair in the **Value** text box.
-        - The entered value is validated according to the selected type. If the value doesn't match the expected format for that type, the **Value** field is highlighted in red. An error message appears, guiding you to follow the correct format and providing an example for clarification.
+        - 如果您要新增 *Array* 或 *Object*,則必須在 **Value** 文字方塊中輸入鍵值對。
+        - 輸入的值會根據選定的類型進行驗證。如果值與該類型的預期格式不匹配,**Value** 欄位會以紅色突出顯示。會出現錯誤訊息,指導您遵循正確的格式並提供範例以進行澄清。
 
-4. Click **Insert**. The added JSON object is placed at the end of the list of JSON objects. 
+4. 點擊 **Insert**。新增的 JSON 物件會放置在 JSON 物件清單的末尾。 
 
-4. Click the **Save** icon to save the changes.
+4. 點擊 **Save** 圖示以儲存變更。
 
-### To update a JSON object
+### 更新 JSON 物件
 
 !!!note
-    You can only update JSON objects whose data type isn't *Object* or *Array*.
+    您只能更新資料類型不是 *Object* 或 *Array* 的 JSON 物件。
 
-1. Hover over any JSON object and then click the down arrow icon to open the context menu.
+1. 將滑鼠懸停在任何 JSON 物件上,然後點擊向下箭頭圖示以開啟內容選單。
 
     !!! tip
-        You can also right-click in the value of the JSON object to open the context menu.
+        您也可以在 JSON 物件的值中按右鍵以開啟內容選單。
 
-2. Select **Edit**. 
+2. 選擇 **Edit**。 
 
-3. Update the **Key**, **Type**, and **Value** as required.
+3. 根據需要更新 **Key**、**Type** 和 **Value**。
 
-3. Click **Insert**. 
+3. 點擊 **Insert**。 
 
-4. Click the **Save** icon to save the changes.
+4. 點擊 **Save** 圖示以儲存變更。
 
-### To delete a JSON object from the database schema
+### 從資料庫 schema 中刪除 JSON 物件
 
-1. Hover over the JSON object that you want to delete and then click the down arrow icon to open the context menu.   
+1. 將滑鼠懸停在您想要刪除的 JSON 物件上,然後點擊向下箭頭圖示以開啟內容選單。   
 
-2. Select **Remove**. 
+2. 選擇 **Remove**。 
 
-3. Click the **Save** icon to save the changes.
+3. 點擊 **Save** 圖示以儲存變更。
 
-### To duplicate a JSON object
+### 複製 JSON 物件
 
 !!!note
-    You can only duplicate JSON objects whose data type is either an *Object* or an *Array*.
+    您只能複製資料類型為 *Object* 或 *Array* 的 JSON 物件。
 
-1. Hover over any JSON object and then click the down arrow icon to open the context menu.
+1. 將滑鼠懸停在任何 JSON 物件上,然後點擊向下箭頭圖示以開啟內容選單。
 
-2. Select **Duplicate**. The duplicated JSON object is placed at the end of the list.
+2. 選擇 **Duplicate**。複製的 JSON 物件會放置在清單的末尾。
 
-3. Click the **Save** icon to save the changes.
+3. 點擊 **Save** 圖示以儲存變更。
 
-## Text View procedure
+## Text View 程序
 
-With the implementation of the Monaco Editor to the **Text View** mode on the **Source** tab, you can now edit the database schema JSON just like using a normal text editor.
+透過在 **Source** 標籤的 **Text View** 模式中實作 Monaco Editor,您現在可以像使用普通文字編輯器一樣編輯資料庫 schema JSON。
 
-As an example, you can edit a value of a key. As shown in the images, the name of a view is changed from `Customers` to `Customer1`.
+例如,您可以編輯鍵的值。如圖片所示,視圖的名稱從 `Customers` 變更為 `Customer1`。
 
-=== "Before editing"
+=== "編輯前"
 
     ![View name change](../../assets/images/sourcetext1.png)
 
-=== "After editing"
+=== "編輯後"
 
     ![View name change](../../assets/images/sourcetext2.png)
 
-You can also enter additional data. As shown in the images, the following are added to `agents`:
+您也可以輸入其他資料。如圖片所示,以下內容已新增到 `agents`:
 
 ```json
 {
@@ -130,15 +130,15 @@ You can also enter additional data. As shown in the images, the following are ad
   }
 ```
 
-=== "Before editing"
+=== "編輯前"
 
     ![Add agent](../../assets/images/sourcetext3.png)
 
-=== "After editing"
+=== "編輯後"
 
     ![Add agent](../../assets/images/sourcetext4.png)
 
 
 !!!tip
-    - Make sure to click the **Save** icon, and then select **Yes** in the **Save changes** dialog to save your changes.
-    - Make sure to follow the correct syntax when adding data.  
+    - 確保點擊 **Save** 圖示,然後在 **Save changes** 對話框中選擇 **Yes** 以儲存您的變更。
+    - 確保在新增資料時遵循正確的語法。  

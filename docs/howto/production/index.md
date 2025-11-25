@@ -1,39 +1,39 @@
-# Configuration for Production
+# 生產環境配置
 
 --8<-- "future.md"
 
-Topics to guide you in completing configuration goals and tasks in relation to deploying Domino REST API to production:
+以下主題將引導您完成與部署 Domino REST API 到生產環境相關的配置目標和任務:
 
-- [Change file size limit](changefilesize.md)
+- [變更檔案大小限制](changefilesize.md)
 
-- [Configure metrics](metrics.md)
+- [配置指標](metrics.md)
 
-- [Configure Ports](prodports.md)
+- [配置端口](prodports.md)
 
-- [Customize available API schemas and endpoints](customAPI.md)
+- [自訂可用的 API 架構和端點](customAPI.md)
 
-- [Enable HTTPS using Domino Certificate Manager](dominohttps.md)
+- [使用 Domino Certificate Manager 啟用 HTTPS](dominohttps.md)
 
-- [Hardened production setup](hardening.md)
+- [加固的生產環境設定](hardening.md)
 
-- [Configure HTTPS](httpsprod.md)
+- [配置 HTTPS](httpsprod.md)
 
-- [Host SPA in Domino REST API with ReactJS](reactjs.md)
+- [在 Domino REST API 中使用 ReactJS 託管 SPA](reactjs.md)
 
-- [Investigate OAuth](oauthinvstgtn.md)
+- [調查 OAuth](oauthinvstgtn.md)
 
-- [Plan your application](planning.md)
+- [規劃您的應用程式](planning.md)
 
-- [Provide your own logging configuration](logging.md)
+- [提供您自己的日誌配置](logging.md)
 
-- [Run Domino REST API WOPI with Collabora container](drapiwithcollabora.md)
+- [使用 Collabora 容器執行 Domino REST API WOPI](drapiwithcollabora.md)
 
-- [Set up Office Round Trip Experience](roundtrip.md)
+- [設定 Office 往返體驗](roundtrip.md)
 
-- [Set up Virtual Spreadsheet](virtualsheet.md)
+- [設定虛擬試算表](virtualsheet.md)
 
-- [Set up Domino REST API for encryption, decryption, and signing](signencrypt.md)
+- [設定 Domino REST API 的加密、解密和簽名](signencrypt.md)
 
-- [Test formulas](testformulas.md)
+- [測試公式](testformulas.md)
 
-- [Update Domino REST API](versionupdate.md)
+- [更新 Domino REST API](versionupdate.md)

@@ -1,54 +1,54 @@
-# Manage databases
+# 管理資料庫
 
-The following databases are created on the Domino server as part of the Domino REST API installation:
+作為 Domino REST API 安裝的一部分，會在 Domino 伺服器上建立以下資料庫：
 
-|Database name|Database filename|Description|
+|資料庫名稱|資料庫檔案名稱|描述|
 |:---|:---|:---|
-|Domino Keep Configuration|keepconfig.nsf|Database that stores the scope configurations and OAuth application information.|
-|Domino Keep Agent Scheduler|keepagents.nsf|Database that stores the document for tracking the processing of an agent. The document is created when running the agent asynchronously via Domino REST API.|
-|Domino Keep OAuth|oauth.nsf|Database that stores OAuth refresh tokens.|
+|Domino Keep Configuration|keepconfig.nsf|儲存 scope 配置和 OAuth 應用程式資訊的資料庫。|
+|Domino Keep Agent Scheduler|keepagents.nsf|儲存用於追蹤代理處理的文件的資料庫。該文件是在透過 Domino REST API 非同步執行代理時建立的。|
+|Domino Keep OAuth|oauth.nsf|儲存 OAuth refresh token 的資料庫。|
 
-These databases must be secured and managed like other production databases.
+這些資料庫必須像其他生產資料庫一樣進行保護和管理。
 
-## About this task
+## 關於此任務
 
-The procedures guide you in configuring the Domino REST API databases to secure and manage them like other production databases.
+本程序引導您配置 Domino REST API 資料庫，以像其他生產資料庫一樣保護和管理它們。
 
-## Set administrator permission
+## 設定管理員權限
 
-For the databases created as part of the Domino REST API installation, the `LocalKeepAdmins` group is added automatically to the ACL of these databases. The `LocalKeepAdmins` group by default has *Editor* access level to the `KeepConfig.nsf`.
+對於作為 Domino REST API 安裝的一部分建立的資料庫，`LocalKeepAdmins` 群組會自動添加到這些資料庫的 ACL 中。`LocalKeepAdmins` 群組預設對 `KeepConfig.nsf` 具有 *Editor* 存取層級。
 
-To utilize the `LocalKeepsAdmins` group to provide administrator permission, add users who should be Domino REST API administrators to the `LocalKeepAdmins` group. For more information, see [Configuring a database ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_configuringadatabaseacl_t.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} in the HCL Domino documentation.
+要利用 `LocalKeepsAdmins` 群組提供管理員權限，請將應為 Domino REST API 管理員的使用者添加到 `LocalKeepAdmins` 群組中。有關更多資訊，請參閱 HCL Domino 文件中的[配置資料庫 ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_configuringadatabaseacl_t.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## Update access control list
+## 更新存取控制清單
 
-The databases created as part of the Domino REST API installation must have their [ACLs](https://help.hcl-software.com/domino/14.0.0/admin/conf_thedatabaseaccesscontrollist_c.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} updated to meet your organization’s security requirements by adding your administration and server groups. It's also recommended that you add the Domino server where Domino REST API is installed as the administration server.
+作為 Domino REST API 安裝的一部分建立的資料庫必須更新其 [ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_thedatabaseaccesscontrollist_c.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 以符合您組織的安全性要求，方法是添加您的管理和伺服器群組。也建議您將安裝 Domino REST API 的 Domino 伺服器添加為管理伺服器。
 
 - Domino Keep Agent Scheduler - `keepagents.nsf`
 
-    The default access level for this database is *Reader*. For those users that manage the runtime agents, they must have at least an *Editor* access level to this database.
+    此資料庫的預設存取層級為 *Reader*。對於那些管理執行環境代理的使用者，他們必須對此資料庫具有至少 *Editor* 的存取層級。
 
 - Domino Keep OAuth - `oauth.nsf`
 
-    The default access level for this database is *Author* without the Delete flag to allow users to revoke their consents using the **Admin UI**.
+    此資料庫的預設存取層級為 *Author*，不帶刪除標誌，以允許使用者使用 **Admin UI** 撤銷其同意。
 
 - Domino Keep Configuration - `keepconfig.nsf`
 
-    The default access level for this database is *Reader*.
+    此資料庫的預設存取層級為 *Reader*。
 
-For more information on updating the access control list, see [Configuring a database ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_configuringadatabaseacl_t.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} in the HCL Domino documentation.
+有關更新存取控制清單的更多資訊，請參閱 HCL Domino 文件中的[配置資料庫 ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_configuringadatabaseacl_t.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-To learn more about access control list, see:
+要了解有關存取控制清單的更多資訊，請參閱：
 
-- [Access levels in the ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}
-- [Access level privileges in the ACL](https://help.hcl-software.com/domino/14.0.0/admin/conf_accesslevelprivilegesintheacl_c.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}
+- [ACL 中的存取層級](https://help.hcl-software.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}
+- [ACL 中的存取層級權限](https://help.hcl-software.com/domino/14.0.0/admin/conf_accesslevelprivilegesintheacl_c.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}
 
-## Sign the databases
+## 簽署資料庫
 
-As with any database added to your Domino server, it's recommended you sign the databases created as part of the Domino REST API installation to vouch for their integrity. You can sign the databases with either the server’s ID or your organization’s signing ID. Using the Domino Administrator client, select `keepagents.nsf`, `keepconfig.nsf`, and `oauth.nsf` and sign them with the respective ID file.
+與添加到 Domino 伺服器的任何資料庫一樣，建議您簽署作為 Domino REST API 安裝的一部分建立的資料庫，以保證其完整性。您可以使用伺服器的 ID 或您組織的簽署 ID 來簽署資料庫。使用 Domino Administrator 客戶端，選擇 `keepagents.nsf`、`keepconfig.nsf` 和 `oauth.nsf`，並使用相應的 ID 檔案簽署它們。
 
-For more specific information on the procedure for signing the databases, see [Signing a database or template](https://help.hcl-software.com/domino/14.0.0/admin/admn_signingadatabaseortemplate_t.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+有關簽署資料庫程序的更多具體資訊，請參閱[簽署資料庫或模板](https://help.hcl-software.com/domino/14.0.0/admin/admn_signingadatabaseortemplate_t.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## Next step
+## 下一步
 
-Proceed to [Expose databases for REST API access](exposedb.md).
+前往[讓資料庫可透過 REST API 存取](exposedb.md)。

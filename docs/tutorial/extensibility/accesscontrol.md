@@ -1,18 +1,18 @@
-# Access control
+# 存取控制
 
-Domino REST API follows Domino's access control with no exceptions. However, you can further tighten the security to be very specific on individual access requirements.
+Domino REST API 遵循 Domino 的存取控制，沒有例外。但是，您可以進一步加強安全性，以針對個別存取需求進行非常具體的設定。
 
-## Access annotations
+## 存取註釋
 
-You can decorate each request class with a series of [Java annotations](https://en.wikipedia.org/wiki/Java_annotation) to both document and early enforce access requirements:
+您可以使用一系列 [Java 註釋](https://en.wikipedia.org/wiki/Java_annotation)來裝飾每個請求類別，以記錄並早期強制執行存取需求：
 
-- `@MinimumAcl(AclLevel)` - Specifies the required ACL access. While *Editor* access suffices for updating a document, you can specify that this function requires *Designer* access.
-- `@AclAttributes(AclAccessFlags)` - Requires specific flags like `CreateDocuments` or `CreateSharedFoldersViews`, all the checkboxes in the ACL.
-- `@AclRoles(String[])` - User must have one of the roles to perform the operation.
-- `@ServerAclSecurity(ServerAclType)` - Requires Server ACL entries like `SERVER_ADMIN`, `FULL_ADMIN`, `DATABASE_ADMIN`, and more.
-- `@ServerEclSecurity(ServerEclType)` - Requires execution permissions like `RUN_UNRESTRICTED_CODE`, `RUN_RESTRICTED_CODE` and `RUN_FORMULA`.
+- `@MinimumAcl(AclLevel)` - 指定所需的 ACL 存取權限。雖然 *Editor* 存取權限足以更新文件，但您可以指定此函數需要 *Designer* 存取權限。
+- `@AclAttributes(AclAccessFlags)` - 需要特定的旗標，例如 `CreateDocuments` 或 `CreateSharedFoldersViews`，即 ACL 中的所有核取方塊。
+- `@AclRoles(String[])` - 使用者必須具有其中一個角色才能執行操作。
+- `@ServerAclSecurity(ServerAclType)` - 需要伺服器 ACL 項目，例如 `SERVER_ADMIN`、`FULL_ADMIN`、`DATABASE_ADMIN` 等。
+- `@ServerEclSecurity(ServerEclType)` - 需要執行權限，例如 `RUN_UNRESTRICTED_CODE`、`RUN_RESTRICTED_CODE` 和 `RUN_FORMULA`。
 
-So your class could look like this:
+所以您的類別可能看起來像這樣：
 
 ```java
 @MinimumAcl(AclLevel.AUTHOR)
@@ -21,14 +21,14 @@ So your class could look like this:
 public class SubmitDecision extends AsyncDominoJNXJson {
   public void process(final DbRequestParameters<JsonObject> request) throws Exception {
     request.validate();
-    // Your code goes here
+    // 您的程式碼在這裡
   }
 }
 ```
 
-## Helper methods
+## 輔助方法
 
-There are a number of helper methods available to perform common checks. Most of them can be found in the `KeepJnxSession`, or as static methods in `DocumentFunctions`. Check the JavaDoc for details:
+有許多輔助方法可用於執行常見檢查。其中大多數可以在 `KeepJnxSession` 中找到，或者作為 `DocumentFunctions` 中的靜態方法。查看 JavaDoc 以獲取詳細資訊：
 
 - `Optional<Document> session.getDocumentByUNID(request.db, unid, DocumentScope.VALID_DOCUMENTS_ONLY)`
 - `Document validateDocumentAccessRequest(final Database db, final String unid, final DocumentAccess docAccess, final Optional<KeepRequestId> requestId)`
@@ -36,37 +36,36 @@ There are a number of helper methods available to perform common checks. Most of
 - `void updateDocumentFromJson(final JsonObject jsonSource, final Document doc)`
 - `JsonObject DocumentFunctions.document2Json(doc, includeMeta)`
 
-Typical code pattern would look like this:
+典型的程式碼模式如下所示：
 
 ```java
-// Get a specific document
+// 獲取特定文件
 final Optional<Document> optionalNote = request.session.getDocumentByUNID(request.db, unid, DocumentScope.VALID_DOCUMENTS_ONLY);
 
-// Throw an error
+// 拋出錯誤
 final Document note = optionalNote.orElseThrow(() -> new KeepExceptionNotFound(KeepExceptionStrings.NO_DOCUMENT_ACCESS, unid));
 
-// Create a new doc
+// 建立新文件
 final Document note = optionalNote.orElse(() -> db.createDocument());
 ```
 
-## Privileged operations
+## 特權操作
 
-A typical requirement in web applications is the need for operation specific elevated privileges. An example is if you want the default access for "ApprovalLog.nsf" to be Reader so nobody can manually create or alter documents, but the code in `SubmitDecision` needs to be able to create. For this scenario, the `KeepJnxSession` allows to execute
-operations as the server, using server privileges.
+Web 應用程式中的典型需求是需要操作特定的提升權限。例如，如果您希望 "ApprovalLog.nsf" 的預設存取權限為 Reader，以便沒有人可以手動建立或更改文件，但 `SubmitDecision` 中的程式碼需要能夠建立。對於這種情況，`KeepJnxSession` 允許使用伺服器權限作為伺服器執行操作。
 
-The modified code from [Business Logic](./businesslogic.md) would look like this:
+來自[業務邏輯](./businesslogic.md)的修改後程式碼如下所示：
 
 ```java
     try (KeepClient kc = request.session.getClientAsIDUser(); // Session as server
         Database approvalLog = kc.openDatabase("ApprovalLog.nsf")) {
-      // Write to log
+      // 寫入日誌
       Document logEntry = approvalLog.createDocument();
       logEntry.replaceItemValue("Form", "logentry");
-      // like before
+      // 像以前一樣
       logEntry.save();
 
-      // Update document
-      // like before
+      // 更新文件
+      // 像以前一樣
       doc.save();
     } catch (Exception e) {
       logger.error(e.getMessage());
@@ -74,13 +73,13 @@ The modified code from [Business Logic](./businesslogic.md) would look like this
     }
 ```
 
-!!! failure "Important"
+!!! failure "重要"
 
-    While this allows to have tight access control, it can backfire when not implemented carefully.
+    雖然這允許進行嚴格的存取控制，但如果不仔細實作，可能會適得其反。
 
-## Next
+## 下一步
 
-Proceed to [deployment](deployment.md).
+前往[部署](deployment.md)。
 
 <!--## Let's connect
 

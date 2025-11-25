@@ -1,23 +1,23 @@
-# Domino REST API Applications
+# Domino REST API 應用程式
 
-## Connecting your application to Domino REST API
+## 將您的應用程式連接到 Domino REST API
 
-Any programming language is able to connect to a REST API.
-Depending on your approach, there are some particularities to observe.
+任何程式語言都能夠連接到 REST API。
+根據您的方法,有一些特殊性需要注意。
 
-We distinguish between client and server based applications.
-**Client based applications** can access databases that have been marked for **Open Access**,
-while **server based applications** can provide an application id and application secret to get a different level of access.
+我們區分基於客戶端和基於伺服器的應用程式。
+**基於客戶端的應用程式**可以存取已標記為 **Open Access** 的資料庫,
+而**基於伺服器的應用程式**可以提供應用程式 id 和應用程式密鑰以獲得不同層級的存取權限。
 
-### Browser based applications
+### 基於瀏覽器的應用程式
 
-Browser based applications (ReactJS, Angular, Vue, VanillaJS) can be hosted on a different server than the URL of the Domino REST API. To enable access to Domino REST API (besides the user's credential), [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) need to be configured to allow access from the server providing the static files to Domino REST API. This is configured in the `security.json` in the `CORS` section. You need to add your domain and set it to `true`. To simplify corporate deployment, we check domain endings only. Which means that `acme.com` covers `www.acme.com`, `hr.acme.com` or even `one.two.three.acme.com`.
+基於瀏覽器的應用程式(ReactJS、Angular、Vue、VanillaJS)可以託管在與 Domino REST API 的 URL 不同的伺服器上。要啟用對 Domino REST API 的存取(除了使用者的憑證之外),需要配置 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) 以允許從提供靜態檔案的伺服器存取 Domino REST API。這在 `security.json` 的 `CORS` 部分中配置。您需要新增您的網域並將其設定為 `true`。為了簡化企業部署,我們僅檢查網域結尾。這意味著 `acme.com` 涵蓋 `www.acme.com`、`hr.acme.com` 甚至 `one.two.three.acme.com`。
 
-=== "Starting Domino REST API v1.1.3"
+=== "從 Domino REST API v1.1.3 開始"
 
-    **Starting Domino REST API v1.1.3**, CORS uses Regex. For more information, see [CORS is now using Regex](../../whatsnew/v1.1.3.md#cors-is-now-using-regex).
+    **從 Domino REST API v1.1.3 開始**,CORS 使用 Regex。有關更多資訊,請參閱 [CORS is now using Regex](../../whatsnew/v1.1.3.md#cors-is-now-using-regex)。
 
-    The default entry in `security.json` should look like this:
+    `security.json` 中的預設條目應如下所示:
 
     ```json
     {
@@ -30,7 +30,7 @@ Browser based applications (ReactJS, Angular, Vue, VanillaJS) can be hosted on a
     }
     ```
 
-    If you disable the preset and enable `acme.com`, you create a `security.json` with this content:
+    如果您停用預設並啟用 `acme.com`,您可以建立具有此內容的 `security.json`:
 
     ```json
     {
@@ -43,23 +43,23 @@ Browser based applications (ReactJS, Angular, Vue, VanillaJS) can be hosted on a
     }
     ```
 
-    wherein:
+    其中:
 
-    - `^` &rarr; beginning of the string
-    - `http` &rarr; the literal string `http`
-    - `s?` &rarr; optional the string `s`
-    - `\\/` &rarr; double escape the string `/`
-    - `.*` &rarr; one or more characters of any type
-    - `\\.` &rarr; double escape the string `.`
-    - `$` &rarr; end of string
+    - `^` &rarr; 字串的開頭
+    - `http` &rarr; 文字字串 `http`
+    - `s?` &rarr; 可選字串 `s`
+    - `\\/` &rarr; 雙重轉義字串 `/`
+    - `.*` &rarr; 任何類型的一個或多個字元
+    - `\\.` &rarr; 雙重轉義字串 `.`
+    - `$` &rarr; 字串結尾
 
     !!! note
 
-        Inside JSON, the `\` of Regex gets escaped to `\\`.
+        在 JSON 中,Regex 的 `\` 被轉義為 `\\`。
         
-=== "From Domino REST API v1.0 to v1.1.2"
+=== "從 Domino REST API v1.0 到 v1.1.2"
 
-    The default entry in `security.json` is like this:
+    `security.json` 中的預設條目如下:
 
     ```json
     {
@@ -71,7 +71,7 @@ Browser based applications (ReactJS, Angular, Vue, VanillaJS) can be hosted on a
     }   
     ```
 
-    Let's say you want to disable the preset and enable `acme.com`, you create a `security.json` with this content:
+    假設您想停用預設並啟用 `acme.com`,您可以建立具有此內容的 `security.json`:
 
     ```json
     {
@@ -84,44 +84,44 @@ Browser based applications (ReactJS, Angular, Vue, VanillaJS) can be hosted on a
     }
     ```
 
-### Hosting static applications
+### 託管靜態應用程式
 
-A typical use case for the Domino REST API is to create a web user interface using modern web development frameworks like Angular, ReactJS, or Svelte. These frameworks typically generate a `build` directory containing a set of static files.
+Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、ReactJS 或 Svelte)建立 Web 使用者介面。這些框架通常會產生包含一組靜態檔案的 `build` 目錄。
 
-You can copy this directory to the `keepweb.d` directory within your Domino data directory, and the Domino REST API will serve these files at the `/keepweb/` URL path. This approach eliminates the need for [CORS](#browser-based-applications) configuration.
+您可以將此目錄複製到 Domino 資料目錄中的 `keepweb.d` 目錄,Domino REST API 將在 `/keepweb/` URL 路徑上提供這些檔案。這種方法消除了對 [CORS](#browser-based-applications) 配置的需求。
 
-This functionality is similar to how Domino serves static files from its `domino/html` directory.
+此功能類似於 Domino 從其 `domino/html` 目錄提供靜態檔案的方式。
 
-### Server based applications
+### 基於伺服器的應用程式
 
-In the Admin UI or the [Admin API](../../references/usingwebui/index.md), you can define an "application" which consists of:
+在 Admin UI 或 [Admin API](../../references/usingwebui/index.md) 中,您可以定義一個「應用程式」,其中包括:
 
 <!--[![Application](../../assets/images/Application.png)](../../assets/images/Application.png "CLick to open in a new tab"){: target="_blank" rel="noopener noreferrer"}-->
 
 ![List of Applications](../../assets/images/ListOfApplications.png)
 
-- App Name or Application Name
+- App Name 或 Application Name
 - Application description
-- App ID or Application ID
+- App ID 或 Application ID
 - App Secret
 
-In the Admin UI, you can also:
+在 Admin UI 中,您還可以:
 
-- Edit an application.
-- Generate or regenerate an application secret.
-- Delete an application.
-- Launch an application.
+- 編輯應用程式。
+- 產生或重新產生應用程式密鑰。
+- 刪除應用程式。
+- 啟動應用程式。
 
-For more information, see [Application Management](../usingwebui/appui.md).
+有關更多資訊,請參閱[應用程式管理](../usingwebui/appui.md)。
 
-When creating a new Application, enter the application name, application description, the callback URL or URLs, and one or more scopes. The scope provides access to Domino REST API schema that the application wants to get data from.
+建立新應用程式時,輸入應用程式名稱、應用程式描述、回呼 URL 或 URL 以及一個或多個範圍。範圍提供對應用程式想要從中獲取資料的 Domino REST API 架構的存取。
 
-When the application presents App ID and App Secret in the header of a request, it can access the databases, even when they're not defined as "Open Access". This information is required for an application to use an OAuth flow to gain access to data. Thus, an application server can have more access than a browser application.
+當應用程式在請求的標頭中呈現 App ID 和 App Secret 時,即使資料庫未定義為「Open Access」,它也可以存取資料庫。應用程式使用 OAuth 流程獲得對資料的存取需要此資訊。因此,應用程式伺服器可以比瀏覽器應用程式擁有更多存取權限。
 
-Domino REST API offers an OAuth/OIDC controlled access.
+Domino REST API 提供 OAuth/OIDC 控制的存取。
 
-### Desktop applications
+### 桌面應用程式
 
-These are applications designed using Java or .NET, Electron or shell scripts with curl.
+這些是使用 Java 或 .NET、Electron 或帶有 curl 的 shell 腳本設計的應用程式。
 
-Since desktop applications can't keep secrets, we treat them like browser applications. They can only access Domino databases that are flagged for "Open Access". You don't need to worry about CORS setup, unless you are running a local http server. This is why localhost is in the default CORS permission list.
+由於桌面應用程式無法保守秘密,我們將它們視為瀏覽器應用程式。它們只能存取標記為「Open Access」的 Domino 資料庫。您不需要擔心 CORS 設定,除非您執行本地 http 伺服器。這就是為什麼 localhost 在預設 CORS 權限列表中的原因。

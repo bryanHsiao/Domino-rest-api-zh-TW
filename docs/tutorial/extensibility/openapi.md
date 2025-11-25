@@ -1,39 +1,39 @@
-# Create OpenAPI 3.0.x specification
+# 建立 OpenAPI 3.0.x 規範
 
-You will create an OpenAPI 3.0.x specification. It can be done using Notepad, but you want to use [available tooling](https://openapi.tools/#gui-editors). You can use [Swagger Editor](https://editor.swagger.io/), Redhat's [Apicurio](https://www.apicur.io/) (Apicurito will suffice in most cases), or [APIGit](https://apigit.com/).
+您將建立一個 OpenAPI 3.0.x 規範。可以使用記事本完成，但您會想要使用[可用的工具](https://openapi.tools/#gui-editors)。您可以使用 [Swagger Editor](https://editor.swagger.io/)、Redhat 的 [Apicurio](https://www.apicur.io/)（在大多數情況下 Apicurito 就足夠了）或 [APIGit](https://apigit.com/)。
 
-## The idea
+## 概念
 
-The approval extension implements a simplified approval system that works with any compliant database. A database is compliant when it has a view `pendingApprovalsByApprover` and a set of specified items in the document to be approved.
+批准擴充功能實作了一個簡化的批准系統，該系統適用於任何相容的資料庫。當資料庫具有視圖 `pendingApprovalsByApprover` 和一組要在批准文件中指定的項目時，該資料庫即為相容。
 
-A base function is implemented to give you an idea. The example can be easily extended to add notification, communication with external systems, etc. You can even implement approvals for users who don't have write access to the document.
+實作了一個基本功能來給您一個概念。該範例可以輕鬆擴充以新增通知、與外部系統通訊等。您甚至可以為沒有文件寫入權限的使用者實作批准。
 
-!!! note "JSON and file naming"
+!!! note "JSON 和檔案命名"
 
-    - The OpenApi's 3.0.x JSON format is the only supported format. YAML or 3.1.x are not supported.
-    - The name of the file has to start with `openapi.` and end with `.json`.
+    - OpenApi 的 3.0.x JSON 格式是唯一支援的格式。不支援 YAML 或 3.1.x。
+    - 檔案名稱必須以 `openapi.` 開頭並以 `.json` 結尾。
 
-## End Points
+## 端點
 
-The extension shall allow you to retrieve a list of pending approvals, to approve or reject a request, or to delegate the decision.
+擴充功能應允許您檢索待處理批准的清單，批准或拒絕請求，或委派決定。
 
-### Data formats
+### 資料格式
 
-In a typical development cycle, you would start with the URLs and leave the data format unspecified a JSON object for an initial iteration. In a later iteration, the schema gets specified in detail and locked down.
+在典型的開發週期中，您將從 URL 開始，並將資料格式保留為未指定的 JSON 物件以進行初始迭代。在稍後的迭代中，模式將被詳細指定並鎖定。
 
-!!! note "Iterate your design"
+!!! note "迭代您的設計"
 
-    OpenAPI does NOT require big upfront design, but allows for convenient ever refining iterations.
+    OpenAPI 不需要大量的前期設計，但允許方便地不斷改進迭代。
 
-For this tutorial, the final structure is presented.
+對於本教學，將呈現最終結構。
 
-#### Pending approvals
+#### 待處理批准
 
-The Schema looks like the following. The URL (see below) will return an array of them.
+模式如下所示。URL（見下文）將返回它們的陣列。
 
 !!! note
 
-    It's good practice to compose the object definitions. In this example, `status` is a referenced definition.
+    組合物件定義是一個好習慣。在此範例中，`status` 是一個引用的定義。
 
 ```json
 {
@@ -41,36 +41,36 @@ The Schema looks like the following. The URL (see below) will return an array of
   "properties": {
     "unid": {
       "type": "string",
-      "description": "primary key",
+      "description": "主鍵",
       "readOnly": true,
       "minLength": 32,
       "maxLength": 32
     },
     "requestor": {
       "type": "string",
-      "description": "person needing an approval",
+      "description": "需要批准的人員",
       "readOnly": true
     },
     "value": {
       "type": "number",
-      "description": "value in USD",
+      "description": "以美元為單位的價值",
       "readOnly": true,
       "format": "float"
     },
     "status": {
       "$ref": "#/components/schemas/ApprovalStatus",
-      "description": "Where are we"
+      "description": "我們在哪裡"
     },
     "subject": {
       "type": "string",
-      "description": "Description of the request",
+      "description": "請求描述",
       "readOnly": true
     },
     "submission": {
       "type": "string",
       "format": "date",
       "readOnly": true,
-      "description": "creation date"
+      "description": "建立日期"
     }
   },
   "required": ["unid", "requestor", "value", "status", "subject", "submission"],
@@ -80,9 +80,9 @@ The Schema looks like the following. The URL (see below) will return an array of
 
 ![A pendig approval](../../assets/images/PendingApproval.png){: style="height:80%;width:80%"}
 
-#### Decision
+#### 決定
 
-A decision submission needs the `unid`, the new `status`, and in case of a delegation, the `delegee`. The approval status is reused. In a production level application, you probably would have more fields.
+決定提交需要 `unid`、新的 `status`，如果是委派，則需要 `delegee`。批准狀態被重複使用。在生產級應用程式中，您可能會有更多欄位。
 
 ```json
 {
@@ -96,7 +96,7 @@ A decision submission needs the `unid`, the new `status`, and in case of a deleg
     },
     "delegee": {
       "type": "string",
-      "description": "Person who actually decides"
+      "description": "實際決定的人員"
     }
   },
   "required": ["unid", "status"],
@@ -106,25 +106,25 @@ A decision submission needs the `unid`, the new `status`, and in case of a deleg
 
 ![Approval decision](../../assets/images/ApprovalDecision.png){: style="height:80%;width:80%"}
 
-### URLs
+### URL
 
-For this tutorial project, a single URL `/appovals` with `GET` for the list and `POST` for the decision is sufficient.
+對於本教學專案，單個 URL `/appovals`（使用 `GET` 獲取清單，使用 `POST` 進行決定）就足夠了。
 
 ![Get Approvals](../../assets/images/GetApprovals.png){: style="height:80%;width:80%"}
 
-Important elements are:
+重要元素包括：
 
-- Security: jwt
-- Tags
-- Operation ID
+- 安全性：jwt
+- 標籤
+- 操作 ID
 
-Tags and OperationId will form the package and class name [later on](configjson.md).
+標籤和操作 ID 將在[稍後](configjson.md)形成套件和類別名稱。
 
 ```json
 {
   "get": {
-    "summary": "get the list of approvals for the current user",
-    "description": "Retrieves a list of approvals the current user has to decide",
+    "summary": "獲取當前使用者的批准清單",
+    "description": "檢索當前使用者必須決定的批准清單",
     "operationId": "getApprovals",
     "tags": ["approval"],
     "parameters": [],
@@ -140,8 +140,8 @@ Tags and OperationId will form the package and class name [later on](configjson.
     ]
   },
   "post": {
-    "summary": "submit an approval decision",
-    "description": "Submisssion of approval, rejection or delegation",
+    "summary": "提交批准決定",
+    "description": "提交批准、拒絕或委派",
     "operationId": "submitDecision",
     "tags": ["approval"],
     "parameters": [],
@@ -166,7 +166,7 @@ Tags and OperationId will form the package and class name [later on](configjson.
     {
       "in": "query",
       "name": "dataSource",
-      "description": "Which database to check",
+      "description": "要檢查哪個資料庫",
       "schema": {
         "type": "string"
       },
@@ -176,23 +176,23 @@ Tags and OperationId will form the package and class name [later on](configjson.
 }
 ```
 
-## Security
+## 安全性
 
-You need to specify what authentication is available. It needs to match the security spec from DRAPI. The only supported value is `jwt`.
+您需要指定可用的驗證。它需要與 DRAPI 的安全規範相符。唯一支援的值是 `jwt`。
 
 ![JWT Security](../../assets/images/JWTSecurity.png){: style="height:80%;width:80%"}
 
-## Extensions
+## 擴充功能
 
-There are several extensions [defined in DRAPI](../../references/openapidefinitions.md#custom-attributes) that can be used to further refine the schema. The result looks like this:
+[DRAPI 中定義](../../references/openapidefinitions.md#custom-attributes)了幾個擴充功能，可用於進一步改進模式。結果如下所示：
 
 ![Approval Swagger](../../assets/images/ApprovalSwagger.png){: style="height:80%;width:80%"}.
 
-You can reference the full file [here as `openapi.eoffice.json`](openapi.eoffice.json).
+您可以在[此處參考完整的檔案 `openapi.eoffice.json`](openapi.eoffice.json)。
 
-## Next
+## 下一步
 
-Proceed to [provide the config.json](configjson.md).
+前往[提供 config.json](configjson.md)。
 
 <!--## Let's connect
 

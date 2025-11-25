@@ -1,32 +1,32 @@
-# Access control
+# 存取控制
 
-The Domino REST API requires the various [roles](usingdominorestapi/roles.md) to have matching Access control levels as follows:
+Domino REST API 要求各種[角色](usingdominorestapi/roles.md)具有相符的存取控制層級,如下所示:
 
-## Domino API administrator
+## Domino API 管理員
 
-- should be member of the group `LocalKeepAdmins`
-- `LocalKeepAdmins` by default has `Editor` access to `KeepConfig.nsf`
+- 應該是 `LocalKeepAdmins` 群組的成員
+- `LocalKeepAdmins` 預設對 `KeepConfig.nsf` 具有 `Editor` 存取權限
 
-The [Domino API Administrator](../references/usingdominorestapi/roles.md#dominodomino-rest-api-administrator) creates **scopes** and (OAuth) applications. They don't create schemas, that's the responsibility of the [Domino Developer](../references/usingdominorestapi/roles.md#domino-developer). They need reader access to the application databases.
+[Domino API 管理員](../references/usingdominorestapi/roles.md#dominodomino-rest-api-administrator)建立**範圍**和 (OAuth) 應用程式。他們不建立架構,這是 [Domino 開發人員](../references/usingdominorestapi/roles.md#domino-developer)的責任。他們需要對應用程式資料庫具有讀者存取權限。
 
-## Domino developer
+## Domino 開發人員
 
-The [Domino Developer](../references/usingdominorestapi/roles.md#domino-developer) creates **schemas**. A schema resides in the individual database. To create, update, or delete a schema, they need `Designer` access to the application database. Access to `KeepConfig.nsf` can be as little as `Reader`,which is the default.
+[Domino 開發人員](../references/usingdominorestapi/roles.md#domino-developer)建立**架構**。架構位於個別資料庫中。要建立、更新或刪除架構,他們需要對應用程式資料庫具有 `Designer` 存取權限。對 `KeepConfig.nsf` 的存取權限可以低至 `Reader`,這是預設值。
 
 <!-- prettier-ignore -->
-!!! note "Roles aren't mutually exclusive"
-    The various roles aren't mutually exclusive. A user can have both administrator and developer roles. In this case, they need the sum of access rights.
+!!! note "角色不是互斥的"
+    各種角色不是互斥的。使用者可以同時擁有管理員和開發人員角色。在這種情況下,他們需要存取權限的總和。
 
-## Application access
+## 應用程式存取
 
-The Domino REST API provides its own IdP (Identity Provider) implementation following OIDC standards. Applications are configured using a `client_id` and a `client_secret` to request access on behalf of an user.
+Domino REST API 提供自己的 IdP(身份提供者)實作,遵循 OIDC 標準。應用程式使用 `client_id` 和 `client_secret` 配置,以代表使用者請求存取。
 
-When an enterprise IdP shall be used, the resulting `AccessToken` needs to comply with the [Domino REST API JWT specification](../references/security/jwt.md).
+當要使用企業 IdP 時,產生的 `AccessToken` 需要符合 [Domino REST API JWT 規範](../references/security/jwt.md)。
 
-## Anonymous access
+## 匿名存取
 
-The Domino REST API **does NOT** support anonymous access.
+Domino REST API **不**支援匿名存取。
 
-## Access via curl / Postman
+## 透過 curl / Postman 存取
 
-Direct access to configuration via `curl` or `Postman` has the same access requirements as the Admin UI. The request header needs to have a `Authorization: Bearer heading` with a valid [JWT](../references/security/jwt.md) token. Since direct access doesn't perform lookups, only access to the target database, `KeepConfig.nsf` for administrators and the application databases for developers will need to be set correctly.
+透過 `curl` 或 `Postman` 直接存取配置與 Admin UI 具有相同的存取要求。請求標頭需要具有帶有有效 [JWT](../references/security/jwt.md) 權杖的 `Authorization: Bearer heading`。由於直接存取不執行查找,只存取目標資料庫,因此只需要正確設定對 `KeepConfig.nsf`(管理員)和應用程式資料庫(開發人員)的存取權限。

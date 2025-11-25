@@ -1,13 +1,13 @@
-# DataFormats
+# 資料格式
 
-## Domino and JSON data formats
+## Domino 和 JSON 資料格式
 
-The Domino REST API translates data between native Domino structures and JSON schema-derived formats. Since this translation is not a one-to-one mapping, please refer to the following tables for details on supported conversions:
+Domino REST API 在原生 Domino 結構和 JSON 架構衍生格式之間轉換資料。由於此轉換不是一對一映射,請參閱以下表格以了解支援的轉換詳細資訊:
 <!--The Domino REST API translates between native Domino and JSON schema derived data. Since it isn't a 1:1 mapping, refer to the following tables:-->
 
-### Single Values, JSON to Domino
+### 單一值,JSON 到 Domino
 
-| Schema       | JSON native | Text[^1] | Number | Date | RichText |
+| 架構       | JSON 原生 | Text[^1] | Number | Date | RichText |
 | :----        | :----       | :--- | :----- | :--- | :------- |
 | String       | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | Password     | String      | &#10003; | &#10003;| &#10003;| &#10003;|
@@ -25,20 +25,20 @@ The Domino REST API translates data between native Domino structures and JSON sc
 | RichText[^2] | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | RichText[^2] | Object      | &#10003; | &#10003;| &#10003;| &#10003;|
 
-[^1]: Text includes Names, Authors, Readers
-[^2]: RichText can be MIME in Base64, plain, or an Object
+[^1]: Text 包括 Names、Authors、Readers
+[^2]: RichText 可以是 Base64 中的 MIME、純文字或物件
 
 ![Notes field hierarchy](../../assets/images/FieldStructure.png)
 
-### Multi Values JSON to Domino
+### 多值 JSON 到 Domino
 
-Incoming JSON data is received as JSON arrays and converted into multi-value Notes items. The rules outlined in the table above apply.
+傳入的 JSON 資料作為 JSON 陣列接收,並轉換為多值 Notes 項目。上表中概述的規則適用。
 
-### Single Values, Domino to JSON
+### 單一值,Domino 到 JSON
 
-Domino documents may or may not contain the expected items, and those items might not always conform to the expected data format. The following table summarizes which cases are supported:
+Domino 文件可能包含或不包含預期的項目,並且這些項目可能並不總是符合預期的資料格式。下表總結了支援哪些情況:
 
-| Schema       | JSON native | Text | Number | Date | RichText |
+| 架構       | JSON 原生 | Text | Number | Date | RichText |
 | :----        | :----       | :--- | :----- | :--- | :------- |
 | String       | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | Password     | String      | &#10003; | &#10003;| &#10003;| &#10003;|
@@ -55,9 +55,9 @@ Domino documents may or may not contain the expected items, and those items migh
 | Authors      | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | RichText[^3] | Object      | &#10003; | &#10003;| &#10003;| &#10003;|
 
-[^3]: RichText is always returned as JSON object. For more information, see [Rich Text](./richtext/index.md).
+[^3]: RichText 始終作為 JSON 物件返回。有關更多資訊,請參閱 [Rich Text](./richtext/index.md)。
 
-### Multi Values, Domino to JSON
+### 多值,Domino 到 JSON
 
-- Multiple Values are retrieved as a JSON array.
-- When defined as single value in the Schema, but contains more than 1 value, only the first value is returned.
+- 多值作為 JSON 陣列檢索。
+- 當在架構中定義為單一值,但包含超過 1 個值時,僅返回第一個值。

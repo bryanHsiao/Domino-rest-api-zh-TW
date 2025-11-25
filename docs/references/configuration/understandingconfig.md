@@ -1,46 +1,46 @@
-# Configuration management and overlay hierarchy
+# 配置管理和覆蓋層次結構
 
-The Domino REST API comes with default configuration settings. Administrators can override these settings by placing JSON files containing new configurations into the `keepconfig.d` directory. Additionally, environment variables that are particularly useful in containerized environments can be employed to override some settings as well.
+Domino REST API 附帶預設配置設定。管理員可以透過將包含新配置的 JSON 檔案放入 `keepconfig.d` 目錄來覆寫這些設定。此外,在容器化環境中特別有用的環境變數也可以用於覆寫某些設定。
 
-The configuration of the Domino REST API follows an **Overlay File System** approach, which merges multiple configuration sources by layering them. This results in a final, effective configuration that combines the base settings, JSON files from `keepconfig.d`, and any applicable environment variables.
+Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併多個配置來源。這會產生一個最終的有效配置,結合了基礎設定、來自 `keepconfig.d` 的 JSON 檔案以及任何適用的環境變數。
 
-## Configuration sources and overlay process
+## 配置來源和覆蓋過程
 
-1. **Base configuration**  
+1. **基礎配置**  
 
-    The initial configuration is loaded from the installation directory or inside `jar` files. When a `jar` file contains the resource `/config/config.json`, that file contributes to the base configuration.
+    初始配置從安裝目錄或 `jar` 檔案內部載入。當 `jar` 檔案包含資源 `/config/config.json` 時,該檔案會貢獻給基礎配置。
 
-    The Domino REST API comes with default settings stored in internal files `config.json` and `security.json`
+    Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` 中的預設設定
 
-2. **Overlay from `keepconfig.d` directory**  
+2. **從 `keepconfig.d` 目錄覆蓋**  
 
-    Next, the configuration is overlaid by JSON files located in the `keepconfig.d` directory within the Notes data directory. These files contain new configurations that provide additional or overriding settings.
+    接下來,配置會被 Notes 資料目錄中 `keepconfig.d` 目錄內的 JSON 檔案覆蓋。這些檔案包含提供額外或覆寫設定的新配置。
 
-3. **Environment variables**  
+3. **環境變數**  
 
-    Finally, environment variables can override any settings from the JSON files.
+    最後,環境變數可以覆寫 JSON 檔案中的任何設定。
 
 ![The call hierarchy](../../assets/images/ActualConfiguration.png){: style="height:60%;width:60%"}
 
-## Configuration hierarchy and merge rules
+## 配置層次結構和合併規則
 
-- All configuration sources provide JSON data that gets overlaid on top of each other.
-- When two JSON objects contain the same key:
-  - The key’s value from the overlay source **replaces** the lower layer’s value.
-  - Arrays are **completely replaced**, not merged or appended.
-- JSON files in the `keepconfig.d` directory are applied in **alphabetical order**, meaning the last file loaded can override previous ones.
-- This order supports use cases like temporarily disabling settings by placing overriding values in a file with a name starting with `z-` to make sure it's processed last.
+- 所有配置來源都提供 JSON 資料,這些資料會相互覆蓋。
+- 當兩個 JSON 物件包含相同的鍵時:
+  - 覆蓋來源的鍵值**替換**較低層的值。
+  - 陣列被**完全替換**,不會合併或附加。
+- `keepconfig.d` 目錄中的 JSON 檔案按**字母順序**應用,這意味著最後載入的檔案可以覆寫先前的檔案。
+- 此順序支援諸如透過將覆寫值放在以 `z-` 開頭的檔案中來臨時停用設定的用例,以確保它最後處理。
 
-For more information, see [vert.x overloading rules](https://vertx.io/docs/vertx-config/java/#_overloading_rules).
+有關更多資訊,請參閱 [vert.x 覆寫規則](https://vertx.io/docs/vertx-config/java/#_overloading_rules)。
 
-## Practical example
+## 實際範例
 
-Suppose you have the following configurations and environment setup:
+假設您有以下配置和環境設定:
 
 
 **config.json**
 
-This is an example of the initial configuration.
+這是初始配置的範例。
 
 ```json
 {
@@ -57,7 +57,7 @@ This is an example of the initial configuration.
 
 **a.json**
 
-This is an example of a JSON file you save in the `keepconfig.d` directory to overlay and update the initial configuration.
+這是您儲存在 `keepconfig.d` 目錄中以覆蓋和更新初始配置的 JSON 檔案範例。
 
 ```json
 {
@@ -75,13 +75,13 @@ This is an example of a JSON file you save in the `keepconfig.d` directory to ov
 }
 ```
 
-**Environment variable**
+**環境變數**
 
-This is an example of an environment variable.
+這是環境變數的範例。
 
 `PORT=8564`
 
-When the example JSON files are merged and the environment variable is applied, the resulting merged configuration looks like as follows:
+當範例 JSON 檔案合併並應用環境變數時,產生的合併配置如下所示:
 
 
 ```json
@@ -102,11 +102,11 @@ When the example JSON files are merged and the environment variable is applied, 
 }
 ```
 
-## Additional information
+## 其他資訊
 
-- The overlay system does **not** allow removal of keys or objects from lower layers.  
-- To disable or deactivate settings, use the `"active": false` flag or equivalent indicators without deleting keys.
-- The current configuration can be retrieved, with sensitive information masked, on the Management Port such as `https://keep.yourserver.io:8889/config`.
+- 覆蓋系統**不**允許從較低層移除鍵或物件。
+- 要停用或取消啟動設定,請使用 `"active": false` 標誌或等效指示器,而不刪除鍵。
+- 可以在管理端口上檢索當前配置(敏感資訊已遮罩),例如 `https://keep.yourserver.io:8889/config`。
 
 <!--
 # Understanding configuration

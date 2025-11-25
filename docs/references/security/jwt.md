@@ -1,40 +1,40 @@
-# JSON Web Token specification
+# JSON Web Token 規範
 
-Domino REST API can issue a valid JSON Web Token using a user’s Domino credentials via the `POST/auth` endpoint in OpenAPI. Domino REST API can also process and use an incoming JWT from an external Identity Provider (IdP).
+Domino REST API 可以透過 OpenAPI 中的 `POST/auth` 端點使用使用者的 Domino 憑證發出有效的 JSON Web Token。Domino REST API 也可以處理和使用來自外部身份提供者 (IdP) 的傳入 JWT。
 
-When issuing a valid JWT, the payload of the JWT may include the following parameters or claims:
+發出有效 JWT 時,JWT 的有效負載可能包括以下參數或聲明:
 
-|Parameter/Claim|Type|Description|
+|參數/聲明|類型|描述|
 |:---|:---|:---|
-|iss|String|Stands for *Issuer* and refers to the name of the IdP.</br></br>The iss uses the value of the `JwtIssuer` if present. If not, the value is the URL of the server.|
-|sub|String|Stands for *Subject* and refers to the full qualified X.500 expended Notes name.</br></br>The value of the sub includes a series of Domino-format distinguished names, each of which contains an attribute type and value pair. The attribute types are:</br></br>- CN for common name of the user who generated the JWT.</br>- O for organization name of the user.</br></br>Example: `CN=My Name/O=MyOrganization`|
-|iat|Integer|Stands for *Issued At* and identifies the time at which the JWT was issued. Its value is a NumericDate value.|
-|exp|Integer|Stands for *Expiry Time* and identifies the expiration time on or after which the JWT must not be accepted for processing. The expiration time must coincide with the defined value of the `maxJwtDuration` parameter. Its value is a NumericDate value.|
-|aud|Array|Stands for *Audience* and identifies the recipient that the JWT is intended for. Its only value is `Domino` (case-sensitive).|
-|CN|String|Stands for *Common Name* and has the same definition and values as the `sub` claim.|
-|scope|String|Refers to the databases and services that the user accesses. The values must be a space-separated list of database aliases, `Mail`, `$SETUP`, and/or `$DATA`.</br></br> For more information, see [Scopes](../schemacomponents/scopes.md)|
-|email|String|Email address of the user whose Domino credentials were used to issue the JWT.|
+|iss|String|代表 *Issuer*,指 IdP 的名稱。</br></br>iss 使用 `JwtIssuer` 的值(如果存在)。如果不存在,則值為伺服器的 URL。|
+|sub|String|代表 *Subject*,指完全限定的 X.500 擴展 Notes 名稱。</br></br>sub 的值包括一系列 Domino 格式的專有名稱,每個名稱都包含屬性類型和值對。屬性類型為:</br></br>- CN 為產生 JWT 的使用者的通用名稱。</br>- O 為使用者的組織名稱。</br></br>範例:`CN=My Name/O=MyOrganization`|
+|iat|Integer|代表 *Issued At*,識別發出 JWT 的時間。其值為 NumericDate 值。|
+|exp|Integer|代表 *Expiry Time*,識別 JWT 不得被接受處理的到期時間。到期時間必須與 `maxJwtDuration` 參數的定義值一致。其值為 NumericDate 值。|
+|aud|Array|代表 *Audience*,識別 JWT 的預期接收者。其唯一值為 `Domino`(區分大小寫)。|
+|CN|String|代表 *Common Name*,與 `sub` 聲明具有相同的定義和值。|
+|scope|String|指使用者存取的資料庫和服務。值必須是資料庫別名、`Mail`、`$SETUP` 和/或 `$DATA` 的空格分隔列表。</br></br>有關更多資訊,請參閱[範圍](../schemacomponents/scopes.md)|
+|email|String|使用其 Domino 憑證發出 JWT 的使用者的電子郵件地址。|
 
-When processing and using an incoming JWT from an external IdP, you need to configure Domino REST API by creating a JSON file in `keepconfig.d`. The JSON file may include the following keys:
+處理和使用來自外部 IdP 的傳入 JWT 時,您需要透過在 `keepconfig.d` 中建立 JSON 檔案來配置 Domino REST API。JSON 檔案可能包括以下金鑰:
 
-|Key|Description|
+|金鑰|描述|
 |:---|:---|
-|jwt|Indicates that the configuration is related to JWT.|
-|IdP name|The name you give your IdP. It's not a fixed value but should be unique on your server.|
-|active|Identifies whether to load the JWT configuration. Value is either true or false|
-|algorithm|Indicates the supported algorithm, which is currently `RS256`.|
-|providerUrl|Points to the external IdP’s endpoint URI to obtain the public key for JWT verification from the key server.</br></br>Domino REST API extends this URL by adding `/.well-known/openid-configuration` and check for the JSON return containing the `jwks_uri` key.</br></br>If your IdP doesn’t use the `.well-known` approach, such as Keycloak, you need to directly point to the key URL.|
-|keyFile|Indicates the path to the public key file relative to `keepconfig.d` or an absolute path. It's used when the administrator saves the key files locally in a secure location.|
-|kid|Stands for *key ID* and indicates which key was used to secure JWS. It's used when the administrator saves the key files locally in a secure location.|
-|iss|Stands for *Issuer* and points to the external IdP’s endpoint URL with the public key in case the URL changed during IdP configuration.</br></br>It can also point to the external IdP’s endpoint URL if the administrator saves the key files locally in a secure location.|
-|aud|When using [Microsoft Entra ID as IdP](../../howto/IdP/configuringAD.md), set its value to the configured *Application ID URI*.|
-|userIdentifier|Use to configure Domino REST API to accept LDAP-format name. Must be configured with `userIdentifierinLdapFormat`. Set the value to `dn`.|
-|userIdentifierInLdapFormat|Use to configure Domino REST API to accept LDAP-format name. Must be configured with `userIdentifier`. Set the value to `true`.|
+|jwt|指示配置與 JWT 相關。|
+|IdP name|您為 IdP 指定的名稱。這不是固定值,但應在您的伺服器上是唯一的。|
+|active|識別是否載入 JWT 配置。值為 true 或 false|
+|algorithm|指示支援的演算法,目前為 `RS256`。|
+|providerUrl|指向外部 IdP 的端點 URI,以從金鑰伺服器獲取用於 JWT 驗證的公鑰。</br></br>Domino REST API 透過新增 `/.well-known/openid-configuration` 來擴展此 URL,並檢查包含 `jwks_uri` 金鑰的 JSON 返回。</br></br>如果您的 IdP 不使用 `.well-known` 方法,例如 Keycloak,您需要直接指向金鑰 URL。|
+|keyFile|指示相對於 `keepconfig.d` 的公鑰檔案路徑或絕對路徑。當管理員將金鑰檔案本地儲存在安全位置時使用。|
+|kid|代表 *key ID*,指示使用哪個金鑰來保護 JWS。當管理員將金鑰檔案本地儲存在安全位置時使用。|
+|iss|代表 *Issuer*,指向外部 IdP 的端點 URL,其中包含公鑰,以防 URL 在 IdP 配置期間變更。</br></br>如果管理員將金鑰檔案本地儲存在安全位置,它也可以指向外部 IdP 的端點 URL。|
+|aud|當使用 [Microsoft Entra ID 作為 IdP](../../howto/IdP/configuringAD.md) 時,將其值設定為配置的 *Application ID URI*。|
+|userIdentifier|用於配置 Domino REST API 以接受 LDAP 格式名稱。必須與 `userIdentifierinLdapFormat` 一起配置。將值設定為 `dn`。|
+|userIdentifierInLdapFormat|用於配置 Domino REST API 以接受 LDAP 格式名稱。必須與 `userIdentifier` 一起配置。將值設定為 `true`。|
 
 !!!note
-    When processing and using an incoming JWT from an external IdP, there are 2 configuration modes that you can use to configure Domino REST API. One configuration mode uses the `providerUrl`, while the other uses `keyFile` and `kid`. To learn more, see [External JWT/OIDC provider](../security/authentication.md#external-jwtoidc-providers).
+    處理和使用來自外部 IdP 的傳入 JWT 時,您可以使用 2 種配置模式來配置 Domino REST API。一種配置模式使用 `providerUrl`,而另一種使用 `keyFile` 和 `kid`。要了解更多資訊,請參閱[外部 JWT/OIDC 提供者](../security/authentication.md#external-jwtoidc-providers)。
 
-Example configuration:
+範例配置:
 
 ```json
     {
@@ -50,8 +50,4 @@ Example configuration:
     }
 ```
 
-In the example configuration, **AzureAD01** is the `IdP name`. 
-
-
-
-
+在範例配置中,**AzureAD01** 是 `IdP name`。

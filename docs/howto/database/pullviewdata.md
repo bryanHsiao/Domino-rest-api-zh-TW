@@ -1,48 +1,48 @@
-# Adjust number of retrieved entries when pulling in view data 
+# 調整拉取視圖資料時檢索的項目數 
 
-## About this task
+## 關於此任務
 
-The procedure guides you in adjusting the number of view entries or documents you can retrieve from a view with more than 1000 entries. Currently, a maximum of 1000 entries are returned when retrieving view data.
+此程序將指導您調整從具有超過 1000 個項目的視圖中可以檢索的視圖項目或文件數。目前,檢索視圖資料時最多返回 1000 個項目。
 
-## Procedure
+## 程序
 
-### Using `count` parameter
+### 使用 `count` 參數
 
-To adjust the number of entries or documents you can retrieve from a view, use the `count` parameter. A default of 1000 entries is returned if the `count` parameter is not specified. Add the `count` parameter to your API request and specify a value to set how many entries are to be returned.
+要調整從視圖中可以檢索的項目或文件數,請使用 `count` 參數。如果未指定 `count` 參數,則預設返回 1000 個項目。將 `count` 參數新增到您的 API 請求中並指定一個值以設定要返回多少項目。
 
-For example, to retrieve all the entries from a view that has 1350 entries, set the value of the `count` parameter to 1350 or more to retrieve all view entries.
+例如,要從具有 1350 個項目的視圖中檢索所有項目,請將 `count` 參數的值設定為 1350 或更多以檢索所有視圖項目。
 
 `(hostName)/api/v1/lists/(viewName)?dataSource=(scope)&count=1350`
 
-**Using the Swagger UI**
+**使用 Swagger UI**
 
-1. Go to [Swagger UI](http://localhost:8880/openapi/index.html).
+1. 前往 [Swagger UI](http://localhost:8880/openapi/index.html)。
 
-2. Follow the authorization steps in [Create a JWT token for authorization](../../tutorial/swagger.md#authorize-with-jwt-token).
+2. 遵循[建立用於授權的 JWT 令牌](../../tutorial/swagger.md#authorize-with-jwt-token)中的授權步驟。
 
-3. Go to and expand **data**, and then expand the **GET /lists/{name}** endpoint.
-4. Enter the scope name in **dataSource**.
-5. Enter the number of entries to be returned in **count**. Using the requirements above as an example, enter `1350`.  
-6. Enter the name of the view in **name**, and then click **Execute**.
+3. 前往並展開 **data**,然後展開 **GET /lists/{name}** 端點。
+4. 在 **dataSource** 中輸入範圍名稱。
+5. 在 **count** 中輸入要返回的項目數。使用上述要求作為範例,輸入 `1350`。  
+6. 在 **name** 中輸入視圖的名稱,然後點擊 **Execute**。
 
-### Using `start` parameter
+### 使用 `start` 參數
 
-You can also use the `start` parameter. Add the `start` parameter to your API request and specify at which entry should return values start.
+您也可以使用 `start` 參數。將 `start` 參數新增到您的 API 請求中並指定應從哪個項目開始返回值。
 
-For example, to retrieve all the entries from a view with 1350 entries, execute an API request to return 1000 entries. Execute another API request, but set the value of `start` parameter to 1000 as shown below.
+例如,要從具有 1350 個項目的視圖中檢索所有項目,請執行 API 請求以返回 1000 個項目。執行另一個 API 請求,但將 `start` 參數的值設定為 1000,如下所示。
 
 `(hostName)/api/v1/lists/(viewName)?dataSource=(scope)&start=1000`
 
-This returns the remaining 350 entries not included in the returned entries in the first API request. 
+這將返回第一個 API 請求中返回的項目中未包含的剩餘 350 個項目。 
 
-**Using the Swagger UI**
+**使用 Swagger UI**
 
-1. Go to [Swagger UI](http://localhost:8880/openapi/index.html).
+1. 前往 [Swagger UI](http://localhost:8880/openapi/index.html)。
 
-2. Follow the authorization steps in [Create a JWT token for authorization](../../tutorial/swagger.md#authorize-with-jwt-token).
+2. 遵循[建立用於授權的 JWT 令牌](../../tutorial/swagger.md#authorize-with-jwt-token)中的授權步驟。
 
-3. Go to and expand **data**, and then expand the **GET /lists/{name}** endpoint.
-4. Enter the scope name in **dataSource**, view name in **name**, and then click **Execute**.
-You have now retrieved 1000 entries of the view.
-5. Enter the scope name and view name again, then enter a value in **start**. Using the requirements above as an example, enter 1000.  
-6. Click **Execute**. You have now retrieved the remaining view entries starting from the 1001 entry.  
+3. 前往並展開 **data**,然後展開 **GET /lists/{name}** 端點。
+4. 在 **dataSource** 中輸入範圍名稱,在 **name** 中輸入視圖名稱,然後點擊 **Execute**。
+您現在已檢索了視圖的 1000 個項目。
+5. 再次輸入範圍名稱和視圖名稱,然後在 **start** 中輸入一個值。使用上述要求作為範例,輸入 1000。  
+6. 點擊 **Execute**。您現在已檢索了從第 1001 個項目開始的剩餘視圖項目。  

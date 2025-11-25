@@ -1,37 +1,37 @@
-# Use external names in schema definitions
+# 在 schema 定義中使用外部名稱
 
 <!--External names enable you to specify the names of the matching configured forms used in the Domino REST API service URL. **Customer** is one of the configured forms that can deliver the same data using multiple cases from different clients and schemas. Data is sent and received using the `default` mode if no schema mode is identified.-->
 
-External names allow you to work with fields in configured forms by providing external or specific names for fields. 
+外部名稱允許您透過為欄位提供外部或特定名稱來使用配置表單中的欄位。 
 
-For example, if the field name on the form or document is `date`, you can set its `ExternalName` to `orderDate` to be specific. If you get that document, the resulting field in the JSON will be `orderDate`. If you update that field by specifying `orderDate = “2023/12/6”`, it would write the date back to the document as `date` even if you specified the field based on its external name.  
+例如,如果表單或文件上的欄位名稱是 `date`,您可以將其 `ExternalName` 設定為 `orderDate` 以更具體。如果您取得該文件,JSON 中的結果欄位將是 `orderDate`。如果您透過指定 `orderDate = "2023/12/6"` 來更新該欄位,即使您根據其外部名稱指定欄位,它也會將日期寫回文件作為 `date`。  
 
-## About this task
+## 關於此任務
 
-The procedures guide you on using external names in schema definitions and in testing external name results in Postman.
+這些程序將指導您在 schema 定義中使用外部名稱以及在 Postman 中測試外部名稱結果。
 
-## Use external name
+## 使用外部名稱
 
-### Before you begin
+### 開始之前
 
-- You must have credentials to use the service user interface.
-- Configured schema and scopes
+- 您必須具有使用服務使用者介面的憑證。
+- 配置的 schema 和範圍
 
-### Procedure
+### 程序
 
-1. Log in to HCL Domino REST API.
-2. Click **Database Management - REST API** option.
-3. On the **Schema Management** page, click the **Only show schemas configured with scopes** toggle to the on position. 
-4. Select a schema.
-5. Under the **Database Forms** tab, click the pencil icon corresponding to the configured form that you want to use. This loads the form **Access Mode** page showing the `default` access mode.
-6. Click **Add Mode**. 
-7. Enter a name in the **Add New Mode** dialog and click **Save**. The new mode is shown and also selectable from the **Mode** drop-down list. 
-8. For every field under **Show fields from** that you want to add to the new mode, hover over that field and click the **+** icon to add the field to the new mode.
-9. For every added field to the new mode that you want to use an external name, select that field and enter a name in the **Field Name** under **Field Setting**. 
+1. 登入 HCL Domino REST API。
+2. 點擊 **Database Management - REST API** 選項。
+3. 在 **Schema Management** 頁面上,將 **Only show schemas configured with scopes** 切換按鈕切換到開啟位置。 
+4. 選擇一個 schema。
+5. 在 **Database Forms** 標籤下,點擊與您想要使用的配置表單對應的鉛筆圖示。這會載入顯示 `default` 存取模式的表單 **Access Mode** 頁面。
+6. 點擊 **Add Mode**。 
+7. 在 **Add New Mode** 對話框中輸入名稱,然後點擊 **Save**。新模式會顯示,並且也可以從 **Mode** 下拉清單中選擇。 
+8. 對於 **Show fields from** 下您想要新增到新模式的每個欄位,將滑鼠懸停在該欄位上並點擊 **+** 圖示以將欄位新增到新模式。
+9. 對於新增到新模式的每個您想要使用外部名稱的欄位,選擇該欄位並在 **Field Setting** 下的 **Field Name** 中輸入名稱。 
 
-      The name you entered for the field in the new mode is used as a translation for the name of the same field in the `default` mode. When using the new mode to create, get, or update data through the API, the field in the new mode will refer to the field name in the `default` mode. This is the case regardless of which mode is being used.
+      您為新模式中的欄位輸入的名稱將用作 `default` 模式中相同欄位名稱的翻譯。當使用新模式透過 API 建立、取得或更新資料時,新模式中的欄位將參考 `default` 模式中的欄位名稱。無論使用哪種模式,情況都是如此。
 
-10. Click **Save**. 
+10. 點擊 **Save**。 
 
 
 <!--7. Enter the new mode name (i.e. test) and click **_Save_**. The new mode will be available. The customer fields can be seen in the left pane.
@@ -49,45 +49,45 @@ The procedures guide you on using external names in schema definitions and in te
 
 10. Click **Save**. You can add more fields to your new mode using the fields in the **default** mode.-->
 
-### Expected result
+### 預期結果
 
-The following image shows the **default** mode with the field `email` selected and having the field name `email`. 
+以下圖片顯示了選擇欄位 `email` 並具有欄位名稱 `email` 的 **default** 模式。 
 
 ![Default External Name](../../assets/images/SchemaExternalname1.png)
 
-The following image shows the new mode named **test** with the field `email` selected and having the changed field name `Sulatroniko`.
+以下圖片顯示了名為 **test** 的新模式,選擇欄位 `email` 並具有變更後的欄位名稱 `Sulatroniko`。
 
 ![test External Name](../../assets/images/SchemaExternalname2.png)
 
-The service UI will return the field names you put in the new test mode.
+服務 UI 將返回您在新 test 模式中放入的欄位名稱。
 
-## Test external names result in Postman
+## 在 Postman 中測試外部名稱結果
 
-### Before you begin
+### 開始之前
 
-- Configured Postman
+- 配置的 Postman
 
-### Procedure
+### 程序
 
-- Modify the schema mode according the mode you have defined in the service URL by using the `GET` command.
+- 透過使用 `GET` 命令根據您在服務 URL 中定義的模式修改 schema 模式。
 
-      - When using the **default** mode, set `mode` to `default`:
+      - 當使用 **default** 模式時,將 `mode` 設定為 `default`:
 
       ```
       {{HOST}}/document/{{UNID_0}}?dataSource=demo&<mark style="background-color: #FFFF00">mode=default</mark>&meta=false
       ```      
 
-      - When using the **test** mode, set  `mode` to `test`:
+      - 當使用 **test** 模式時,將 `mode` 設定為 `test`:
 
       ```
       {{HOST}}/document/{{UNID_0}}?dataSource=demo&<mark style="background-color: #FFFF00">mode=test</mark>&meta=false
       ```
 
-It retrieves the same data result but a different field name translation. The same thing happens if you want to edit the data. It's delivered to the field name of a different schema mode.
+它檢索相同的資料結果,但欄位名稱翻譯不同。如果您想要編輯資料,也會發生同樣的情況。它會傳遞到不同 schema 模式的欄位名稱。
 
-### Expected result
+### 預期結果
 
-`default` mode
+`default` 模式
 
 ```json
 {
@@ -99,7 +99,7 @@ It retrieves the same data result but a different field name translation. The sa
 }
 ```
 
-`test` mode
+`test` 模式
 
 ```json
 {

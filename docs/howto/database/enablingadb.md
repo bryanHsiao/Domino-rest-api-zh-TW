@@ -1,119 +1,119 @@
-# Enable a database
+# 啟用資料庫
 
-The Domino REST API doesn't expose any database to HTTP(S) by default. Enabling a database for REST access requires some configuration first:
+Domino REST API 預設不會將任何資料庫公開給 HTTP(S)。為 REST 存取啟用資料庫首先需要一些配置:
 
 ![From DB to schema to scope](../../assets/images/KeepAPISteps.png)
 
-1. **Create a Domino REST API Schema** in the NSF database to be enabled. A database can have one or more Domino REST API schemas for different access needs. A Domino REST API schema is stored as JSON file in the database's design file resources.
+1. **在要啟用的 NSF 資料庫中建立 Domino REST API Schema**。一個資料庫可以有一個或多個 Domino REST API schema 以滿足不同的存取需求。Domino REST API schema 作為 JSON 檔案儲存在資料庫的設計檔案資源中。
 
     ![Domino Designer with Domino REST API](../../assets/images/KeepSchemaFileResource1.png)
 
     ![Domino Designer with Domino REST API](../../assets/images/KeepSchemaFileResource2.png)
 
-    Most people will use [**Schema and Scope Management UI**](../../references/usingwebui/schemaui.md), also known as the **Admin UI**, to modify the schema. This can also be done through the API.
+    大多數人將使用 [**Schema and Scope Management UI**](../../references/usingwebui/schemaui.md),也稱為 **Admin UI**,來修改 schema。這也可以透過 API 完成。
 
-    A brave developer could use Domino designer to create or update the schema. If you manually modify your schema make sure to refresh the schema cache, see [**Domino REST API task**](../../references/usingdominorestapi/restapitask.md#domino-rest-api-task-commands) for details.
+    勇敢的開發人員可以使用 Domino designer 來建立或更新 schema。如果您手動修改 schema,請確保重新整理 schema 快取,詳細資訊請參閱 [**Domino REST API task**](../../references/usingdominorestapi/restapitask.md#domino-rest-api-task-commands)。
 
-2. **Link a schema to a scope** The scope configuration is stored in the `KeepConfig.nsf` database. This separation of `scope` and `schema` means multiple scopes can link to a single schema. You use the scope name when performing all CRUD operations, it's the value to the query param `dataSource`. You can create the scope using the API or the Admin UI.
+2. **將 schema 連結到 scope** scope 配置儲存在 `KeepConfig.nsf` 資料庫中。`scope` 和 `schema` 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 `dataSource` 的值。您可以使用 API 或 Admin UI 建立 scope。
 
-3. Optional **Create an OAuth application** When you use Domino REST API as your IdP, you can create one or more OAuth applications that can access one or more of the defined scopes.
+3. 可選 **建立 OAuth 應用程式** 當您使用 Domino REST API 作為您的 IdP 時,您可以建立一個或多個可以存取一個或多個已定義 scope 的 OAuth 應用程式。
 
-## The Domino REST API Schema
+## Domino REST API Schema
 
-The schema defines what views, folders, document, and agents can be accessed through the Domino REST API. Access to documents is controlled by accessing their `Form` item and use the value to lookup access definitions, called `Mode` in Domino REST API's lingo that define the item names and properties accessible read- or writable.
+schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、文件和代理程式。對文件的存取是透過存取其 `Form` 項目並使用該值來查找存取定義來控制的,在 Domino REST API 的術語中稱為 `Mode`,它定義了可讀取或可寫入的項目名稱和屬性。
 
-Since the exact terminology is long winded and colloquially often no distinction is made between document/item and form/field, the short version is that the *Domino REST API schema controls access to forms and fields*.
+由於確切的術語冗長,而且通俗地說通常不區分 document/item 和 form/field,簡短的版本是 *Domino REST API schema 控制對表單和欄位的存取*。
 
 ![From DB to schema to scope](../../assets/images/KeepSchemaToApp.png)
 
-While the Admin UI helps to generate a Domino REST API schema from an existing form, there no technical need for a form to be present, other than the possibility to open the Notes document in a Notes client too. Creating such a Schema requires direct post to the API.
+雖然 Admin UI 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。
 
-## Schema components
+## Schema 元件
 
 <!-- prettier-ignore -->
 !!! tip 
-    Refer to the OpenAPI specification running on your server. It's the complete reference guide to the APIs available to your deployed version of the Domino REST API.
+    參考在您的伺服器上執行的 OpenAPI 規範。它是您部署的 Domino REST API 版本可用的 API 的完整參考指南。
 
-The high level entry contains a few properties and the collection of forms, views, and agents made available:
+高層級項目包含一些屬性以及可用的表單、視圖和代理程式的集合:
 
 ![High Level schema components](../../assets/images/SchemaTopLevel.png)
 
-| Entry                       | Description                                                                              |
+| 項目                       | 描述                                                                              |
 | --------------------------- | ---------------------------------------------------------------------------------------- |
-| **schemaName**              | internal name, matches the JSON filename in Domino design                               |
-| **description**             | visible in Admin UI                                                                       |
-| **nsfPath**                 | path to nsf relative to data directory                                                   |
-| **iconName**                | name of the icon (fixed set) used in the UI. Alternative `icon` can contain a Base64 svg |
-| **isActive**                | Can the API be used now                                                                  |
-| **requireRevisionToUpdate** | Measure to prevent overwrite conflicts                                                   |
-| **allowDecryption**         | When also the user has the permission, decrypt documents                                |
-| **formulaEngine**           | domino (current only option)                                                             |
-| **openAccess**              | true - allow access when user has $DATA scope, false: require exact scope                |
-| **allowCode**               | Run supplied external code                                                               |
-| **dqlAccess**               | allow DQL queries                                                                        |
-| **dqlFormula**              | Domino formula with @True/@False result to restrict use of DQL query access              |
-| **views**                   | collection of available views                                                            |
-| **agents**                  | collection of available agents                                                           |
-| **forms**                   | collection of available forms                                                            |
-| **formAliases**             | defined aliases to avoid duplicate definitions                                           |
+| **schemaName**              | 內部名稱,與 Domino 設計中的 JSON 檔案名稱相符                               |
+| **description**             | 在 Admin UI 中可見                                                                       |
+| **nsfPath**                 | 相對於資料目錄的 nsf 路徑                                                   |
+| **iconName**                | UI 中使用的圖示名稱(固定集)。替代 `icon` 可以包含 Base64 svg |
+| **isActive**                | API 現在可以使用嗎                                                                  |
+| **requireRevisionToUpdate** | 防止覆蓋衝突的措施                                                   |
+| **allowDecryption**         | 當使用者也有權限時,解密文件                                |
+| **formulaEngine**           | domino(目前唯一選項)                                                             |
+| **openAccess**              | true - 當使用者具有 $DATA scope 時允許存取,false: 需要確切的 scope                |
+| **allowCode**               | 執行提供的外部程式碼                                                               |
+| **dqlAccess**               | 允許 DQL 查詢                                                                        |
+| **dqlFormula**              | 具有 @True/@False 結果的 Domino 公式,用於限制 DQL 查詢存取的使用              |
+| **views**                   | 可用視圖的集合                                                            |
+| **agents**                  | 可用代理程式的集合                                                           |
+| **forms**                   | 可用表單的集合                                                            |
+| **formAliases**             | 定義的別名以避免重複定義                                           |
 
 ### Views
 
-An array of entries describing name, alias(es), if any and UNID of the view design element.
-Views will show all columns contained.
+描述名稱、別名(如果有)和視圖設計元素的 UNID 的項目陣列。
+視圖將顯示包含的所有欄位。
 
 ![Schema component View](../../assets/images/SchemaView.png)
 
 ### Agents
 
-An array of agent names that can be called from the REST endpoint. The API doesn't check if the agent is suitable for being called individually, it's the developers responsibility to ensure this.
+可以從 REST 端點呼叫的代理程式名稱陣列。API 不會檢查代理程式是否適合單獨呼叫,確保這一點是開發人員的責任。
 
-### Forms and Mode
+### Forms 和 Mode
 
-The form array has Form entries with 2 elements:
+form 陣列具有包含 2 個元素的 Form 項目:
 
-- **formName**: Ideally the value stored in "`Form`" items. Alias resolution provided by `formAliases` element
-- **formModes**: Named schema for a form defining fields and access conditions. A form needs at least one FormMode to make documents available on Domino REST API. There are three mode names with special meaning:
-  - **default** : The first (and last) formMode in a Domino REST API schema
-  - **odata** : The mode used when accessing Domino REST API's OData endpoints
-  - **dql** : The mode used when executing a DQL query
+- **formName**: 理想情況下是儲存在「`Form`」項目中的值。由 `formAliases` 元素提供的別名解析
+- **formModes**: 表單的命名 schema,定義欄位和存取條件。表單需要至少一個 FormMode 才能在 Domino REST API 上使用文件。有三個具有特殊含義的模式名稱:
+  - **default** : Domino REST API schema 中的第一個(也是最後一個)formMode
+  - **odata** : 存取 Domino REST API 的 OData 端點時使用的模式
+  - **dql** : 執行 DQL 查詢時使用的模式
 
 ![Schema component View](../../assets/images/SchemaFormMode.png)
 
-| Entry               | Description                                                                                                    |
+| 項目               | 描述                                                                                                    |
 | ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| modeName            | lowercase letters, used in URL addressing                                                                      |
-| fields              | Array of KeepFields defining field properties (see below)                                                      |
-| readAccessFormula   | Domino formula that needs to compute to @True/@False to determine if this mode is available for read access    |
-| writeAccessFormula  | Domino formula that needs to compute to @True/@False to determine if this mode is available for write access   |
-| deleteAccessFormula | Domino formula that needs to compute to @True/@False to determine if this mode is available for delete access  |
-| required            | Array of field names that must be provided on creation or update. Following the JSON schema specification here |
+| modeName            | 小寫字母,用於 URL 定址                                                                      |
+| fields              | 定義欄位屬性的 KeepFields 陣列(見下文)                                                      |
+| readAccessFormula   | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於讀取存取    |
+| writeAccessFormula  | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於寫入存取   |
+| deleteAccessFormula | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於刪除存取  |
+| required            | 在建立或更新時必須提供的欄位名稱陣列。這裡遵循 JSON schema 規範 |
 
-## Access formulas
+## 存取公式
 
-The availability of access formulas follows typical Notes development pattern where actions are rendered based on Formula conditions (a.k.a HideWhen formula). Typically, those formula include references to the user name, role, or group membership and item values like `Status` or `Approver`
+存取公式的可用性遵循典型的 Notes 開發模式,其中操作根據公式條件(又稱 HideWhen 公式)呈現。通常,這些公式包括對使用者名稱、角色或群組成員資格以及項目值(如 `Status` 或 `Approver`)的引用
 
 ## Domino REST API Fields
 
-We follow the ideas proposed by [JSON schema](https://json-schema.org) with the intention to support most of the constrains available there at some point in time.
+我們遵循 [JSON schema](https://json-schema.org) 提出的想法,目的是在某個時間點支援那裡可用的大部分約束。
 
 ![Domino REST API Fields](../../assets/images/SchemaKeepFields.png)
 
-| Entry       | Description                                                        |
+| 項目       | 描述                                                        |
 | ----------- | ------------------------------------------------------------------ |
-| name        | Field name mapping to item name                                    |
-| type        | Type as permitted by [JSON](https://www.json.org/json-en.html)     |
-| items       | when type = `array`, entry with type/format for array entries      |
-| format      | data format as specified in [JSON schema](https://json-schema.org) |
-|             | with the addition of Notes specific `names`, `authors`, `readers`  |
-| readyOnly\* | Field value can be read, but not written                           |
-| writeOnly\* | Field value can be written, but not read                           |
-|             | \* only one can be set true at a time                              |
-| fieldGroup  | allows to group a set of multi values into records                 |
+| name        | 映射到項目名稱的欄位名稱                                    |
+| type        | [JSON](https://www.json.org/json-en.html) 允許的類型     |
+| items       | 當 type = `array` 時,包含陣列項目的 type/format 的項目      |
+| format      | [JSON schema](https://json-schema.org) 中指定的資料格式 |
+|             | 加上 Notes 特定的 `names`、`authors`、`readers`  |
+| readyOnly\* | 欄位值可以讀取,但不能寫入                           |
+| writeOnly\* | 欄位值可以寫入,但不能讀取                           |
+|             | \* 一次只能將一個設定為 true                              |
+| fieldGroup  | 允許將一組多值分組為記錄                 |
 
 ## FieldGroups
 
-A typical Notes construct are documents containing a group of multi value fields, where values with the same index position form a record. On the REST API that's an odd construction. A document might get returned like this:
+典型的 Notes 結構是包含一組多值欄位的文件,其中具有相同索引位置的值形成記錄。在 REST API 上,這是一個奇怪的結構。文件可能會像這樣返回:
 
 ![Domino REST API Fields](../../assets/images/SampleJsonNoFieldGroup.png)
 
@@ -130,7 +130,7 @@ A typical Notes construct are documents containing a group of multi value fields
 @endjson
 -->
 
-By assigning the fields `Name`, `age` and `fruit` the **fieldGroup** `LostBoys`, Domino REST API will render them as records in an JSON Object. We opted for an object to ease processing and addressing since arrays might not have a guarantee of sequence. The result looks like this:
+透過將欄位 `Name`、`age` 和 `fruit` 指定 **fieldGroup** `LostBoys`,Domino REST API 會將它們呈現為 JSON 物件中的記錄。我們選擇物件以簡化處理和定址,因為陣列可能無法保證順序。結果如下所示:
 
 ![Domino REST API Fields](../../assets/images/SampleJsonFieldGroup.png)
 
@@ -158,32 +158,32 @@ By assigning the fields `Name`, `age` and `fruit` the **fieldGroup** `LostBoys`,
 
 ### Form aliases
 
-The form aliases object allows to specify additional values in the form item to be mapped to the form configuration in the schema. The Admin UI will use form alias information extracted from the database design, but the API isn't bound to these settings
+form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。Admin UI 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束
 
-### Sample Schema
+### 範例 Schema
 
 [![Domino REST API Fields](../../assets/images/SchemaComplete.png)](../../assets/images/SchemaComplete.png)
 
-## Enabling a database via Schema and Scope
+## 透過 Schema 和 Scope 啟用資料庫
 
-Follow the tutorial for instructions on how to do this using [Admin UI](../../tutorial/adminui.md) or [Postman or curl](../../tutorial/postmancurl.md).
+按照教學中的說明了解如何使用 [Admin UI](../../tutorial/adminui.md) 或 [Postman 或 curl](../../tutorial/postmancurl.md) 執行此操作。
 
-It's worth noting that all the actions that you can do using the Admin UI can also be done using Postman, curl, or any similar tool.
-Below are some examples to perform additional actions for database and application management, like adding a database, listing views, agents, and forms, and listing and adding application.
+值得注意的是,您可以使用 Admin UI 執行的所有操作也可以使用 Postman、curl 或任何類似工具來完成。
+以下是執行資料庫和應用程式管理的其他操作的一些範例,例如新增資料庫、列出視圖、代理程式和表單,以及列出和新增應用程式。
 
-A group of API requests is known as a collection. Each collection may have subfolders and multiple requests. Request URL or the endpoint is used to identify the link to where the API will communicate with.
+一組 API 請求稱為集合。每個集合可能有子資料夾和多個請求。請求 URL 或端點用於識別 API 將與之通訊的連結。
 
 <!-- prettier-ignore -->
 !!! note
-    The following examples require a `bearer` token, which is returned in the response of the `/api/v1/auth` api. Replace `$Bearer` in the examples below with that `bearer` token.
+    以下範例需要 `bearer` 令牌,該令牌在 `/api/v1/auth` api 的回應中返回。將以下範例中的 `$Bearer` 替換為該 `bearer` 令牌。
 
-### Add a database schema
+### 新增資料庫 schema
 
-To add a database schema, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Provide the body for `POST` request.
+要新增資料庫 schema,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。為 `POST` 請求提供主體。
 
 ![Add database](../../assets/images/adddatabaseschema.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request POST 'localhost:8880/api/setup-v1/schema?nsfPath=Demo.nsf&configName=demo' \
     --header 'Authorization: Bearer $Bearer' \
@@ -515,13 +515,13 @@ To add a database schema, run the following command. Find the applicable Request
     '
     ```
 
-### Add a database scope
+### 新增資料庫 scope
 
-To add a database scope, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Provide the body for `POST` request.
+要新增資料庫 scope,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。為 `POST` 請求提供主體。
 
 ![Adddatabase](../../assets/images/adddatabasescope.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request POST 'localhost:8880/api/setup-v1/admin/scope' \
     --header 'Authorization: Bearer $Bearer' \
@@ -535,27 +535,27 @@ To add a database scope, run the following command. Find the applicable Request 
     '
     ```
 
-### List available views
+### 列出可用視圖
 
-To list the views available through this scope, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Execute. For `GET` request, body isn't needed.
+要列出透過此 scope 可用的視圖,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
 ![ListViews](../../assets/images/listviews.png)
 
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request GET 'localhost:8880/api/v1/lists?dataSource=demo' \
     --header 'Authorization: Bearer $Bearer' \
     --header 'Accept: application/json'
     ```
 
-### Retrieve documents from the Customers view
+### 從 Customers 視圖檢索文件
 
-Find the applicable Request URL from the OpenAPI Specification document. Execute. For `GET` request, body isn't needed.
+從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
 ![RetrieveView](../../assets/images/retrieveview.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location -g --request GET 'localhost:8880/api/v1/lists/Customers?dataSource=demo' \
     --header 'Authorization: Bearer $Bearer' \
@@ -563,37 +563,37 @@ Find the applicable Request URL from the OpenAPI Specification document. Execute
     --data-raw ''
     ```
 
-### List available agents
+### 列出可用代理程式
 
-To list the agents, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Execute. For `GET` request, body isn't needed.
+要列出代理程式,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
 ![ListAgents](../../assets/images/listagents.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request GET 'localhost:8880/api/setup-v1/design/agents?dataSource=demo' \
     --header 'Authorization: Bearer $Bearer '
     ```
 
-### List available forms
+### 列出可用表單
 
-To list the forms available through this scope, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Execute. For `GET` request, body isn't needed.
+要列出透過此 scope 可用的表單,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
 ![ListForms](../../assets/images/ListForms.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request GET 'localhost:8880/api/setup-v1/design/forms?dataSource=demo' \
     --header 'Authorization: Bearer $Bearer '
     ```
 
-### Creating a document
+### 建立文件
 
-Find the applicable Request URL from the OpenAPI Specification document. In Postman, include the request body in JSON format for the `POST` request.
+從 OpenAPI 規範文件中找到適用的請求 URL。在 Postman 中,為 `POST` 請求包含 JSON 格式的請求主體。
 
 ![Create document](../../assets/images/CreateDocument.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request POST 'localhost:8880/api/v1/document?dataSource=demo' \
     --header 'Authorization: Bearer $Bearer' \
@@ -608,22 +608,22 @@ Find the applicable Request URL from the OpenAPI Specification document. In Post
     }'
     ```
 
-### Retrieving a document
+### 檢索文件
 
-Find the applicable Request URL from the OpenAPI Specification document. Execute. For `GET` request, body isn't needed.
+從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
 <!-- prettier-ignore -->
-!!! tip "Document UniversalID (unid)"
-    This API requires the Document's UniversalID (`unid`). The `unid` is returned within the response from APIs such as the Create Document (from the previous example) as well as within the list of documents retrieved from a View (from a previous example as well).
+!!! tip "文件 UniversalID (unid)"
+    此 API 需要文件的 UniversalID (`unid`)。`unid` 在 API 的回應中返回,例如建立文件(來自前面的範例)以及從視圖檢索的文件清單(也來自前面的範例)。
 
 ![RetrieveDoc](../../assets/images/retrievedoc.png)
 
 <!-- prettier-ignore -->
-!!! tip "Postman Variables"
-    In the image above `{{UNID_0}}` is a Postman Environment Variable that automatically got created if you ran the `Create Document` Postman test. This is a feature built into the Postman collection we provided.
-    If you aren't using Postman, replace that with the `unid` of the document you'd like to retrieve.
+!!! tip "Postman 變數"
+    在上圖中,`{{UNID_0}}` 是一個 Postman 環境變數,如果您執行了 `Create Document` Postman 測試,它會自動建立。這是我們提供的 Postman 集合中內建的功能。
+    如果您不使用 Postman,請將其替換為您想要檢索的文件的 `unid`。
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location -g --request GET 'localhost:8880/api/v1/document/$Unid/default?db=demo' \
     --header 'Authorization: Bearer $Bearer' \
@@ -631,13 +631,13 @@ Find the applicable Request URL from the OpenAPI Specification document. Execute
     --data-raw ''
     ```
 
-### List available applications
+### 列出可用應用程式
 
-To live the available applications, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Execute. For `GET` request, body isn't needed.
+要列出可用的應用程式,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
 ![ListApplications](../../assets/images/ListApplications.png)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request GET 'localhost:8880/api/setup-v1/admin/applications/all' \
     --header 'Authorization: Bearer $Bearer ' \
@@ -651,13 +651,13 @@ To live the available applications, run the following command. Find the applicab
     }'
     ```
 
-### Add an application
+### 新增應用程式
 
-To add an application, run the following command. Find the applicable Request URL from the OpenAPI Specification document. Provide the body for Post request.
+要新增應用程式,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。為 Post 請求提供主體。
 
 ![AddApplicationPostman](../../assets/images/createapplication.PNG)
 
-???note "cURL code snippet"
+???note "cURL 程式碼片段"
     ```bash
     curl --location --request POST 'localhost:8880/api/setup-v1/admin/application' \
     --header 'Authorization: Bearer $Bearer ' \

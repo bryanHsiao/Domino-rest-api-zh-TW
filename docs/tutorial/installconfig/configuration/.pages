@@ -5,4 +5,4 @@ nav:
   - setupfunctionalaccount.md
   - jwtconfig.md
   - admingroup.md
-  - Expose database for access: exposedb.md
+  - 讓資料庫可透過 REST API 存取: exposedb.md

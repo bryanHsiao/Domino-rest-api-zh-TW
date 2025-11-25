@@ -1,48 +1,48 @@
-# Export database schema as JSON file
+# 將資料庫 schema 匯出為 JSON 檔案
 
-## About this task
+## 關於此任務
 
-The procedure guides you on exporting the database schema in JSON format from the **Source** tab on the **Schema Management** page so that you can share the database schema across databases.
+此程序將指導您從 **Schema Management** 頁面的 **Source** 標籤以 JSON 格式匯出資料庫 schema,以便您可以跨資料庫共享資料庫 schema。
 
-## Before you begin
+## 開始之前
 
-- You have selected a schema on the **Schema Management** page.
+- 您已在 **Schema Management** 頁面上選擇了一個 schema。
 
-## Procedure
+## 程序
 
-### To download a JSON file
+### 下載 JSON 檔案
 
-1. Go to the **Source** tab, and then click the **Download** icon.
+1. 前往 **Source** 標籤,然後點擊 **Download** 圖示。
 
-    === "From Text View"
+    === "從 Text View"
 
         ![Export Source](../../assets/images/exportjson.png)
 
 
-    === "From Tree View"
+    === "從 Tree View"
 
         ![Export Source](../../assets/images/exportjson1.png)
 
-2. In the dialog indicating that the schema has been downloaded as `schema.json`, click **OK**.
+2. 在指示 schema 已下載為 `schema.json` 的對話框中,點擊 **OK**。
 
-The JSON file with `schema.json` filename and containing the source text is downloaded to your default download location. 
+包含 `schema.json` 檔案名稱和包含來源文字的 JSON 檔案將下載到您的預設下載位置。 
 
-### To create a JSON file
+### 建立 JSON 檔案
 
-1. Go to the **Source** tab, and then click the **Copy** icon. 
+1. 前往 **Source** 標籤,然後點擊 **Copy** 圖示。 
 
-    === "From Text View"
+    === "從 Text View"
 
         ![Export Source](../../assets/images/exportjson2.png)
 
 
-    === "From Tree View"
+    === "從 Tree View"
 
         ![Export Source](../../assets/images/exportjson3.png)
 
-2. In the dialog indicating that the schema has been copied to the clipboard, click **OK**.
-3. Create a JSON file using a text editor, and then paste the copied database schema.
-4. Save the JSON file.   
+2. 在指示 schema 已複製到剪貼簿的對話框中,點擊 **OK**。
+3. 使用文字編輯器建立 JSON 檔案,然後貼上複製的資料庫 schema。
+4. 儲存 JSON 檔案。   
 
 !!!tip
-    For information on importing a schema, see [Import a schema](../../references/usingwebui/schemaui.md#import-a-schema).
+    有關匯入 schema 的資訊,請參閱[匯入 schema](../../references/usingwebui/schemaui.md#import-a-schema)。

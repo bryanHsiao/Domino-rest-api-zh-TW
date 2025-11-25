@@ -1,48 +1,48 @@
-# Conversion table
+# 轉換表
 
-Here are the tables that specify how incoming Rich Text and outgoing Rich Text are converted.
-
-!!!note
-    All incoming and outgoing conversions shown here are the default processes. See [Extending Rich Text](../../../references/richtextension.md) for instructions on extending Rich Text processing.
-
-## Incoming Rich Text
-
-Incoming Rich Text is the Rich Text JSON specified on the request body as the value of a `richtext` field.
-
-The following table is a matrix for submitted types together with its supported `createAdditional` switches and how it's stored as.
+以下是指定傳入 Rich Text 和傳出 Rich Text 如何轉換的表格。
 
 !!!note
-    `createAdditional` is an optional property in the Rich Text JSON that you use to specify what **alternative** types to create additionally from the original content. It saves a `multipart/alternative` MIME that contains the original content type and the specified types in the `create additional` property. Currently, the available values for `createAdditional` are ***plain*** and ***html***.
+    此處顯示的所有傳入和傳出轉換都是預設流程。有關擴充 Rich Text 處理的說明,請參閱[擴充 Rich Text](../../../references/richtextension.md)。
+
+## 傳入 Rich Text
+
+傳入 Rich Text 是在請求主體中指定為 `richtext` 欄位值的 Rich Text JSON。
+
+下表是提交類型及其支援的 `createAdditional` 開關以及其儲存方式的矩陣。
+
+!!!note
+    `createAdditional` 是 Rich Text JSON 中的可選屬性,您可以使用它來指定要從原始內容額外建立哪些**替代**類型。它會儲存一個 `multipart/alternative` MIME,其中包含原始內容類型和 `create additional` 屬性中指定的類型。目前,`createAdditional` 的可用值為 ***plain*** 和 ***html***。
     
 
-| Submitted type        | createAdditional | Stored as                                                               | Example                                           |
-|-----------------------|------------------|-------------------------------------------------------------------------|---------------------------------------------------|
-| multipart/mixed       | -                | multipart/mixed                                                         | [Example](./incoming/multipart-mixed.md)          |
-| multipart/alternative | -                | multipart/alternative                                                   | [Example](./incoming/multipart-alternative.md)    |
-| text/plain            | -                | text/plain                                                              | [Example](./incoming/text-plain.md)               |
-| text/html             | -                | text/html                                                               | [Example](./incoming/text-html.md)                |
-| text/html             | plain            | - multipart/alternative<br>- text/html                                    | [Example](./incoming/text-html+plain.md)          |
-| text/markdown         | -                | text/markdown                                                           | [Example](./incoming/text-markdown.md)            |
-| text/markdown         | plain            | - multipart/alternative<br/>- text/markdown<br/>- text/plain                | [Example](./incoming/text-markdown+plain.md)      |
-| text/markdown         | html             | - multipart/alternative<br>- text/markdown<br>- text/html                 | [Example](./incoming/text-markdown+html.md)       |
-| text/markdown         | plain, html      | - multipart/alternative<br>- text/markdown<br>- text/plain<br>- text/html | [Example](./incoming/text-markdown+plain+html.md) |
+| 提交類型              | createAdditional | 儲存為                                                               | 範例                                           |
+|-----------------------|------------------|-------------------------------------------------------------------------|------------------------------------------------------|
+| multipart/mixed       | -                | multipart/mixed                                                         | [範例](./incoming/multipart-mixed.md)          |
+| multipart/alternative | -                | multipart/alternative                                                   | [範例](./incoming/multipart-alternative.md)    |
+| text/plain            | -                | text/plain                                                              | [範例](./incoming/text-plain.md)               |
+| text/html             | -                | text/html                                                               | [範例](./incoming/text-html.md)                |
+| text/html             | plain            | - multipart/alternative<br>- text/html                                    | [範例](./incoming/text-html+plain.md)          |
+| text/markdown         | -                | text/markdown                                                           | [範例](./incoming/text-markdown.md)            |
+| text/markdown         | plain            | - multipart/alternative<br/>- text/markdown<br/>- text/plain                | [範例](./incoming/text-markdown+plain.md)      |
+| text/markdown         | html             | - multipart/alternative<br>- text/markdown<br>- text/html                 | [範例](./incoming/text-markdown+html.md)       |
+| text/markdown         | plain, html      | - multipart/alternative<br>- text/markdown<br>- text/plain<br>- text/html | [範例](./incoming/text-markdown+plain+html.md) |
 
 !!!warning
-    Updating the `richtext` field in Notes client may alter what Domino REST API has stored in it. For example, a stored `multipart/alternative` gets overwritten if the `richtext` field is updated using the Notes client.
+    在 Notes 客戶端中更新 `richtext` 欄位可能會改變 Domino REST API 儲存在其中的內容。例如,如果使用 Notes 客戶端更新 `richtext` 欄位,儲存的 `multipart/alternative` 會被覆寫。
 
-## Outgoing Rich Text
+## 傳出 Rich Text
 
-Outgoing Rich Text is how the value of the `richtext` field is shown in the response body.
+傳出 Rich Text 是 `richtext` 欄位的值在回應主體中的顯示方式。
 
-The following table shows the content of the `richtext` field, its different `richTextAs` values, and their corresponding results.
+下表顯示 `richtext` 欄位的內容、其不同的 `richTextAs` 值及其對應的結果。
 
-| Content  | richTextAs | Result type     | Notes                                                          | Example                                                                                                                                                                                                             |
-|----------|------------|-----------------|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Rich Text | mime       | multipart/mixed |                                                                | [Example](./outgoing/richtext-mime.md)                                                                                                                                                                              |
-| Rich Text | html       | text/html       |                                                                | [Example](./outgoing/richtext-html.md)                                                                                                                                                                              |
-| Rich Text | plain      | text/plain      |                                                                | [Example](./outgoing/richtext-plain.md)                                                                                                                                                                             |
-| Rich Text | markdown   | text/markdown   |                                                                | [Example](./outgoing/richtext-markdown.md)                                                                                                                                                                          |
-| MIME     | mime       | multipart/mixed |                                                                | [Example 1](./outgoing/mime-mime-1.md)<br>[Example 2](./outgoing/mime-mime-2.md)                                                                                                                                    |
-| MIME     | html       | text/html       | Fallbacks:<br/>- text/markdown &rarr; html                          | [Example 1](./outgoing/mime-html-1.md)<br>[Example 2](./outgoing/mime-html-2.md)<br>[Example 3](./outgoing/mime-html-3.md)<br>[Example 4](./outgoing/mime-html-4.md)                                                |
-| MIME     | markdown   | text/markdown   | Fallbacks:<br/>- text/html &rarr; markdown                          | [Example 1](./outgoing/mime-markdown-1.md)<br>[Example 2](./outgoing/mime-markdown-2.md)<br>[Example 3](./outgoing/mime-markdown-3.md)<br>[Example 4](./outgoing/mime-markdown-4.md)                                |
-| MIME     | plain      | text/plain      | Fallbacks:<br/>- text/html &rarr; plain<br>- text/markdown &rarr; plain | [Example 1](./outgoing/mime-plain-1.md)<br>[Example 2](./outgoing/mime-plain-2.md)<br>[Example 3](./outgoing/mime-plain-3.md)<br>[Example 4](./outgoing/mime-plain-4.md)<br>[Example 5](./outgoing/mime-plain-5.md) |
+| 內容  | richTextAs | 結果類型     | 備註                                                          | 範例                                                                                                                                                                                                             |
+|----------|------------|-----------------|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Rich Text | mime       | multipart/mixed |                                                                | [範例](./outgoing/richtext-mime.md)                                                                                                                                                                              |
+| Rich Text | html       | text/html       |                                                                | [範例](./outgoing/richtext-html.md)                                                                                                                                                                              |
+| Rich Text | plain      | text/plain      |                                                                | [範例](./outgoing/richtext-plain.md)                                                                                                                                                                             |
+| Rich Text | markdown   | text/markdown   |                                                                | [範例](./outgoing/richtext-markdown.md)                                                                                                                                                                          |
+| MIME     | mime       | multipart/mixed |                                                                | [範例 1](./outgoing/mime-mime-1.md)<br>[範例 2](./outgoing/mime-mime-2.md)                                                                                                                                    |
+| MIME     | html       | text/html       | 備援:<br/>- text/markdown &rarr; html                          | [範例 1](./outgoing/mime-html-1.md)<br>[範例 2](./outgoing/mime-html-2.md)<br>[範例 3](./outgoing/mime-html-3.md)<br>[範例 4](./outgoing/mime-html-4.md)                                                |
+| MIME     | markdown   | text/markdown   | 備援:<br/>- text/html &rarr; markdown                          | [範例 1](./outgoing/mime-markdown-1.md)<br>[範例 2](./outgoing/mime-markdown-2.md)<br>[範例 3](./outgoing/mime-markdown-3.md)<br>[範例 4](./outgoing/mime-markdown-4.md)                                |
+| MIME     | plain      | text/plain      | 備援:<br/>- text/html &rarr; plain<br>- text/markdown &rarr; plain | [範例 1](./outgoing/mime-plain-1.md)<br>[範例 2](./outgoing/mime-plain-2.md)<br>[範例 3](./outgoing/mime-plain-3.md)<br>[範例 4](./outgoing/mime-plain-4.md)<br>[範例 5](./outgoing/mime-plain-5.md) |

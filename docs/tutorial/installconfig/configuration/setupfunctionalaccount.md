@@ -1,20 +1,20 @@
-# Set up functional accounts
+# 設定功能帳戶
 
-You need functional accounts to enable access to the following endpoints that aren't associated with regular user IDs:
+您需要功能帳戶來啟用對以下未與一般使用者 ID 關聯的端點的存取：
 
-- Management console (Port 8889)
-- Metrics endpoint (Port 8890)
-- Health check (Port 8886)
+- 管理控制台 (Port 8889)
+- 指標端點 (Port 8890)
+- 健康檢查 (Port 8886)
 
-## About this task
+## 關於此任務
 
-The procedure guides you in setting up a functional account.
+本程序引導您設定功能帳戶。
 
-## Create user and password to **initially** access the Management console
+## 建立使用者和密碼以**初始**存取 Management console
 
-You need access to the **Management console** to use its utility function to salt and encrypt passwords.
+您需要存取 **Management console** 才能使用其實用功能對密碼進行加鹽和加密。
 
-1. Create a `tempmanagement.json` file in your `[NotesData]/keepconfig.d` directory with the following content:
+1. 在您的 `[NotesData]/keepconfig.d` 目錄中建立一個 `tempmanagement.json` 檔案，內容如下：
 
     ```json
     {
@@ -29,28 +29,28 @@ You need access to the **Management console** to use its utility function to sal
     }
     ```
 
-    This creates the user *Doctor Notes* with the password set to *password* to access the **Management console**.
+    這會建立使用者 *Doctor Notes*，密碼設定為 *password*，以存取 **Management console**。
 
-2. Restart Domino REST API.
+2. 重新啟動 Domino REST API。
 
 !!! tip
 
-    **Don't leave default passwords in your system**. When done with generating new salted passwords, securely back-up `tempmanagement.json` to prevent unauthorized access, and then restart Domino REST API.
+    **不要在您的系統中保留預設密碼**。完成產生新的加鹽密碼後，請安全地備份 `tempmanagement.json` 以防止未經授權的存取，然後重新啟動 Domino REST API。
 
-## Generate salted password
+## 產生加鹽密碼
 
-This procedure enables you to generate a salted and encrypted password for use in your functional account.
+此程序使您能夠產生加鹽和加密的密碼，以用於您的功能帳戶。
 
-1. Log in to the **Management console** (Port 8889) using username `Doctor Notes` with password `password`.
-2. On the **Management console**, enter the password you want to set in the **Salt this** text field.
-3. Click **Salt**. The salted password is shown.
-4. Save the password and the salted password.
+1. 使用使用者名稱 `Doctor Notes` 和密碼 `password` 登入 **Management console** (Port 8889)。
+2. 在 **Management console** 上，在 **Salt this** 文字欄位中輸入您想要設定的密碼。
+3. 點擊 **Salt**。將顯示加鹽密碼。
+4. 儲存密碼和加鹽密碼。
 
-You use the password when logging in to the endpoints, while you use the salted password to set up the functional account to access the endpoints.
+您在登入端點時使用密碼，而在設定功能帳戶以存取端點時使用加鹽密碼。
 
-## Create functional accounts
+## 建立功能帳戶
 
-1. Create a JSON file in the `[NotesData]/keepconfig.d` directory with the following JSON structure:
+1. 在 `[NotesData]/keepconfig.d` 目錄中建立一個具有以下 JSON 結構的 JSON 檔案：
 
     ![Functional Users](../../../assets/images/FunctionalUsers.png)
 
@@ -65,11 +65,11 @@ You use the password when logging in to the endpoints, while you use the salted 
     }
     ```
 
-2. In each of the sections, specify a user object in the same way:
+2. 在每個區段中，以相同的方式指定使用者物件：
 
     ![Functional User](../../../assets/images/FunctionalUser.png)
 
-    **Example 1**
+    **範例 1**
 
     ```json
     {
@@ -80,7 +80,7 @@ You use the password when logging in to the endpoints, while you use the salted 
     }
     ```
 
-    **Example 2**
+    **範例 2**
 
     ```json
     {
@@ -92,18 +92,18 @@ You use the password when logging in to the endpoints, while you use the salted 
     }
     ```
 
-    | Key | Purpose |
+    | 鍵 | 用途 |
     | :--- | :--- |
-    | JSON key | UserId for authentication, case-sensitive, no variations. In the examples, `metrics` and `John Doe` are JSON keys. You can use other values for the JSON key. |
-    | active | true or false, set to false to temporarily disable an account. |
-    | CN | **Optional**: Common name in X500 format. When defined, the name is for display only. You still need to log in using the JSON key as your username. |
-    | secret | The salted and encrypted password you [generated](setupfunctionalaccount.md#generate-salted-password).|
+    | JSON key | 用於驗證的 UserId，區分大小寫，無變體。在範例中，`metrics` 和 `John Doe` 是 JSON key。您可以使用其他值作為 JSON key。 |
+    | active | true 或 false，設定為 false 可暫時停用帳戶。 |
+    | CN | **可選**: X500 格式的通用名稱。定義後，該名稱僅用於顯示。您仍然需要使用 JSON key 作為使用者名稱登入。 |
+    | secret | 您[產生](setupfunctionalaccount.md#generate-salted-password)的加鹽和加密密碼。|
 
-3. Restart Domino REST API on all servers with this new configuration.
+3. 使用此新配置在所有伺服器上重新啟動 Domino REST API。
 
-## Expected output
+## 預期輸出
 
-Using the examples provided, your `tempmanagement.json` file might look like the following example JSON structure:
+使用提供的範例，您的 `tempmanagement.json` 檔案可能類似於以下範例 JSON 結構：
 
   ```json
     {
@@ -131,13 +131,13 @@ Using the examples provided, your `tempmanagement.json` file might look like the
     }
   ```
 
-Based on the example, you can log in to the **Management console** (Port 8889) using the username *Doctor Notes*, to the Metrics endpoint (Port8890) using the username *metrics*, and to the Health check (Port 8886) using the username *John Doe*. You have to use the password corresponding to the salted password you configured for each username.
+根據範例，您可以使用使用者名稱 *Doctor Notes* 登入 **Management console** (Port 8889)，使用使用者名稱 *metrics* 登入指標端點 (Port 8890)，並使用使用者名稱 *John Doe* 登入健康檢查 (Port 8886)。您必須使用與您為每個使用者名稱配置的加鹽密碼相對應的密碼。
 
-For more information, see [Functional accounts](../../../references/functionalUsers.md).
+有關更多資訊，請參閱[功能帳戶](../../../references/functionalUsers.md)。
 
-## Next step
+## 下一步
 
-Proceed to [Configure JWT](jwtconfig.md).
+前往[配置 JWT](jwtconfig.md)。
 
 
 <!--

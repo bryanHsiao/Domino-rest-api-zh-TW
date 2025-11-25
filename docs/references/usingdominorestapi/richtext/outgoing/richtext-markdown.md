@@ -1,17 +1,17 @@
-# Example: Outgoing Rich Text content as Markdown
+# 範例:傳出 Rich Text 內容為 Markdown
 
-Let's say you want to retrieve the following Rich Text content as Markdown:
+假設您想以 Markdown 格式擷取以下 Rich Text 內容:
 
-![Example Rich Text content](../../../../assets/images/ExampleRichtextContent.png)
+![範例 Rich Text 內容](../../../../assets/images/ExampleRichtextContent.png)
 
-Set the value of `richTextAs` query parameter to `markdown`, and retrieve the document that contains it.
+將 `richTextAs` 查詢參數的值設定為 `markdown`,然後擷取包含它的文件。
 
-You should get the following in the `richtext` field response:
+您應該會在 `richtext` 欄位回應中獲得以下內容:
 
 ```json
 {
   "type": "text/markdown",
   "encoding": "PLAIN",
-  "content": "I AM OVERWRITING THIS!  \nCan't do anything about it :P  \nYou have no power here...\n"
+  "content": "I AM OVERWRITING THIS!  \\nCan't do anything about it :P  \\nYou have no power here...\\n"
 }
 ```

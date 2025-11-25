@@ -3,18 +3,18 @@ hide:
   - toc
 ---
 
-# Scheme and scope overview
+# 架構和範圍概覽
 
-Introduces key concepts essential to working with and using the Domino REST API.
+介紹使用 Domino REST API 的關鍵概念。
 
-## [Schema and scope](schemascope.md)
+## [架構和範圍](schemascope.md)
 
-Introduces two key concepts for managing API access to Domino databases.
+介紹管理對 Domino 資料庫的 API 存取的兩個關鍵概念。
 
-## [Scopes](scopes.md)
+## [範圍](scopes.md)
 
-Introduces scopes used to specify and limit the resources an API can access to ensure secure and tailored permissions based on the authenticated user’s requirements and database access control.
+介紹用於指定和限制 API 可以存取的資源的範圍,以根據經過身份驗證的使用者的要求和資料庫存取控制確保安全和量身定制的權限。
 
-## [Schema components](schemacomp.md)
+## [架構元件](schemacomp.md)
 
-Introduces schema components that are essential for developers to configure and customize the API exposure of Domino applications.
+介紹對於開發人員配置和自訂 Domino 應用程式的 API 公開至關重要的架構元件。

@@ -1,62 +1,62 @@
-# Edit database view of a schema
+# 編輯 schema 的資料庫視圖
 
-## About this task
+## 關於此任務
 
 !!! note
 
-    You don’t need to edit the database view if the database view design meets your requirements. Only edit it if you want to select specific columns or assign meaningful external names to the columns.
+    如果資料庫視圖設計符合您的要求,則不需要編輯資料庫視圖。只有當您想要選擇特定欄位或為欄位指定有意義的外部名稱時才需要編輯它。
 
-The procedures guide you in editing a database view of a schema so you can:
+這些程序將指導您編輯 schema 的資料庫視圖,以便您可以:
 
-- select the columns you want to include in the view
-- edit the external name of each selected column
-- reset an edited view to its initial state
+- 選擇要包含在視圖中的欄位
+- 編輯每個選定欄位的外部名稱
+- 將編輯過的視圖重設為其初始狀態
 
-## Before you begin
+## 開始之前
 
-The view should be in **Active** status. For more information, see [Activate a view](../../references/usingwebui/schemaui.md#activate-a-view).
+視圖應處於 **Active** 狀態。有關更多資訊,請參閱[啟用視圖](../../references/usingwebui/schemaui.md#activate-a-view)。
 
-## Procedures
+## 程序
 
-### To edit a view
+### 編輯視圖
 
-1. Log in to the Domino REST API Admin UI and click **Database Management - REST API**.
-2. Select a schema on the **Schema Management** page.
-3. Click **Database Views** from the menu bar. 
-4. Click the pencil icon corresponding to the name of the view you want to edit. The **Edit (view name) Columns** page opens.
-5. From the left pane, select the columns that you want to include in the view. The names of the selected columns should appear in the right pane under **Column Name**.
+1. 登入 Domino REST API Admin UI 並點擊 **Database Management - REST API**。
+2. 在 **Schema Management** 頁面上選擇一個 schema。
+3. 從選單列點擊 **Database Views**。 
+4. 點擊與您想要編輯的視圖名稱對應的鉛筆圖示。**Edit (view name) Columns** 頁面開啟。
+5. 從左側窗格中,選擇您想要包含在視圖中的欄位。選定欄位的名稱應出現在右側窗格的 **Column Name** 下。
 
     !!! tip
 
-        - The order in which you select the names of the columns corresponds to the order of the columns.
-        - Click **Add All** if you want to add all the columns. 
-        - To delete a selected column, click the corresponding trash icon. 
+        - 您選擇欄位名稱的順序對應於欄位的順序。
+        - 如果您想要新增所有欄位,請點擊 **Add All**。 
+        - 要刪除選定的欄位,請點擊對應的垃圾桶圖示。 
 
     ![Edit view name column](../../assets/images/editviewcolumn.png){: style="height:80%;width:80%"}
 
-6. **(Optional)** Set the external name of a selected column by entering a name in the corresponding text field under **External Name**.
+6. **(可選)** 透過在 **External Name** 下的對應文字欄位中輸入名稱來設定選定欄位的外部名稱。
 
     !!!note
-        The text field under **External Name** corresponding to a selected column shows the column name, the column title, or the set external name of the column in a read-only format.
+        **External Name** 下與選定欄位對應的文字欄位以唯讀格式顯示欄位名稱、欄位標題或欄位的設定外部名稱。
 
-7. Click **Save**. A notification informs you that the schema has been successfully updated.
+7. 點擊 **Save**。通知會告知您 schema 已成功更新。
 
-### Expected result
+### 預期結果
 
-- The view now only shows the columns that you have selected. 
-- On the **Database Views** tab, the edited view is shown in bold font as shown in the example image. Hovering over the question mark icon beside the edited view displays a statement that a change has been made in the view.  
+- 視圖現在僅顯示您選擇的欄位。 
+- 在 **Database Views** 標籤上,編輯過的視圖以粗體字型顯示,如範例圖片所示。將滑鼠懸停在編輯過的視圖旁邊的問號圖示上會顯示一條聲明,指出視圖已進行變更。  
 
 ![Updated view](../../assets/images/updateddbview.png){: style="height:80%;width:80%"}
 
-### To reset an edited view
+### 重設編輯過的視圖
 
-1. Log in to the Domino REST API Admin UI and click **Database Management - REST API**.
-2. On the **Schema Management** page, select a schema.
-3. Click **Database Views** from the menu bar.
-4. Click the pencil icon corresponding to the name of an edited view you want to reset. The **Edit (view name) Columns** page opens.
-5. Click **Reset**. A confirmation dialog appears.
-6. Click **Yes**. A notification informs you that the schema has been successfully updated.
+1. 登入 Domino REST API Admin UI 並點擊 **Database Management - REST API**。
+2. 在 **Schema Management** 頁面上,選擇一個 schema。
+3. 從選單列點擊 **Database Views**。
+4. 點擊與您想要重設的編輯過視圖名稱對應的鉛筆圖示。**Edit (view name) Columns** 頁面開啟。
+5. 點擊 **Reset**。確認對話框出現。
+6. 點擊 **Yes**。通知會告知您 schema 已成功更新。
 
-### Expected result
+### 預期結果
 
-The view is reset to its initial state showing all its columns.
+視圖重設為其初始狀態,顯示其所有欄位。

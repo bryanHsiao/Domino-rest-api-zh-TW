@@ -1,26 +1,26 @@
-# Reserved Form mode names
+# 保留的表單模式名稱
 
-Use form modes to specify what data can be read or written to documents using the form name in their form item. While you are free to pick any name (lower case, no special characters), there are names with a special purpose, namely:
+使用表單模式來指定可以使用表單項目中的表單名稱讀取或寫入文件的資料。雖然您可以自由選擇任何名稱(小寫,無特殊字元),但有些名稱具有特殊用途,即:
 
 ## default
 
-The `default` mode is, as the name implies, the default when creating or reading documents and in the absence of an explicitly specified `mode=` parameter
+`default` 模式,顧名思義,是在建立或讀取文件時的預設值,並且在沒有明確指定 `mode=` 參數的情況下使用
 
 ## dql
 
-When data is queried by [DQL](https://help.hcltechsw.com/dom_designer/12.0.1/basic/dql_overview.html), forms need a `dql` mode to return values. The mode specified what data gets returned. If a form doesn't have a `dql` mode, no data will be returned for that form in a DQL query.
+當透過 [DQL](https://help.hcltechsw.com/dom_designer/12.0.1/basic/dql_overview.html) 查詢資料時,表單需要 `dql` 模式來返回值。該模式指定返回哪些資料。如果表單沒有 `dql` 模式,則在 DQL 查詢中不會為該表單返回任何資料。
 
 ## odata
 
-The `odata` mode lets you define the data that comes through OData endpoints. The API support the OData standard [Open Data Protocol(OData)](https://www.odata.org). If a form doesn't have an `odata` mode, then an OData won't return any data for that form.
+`odata` 模式讓您定義透過 OData 端點傳遞的資料。API 支援 OData 標準 [Open Data Protocol(OData)](https://www.odata.org)。如果表單沒有 `odata` 模式,則 OData 不會為該表單返回任何資料。
 
 ## raw
 
-Needed for `/api/v1/raw` endpoint. The endpoint `/api/v1/raw` will only return data when the mode `raw` exists for the form requested and the user has the permission, expressed in the @formula of the raw mode definition. Typically you want to restrict raw access to admin and support users.
+`/api/v1/raw` 端點需要。端點 `/api/v1/raw` 僅在請求的表單存在模式 `raw` 且使用者具有在 raw 模式定義的 @formula 中表達的權限時才會返回資料。通常,您希望將 raw 存取限制為管理員和支援使用者。
 
 ## vsheet
 
-The [Virtual Spreadsheet feature](../../howto/production/virtualsheet.md) uses the `vsheet` mode to save the changes made on each view entry to its respective document. It's recommended that this mode contains all fields that the form has. The Virtual Spreadsheet feature won't be able to save any changes without this mode.
+[虛擬試算表功能](../../howto/production/virtualsheet.md)使用 `vsheet` 模式將對每個視圖條目所做的變更儲存到其各自的文件中。建議此模式包含表單具有的所有欄位。沒有此模式,虛擬試算表功能將無法儲存任何變更。
 
 !!!note
-    `raw` mode returns all fields without translation or adjustment.
+    `raw` 模式返回所有欄位,無需轉換或調整。

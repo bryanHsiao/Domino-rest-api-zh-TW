@@ -1,65 +1,65 @@
-# Access Domino OData in MS-Excel
+# 在 MS-Excel 中存取 Domino OData
 
-The Domino REST API allows exporting of data from Notes databases to [OData](https://www.odata.org) format, which can then be read by applications like Excel for Windows and Mac, Salesforce, SAP and Business Intelligence.
-This means that the data in a Notes database can be displayed in something as simple as Excel with just a few clicks.
+Domino REST API 允許將 Notes 資料庫中的資料匯出為 [OData](https://www.odata.org) 格式,然後可以由 Excel for Windows 和 Mac、Salesforce、SAP 和商業智慧等應用程式讀取。
+這意味著 Notes 資料庫中的資料只需點擊幾下即可顯示在像 Excel 這樣簡單的應用程式中。
 
-## For Windows
+## Windows 版本
 
-1. Open Microsoft Excel[^1] and create a Blank Workbook.
-2. Select **Data** &rarr; **Get Data** &rarr; **From Other Sources** &rarr; **From ODataFeed**.
+1. 開啟 Microsoft Excel[^1] 並建立空白活頁簿。
+2. 選擇 **資料** &rarr; **取得資料** &rarr; **從其他來源** &rarr; **從 OData 摘要**。
 
       ![FromODataFeed](../../assets/images/FromODataFeed.png)
 
-3. Point it to an application on the Domino server. In the example, it's pointed to a To-do application.
+3. 將其指向 Domino 伺服器上的應用程式。在此範例中,它指向待辦事項應用程式。
 
       ![serverURL](../../assets/images/serverURL.png)
 
-4. Click **OK**.
+4. 點擊 **確定**。
 
       ![NotesDatabase](../../assets/images/NotesDatabase.png)
 
-5. Select **Load** to display the Notes data in Excel. The structure of the Notes database is understood.
+5. 選擇 **載入** 以在 Excel 中顯示 Notes 資料。Notes 資料庫的結構已被理解。
 
       ![NotesDataInExcel](../../assets/images/NotesDataInExcel.png)
 
-## For Mac
+## Mac 版本
 
-1. Open Microsoft Excel[^1] and create a Blank Workbook.
-2. Go to **Data**&nbsp;&rarr;&nbsp;**Get Data (Power Query)**&nbsp;&rarr;&nbsp;**Other**, and then select **OData**.
+1. 開啟 Microsoft Excel[^1] 並建立空白活頁簿。
+2. 前往 **資料**&nbsp;&rarr;&nbsp;**取得資料 (Power Query)**&nbsp;&rarr;&nbsp;**其他**,然後選擇 **OData**。
 
       ![MacExcelFromODataFeed](../../assets/images/MacExcelODataFeed.png)
 
-3. For **Connection settings**, enter your Domino REST API OData endpoint to the **URL** field.
+3. 在 **連線設定** 中,將您的 Domino REST API OData 端點輸入到 **URL** 欄位。
 
-      For example: `https://restapi.myhost.com/api/v1/odata/scopename`
+      例如: `https://restapi.myhost.com/api/v1/odata/scopename`
 
-      where:
+      其中:
 
-      - `https://restapi.myhost.com` should be replaced with your Domino REST API host
-      - `scopename` should be replaced with the name of your specific Domino REST API database
+      - `https://restapi.myhost.com` 應替換為您的 Domino REST API 主機
+      - `scopename` 應替換為您特定 Domino REST API 資料庫的名稱
 
-4. For **Connection credentials**, set **Authentication kind** to **Basic** and enter your Domino REST API username and password to the corresponding **Username** and **Password** fields.
+4. 在 **連線憑證** 中,將 **驗證類型** 設定為 **基本**,並將您的 Domino REST API 使用者名稱和密碼輸入到相應的 **使用者名稱** 和 **密碼** 欄位。
 
       ![MacExcelODataFeedConfiguration](../../assets/images/MacExcelODataFeedConfiguration.png)
 
-5. Click **Next**.
-6. Select the form you wish to load and a preview of the Excel table is shown on the right side.
+5. 點擊 **下一步**。
+6. 選擇您想要載入的表單,Excel 表格的預覽會顯示在右側。
 
       ![MacExcelODataFeedForm](../../assets/images/MacExcelODataFeedForm.png)
 
-7. Click **Load**. You can now see the Notes data in your workbook.
+7. 點擊 **載入**。您現在可以在活頁簿中看到 Notes 資料。
 
-      Loading of Notes data might take a while depending on the number of rows.
+      載入 Notes 資料可能需要一些時間,具體取決於列數。
 
       ![MacExcelODataFeedLoaded](../../assets/images/MacExcelODataFeedLoaded.png)
 
 !!! info
 
-    - The Excel sheet is a live document. Any update to the Notes database is seen when you click **Refresh**.
-    - At the moment, only basic authentication is supported.
+    - Excel 工作表是即時文件。當您點擊 **重新整理** 時,可以看到 Notes 資料庫的任何更新。
+    - 目前僅支援基本驗證。
 
-## Additional information
+## 其他資訊
 
-OData feed for MS Excel is read-only, if you want to read and write using MS Excel, you can try out [Virtual Spreadsheet](../../howto/production/virtualsheet.md).
+MS Excel 的 OData 摘要是唯讀的,如果您想使用 MS Excel 進行讀取和寫入,可以嘗試 [Virtual Spreadsheet](../../howto/production/virtualsheet.md)。
 
-[^1]: Microsoft and Microsoft Excel are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
+[^1]: Microsoft 和 Microsoft Excel 是 Microsoft Corporation 在美國和/或其他國家/地區的註冊商標或商標。

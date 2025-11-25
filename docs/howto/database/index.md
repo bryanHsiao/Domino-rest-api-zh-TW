@@ -1,19 +1,19 @@
-# Database
+# 資料庫
 
 --8<-- "future.md"
 
-Topics to guide you in completing database-related goals and tasks in relation to Domino REST API:
+指導您完成與 Domino REST API 相關的資料庫相關目標和任務的主題:
 
-- [Edit database schema JSON](editsourcejson.md)
+- [編輯資料庫 schema JSON](editsourcejson.md)
 
-- [Edit database view of a schema](editviewcolumn.md)
+- [編輯 schema 的資料庫視圖](editviewcolumn.md)
 
-- [Enable a database](enablingadb.md)
+- [啟用資料庫](enablingadb.md)
 
-- [Enable excluded database files and directories](excludeddb.md)
+- [啟用排除的資料庫檔案和目錄](excludeddb.md)
 
-- [Export database schema as JSON file](exportsourcejson.md)
+- [將資料庫 schema 匯出為 JSON 檔案](exportsourcejson.md)
 
-- [Use external names in schema definitions](externalnames.md)
+- [在 schema 定義中使用外部名稱](externalnames.md)
 
-- [Adjust number of retrieved entries when pulling in view data](pullviewdata.md)
+- [調整拉取視圖資料時檢索的項目數](pullviewdata.md)

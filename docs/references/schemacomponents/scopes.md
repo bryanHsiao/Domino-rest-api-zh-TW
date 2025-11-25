@@ -5,20 +5,20 @@ title: Scopes
 #nav_order: 1
 ---
 
-# Scopes
+# 範圍
 
-When a Domino REST API access presents its [JWT](https://jwt.io/) claim, it includes a `scopes` element.
-This element determines what resources the API access intends to use.
+當 Domino REST API 存取呈現其 [JWT](https://jwt.io/) 聲明時,它包含一個 `scopes` 元素。
+此元素決定 API 存取打算使用哪些資源。
 
-Scopes are a space-separated lists of values. By default, a user who authenticates with Domino to gain a JWT token has the following scope values in the claim:
+範圍是以空格分隔的值列表。預設情況下,使用 Domino 進行身份驗證以獲得 JWT 權杖的使用者在聲明中具有以下範圍值:
 
-- MAIL: Access to the user's mailbox and calendar.
-- $DATA: Access to any application the user has access to.
-- $DECRYPT: Access to decrypt encrypted items if the database has decryption enabled. (Requires proper setup.)
-- $SETUP: Access control to endpoints that run write operations (CUD) in the `/setup-v1/` URL space. When your application is accessing endpoints that run write operations (CUD) in the `/setup-v1/` URL space, update your scope from `$DATA` to `$DATA $SETUP`.
+- MAIL: 存取使用者的郵箱和日曆。
+- $DATA: 存取使用者有權存取的任何應用程式。
+- $DECRYPT: 如果資料庫已啟用解密,則存取解密加密項目。(需要適當的設定。)
+- $SETUP: 存取控制在 `/setup-v1/` URL 空間中執行寫入操作 (CUD) 的端點。當您的應用程式存取在 `/setup-v1/` URL 空間中執行寫入操作 (CUD) 的端點時,請將您的範圍從 `$DATA` 更新為 `$DATA $SETUP`。
 
-A scope doesn't **open** access to a resource; that's the job of the database ACL. A scope **limits** access.
+範圍不會**開啟**對資源的存取;這是資料庫 ACL 的工作。範圍**限制**存取。
 
-Besides the default scopes of `MAIL`, `$DATA`, `$DECRYPT`, and `$SETUP`, any of the database aliases can be used as a scope term. This allows an IdP to ask a user for tailored permissions in an OIDC flow to limit exact access required instead of having the full user spectrum.
+除了 `MAIL`、`$DATA`、`$DECRYPT` 和 `$SETUP` 的預設範圍外,任何資料庫別名都可以用作範圍術語。這允許 IdP 在 OIDC 流程中要求使用者提供量身定制的權限,以限制所需的確切存取,而不是擁有完整的使用者範圍。
 
-For more information, see [Scope](../../topicguides/understanding.md#databases-schemas-and-scopes).
+有關更多資訊,請參閱[範圍](../../topicguides/understanding.md#databases-schemas-and-scopes)。

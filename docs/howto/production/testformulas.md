@@ -1,37 +1,37 @@
-# Test formulas
+# 測試公式
 
-## About this task
+## 關於此任務
 
-Guides you on testing if a user has read, write, and delete access to the database form based on the **Formula for Read Access**, **Formula for Write Access**, and **Formula for Delete Access** in the **Mode Settings** in the **Admin UI**.
+引導您測試使用者是否根據 **Admin UI** 中 **Mode Settings** 的 **Formula for Read Access**、**Formula for Write Access** 和 **Formula for Delete Access** 對資料庫表單具有讀取、寫入和刪除存取權限。
 
 ![Mode Settings](../../assets/images/modesettings.png)
 
-## Before you begin
+## 開始之前
 
-- You have the hierarchical or canonical name of the user whose access you want to test. 
-- You have obtained the UNID of the database form for which you want to test the user's access.
-- You are already in the database form **Access Mode** page. For more information, see [Change form configuration](../../references/usingwebui/schemaui.md#change-form-configuration).
+- 您擁有要測試其存取權限的使用者的階層式或標準名稱。
+- 您已取得要測試使用者存取權限的資料庫表單的 UNID。
+- 您已在資料庫表單 **Access Mode** 頁面中。有關更多資訊,請參閱[變更表單配置](../../references/usingwebui/schemaui.md#change-form-configuration)。
 
-## Procedure
+## 程序
 
-1. Under **Mode Settings**, click **Test Formulas**. The **Test Formulas** pane opens. 
-2. Select the checkbox corresponding to the formula you want to test.
-3. Enter the name of the user, whose access you want to test, in either a hierarchical format or canonical format in the **User Name** text box.
-4. Enter the UNID of the document or database form in the **Document Id** text box.
-5. Click **Run Test**.
+1. 在 **Mode Settings** 下,點擊 **Test Formulas**。**Test Formulas** 窗格開啟。
+2. 選擇與您要測試的公式對應的核取方塊。
+3. 在 **User Name** 文字方塊中以階層式格式或標準格式輸入您要測試其存取權限的使用者名稱。
+4. 在 **Document Id** 文字方塊中輸入文件或資料庫表單的 UNID。
+5. 點擊 **Run Test**。
 
 ![Test Formulas](../../assets/images/testformula.png){: style="height:75%;width:75%"}
 
 !!!note
 
-    The test takes into account the assigned access level of the user with respect to the Domino database.
+    測試會考慮使用者相對於 Domino 資料庫的已分配存取層級。
 
-## Expected result
+## 預期結果
 
-The default formula for read and write access is [`@True`](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_TRUE.html), while the default formula for delete access is [`@False`](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_FALSE.html). If the tested user has read and write access and doesn't have delete access to the database form, the test result should be as shown below:
+讀取和寫入存取的預設公式是 [`@True`](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_TRUE.html),而刪除存取的預設公式是 [`@False`](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_FALSE.html)。如果測試的使用者對資料庫表單具有讀取和寫入存取權限,但沒有刪除存取權限,則測試結果應如下所示:
 
 ![Test Formulas](../../assets/images/testformula1.png){: style="height:75%;width:75%"}
 
-## Additional information
+## 其他資訊
 
-You can also add a formula based on Formula Language to the **On Save Formula** and **On Load Formula** and have it tested using the same procedure. For more information, see [Formula Language](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_NOTES_FORMULA_LANGUAGE.html). 
+您還可以根據 Formula Language 將公式新增到 **On Save Formula** 和 **On Load Formula**,並使用相同的程序對其進行測試。有關更多資訊,請參閱 [Formula Language](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_NOTES_FORMULA_LANGUAGE.html)。

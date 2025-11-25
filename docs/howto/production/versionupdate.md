@@ -1,31 +1,31 @@
-# Update Domino REST API to the latest release version
+# 更新 Domino REST API 到最新發行版本
 
-## About this task
+## 關於此任務
 
-The procedure guides you on how to update your installed Domino REST API to the latest release version. It's recommended to always update to the latest release version to take advantage of the new features and improvements of Domino REST API.
+本程序將引導您如何將已安裝的 Domino REST API 更新到最新發行版本。建議始終更新到最新發行版本,以利用 Domino REST API 的新功能和改進。
 
-## Before you begin
+## 開始之前
 
-- When updating installed Domino REST API on Linux, Mac, or Windows, [download the latest release version of the Domino REST API multi-platform installer](../../tutorial/installconfig/install/downloaddrapi.md).
+- 在 Linux、Mac 或 Windows 上更新已安裝的 Domino REST API 時,[下載最新發行版本的 Domino REST API 多平台安裝程式](../../tutorial/installconfig/install/downloaddrapi.md)。
 
-- When updating Domino REST API running with Docker image:
+- 在更新使用 Docker 映像執行的 Domino REST API 時:
 
-    - [Download the docker image of the latest release version of Domino REST API](../../tutorial/installconfig/install/downloaddrapi.md).
+    - [下載最新發行版本的 Domino REST API 的 docker 映像](../../tutorial/installconfig/install/downloaddrapi.md)。
 
-    - You can also take note of the latest Docker image version for docker compose `.env` file from Harbor in [What’s New](../../whatsnew/index.md).
+    - 您還可以從 [What's New](../../whatsnew/index.md) 中的 Harbor 記下用於 docker compose `.env` 檔案的最新 Docker 映像版本。
 
-## Procedure
+## 程序
 
-Follow the procedure based on the installation option you used when installing the existing version of your Domino REST API.
+根據您安裝現有版本 Domino REST API 時使用的安裝選項遵循程序。
 
 !!! note
 
-    For more information on the parameters used for updating Domino REST API in Linux, Mac, and Windows, see [Installation command parameters](../../tutorial/installconfig/install/index.md#installation-command-parameters).
+    有關在 Linux、Mac 和 Windows 中更新 Domino REST API 所使用的參數的更多資訊,請參閱[安裝命令參數](../../tutorial/installconfig/install/index.md#installation-command-parameters)。
 
 ### Docker
 
-1. Remove the existing docker container.
-2. If using the docker image from *My HCLSoftware portal*, load the docker image using the following command: 
+1. 移除現有的 docker 容器。
+2. 如果使用來自 *My HCLSoftware portal* 的 docker 映像,請使用以下命令載入 docker 映像:
 
     ```bash
 	docker load -i [name_of_tar_file].tar
@@ -33,32 +33,32 @@ Follow the procedure based on the installation option you used when installing t
 
     !!! note
 
-        - Make sure you [extract the tar.gz file](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/) first.
+        - 確保您先[提取 tar.gz 檔案](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/)。
 
-        - This step isn't applicable if using the docker image from Harbor. 
+        - 如果使用來自 Harbor 的 docker 映像,則此步驟不適用。
 
-3. Take note of the image name.
+3. 記下映像名稱。
 
-    - When using the docker image from *My HCLSoftware Portal*, take note of the image name that was output after being loaded. The image name is also indicated in the [What’s New](../../whatsnew/index.md) for each version of the Domino REST API and marked *Docker image version for docker compose .env file (CONTAINER_IMAGE)*.
+    - 使用來自 *My HCLSoftware Portal* 的 docker 映像時,記下載入後輸出的映像名稱。映像名稱也在每個版本的 Domino REST API 的 [What's New](../../whatsnew/index.md) 中指示,並標記為 *Docker image version for docker compose .env file (CONTAINER_IMAGE)*。
 
-        !!! example "Example loaded image name"
+        !!! example "範例載入的映像名稱"
 
-            - From earlier releases: `docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
-            - Starting v1.0.7 release: `domino-rest-api:1.0.7`
+            - 來自早期版本: `docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
+            - 從 v1.0.7 版本開始: `domino-rest-api:1.0.7`
 
-    - When using the docker image from *HCL Container Repository (Harbor)*, take note of the latest *Docker image version for docker compose .env file from Harbor* indicated in [What’s New](../../whatsnew/index.md).
+    - 使用來自 *HCL Container Repository (Harbor)* 的 docker 映像時,記下 [What's New](../../whatsnew/index.md) 中指示的最新 *Docker image version for docker compose .env file from Harbor*。
 
-        !!! example "Example image version name"
+        !!! example "範例映像版本名稱"
 
             hclcr.io/domino/restapi:1.0.6 
 
-4. Update the value of the `CONTAINER_IMAGE` variable in your existing .env file with the noted Docker image name.
+4. 使用記下的 Docker 映像名稱更新現有 .env 檔案中 `CONTAINER_IMAGE` 變數的值。
 
     !!! note
 
-        It's recommended to use your existing .env file, but you can also use a new .env file. If you use a new .env file, make sure to update the variable values as needed. 
+        建議使用您現有的 .env 檔案,但您也可以使用新的 .env 檔案。如果您使用新的 .env 檔案,請確保根據需要更新變數值。
 
-5. Run the following command in the directory where you stored the `server.id` and `docker-compose.yml` files, which you used in your initial installation.
+5. 在您儲存 `server.id` 和 `docker-compose.yml` 檔案的目錄中執行以下命令,這些檔案是您在初始安裝中使用的。
 
     ```bash
     docker-compose up
@@ -66,9 +66,9 @@ Follow the procedure based on the installation option you used when installing t
 
     !!! note
 
-        If prompted for access to HCL Container Repository (Harbor), [obtain your HCL Container Repository username and password](../../howto/install/obtainauthenticationtoken.md), and then sign-in using `docker login hclcr.io` command and the obtained credentials. 
+        如果提示存取 HCL Container Repository (Harbor),[取得您的 HCL Container Repository 使用者名稱和密碼](../../howto/install/obtainauthenticationtoken.md),然後使用 `docker login hclcr.io` 命令和取得的憑證登入。
 
-6. [Validate that an instance is successfully running on a container](../../tutorial/installconfig/install/docker.md#validation).
+6. [驗證實例是否在容器上成功執行](../../tutorial/installconfig/install/docker.md#validation)。
 
 <!--### Helm
 
@@ -76,8 +76,8 @@ Follow the procedure based on the installation option you used when installing t
 
     **Command**:
     ```
-    mkdir ~/<new directory name>
-    cd ~/<new directory name>
+    mkdir ~/\u003cnew directory name\u003e
+    cd ~/\u003cnew directory name\u003e
     ```
 
     **Example**:
@@ -101,7 +101,7 @@ Follow the procedure based on the installation option you used when installing t
     2. If *hclcr* is already defined, proceed to **Download Domino REST Helm chart** step. Otherwise, run the following command to set up Helm.
 
         ```
-        helm repo add hclcr https://hclcr.io/chartrepo/domino --username <your hclcr username> --password <your hclcr password>
+        helm repo add hclcr https://hclcr.io/chartrepo/domino --username \u003cyour hclcr username\u003e --password \u003cyour hclcr password\u003e
         ```
 
         Example
@@ -154,10 +154,10 @@ Follow the procedure based on the installation option you used when installing t
 ### Linux
 
 !!!note
-    - Don't install using the java executable in `/opt/hcl/domino/bin/`. 
-    - If your system doesn't have Java installed, you can use the java executable in the `/opt/hcl/domino/notes/latest/linux/jvm/bin/` directory.
+    - 不要使用 `/opt/hcl/domino/bin/` 中的 java 可執行檔進行安裝。
+    - 如果您的系統未安裝 Java,您可以使用 `/opt/hcl/domino/notes/latest/linux/jvm/bin/` 目錄中的 java 可執行檔。
 
-To update to the latest release version, run the following command:
+要更新到最新發行版本,請執行以下命令:
 
 --8<-- "jarfilename.md"
 
@@ -173,7 +173,7 @@ sudo java -jar restapiInstall.jar \
 
 ### Mac
 
-To update to the latest release version, run the following command:
+要更新到最新發行版本,請執行以下命令:
 
 --8<-- "jarfilename.md"
 
@@ -189,21 +189,21 @@ java -jar restapiInstall.jar \
 
 !!! note
 
-    For more information on the installation-related support and limitations to client use, see [Install on Mac](../../tutorial/installconfig/install/mac.md).
+    有關與客戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Mac 上安裝](../../tutorial/installconfig/install/mac.md)。
 
 
 ### Windows
 
-To update to the latest release version, run the following command:
+要更新到最新發行版本,請執行以下命令:
 
 !!! note
 
-    Domino REST API installer needs to be run as administrator.
+    Domino REST API 安裝程式需要以管理員身分執行。
 
 
 --8<-- "jarfilename.md"
 
-**For Windows Domino Server**
+**對於 Windows Domino Server**
 
 ```bash
 java -jar restapiInstall.jar ^ 
@@ -215,7 +215,7 @@ java -jar restapiInstall.jar ^
  -a
 ```
 
-**For Windows Notes Client**
+**對於 Windows Notes Client**
 
 ```bash
 java -jar restapiInstall.jar ^
@@ -227,8 +227,8 @@ java -jar restapiInstall.jar ^
  -a
 ```
 
-When running the command for Windows Notes Client, the installer creates a `runrestapi.cmd` script in the Domino REST API installation directory. Run it to launch the Domino REST API.
+在為 Windows Notes Client 執行命令時,安裝程式會在 Domino REST API 安裝目錄中建立 `runrestapi.cmd` 腳本。執行它以啟動 Domino REST API。
 
 !!! note
 
-    For more information on the installation-related support and limitations to client use, see [Install on Windows](../../tutorial/installconfig/install/win.md). 
+    有關與客戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Windows 上安裝](../../tutorial/installconfig/install/win.md)。

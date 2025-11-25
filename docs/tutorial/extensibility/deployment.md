@@ -1,14 +1,14 @@
-# Deployment
+# 部署
 
 --8<-- "future.md"
 
-## OS Level
+## OS 層級
 
-## Container
+## 容器
 
-## Next
+## 下一步
 
-Proceed to [set up a Development Container](devcontainer.md).
+前往[設定開發容器](devcontainer.md)。
 
 <!--## Let's connect
 

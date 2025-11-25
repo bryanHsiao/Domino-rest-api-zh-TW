@@ -1,45 +1,45 @@
-# Provide your own logging configuration
+# 提供您自己的日誌配置
 
-## Logging overview
+## 日誌概覽
 
-The Domino REST API uses the [Apache log4j2](https://logging.apache.org/log4j/2.x/) logging framework. By default, logs are stored in the `domino-keep.log` file in the subdirectory `IBM_TECHNICAL_SUPPORT` in your `Notes/Domino` data directory.
+Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) 日誌框架。預設情況下,日誌儲存在 `Notes/Domino` 資料目錄的 `IBM_TECHNICAL_SUPPORT` 子目錄中的 `domino-keep.log` 檔案中。
 
-The log files are set to roll over daily or when they reach a size of 10 MB. Logs are kept for a period of **30 days.**
+日誌檔案設定為每天或達到 10 MB 大小時滾動。日誌保留期限為 **30 天**。
 
-The default `log4j2.properties` file controls all this. If you need to make changes to the logging, such as modifying the filename, adjusting the logging destination, or modifying the log level, you can set your own logging parameters.
+預設的 `log4j2.properties` 檔案控制所有這些設定。如果您需要變更日誌記錄,例如修改檔案名稱、調整日誌記錄目的地或修改日誌級別,您可以設定自己的日誌記錄參數。
 
-It's possible to have several configuration files, but only one is active at any given time.
+可以有多個配置檔案,但在任何給定時間只有一個是活動的。
 
-## About this task
+## 關於此任務
 
-Guides you on how to create your own logging configuration to meet your requirements such as temporarily adjusting logging levels like `DEBUG` and `TRACE` or integrating tools like [LogStash](https://www.elastic.co/guide/en/logstash/current/logging.html#log4j2).
+引導您如何建立自己的日誌配置以滿足您的需求,例如臨時調整日誌級別(如 `DEBUG` 和 `TRACE`)或整合工具(如 [LogStash](https://www.elastic.co/guide/en/logstash/current/logging.html#log4j2))。
 
-## Before you begin
+## 開始之前
 
-Familiarity with [Apache log4j2](https://logging.apache.org/log4j/2.x/) is strongly recommended. 
+強烈建議熟悉 [Apache log4j2](https://logging.apache.org/log4j/2.x/)。
 
-## Procedure
+## 程序
 
-1. Specify the location of the configuration file for `Notes/Domino`. You can choose any name other than `log4j2.properties` that you prefer.
+1. 為 `Notes/Domino` 指定配置檔案的位置。您可以選擇任何您喜歡的名稱,而不是 `log4j2.properties`。
 
-    1. Open the `notes.ini` file. For more information, see [Editing the notes.ini file](https://help.hcltechsw.com/domino/14.0.0/admin/conf_editingthenotesinifile_c.html).
+    1. 開啟 `notes.ini` 檔案。有關更多資訊,請參閱[編輯 notes.ini 檔案](https://help.hcltechsw.com/domino/14.0.0/admin/conf_editingthenotesinifile_c.html)。
 
-    2. Add the `KeepLogConfigFile` parameters with the following settings and then save.
+    2. 新增 `KeepLogConfigFile` 參數並使用以下設定,然後儲存。
 
-        - **Windows:** `KeepLogConfigFile=C:\path\to\log4j2.properties`
+        - **Windows:** `KeepLogConfigFile=C:\\path\\to\\log4j2.properties`
         - **Linux:** `KeepLogConfigFile=/path/to/log4j2.properties`
 
-2. Provide your configuration file in the location you specified.
+2. 在您指定的位置提供您的配置檔案。
 
 !!! note
 
-    You can find the default `log4j2.properties` file inside the file `keep-core jar`.
+    您可以在 `keep-core jar` 檔案中找到預設的 `log4j2.properties` 檔案。
 
-## Additional information
+## 其他資訊
 
-- The "`jar`" component is included in your Java installation. If your path doesn't lead there, indicate the directory to your `java\bin folder.`
-- Specify the version of your `keep-core jar` file if you want to extract the default `log4j2.properties` file
-- Remove the `log4j2.properties` file from your Rest API directory to avoid potential issues with upgrades.
-- The `log4j.properites` file for the Domino REST API may change without prior notice. When you observe any differences in the logging behavior after a recent upgrade, extract and review the updated `log4j` file.
+- "`jar`" 元件包含在您的 Java 安裝中。如果您的路徑沒有指向那裡,請指示到您的 `java\\bin folder` 的目錄。
+- 如果您想提取預設的 `log4j2.properties` 檔案,請指定您的 `keep-core jar` 檔案的版本
+- 從您的 Rest API 目錄中刪除 `log4j2.properties` 檔案,以避免升級時可能出現的問題。
+- Domino REST API 的 `log4j.properites` 檔案可能會在沒有事先通知的情況下變更。當您在最近升級後觀察到日誌記錄行為有任何差異時,請提取並檢視更新的 `log4j` 檔案。
 
-- Check out the [Log4J documentation](https://logging.apache.org/log4j/log4j-2.0-beta7/manual/appenders.html) for details on the available settings.
+- 查看 [Log4J 文件](https://logging.apache.org/log4j/log4j-2.0-beta7/manual/appenders.html)以了解可用設定的詳細資訊。

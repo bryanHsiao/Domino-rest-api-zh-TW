@@ -1,18 +1,18 @@
-# Investigate OAuth
+# 調查 OAuth
 
-## About this task
+## 關於此任務
 
-Guides you into OAuth authentication to use Domino REST API using [Bruno](../../references/usertools.md).
+引導您使用 [Bruno](../../references/usertools.md) 進行 OAuth 身份驗證以使用 Domino REST API。
 
-## Before you begin
+## 開始之前
 
-- You have installed **Bruno**.
+- 您已安裝 **Bruno**。
 
-    Bruno is available as a native desktop app for macOS, Windows, and Linux. For more information, see [Download Bruno's Desktop Application](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+    Bruno 可作為 macOS、Windows 和 Linux 的原生桌面應用程式使用。有關更多資訊,請參閱[下載 Bruno 的桌面應用程式](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-- Take note of the *Environment variables*.
+- 記下*環境變數*。
 
-    In the APIs used in the OAuth investigation, you will see fields surrounded by double brackets like `{{OAUTHHOST}}` or `{{AdminName}}`. These fields represent user inputs and should generally not be hard coded. You can use the following as reference:
+    在 OAuth 調查中使用的 API 中,您將看到被雙括號包圍的欄位,如 `{{OAUTHHOST}}` 或 `{{AdminName}}`。這些欄位代表使用者輸入,通常不應硬編碼。您可以使用以下內容作為參考:
 
     ```
     vars {
@@ -25,19 +25,19 @@ Guides you into OAuth authentication to use Domino REST API using [Bruno](../../
     ] 
     ```
 
-## Procedure
+## 程序
 
-### Get OAuth endpoints
+### 取得 OAuth 端點
 
-Use the following API to get the OAuth endpoints. Make sure to add the variables in the **Vars** tab and assertions in the **Assert** tab as shown in the following images.
+使用以下 API 取得 OAuth 端點。確保在 **Vars** 標籤中新增變數,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno Get OAuth endpoint API](../../assets/images/bruno1.png)
 
 ![Bruno Get OAuth endpoint API](../../assets/images/bruno2.png)
 
-### Log in to check the app
+### 登入以檢查應用程式
 
-Use the following API to log in. Make sure to add the required details in the **Body** and the **Headers** tabs, and also add the variables in the **Vars** tab and assertions in the **Assert** tab as shown in the following images.
+使用以下 API 登入。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊,並在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno Post API](../../assets/images/bruno3.png)
 
@@ -47,17 +47,17 @@ Use the following API to log in. Make sure to add the required details in the **
 
 ![Bruno Post API](../../assets/images/bruno6.png)
 
-### Get the scopes
+### 取得範圍
 
-Use the following API to get the scopes. Make sure to add the required details in the **Headers** tab and add the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 取得範圍。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get scope API](../../assets/images/bruno7.png)
 
 ![Bruno get scope API](../../assets/images/bruno8.png)
 
-### Get the app
+### 取得應用程式
 
-Use the following API to get the app. Make sure to add the required details in the **Headers** tab, and also add the variables in the **Vars** tab and assertions in the **Assert** tab as shown in the following images.
+使用以下 API 取得應用程式。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get app API](../../assets/images/bruno9.png)
 
@@ -65,13 +65,13 @@ Use the following API to get the app. Make sure to add the required details in t
 
 ![Bruno get app API](../../assets/images/bruno11.png)
 
-### Reset client secret
+### 重設客戶端密鑰
 
-Use the following API to reset the client secret. Make sure to add the required details in the **Body** and the **Headers** tabs. Also add the parameters in the **Params** tab, the variables in the **Vars** tab, and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 重設客戶端密鑰。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Params** 標籤中新增參數,在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
-!!! warning "Important!"
+!!! warning "重要!"
 
-    Take extra caution when resetting the client secret. You have to update it where ever it's used. Otherwise, you won't be able to establish a connection to the app. Also, make sure to take note of the client secret you will be using.
+    重設客戶端密鑰時要格外小心。您必須在使用它的任何地方更新它。否則,您將無法建立與應用程式的連線。此外,請務必記下您將使用的客戶端密鑰。
 
 ![Bruno reset client secret API](../../assets/images/bruno12.png)
 
@@ -83,9 +83,9 @@ Use the following API to reset the client secret. Make sure to add the required 
 
 ![Bruno reset client secret API](../../assets/images/bruno16.png)
 
-### Send OAuth authorization request
+### 發送 OAuth 授權請求
 
-Use the following API to send the OAuth authorization request. Make sure to add the parameters in the **Params** tab, the variables in the **Vars** tab, the script in the **Script** tab, and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 發送 OAuth 授權請求。確保在 **Params** 標籤中新增參數,在 **Vars** 標籤中新增變數,在 **Script** 標籤中新增腳本,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno send OAuth auth request API](../../assets/images/bruno17.png)
 
@@ -95,15 +95,15 @@ Use the following API to send the OAuth authorization request. Make sure to add 
 
 ![Bruno send OAuth auth request API](../../assets/images/bruno20.png)
 
-### Send OAuth authorization request after an HTTP 302 response 
+### 在 HTTP 302 回應後發送 OAuth 授權請求
 
-Use the following API to send the OAuth authorization request after getting an HTTP 302 response. 
+使用以下 API 在取得 HTTP 302 回應後發送 OAuth 授權請求。
 
 ![Bruno send OAuth auth request API after 302](../../assets/images/bruno21.png)
 
-### Log in for OAuth acceptance
+### 登入以接受 OAuth
 
-Use the following API to log in for OAuth acceptance. Make sure to add the required details in the **Body** and the **Headers** tabs. Also add the variables in the **Vars** tab and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 登入以接受 OAuth。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno log in for OAuth acceptance API](../../assets/images/bruno22.png)
 
@@ -113,9 +113,9 @@ Use the following API to log in for OAuth acceptance. Make sure to add the requi
 
 ![Bruno log in for OAuth acceptance API](../../assets/images/bruno25.png)
 
-### Create authorization decision
+### 建立授權決策
 
-Use the following API to create the authorization decision. Make sure to add the required details in the **Body** and the **Headers** tabs. Also add the variables in the **Vars** tab, and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 建立授權決策。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno post authorization decision API](../../assets/images/bruno26.png)
 
@@ -125,9 +125,9 @@ Use the following API to create the authorization decision. Make sure to add the
 
 ![Bruno post authorization decision API](../../assets/images/bruno29.png)
 
-### Exchange authorization code for access token
+### 將授權碼交換為存取權杖
 
-Use the following API to post the authorization decision. Make sure to add the required details in the **Body** tab. Also add the variables in the **Vars** tab, and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 發布授權決策。確保在 **Body** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno post exchange authorization code API](../../assets/images/bruno30.png)
 
@@ -135,17 +135,17 @@ Use the following API to post the authorization decision. Make sure to add the r
 
 ![Bruno post exchange authorization code API](../../assets/images/bruno32.png)
 
-### Check if access token works
+### 檢查存取權杖是否有效
 
-Use the following API to get the scopes to check if the access token works. Make sure to add the required details in the **Headers** tab and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 取得範圍以檢查存取權杖是否有效。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get scope to check access token API](../../assets/images/bruno33.png)
 
 ![Bruno get scope to check access token API](../../assets/images/bruno34.png)
 
-### Exchange refresh token for access token
+### 將重新整理權杖交換為存取權杖
 
-Use the following API to exchange the refresh token for the access token. Make sure to add the required details in the **Body** tab. Also add the variables in the **Vars** tab, and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 將重新整理權杖交換為存取權杖。確保在 **Body** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno exchange refresh token to access token API](../../assets/images/bruno35.png)
 
@@ -153,9 +153,9 @@ Use the following API to exchange the refresh token for the access token. Make s
 
 ![Bruno exchange refresh token to access token API](../../assets/images/bruno37.png)
 
-### Check if the refresh token works
+### 檢查重新整理權杖是否有效
 
-Use the following API to get the scopes to check if the refresh token works. Make sure to add the required details in the **Headers** tab and the assertions in the **Assert** tab as shown in the following images.
+使用以下 API 取得範圍以檢查重新整理權杖是否有效。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get scope to check access token API](../../assets/images/bruno33.png)
 

@@ -1,17 +1,17 @@
-# Example: Outgoing Rich Text content as plain
+# 範例:傳出 Rich Text 內容為純文字
 
-Let's say you want to retrieve the following Rich Text content as plain:
+假設您想以純文字格式擷取以下 Rich Text 內容:
 
-![Example Rich Text content](../../../../assets/images/ExampleRichtextContent.png)
+![範例 Rich Text 內容](../../../../assets/images/ExampleRichtextContent.png)
 
-Set the value of `richTextAs` query parameter to `plain`, and retrieve the document that contains it.
+將 `richTextAs` 查詢參數的值設定為 `plain`,然後擷取包含它的文件。
 
-You should get the following in the `richtext` field response:
+您應該會在 `richtext` 欄位回應中獲得以下內容:
 
 ```json
 {
   "type": "text/plain",
   "encoding": "PLAIN",
-  "content": "I AM OVERWRITING THIS!Can't do anything about it :P\n\nYou have no power here..."
+  "content": "I AM OVERWRITING THIS!Can't do anything about it :P\\n\\nYou have no power here..."
 }
 ```

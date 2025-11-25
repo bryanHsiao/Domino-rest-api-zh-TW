@@ -1,37 +1,36 @@
-# Using Postman and curl
+# 使用 Postman 和 curl
 
-This tutorial shows how to use Domino REST API using Postman and curl. To follow the tutorial:
+本教學示範如何使用 Postman 和 curl 來使用 Domino REST API。請按照以下步驟操作：
 
-- [Download](../references/downloads.md#demonsf) the database `Demo.nsf`.
-- [Download](../references/downloads.md#postman) and use the Postman collection and environment.
+- [下載](../references/downloads.md#demonsf) 資料庫 `Demo.nsf`。
+- [下載](../references/downloads.md#postman) 並使用 Postman 集合 (collection) 和環境 (environment)。
 
 !!! note
 
-    You must install Postman and curl on your workstation. For more information, see [User tools](../references/usertools.md).
-    
+    您必須在工作站上安裝 Postman 和 curl。更多資訊，請參閱 [使用者工具](../references/usertools.md)。
 
-## Prepare database access
+## 準備資料庫存取
 
-- Download `Demo.nsf` from [Resources](../references/downloads.md) and save it in the Notes data directory.
+- 從 [資源](../references/downloads.md) 下載 `Demo.nsf` 並將其儲存在 Notes data 目錄中。
 
-## Login
+## 登入
 
 ### Postman
 
-1. Start Postman and import the Postman collection and environment you downloaded.
-2. Open the Domino REST API Environment by clicking **Environments** and selecting `Domino REST API`.
-3. Find and set the `AdminName` and `AdminPassword` initial value variables in your Postman environment with your username and password values.
-4. You may need to also update the `HOST`, `SETUPHOST`, `ADMINHOST` and `METRICSADMINHOST` with the correct URL to your Domino server. If you are using the Notes client, the default, `localhost` should be ok.
-5. Click **Save**.
-6. Go to **Collections** and expand `Domino REST API`.
-7. Expand `Authentication` and select `Admin Login`
-8. Click **Send** to execute the command.
+1. 啟動 Postman 並匯入您下載的 Postman 集合和環境。
+2. 點擊 **Environments** 並選擇 `Domino REST API` 以開啟 Domino REST API 環境。
+3. 在您的 Postman 環境中找到並設定 `AdminName` 和 `AdminPassword` 初始值變數為您的使用者名稱和密碼。
+4. 您可能還需要更新 `HOST`、`SETUPHOST`、`ADMINHOST` 和 `METRICSADMINHOST` 為您的 Domino 伺服器的正確 URL。如果您使用的是 Notes 客戶端，預設值 `localhost` 應該可以。
+5. 點擊 **Save**。
+6. 前往 **Collections** 並展開 `Domino REST API`。
+7. 展開 `Authentication` 並選擇 `Admin Login`。
+8. 點擊 **Send** 執行命令。
 
 ![Login](../assets/images/PostmanLogin.png)
 
 ### curl
 
-Replace `$password` with your password value and `$username` with your username value.
+將 `$password` 替換為您的密碼值，將 `$username` 替換為您的使用者名稱值。
 
 ```bash
 curl --location --request POST 'localhost:8880/api/v1/auth' \
@@ -42,11 +41,11 @@ curl --location --request POST 'localhost:8880/api/v1/auth' \
 }'
 ```
 
-This will return a bearer token that will be used to replace all `$Bearer` in this tutorial.
+這將返回一個 bearer token，用於替換本教學中的所有 `$Bearer`。
 
-## List available databases
+## 列出可用資料庫
 
-Use the following API to list all the databases:
+使用以下 API 列出所有資料庫：
 
 ### Postman
 
@@ -54,7 +53,7 @@ Use the following API to list all the databases:
 
 ### curl
 
-Replace `$Bearer` with the bearer token from login.
+將 `$Bearer` 替換為登入時取得的 bearer token。
 
 ```bash
 curl --location --request POST 'localhost:8880/api/setup-v1/admin/access' \
@@ -66,11 +65,11 @@ curl --location --request POST 'localhost:8880/api/setup-v1/admin/access' \
 }'
 ```
 
-You should be able to see `Demo.nsf` in the list of databases if it's in the Notes data directory.
+如果 `Demo.nsf` 在 Notes data 目錄中，您應該能在資料庫清單中看到它。
 
-## Create a schema
+## 建立架構 (Schema)
 
-Use the following to create a schema:
+使用以下命令建立架構：
 
 ### Postman
 
@@ -78,7 +77,7 @@ Use the following to create a schema:
 
 ### curl
 
-Replace `$Bearer` with the bearer token from login.
+將 `$Bearer` 替換為登入時取得的 bearer token。
 
 ```bash
 curl --location --request POST 'localhost:8880/api/setup-v1/schema?nsfPath=Demo.nsf&configName=demo' \
@@ -410,11 +409,11 @@ curl --location --request POST 'localhost:8880/api/setup-v1/schema?nsfPath=Demo.
 
 ```
 
-The created schema would have configured forms and views.
+建立的架構將包含已配置的表單和視圖。
 
-## Create a scope
+## 建立範圍 (Scope)
 
-Use the following to create a scope for the schema we created:
+使用以下命令為我們建立的架構建立一個範圍：
 
 ### Postman
 
@@ -422,7 +421,7 @@ Use the following to create a scope for the schema we created:
 
 ### curl
 
-Please replace `$Bearer` with the bearer token from login.
+請將 `$Bearer` 替換為登入時取得的 bearer token。
 
 ```bash
 curl --location --request POST 'localhost:8880/api/setup-v1/admin/scope?createSchema=true' \
@@ -436,9 +435,9 @@ curl --location --request POST 'localhost:8880/api/setup-v1/admin/scope?createSc
 }'
 ```
 
-## Verify the forms for the demo database
+## 驗證 demo 資料庫的表單
 
-Use the following to check the forms in the database:
+使用以下命令檢查資料庫中的表單：
 
 ### Postman
 
@@ -446,7 +445,7 @@ Use the following to check the forms in the database:
 
 ### curl
 
-Please replace `$Bearer` with the bearer token from login and `$scope` with the demo scope name.
+請將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo 範圍名稱。
 
 ```bash
 curl --location --request GET 'localhost:8880/api/setup-v1/design/forms?dataSource=$scope' \
@@ -454,9 +453,9 @@ curl --location --request GET 'localhost:8880/api/setup-v1/design/forms?dataSour
 --header 'Accept: application/json'
 ```
 
-## Verify the views for the demo database
+## 驗證 demo 資料庫的視圖
 
-Use the following to check the views in the database:
+使用以下命令檢查資料庫中的視圖：
 
 ### Postman
 
@@ -464,7 +463,7 @@ Use the following to check the views in the database:
 
 ### curl
 
-Replace `$Bearer` with the bearer token from login and `$scope` with the demo scope name.
+將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo 範圍名稱。
 
 ```bash
 curl --location --request GET 'localhost:8880/api/v1/lists?dataSource=$scope' \
@@ -472,9 +471,9 @@ curl --location --request GET 'localhost:8880/api/v1/lists?dataSource=$scope' \
 --header 'Accept: application/json'
 ```
 
-## Create document
+## 建立文件
 
-Use the following to create a document:
+使用以下命令建立文件：
 
 ### Postman
 
@@ -482,7 +481,7 @@ Use the following to create a document:
 
 ### curl
 
-Replace `$Bearer` with the bearer token from login and `$scope` with the demo scope name.
+將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo 範圍名稱。
 
 ```bash
 curl --location --request POST 'localhost:8880/api/v1/document?dataSource=$scope' \
@@ -500,9 +499,9 @@ curl --location --request POST 'localhost:8880/api/v1/document?dataSource=$scope
 }'
 ```
 
-## Retrieve document
+## 檢索文件
 
-Use the following to retrieve a document:
+使用以下命令檢索文件：
 
 ### Postman
 
@@ -510,16 +509,16 @@ Use the following to retrieve a document:
 
 ### curl
 
-Replace `$Bearer` with the bearer token from login, `$UNID` with the UNID from the previously created document and `$scope` with the demo scope name.
+將 `$Bearer` 替換為登入時取得的 bearer token，將 `$UNID` 替換為先前建立的文件的 UNID，將 `$scope` 替換為 demo 範圍名稱。
 
 ```bash
 curl --location --request GET 'localhost:8880/api/v1/document/$UNID?dataSource=$scope' \
 --header 'Authorization: Bearer $Bearer'
 ```
 
-## Delete document
+## 刪除文件
 
-Use the following command to delete a document:
+使用以下命令刪除文件：
 
 ### Postman
 
@@ -527,20 +526,20 @@ Use the following command to delete a document:
 
 ### curl
 
-Replace `$Bearer` with the bearer token from login, `$UNID` with the UNID from the previously created document and `$scope` with the demo scope name.
+將 `$Bearer` 替換為登入時取得的 bearer token，將 `$UNID` 替換為先前建立的文件的 UNID，將 `$scope` 替換為 demo 範圍名稱。
 
 ```bash
 curl --location --request DELETE 'localhost:8880/api/v1/document/$UNID?dataSource=$scope' \
 --header 'Authorization: Bearer $Bearer'
 ```
 
-### Verify document deletion
+### 驗證文件刪除
 
-To verify document deletion, try getting it again using the retrieve command shown before. The retrieve should fail.
+要驗證文件是否已刪除，請嘗試使用前面顯示的檢索命令再次獲取它。檢索應該會失敗。
 
-## Logout
+## 登出
 
-Use the following command to log out:
+使用以下命令登出：
 
 ### Postman
 
@@ -548,7 +547,7 @@ Use the following command to log out:
 
 ### curl
 
-Replace `$Bearer` with the bearer token.
+將 `$Bearer` 替換為 bearer token。
 
 ```bash
 curl --location --request POST 'localhost:8880/api/v1/auth/logout' \
@@ -559,9 +558,9 @@ curl --location --request POST 'localhost:8880/api/v1/auth/logout' \
 }'
 ```
 
-## Shutdown
+## 關閉
 
-Use the following command to shut down the Domino REST API server:
+使用以下命令關閉 Domino REST API 伺服器：
 
 ### Postman
 
@@ -569,7 +568,7 @@ Use the following command to shut down the Domino REST API server:
 
 ### curl
 
-Replace `$Bearer` with the bearer token.
+將 `$Bearer` 替換為 bearer token。
 
 ```bash
 curl --location --request POST 'localhost:8889/shutdown' \

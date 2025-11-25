@@ -1,9 +1,9 @@
-title: Installation and configuration
+title: 安裝與配置
 
 nav:
     - index.md
-    - Installation: install
-    - Post-installation tasks: configuration
+    - 安裝: install
+    - 安裝後任務: configuration
 #    - System requirements: https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789
 #    - docker.md
 #    - helm.md

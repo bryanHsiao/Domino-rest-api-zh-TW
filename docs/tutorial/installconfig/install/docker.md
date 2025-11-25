@@ -1,131 +1,131 @@
 <!--# Docker-->
 
-# Run Domino REST API with a Docker image
+# 使用 Docker 映像檔運行 Domino REST API
 
-The Domino REST API Docker image is built **on top of an HCL Domino Docker image**, inspired by [the open source templates](https://github.com/HCL-TECH-SOFTWARE/domino-container).
-All configuration options found there can be applied to the Domino REST API Docker image. You will need to decide if you want to run a standalone server or an additional server in an existing Domino domain.
+Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上**，靈感來自[開源模板](https://github.com/HCL-TECH-SOFTWARE/domino-container)。
+在那裡找到的所有配置選項都可以應用於 Domino REST API Docker 映像檔。您需要決定是要運行獨立伺服器還是現有 Domino 網域中的額外伺服器。
 
 <!-- prettier-ignore -->
 !!! tip
 
-    The Domino REST API Docker image **contains** a Domino server. You don't need a separate Domino installation. The image is completely self contained. Domino REST API is a Domino service, using the network free C API. So there is no scenario where an "only Domino REST API" container would work.
+    Domino REST API Docker 映像檔**包含**一個 Domino 伺服器。您不需要單獨安裝 Domino。該映像檔是完全獨立的。Domino REST API 是一個 Domino 服務，使用無網路 C API。因此，沒有「僅 Domino REST API」容器可以工作的情況。
 
-## Before you begin <!--Prerequisites-->
+## 開始之前 <!--Prerequisites-->
 
-Running Domino REST API with a Docker image requires the following:
+使用 Docker 映像檔運行 Domino REST API 需要以下內容：
 
 - **[Docker Desktop](https://docs.docker.com/get-docker/)**
 
-    A Docker installation, both **Docker** (for servers) or **Docker Desktop** are suitable. Download and install **Docker Desktop** for your environment (Linux, Windows or macOS).
+    Docker 安裝，**Docker**（用於伺服器）或 **Docker Desktop** 都適用。為您的環境（Linux、Windows 或 macOS）下載並安裝 **Docker Desktop**。
 
     <!-- prettier-ignore -->
-    !!!tip "Docker Desktop License"
+    !!!tip "Docker Desktop 授權"
 
-        Docker desktop [recently](https://www.theregister.com/2021/08/31/docker_desktop_no_longer_free/) became subject to a [Docker subscription](https://www.docker.com/pricing), make sure you are compliant or use the command line.
+        Docker desktop [最近](https://www.theregister.com/2021/08/31/docker_desktop_no_longer_free/)開始受 [Docker 訂閱](https://www.docker.com/pricing)約束，請確保您符合規定或使用命令列。
 
 - **[Docker Compose](https://docs.docker.com/compose/install/)**
 
-    When you install a Docker Desktop version (Windows, macOS), Docker compose is already included. For servers, it's an [additional install](https://docs.docker.com/compose/install/).
+    當您安裝 Docker Desktop 版本（Windows、macOS）時，Docker compose 已包含在內。對於伺服器，這是一個[額外安裝](https://docs.docker.com/compose/install/)。
 
-- **Domino REST API Docker image**.
+- **Domino REST API Docker 映像檔**。
 
-    Download the image as an archive file from [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}. For more information, see [Download Domino REST API](downloaddrapi.md).
+    從 [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 下載映像檔作為封存檔案。有關更多資訊，請參閱 [下載 Domino REST API](downloaddrapi.md)。
 
-    !!! warning "Important"
+    !!! warning "重要"
 
-        - If using a Docker image from [HCL Container Repository (Harbor)](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}, take note of the image name of the latest Docker image version from Harbor indicated in [What's New](../../../whatsnew/index.md) of a release, update the CONTAINER_IMAGE variable in the [.env file](#update-env-file), and then [execute docker-compose](#run-domino-rest-api).
+        - 如果使用來自 [HCL Container Repository (Harbor)](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 的 Docker 映像檔，請注意發行版的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 Docker 映像檔版本的映像檔名稱，更新 [.env 檔案](#update-env-file) 中的 CONTAINER_IMAGE 變數，然後[執行 docker-compose](#run-domino-rest-api)。
 
-        - If prompted for access to HCL Container Repository (Harbor), [obtain your HCL Container Repository username and password](../../../howto/install/obtainauthenticationtoken.md), and then sign-in using `docker login hclcr.io` command and the obtained credentials.  
+        - 如果提示輸入 HCL Container Repository (Harbor) 的存取權限，請[獲取您的 HCL Container Repository 使用者名稱和密碼](../../../howto/install/obtainauthenticationtoken.md)，然後使用 `docker login hclcr.io` 命令和獲取的憑證登入。
 
-- **Docker compose file**
+- **Docker compose 檔案**
 
-    Download the file from [downloadable resources](../../../references/downloads.md). Select the matching one for either a standalone primary or an additional server.
+    從[可下載資源](../../../references/downloads.md)下載檔案。選擇適合獨立主伺服器或額外伺服器的檔案。
 
-- **`.env` file**.
+- **`.env` 檔案**。
 
-    Download the `sample.env` from [downloadable resources](../../../references/downloads.md). **Rename the file to `.env`**<!--, and **update** the `.env` file with your values-->.
+    從[可下載資源](../../../references/downloads.md)下載 `sample.env`。**將檔案重新命名為 `.env`**<!--, and **update** the `.env` file with your values-->。
 
-- A valid **Domino server id**, when you want to run an additional server in your existing domain.
+- 一個有效的 **Domino server id**，當您想在現有網域中運行額外伺服器時。
 
-## Store files in a folder
+## 將檔案儲存在資料夾中
 
-Store the following files in a folder:
+將以下檔案儲存在資料夾中：
 
 - **server id**
 
-    Make sure that your server id file is named `server.id`.
+    確保您的伺服器 id 檔案名為 `server.id`。
 
 - **docker-compose.yml**
 
-    Rename the compose file you downloaded from [resources](../../../references/downloads.md) to `docker-compose.yml`.
+    將您從[資源](../../../references/downloads.md)下載的 compose 檔案重新命名為 `docker-compose.yml`。
 
     !!! note
 
-        You can configure multiple Domino servers in a single compose file. For details, check the [Docker compose](https://docs.docker.com/compose/) documentation. With Domino REST API in mind, each server needs its own volume.
+        您可以在單個 compose 檔案中配置多個 Domino 伺服器。有關詳細資訊，請查看 [Docker compose](https://docs.docker.com/compose/) 文件。考慮到 Domino REST API，每個伺服器都需要自己的磁碟區。
 
 - **.env**
 
-    Edit the `.env` file from [resources](../../../references/downloads.md) to update your values. For more information, see [Update .env file](#update-env-file).
+    編輯來自[資源](../../../references/downloads.md)的 `.env` 檔案以更新您的值。有關更多資訊，請參閱[更新 .env 檔案](#update-env-file)。
 
-## Load Docker image
+## 載入 Docker 映像檔
 
-**For docker image from My HCLSoftware Portal**
+**對於來自 My HCLSoftware Portal 的 docker 映像檔**
 
-Load the docker image that you've downloaded from [Before you begin](#before-you-begin). Make sure you [extract the tar.gz file](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} first.
+載入您從[開始之前](#before-you-begin)下載的 docker 映像檔。確保您先[解壓縮 tar.gz 檔案](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
 ```bash
 docker load -i [name_of_tar_file].tar
 ```
 
-After loading the image, note the image name that was output. You need the image name to update the `CONTAINER_IMAGE` variable in the `.env` file.
+載入映像檔後，記下輸出的映像檔名稱。您需要映像檔名稱來更新 `.env` 檔案中的 `CONTAINER_IMAGE` 變數。
 
-Example loaded image name:
+載入的映像檔名稱範例：
 
-- From earlier releases: `docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
-- Starting v1.0.7 release: `domino-rest-api:1.0.7`
+- 來自早期版本：`docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
+- 從 v1.0.7 版本開始：`domino-rest-api:1.0.7`
 
-**For docker image from HCL Container Repository (Harbor)**
+**對於來自 HCL Container Repository (Harbor) 的 docker 映像檔**
 
-Take note of the image name of the latest docker image version for docker compose .env file from Harbor indicated in [What's New](../../../whatsnew/index.md) of a release version. You need the image name to update the `CONTAINER_IMAGE` variable in the `.env` file.
+記下發行版本的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 docker 映像檔版本的映像檔名稱，用於 docker compose .env 檔案。您需要映像檔名稱來更新 `.env` 檔案中的 `CONTAINER_IMAGE` 變數。
 
-Example image name:
+映像檔名稱範例：
 
 `hclcr.io/domino/restapi:1.0.6`
 
-## Update .env file
+## 更新 .env 檔案
 
-Depending on the compose file you choose, a different set of variables needs to be replaced. If a variable isn't in the compose file, you don't need it. We keep the variable names in sync with [One-touch Domino setup](https://help.hcl-software.com/domino/14.0.0/admin/inst_onetouch.html), thus in the compose file you will find gems like `SERVERSETUP_SERVER_NAME: "${SERVERSETUP_SERVER_NAME}"`. This makes naming of variables consistent.
+根據您選擇的 compose 檔案，需要替換一組不同的變數。如果變數不在 compose 檔案中，您就不需要它。我們保持變數名稱與 [One-touch Domino setup](https://help.hcl-software.com/domino/14.0.0/admin/inst_onetouch.html) 同步，因此在 compose 檔案中您會發現像 `SERVERSETUP_SERVER_NAME: "${SERVERSETUP_SERVER_NAME}"` 這樣的東西。這使得變數命名保持一致。
 
 !!! tip
 
-    Refer to the official [List of One-touch environment variables](https://help.hcltechsw.com/domino/14.0.0/admin/inst_onetouch_preparing_sysenv.html) for reference.
+    請參閱官方的 [One-touch 環境變數清單](https://help.hcltechsw.com/domino/14.0.0/admin/inst_onetouch_preparing_sysenv.html)以供參考。
 
-**To update the variables in the compose file, update the variables in the `.env` file with your values**. Replace all values after the equal `=` sign. Refer to the table of variables for guidance on the variables, their example values, and additional information.
+**要更新 compose 檔案中的變數，請使用您的值更新 `.env` 檔案中的變數**。替換等號 `=` 之後的所有值。請參閱變數表以獲取有關變數、其範例值和額外資訊的指導。
 
-??? tip "Expand to see the table of variables"
+??? tip "展開以查看變數表"
 
-    | Variable | Example | 
+    | 變數 | 範例 | 
     | :---- | :---- | 
-    | CONTAINER_HOSTNAME | domino.acme.com <br/><br/>Tip: Use something local for local testing| 
-    | CONTAINER_IMAGE | docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0 (example name for docker image from My HCLSoftware Portal from earlier release)</br></br>domino-rest-api:1.0.7 (example name for docker image from My HCLSoftware Portal starting v1.0.7 release)</br></br>hclcr.io/domino/restapi:1.0.6 (example name for docker image from Harbor)</br></br>**Remarks**:</br>For docker image downloaded from My HCLSoftware Portal, update based on the name of the loaded image, such as the example shown above, or use `docker images ls` to see the exact image name. <br><br>For docker image downloaded from Harbor, update based on the image name of the latest docker image version for docker compose .env file from Harbor indicated in [What's New](../../../whatsnew/index.md) of a release.|
+    | CONTAINER_HOSTNAME | domino.acme.com <br/><br/>提示：使用 something.local 進行本地測試| 
+    | CONTAINER_IMAGE | docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0 (來自早期版本的 My HCLSoftware Portal 的 docker 映像檔範例名稱)</br></br>domino-rest-api:1.0.7 (從 v1.0.7 版本開始來自 My HCLSoftware Portal 的 docker 映像檔範例名稱)</br></br>hclcr.io/domino/restapi:1.0.6 (來自 Harbor 的 docker 映像檔範例名稱)</br></br>**備註**：</br>對於從 My HCLSoftware Portal 下載的 docker 映像檔，請根據載入的映像檔名稱進行更新，如上所示的範例，或使用 `docker images ls` 查看確切的映像檔名稱。<br><br>對於從 Harbor 下載的 docker 映像檔，請根據發行版本的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 docker 映像檔版本的映像檔名稱進行更新。|
     | CONTAINER_NAME | domino-keep-test02 |
-    | CONTAINER_VOLUMES | domino_keep_notesdata<br/><br>**Remarks**:</br>No spaces or special characters |
+    | CONTAINER_VOLUMES | domino_keep_notesdata<br/><br>**備註**：</br>無空格或特殊字元 |
     | SERVERSETUP_ADMIN_CN | Peter Parker | |
     | SERVERSETUP_ADMIN_FIRSTNAME | Paul | |
     | SERVERSETUP_ADMIN_LASTNAME | Herbert| |
     | SERVERSETUP_ADMIN_PASSWORD | domin4ever| |
-    | SERVERSETUP_EXISTINGSERVER_CN | domino01<br/><br>**Remarks**:</br>Your existing server
-    | SERVERSETUP_EXISTINGSERVER_<br/>HOSTNAMEORIP | 10.45.10.3<br/><br>**Remarks**:</br>Must be reachable and can use DNS too |  
-    | SERVERSETUP_NETWORK_HOSTNAME  | keep01.domino.acme.com<br/><br>**Remarks**:</br>Must resolve |
+    | SERVERSETUP_EXISTINGSERVER_CN | domino01<br/><br>**備註**：</br>您的現有伺服器
+    | SERVERSETUP_EXISTINGSERVER_<br/>HOSTNAMEORIP | 10.45.10.3<br/><br>**備註**：</br>必須可達，也可以使用 DNS |  
+    | SERVERSETUP_NETWORK_HOSTNAME  | keep01.domino.acme.com<br/><br>**備註**：</br>必須解析 |
     | SERVERSETUP_ORG_<br/>CERTIFIERPASSWORD | supersecret | 
-    | SERVERSETUP_ORG_ORGNAME | Stark Industries<br/><br>**Remarks**:</br>Your existing org |  
-    | SERVERSETUP_SERVER_DOMAINNAME | MarvelPhase4<br/><br>**Remarks**:</br>Your existing Notes domain |  
+    | SERVERSETUP_ORG_ORGNAME | Stark Industries<br/><br>**備註**：</br>您的現有組織 |  
+    | SERVERSETUP_SERVER_DOMAINNAME | MarvelPhase4<br/><br>**備註**：</br>您的現有 Notes 網域 |  
     | SERVERSETUP_SERVER_NAME | keep-server-01 |
-    | SERVERSETUP_SERVER_SERVERTASKS | replica, router, update, amgr, adminp, http, keep<br/><br>**Remarks**:</br>Refer to the [Domino REST API task](../../../references/usingdominorestapi/restapitask.md) page. | 
+    | SERVERSETUP_SERVER_SERVERTASKS | replica, router, update, amgr, adminp, http, keep<br/><br>**備註**：</br>請參閱 [Domino REST API 任務](../../../references/usingdominorestapi/restapitask.md)頁面。 | 
 
-## Run Domino REST API
+## 運行 Domino REST API
 
-Start Domino REST API using `docker-compose` on all supported platforms by running the following command:
+透過執行以下命令，在所有支援的平台上使用 `docker-compose` 啟動 Domino REST API：
 
 ```bash
 docker-compose up
@@ -134,283 +134,80 @@ docker-compose up
 <!-- prettier-ignore -->
 !!! note
 
-    - Start in the directory where the files `server.id` and `docker-compose.yml` are located.
-    - The setup can take a few minutes, depending on your hardware and the network speed to your primary server.
+    - 在 `server.id` 和 `docker-compose.yml` 檔案所在的目錄中啟動。
+    - 設定可能需要幾分鐘，具體取決於您的硬體和到主伺服器的網路速度。
     
-    - If prompted for access credentials to HCL Container Repository (Harbor), see [Obtain authentication token from HCL Container Repository](../../../howto/install/obtainauthenticationtoken.md).
+    - 如果提示輸入 HCL Container Repository (Harbor) 的存取憑證，請參閱[從 HCL Container Repository 獲取身分驗證 token](../../../howto/install/obtainauthenticationtoken.md)。
 
 <!-- prettier-ignore -->
 !!! tip
 
-    **When you don't have DNS setup**, amend your `hosts` file for name resolution:
+    **當您沒有設定 DNS 時**，請修改您的 `hosts` 檔案以進行名稱解析：
 
-    - `/etc/hosts` on Linux or macOS
-    - `C:\Windows\System32\drivers\etc\hosts` on Windows
+    - Linux 或 macOS 上的 `/etc/hosts`
+    - Windows 上的 `C:\Windows\System32\drivers\etc\hosts`
 
-- You can then use Docker desktop to start/stop the container.
-- Use `docker-compose up -d` to run docker in the background.
-- **Don't run two Domino REST API containers sharing the same volume at the same time**, alternate (such as debug/non-debug) or with 2 different volumes is OK.
+- 然後您可以使用 Docker desktop 啟動/停止容器。
+- 使用 `docker-compose up -d` 在背景運行 docker。
+- **不要同時運行兩個共享相同磁碟區的 Domino REST API 容器**，交替（例如偵錯/非偵錯）或使用 2 個不同的磁碟區是可以的。
 
-## Validation
+## 驗證
 
-To validate that an instance is successfully running on a container:
+要驗證實例是否在容器上成功運行：
 
-- A Docker container should be created and running on your Docker machine. To check that the container is up, run the following command on a terminal:
+- 應該在您的 Docker 機器上建立並運行一個 Docker 容器。要檢查容器是否已啟動，請在終端機上執行以下命令：
 
     ```bash
     docker ps
     ```
 
-- The container should be accessible via
+- 容器應該可以透過以下方式存取
 
     ```bash
     docker exec -it $containername /bin/bash
     ```
 
-- Domino should be accessible on `http://$host:80` (might need configuration).
-- Domino REST API should be accessible on `http://$host:8880`.
-- Domino REST API Management should be accessible on `http://$host:8889`.
-- Metrics should be accessible on `http://$host:8890/metrics`.
+- Domino 應該可以在 `http://$host:80` 上存取（可能需要配置）。
+- Domino REST API 應該可以在 `http://$host:8880` 上存取。
+- Domino REST API Management 應該可以在 `http://$host:8889` 上存取。
+- Metrics 應該可以在 `http://$host:8890/metrics` 上存取。
 
-## Additional information
+## 額外資訊
 
-### Persistent volume
+### 持久性磁碟區
 
-A Domino server uses one persistent volume to store its data. This volume also stores log files and the server’s ID file. When you remove the container, that volume remains and is reused when you start a new container instance.
+Domino 伺服器使用一個持久性磁碟區來儲存其資料。此磁碟區還儲存日誌檔案和伺服器的 ID 檔案。當您移除容器時，該磁碟區將保留，並在您啟動新的容器實例時重複使用。
 
 ![Docker Consumption](../../../assets/images/DominoKeepContainers.png)
 
 <!-- prettier-ignore -->
 !!! note
 
-    When you want to run multiple servers, create separate volumes for each. **DO NOT** share volumes between running instances.
+    當您想運行多個伺服器時，請為每個伺服器建立單獨的磁碟區。**不要**在運行實例之間共享磁碟區。
 
-### Alternate Docker configuration
+### 替代 Docker 配置
 
-When you run your Domino servers on Linux, you probably use the [Nashcom startup script](https://www.nashcom.de/nshweb/pages/startscript.htm) for Domino.
-On this foundation, the GitHub.com hosted [Domino Docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) project offers management scripts that allows easy management of your Docker container using a command `domino_container`.
+當您在 Linux 上運行 Domino 伺服器時，您可能會使用 Domino 的 [Nashcom 啟動腳本](https://www.nashcom.de/nshweb/pages/startscript.htm)。
+在此基礎上，GitHub.com 託管的 [Domino Docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) 專案提供了管理腳本，允許使用命令 `domino_container` 輕鬆管理您的 Docker 容器。
 
-Installation steps are as follows:
+安裝步驟如下：
 
-1. Clone the [domino-docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) repository: `git clone https://github.com/HCL-TECH-SOFTWARE/domino-container`
+1. 複製 [domino-docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) 儲存庫：`git clone https://github.com/HCL-TECH-SOFTWARE/domino-container`
 
-2. Change into the installation directory: `cd start_script`
-3. Run the installer: `./install_domino_container`
-
-    !!! note
-
-        You might need `sudo` to run the installer.
-
-Now you have the command `domino_container` at your disposal:
-
-- Use `domino_container cfg` to set your configuration.
-- Use `domino_container env` for the environment values.
-- Start Domino and Domino REST API using `domino_container start`.
-- Learn more about the scripts using `domino_container help`.
-
-## Next step
-
-Perform [post-installation tasks](../configuration/index.md).
-
-<!--# Docker
-
-# Run Domino REST API with a Docker image
-
-The Domino REST API Docker image is built **on top of an HCL Domino Docker image**, inspired by [the open source templates](https://github.com/HCL-TECH-SOFTWARE/domino-container).
-All configuration options found there can be applied to the Domino REST API Docker image. You will need to decide if you want to run a standalone server or an additional server in an existing Domino domain.
-
-
-!!! tip
-    The Domino REST API Docker image **contains** a Domino server. You don't need a separate Domino installation. The image is completely self contained. Domino REST API is a Domino service, using the network free C API. So there is no scenario where an "only Domino REST API" container would work.
-
-## Prerequisites
-
-Running Domino REST API with a Docker image requires the following:
-
-- **[Docker Desktop](https://docs.docker.com/get-docker/)**
-
-    A Docker installation, both **Docker** (for servers) or **Docker Desktop** are suitable. Download and install **Docker Desktop** for your environment (Linux, Windows or macOS).
-
-    
-    !!! tip "Docker Desktop License"
-
-        Docker desktop [recently](https://www.theregister.com/2021/08/31/docker_desktop_no_longer_free/) became subject to a [Docker subscription](https://www.docker.com/pricing), make sure you are compliant or use the command line.
-
-- **[Docker Compose](https://docs.docker.com/compose/install/)**
-
-    When you install a Docker Desktop version (Windows, macOS), Docker compose is already included. For servers, it's an [additional install](https://docs.docker.com/compose/install/).
-
-- **Domino REST API Docker image**.
-
-    Download the image as an archive file from [HCL Software License and Download Portal](https://hclsoftware.flexnetoperations.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} or [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}. For more information, see [Download Domino REST API](index.md#download-domino-rest-api).
-
-    !!! warning "Important"
-
-        - If using a Docker image from [HCL Container Repository (Harbor)](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}, take note of the image name of the latest Docker image version from Harbor indicated in [What's New](../../whatsnew/index.md) of a release, update the CONTAINER_IMAGE variable in the [.env file](#update-env-file), and then [execute docker-compose](#run-domino-rest-api).
-
-        - If prompted for access to HCL Container Repository (Harbor), [obtain your HCL Container Repository username and password](../../howto/install/obtainauthenticationtoken.md), and then sign-in using `docker login hclcr.io` command and the obtained credentials.  
-
-- **Docker compose file**
-
-    Download the file from [downloadable resources](../../references/downloads.md). Select the matching one for either a standalone primary or an additional server.
-
-- **`.env` file**.
-
-    Download the `sample.env` from [downloadable resources](../../references/downloads.md). **Rename the file to `.env`**<!--, and **update** the `.env` file with your values-->.
-<!--
-- A valid **Domino server id**, when you want to run an additional server in your existing domain.
-
-### Persistent volume
-
-A Domino server uses one persistent volume to store its data. This volume also stores log files and the server’s ID file. When you remove the container, that volume remains and is reused when you start a new container instance.
-
-![Docker Consumption](../../assets/images/DominoKeepContainers.png)
-
-
-!!! note
-
-    When you want to run multiple servers, create separate volumes for each. **DO NOT** share volumes between running instances.
-
-## Store the following files in a folder
-
-- **server id**
-
-    Make sure that your server id file is named `server.id`.
-
-- **docker-compose.yml**.
-
-    Rename the compose file you downloaded from [resources](../../references/downloads.md) to `docker-compose.yml`.
+2. 切換到安裝目錄：`cd start_script`
+3. 執行安裝程式：`./install_domino_container`
 
     !!! note
 
-        You can configure multiple Domino servers in a single compose file. For details, check the [Docker compose](https://docs.docker.com/compose/) documentation. With Domino REST API in mind, each server needs its own volume.
+        您可能需要 `sudo` 來執行安裝程式。
 
-- **.env**
+現在您可以使用 `domino_container` 命令：
 
-    Edit the `.env` file from [resources](../../references/downloads.md) to update your values. For more information, see [Update .env file](#update-env-file).
+- 使用 `domino_container cfg` 設定您的配置。
+- 使用 `domino_container env` 獲取環境值。
+- 使用 `domino_container start` 啟動 Domino 和 Domino REST API。
+- 使用 `domino_container help` 了解有關腳本的更多資訊。
 
-## Load Docker image
+## 下一步
 
-**For docker image from HCL Software License and Download Portal or My HCLSoftware Portal**
-
-Load the docker image that you've downloaded from [prerequisites](#prerequisites). Make sure you [extract the tar.gz file](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} first. 
-
-```bash
-docker load -i [name_of_tar_file].tar
-```
-
-After loading the image, note the image name that was output. You need the image name to update the `CONTAINER_IMAGE` variable in the `.env` file.
-
-!!! example "Example loaded image name"
-
-    - From earlier releases: `docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
-    - Starting v1.0.7 release: `domino-rest-api:1.0.7`
-
-**For docker image from HCL Container Repository (Harbor)**
-
-Take note of the image name of the latest docker image version for docker compose .env file from Harbor indicated in [What's New](../../whatsnew/index.md) of a release version. You need the image name to update the `CONTAINER_IMAGE` variable in the `.env` file.
-
-!!! example "Example image name"
-
-    `hclcr.io/domino/restapi:1.0.6`
-
-## Update .env file
-
-Depending on the compose file you choose, a different set of variables needs to be replaced. If a variable isn't in the compose file, you don't need it. We keep the variable names in sync with [One-touch Domino setup](https://help.hcl-software.com/domino/14.0.0/admin/inst_onetouch.html), thus in the compose file you will find gems like `SERVERSETUP_SERVER_NAME: "${SERVERSETUP_SERVER_NAME}"`. This makes naming of variables consistent.
-
-!!!tip
-    Refer also to the official [List of One-touch environment variables](https://help.hcltechsw.com/domino/14.0.0/admin/inst_onetouch_preparing_sysenv.html) for reference.
-
-**To update the variables in the compose file, update the variables in the `.env` file with your values**. Replace all values after the equal `=` sign. Refer to the table below for guidance on the variables, their example values, and additional information.
-
-| Variable | Example | Remarks |
-| :---- | :---- | :---- |
-| CONTAINER_HOSTNAME | domino.acme.com | Pro tip: use something.local for local testing|
-| CONTAINER_IMAGE | docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0 (example name for docker image from HCL Software License and Download Portal or My HCLSoftware Portal from earlier release)</br></br>domino-rest-api:1.0.7 (example name for docker image from HCL Software License and Download Portal or My HCLSoftware Portal starting v1.0.7 release)</br></br>hclcr.io/domino/restapi:1.0.6 (example name for docker image from Harbor)| <!--**Check** carefully for the current image name! `:latest` most likely need to be replaced. For docker image downloaded from HCL Software License and Download Portal or My HCLSoftware Portal, update based on the name of the loaded image, such as the example shown above, or use `docker images ls` to see the exact image name. <br><br>For docker image downloaded from Harbor, update based on the image name of the latest docker image version for docker compose .env file from Harbor indicated in [What's New](../../whatsnew/index.md) of a release.|
-| CONTAINER_NAME | domino-keep-test02 | |
-| CONTAINER_VOLUMES | domino_keep_notesdata | no spaces or special characters |
-| SERVERSETUP_ADMIN_CN | Peter Parker | |
-| SERVERSETUP_ADMIN_FIRSTNAME | Paul | |
-| SERVERSETUP_ADMIN_LASTNAME | Herbert| |
-| SERVERSETUP_ADMIN_PASSWORD | domin4ever| |
-| SERVERSETUP_EXISTINGSERVER_CN | domino01 | YOUR EXISTING SERVER |
-| SERVERSETUP_EXISTINGSERVER_HOSTNAMEORIP | 10.45.10.3 | MUST BE REACHABLE, can use DNS too |
-| SERVERSETUP_NETWORK_HOSTNAME  | keep01.domino.acme.com | MUST RESOLVE |
-| SERVERSETUP_ORG_CERTIFIERPASSWORD | supersecret | |
-| SERVERSETUP_ORG_ORGNAME | Stark Industries | YOUR EXISTING ORG |
-| SERVERSETUP_SERVER_DOMAINNAME | MarvelPhase4 | YOUR EXISTING NOTES DOMAIN |
-| SERVERSETUP_SERVER_NAME | keep-server-01 |
-| SERVERSETUP_SERVER_SERVERTASKS | replica, router, update, amgr, adminp, http, keep | Refer to the [Domino REST API task](../../references/usingdominorestapi/restapitask.md) page.|
-
-## Run Domino REST API
-
-Start Domino REST API using `docker-compose` on all supported platforms by running the following command:
-
-```bash
-docker-compose up
-```
-
-
-!!! note
-
-    - Start in the directory where the files `server.id` and `docker-compose.yml` are located.
-    - The setup can take a few minutes, depending on your hardware and the network speed to your primary server.
-    
-    - If prompted for access credentials to HCL Container Repository (Harbor), see [Obtain authentication token from HCL Container Repository](../../howto/install/obtainauthenticationtoken.md).
-
-
-!!! tip
-
-    **When you don't have DNS setup**, amend your `hosts` file for name resolution:
-
-    - `/etc/hosts` on Linux or macOS
-    - `C:\Windows\System32\drivers\etc\hosts` on Windows
-
-- You can then use Docker desktop to start/stop the container.
-- Use `docker-compose up -d` to run docker in the background.
-- **Don't run two Domino REST API containers sharing the same volume at the same time**, alternate (such as debug/non-debug) or with 2 different volumes is OK.
-
-## Validation
-
-To validate that an instance is successfully running on a container:
-
-- A Docker container should be created and running on your Docker machine. To check that the container is up, run the following command on a terminal:
-
-```bash
-docker ps
-```
-
-- The container should be accessible via
-
-```bash
-docker exec -it $containername /bin/bash
-```
-
-- Domino should be accessible on `http://$host:80` (might need configuration).
-- Domino REST API should be accessible on `http://$host:8880`.
-- Domino REST API Management should be accessible on `http://$host:8889`.
-- Metrics should be accessible on `http://$host:8890/metrics`.
-
-## Alternate Docker configuration
-
-When you run your Domino servers on Linux, you probably use the [Nashcom startup script](https://www.nashcom.de/nshweb/pages/startscript.htm) for Domino.
-On this foundation, the GitHub.com hosted [Domino Docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) project offers management scripts that allows easy management of your Docker container using a command `domino_container`.
-
-Installation steps are as follows:
-
-1. Clone the [domino-docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) repository: `git clone https://github.com/HCL-TECH-SOFTWARE/domino-container`
-
-2. Change into the installation directory: `cd start_script`
-3. Run the installer: `./install_domino_container` 
-
-    !!!note
-        You might need `sudo` to run the installer.
-
-Now you have the command `domino_container` at your disposal:
-
-- Use `domino_container cfg` to set your configuration.
-- Use `domino_container env` for the environment values.
-- Start Domino and Domino REST API using `domino_container start`.
-- Learn more about the scripts using `domino_container help`.
-
--->
+執行[安裝後任務](../configuration/index.md)。

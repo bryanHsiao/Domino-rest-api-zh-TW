@@ -1,52 +1,52 @@
-# Implement business logic
+# 實作業務邏輯
 
-To implement the functionality, two Java classes are involved. One is a handler class that takes in the http request and forwards it on the Eventbus. The other is a dbrequest class that performs the database interaction.
+為了實作該功能，涉及兩個 Java 類別。一個是處理程序類別，用於接收 http 請求並將其轉發到 Eventbus 上。另一個是 dbrequest 類別，用於執行資料庫互動。
 
-For the most common use case of JSON in/out, the default handler performs all the necessary actions, no custom code is required.
+對於 JSON 輸入/輸出的最常見用例，預設處理程序執行所有必要的操作，不需要自訂程式碼。
 
 ![Default handler](../../assets/images/HTTPtoEventBus.png)
 
-## Handlers
+## 處理程序 (Handlers)
 
-The handler is part of the initial REST processing which includes:
+處理程序是初始 REST 處理的一部分，其中包括：
 
-- checking the validity of the JWT Token
-- checking the conformance to the API specification (all mandatory fields present, reject extra fields when specified so in the API)
-- gather all parameters and body for the EventBus
-- prepare response type chunked for Array or blob returns
+- 檢查 JWT Token 的有效性
+- 檢查是否符合 API 規範（所有必填欄位都存在，如果 API 中有指定，則拒絕額外欄位）
+- 收集 EventBus 的所有參數和主體
+- 為陣列或 blob 返回準備分塊回應類型
 
-All that are taken care of.
+所有這些都已處理完畢。
 
 ## DBRequests
 
-There are two OperationIDs to take care of: `getApprovals` and `submitDecision`. They both act on the database specified in the `dataSource` query parameter and accept / return JSON data. There is some overlap in utility methods needed, we shall entertain a utility class for that. Both extend the abstract class `AsyncDominoJNXJson`, which only needs the method `process` to be implemented.
+有兩個 OperationID 需要處理：`getApprovals` 和 `submitDecision`。它們都作用於 `dataSource` 查詢參數中指定的資料庫，並接受/返回 JSON 資料。所需的實用方法有一些重疊，我們將為此使用一個實用類別。兩者都繼承抽象類別 `AsyncDominoJNXJson`，該類別只需要實作 `process` 方法。
 
-## Primer on DbRequestParameters<?>
+## DbRequestParameters<?> 入門
 
-The class provides convenient access to everything needed to implement a custom functionality:
+該類別提供了對實作自訂功能所需的一切的便捷存取：
 
-| Property / Method        | Type           | Purpose                                            |
+| 屬性 / 方法 | 類型 | 用途 |
 | ------------------------ | -------------- | -------------------------------------------------- |
-| `client`                 | DominoClient   | Access to the Domino API                           |
-| `db` or `db()`           | DominoDatabase | the database specified in dataSource               |
-| `incoming`               | JSON Object    | All parameters, headers, body                      |
-| `factory`                | Keepfactory    | Access to helper objects & methods                 |
-| `session` or `session()` | KeepJNXSession | EntryPoint for regular operations, user, other dbs |
-| emit(JsonObject)         | void           | Sending data back, can be called more than once    |
+| `client`                 | DominoClient   | 存取 Domino API                           |
+| `db` or `db()`           | DominoDatabase | dataSource 中指定的資料庫               |
+| `incoming`               | JSON Object    | 所有參數、標頭、主體                      |
+| `factory`                | Keepfactory    | 存取輔助物件和方法                 |
+| `session` or `session()` | KeepJNXSession | 常規操作、使用者、其他資料庫的進入點 |
+| emit(JsonObject)         | void           | 發送資料回傳，可以被呼叫多次    |
 
-There are a few more, check the JavaDoc for details.
+還有更多，請查看 JavaDoc 以獲取詳細資訊。
 
-In a nutshell, the `process` method needs to call `emit()` at least once or throw an error. When the return type is an array, it can call `emit()` multiple times.
+簡而言之，`process` 方法需要至少呼叫 `emit()` 一次或拋出錯誤。當返回類型是陣列時，它可以多次呼叫 `emit()`。
 
-### Errors to throw
+### 要拋出的錯誤
 
-While you can throw any [Exception](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) to terminate a failed operation, DRAPI has a set of Exception classes that determine how the exception maps to a http status code.
+雖然您可以拋出任何 [Exception](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) 來終止失敗的操作，但 DRAPI 有一組 Exception 類別，用於確定異常如何映射到 http 狀態碼。
 
 ![KEEP Exceptions](../../assets/images/KeepErrors.png){: style="height:80%;width:80%"}
 
 ### GetApprovals
 
-The `process` method can look like this:
+`process` 方法可能如下所示：
 
 ```java
 
@@ -74,13 +74,13 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
   }
 ```
 
-A helper method `entryToJson` converts the `CollectionEntry` into a JsonObject that gets emitted back to HTTP as part of the resulting array.
+輔助方法 `entryToJson` 將 `CollectionEntry` 轉換為 JsonObject，作為結果陣列的一部分發送回 HTTP。
 
-??? tip "Style: Optional over null"
+??? tip "風格：Optional 優於 null"
 
-    Nobody likes [null](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/)(PointerExceptions). So as a style decision, DRAPI doesn't return `null` (unless it's broken), but Java's [Optional](https://www.baeldung.com/java-optional), that makes intend in the code more visible.
+    沒有人喜歡 [null](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/)(PointerExceptions)。因此，作為一種風格決策，DRAPI 不返回 `null`（除非它壞了），而是返回 Java 的 [Optional](https://www.baeldung.com/java-optional)，這使得程式碼中的意圖更加明顯。
 
-    Instead of
+    而不是
 
     ```java
     SomeObject some = someFunction();
@@ -91,16 +91,16 @@ A helper method `entryToJson` converts the `CollectionEntry` into a JsonObject t
     }
     ```
 
-    You would write more distinct code:
+    您會編寫更清晰的程式碼：
 
     ```java
-    // When you have a default fallback
+    // 當您有預設回退時
     SomeObject some = someOptional().orElse(makeDefault());
-    // When no value raises an error
+    // 當沒有值引發錯誤時
     SomeObject some = someOptional().orElseThrow(new ShitHappenedException());
-    // When you only are interested in an existing result
+    // 當您只對現有結果感興趣時
     someOptional().ifPresent(this::doTheGoodCase);
-    // Java > 8 has more options, check them out
+    // Java > 8 有更多選項，請查看它們
     ```
 
 ```java
@@ -120,7 +120,7 @@ A helper method `entryToJson` converts the `CollectionEntry` into a JsonObject t
         missing.add(colName);
       }
     });
-    // We don't send incomplete records
+    // 我們不發送不完整的記錄
     if (missing.isEmpty()) {
       logger.trace("Record {} processed {}", unid, source.toString());
       return Optional.of(result);
@@ -132,7 +132,7 @@ A helper method `entryToJson` converts the `CollectionEntry` into a JsonObject t
 
 ### SubmitDecision
 
-The code is similar. You check if the document exists and is in a state to be approved by the current user, record the decision in the ApprovalLog central database, and update the document.
+程式碼類似。您檢查文件是否存在並且處於當前使用者可以批准的狀態，在 ApprovalLog 中央資料庫中記錄決定，並更新文件。
 
 ```java
  @Override
@@ -148,7 +148,7 @@ The code is similar. You check if the document exists and is in a state to be ap
     final Date now = new Date();
 
     try (Database approvalLog = request.session.getDatabaseDomino("ApprovalLog.nsf")) {
-      // Write to log
+      // 寫入日誌
       Document logEntry = approvalLog.createDocument();
       logEntry.replaceItemValue("Form", "logentry");
       logEntry.replaceItemValue("unid",unid);
@@ -159,7 +159,7 @@ The code is similar. You check if the document exists and is in a state to be ap
       logEntry.replaceItemValue("TransactionDate",now);
       logEntry.save();
 
-      // Now update document
+      // 現在更新文件
       if (delegee.isPresent() && "delegated".equals(status)) {
         doc.replaceItemValue("Approver",delegee.get());
         doc.replaceItemValue("Status","pending");
@@ -196,14 +196,14 @@ The code is similar. You check if the document exists and is in a state to be ap
   }
 ```
 
-## Testing
+## 測試
 
-Compile the Jar and throw it into DRAPI's `libs` folder. Restart DRAPI and it should show up.
-Test using curl or Bruno
+編譯 Jar 並將其放入 DRAPI 的 `libs` 資料夾中。重新啟動 DRAPI，它應該會出現。
+使用 curl 或 Bruno 進行測試
 
-## Next
+## 下一步
 
-Proceed to [access control](accesscontrol.md).
+前往[存取控制](accesscontrol.md)。
 
 <!--## Let's connect
 

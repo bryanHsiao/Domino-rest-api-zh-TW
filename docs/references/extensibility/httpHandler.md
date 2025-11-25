@@ -1,13 +1,13 @@
-# HTTP handler
+# HTTP 處理器
 
-The HTTP handler accepts incoming requests defined in the OpenAPI specification and sends them, if they are in compliance with the specification, to the [EventBus](eventbus.md).
+HTTP 處理器接受 OpenAPI 規範中定義的傳入請求,如果它們符合規範,則將它們發送到 [EventBus](eventbus.md)。
 
 ![Data from HTTP to eventBus](../../assets/images/HTTPtoEventBus.png)
 
-All incoming request parts get mapped:
+所有傳入請求部分都會被映射:
 
-- Headers
-- Cookies
-- Path parameters
-- Query parameters
-- Body
+- 標頭
+- Cookie
+- 路徑參數
+- 查詢參數
+- 主體

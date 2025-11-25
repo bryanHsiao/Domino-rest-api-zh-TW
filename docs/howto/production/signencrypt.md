@@ -1,140 +1,140 @@
-# Set up Domino REST API for encryption, decryption, and signing
+# 設定 Domino REST API 的加密、解密和簽名
 
 !!! note
 
-    This feature is only available starting from the Domino REST API v1.1.0 release.
+    此功能僅從 Domino REST API v1.1.0 版本開始提供。
 
-Domino REST API can encrypt or decrypt document fields and sign a document with keys stored in your Notes ID file using the setup described in this topic.
+Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密或解密文件欄位並簽署文件,使用本主題中描述的設定。
 
-## About this task
+## 關於此任務
 
-The procedure guides you in making changes to the Domino ID vault configuration, the IdP Catalog, the Domino Server configuration, the OIDC provider configuration, and the Domino REST API configuration to enable Domino REST API to encrypt or decrypt document fields and sign a document.
+本程序將引導您對 Domino ID 保管庫配置、IdP 目錄、Domino 伺服器配置、OIDC 提供者配置和 Domino REST API 配置進行變更,以使 Domino REST API 能夠加密或解密文件欄位並簽署文件。
 
-## Before you begin
+## 開始之前
 
-- You have Domino 14 or later.
-- IDs are stored in an ID Vault.
-- Domino is configured with an OIDC provider.
+- 您擁有 Domino 14 或更高版本。
+- ID 儲存在 ID Vault 中。
+- Domino 已配置 OIDC 提供者。
 
-## Procedure
+## 程序
   
 !!!note
-    The steps require you to define your OIDC provider for Domino REST API. In this case, we'll be using a Keycloak installation as an example. If you haven't yet set up Keycloak, see [Configure Keycloak](../IdP/configuringKeycloak.md) before proceeding.
+    這些步驟要求您為 Domino REST API 定義 OIDC 提供者。在這種情況下,我們將使用 Keycloak 安裝作為範例。如果您尚未設定 Keycloak,請在繼續之前參閱[配置 Keycloak](../IdP/configuringKeycloak.md)。
 
-### 1. Configure Keycloak.
+### 1. 配置 Keycloak。
 
-You need to make some modifications in your Keycloack installation to allow access to the IDs in the ID Vault.
+您需要在 Keycloak 安裝中進行一些修改,以允許存取 ID Vault 中的 ID。
 
-1. In Keycloack, choose the realm you created as part of the Keycloak setup and then go to **Client Scopes**.
-2. Create a client scope.
+1. 在 Keycloak 中,選擇您在 Keycloak 設定過程中建立的領域,然後前往 **Client Scopes**。
+2. 建立一個客戶端範圍。
 
-    1. Click **Create client scope**.
-    2. Set the **Name** to *Domino.user.all*.
-    3. Click the **Include in token scope** toggle to the on position.
-    4. Click **Save**.
+    1. 點擊 **Create client scope**。
+    2. 將 **Name** 設定為 *Domino.user.all*。
+    3. 將 **Include in token scope** 切換開關切換到開啟位置。
+    4. 點擊 **Save**。
 
-3. Create another client scope.
+3. 建立另一個客戶端範圍。
 
-    1. Go back to **Client Scopes** and click **Create client scope**.
-    2. Set the **Name** to *Domino.vault.{DominoOrg}-O={VaultName}*.
+    1. 返回 **Client Scopes** 並點擊 **Create client scope**。
+    2. 將 **Name** 設定為 *Domino.vault.{DominoOrg}-O={VaultName}*。
 
-        where:
-        - *DominoOrg* is the organization the members of your vault are part of.
-        - *VaultName* is the name of the ID vault that contains those members IDs.  
+        其中:
+        - *DominoOrg* 是您保管庫成員所屬的組織。
+        - *VaultName* 是包含這些成員 ID 的 ID 保管庫的名稱。
 
-    3. Click the **Include in token scope** toggle to the on position.
-    4. Click **Save**.
+    3. 將 **Include in token scope** 切換開關切換到開啟位置。
+    4. 點擊 **Save**。
 
-4. Add a mapper.
+4. 新增對應器。
 
-    1. After saving, you will see the **Mappers** tab. Click it.
-    2. Click **Add Mapper** and then **Configure a new mapper**.
-    3. In the **Configure a new mapper** dialog, select **Audience**.
-    4. Set the **Name** to *VaultAud*.
-    5. Set **Included Custom Audience** to *{DominoOrg}-O={VaultName}*.
-    6. Click the **Add to ID token** toggle to the on position.
-    7. Click **Save**.
+    1. 儲存後,您將看到 **Mappers** 標籤。點擊它。
+    2. 點擊 **Add Mapper**,然後點擊 **Configure a new mapper**。
+    3. 在 **Configure a new mapper** 對話框中,選擇 **Audience**。
+    4. 將 **Name** 設定為 *VaultAud*。
+    5. 將 **Included Custom Audience** 設定為 *{DominoOrg}-O={VaultName}*。
+    6. 將 **Add to ID token** 切換開關切換到開啟位置。
+    7. 點擊 **Save**。
 
-5. Add the scopes to the client.
+5. 將範圍新增到客戶端。
 
-    1. Click **Clients** in the left navigator.
-    2. Select the client you created as part of the Keycloak setup.
-    3. Click the **Client Scopes** tab.
-    4. Click **Add client scope**.
-    5. Select the 2 scopes you just created.
-    6. Click **Add**, and then select **Default**.
+    1. 在左側導航器中點擊 **Clients**。
+    2. 選擇您在 Keycloak 設定過程中建立的客戶端。
+    3. 點擊 **Client Scopes** 標籤。
+    4. 點擊 **Add client scope**。
+    5. 選擇您剛建立的 2 個範圍。
+    6. 點擊 **Add**,然後選擇 **Default**。
 
-6. Take note of needed information.
+6. 記下所需資訊。
 
-    - Get the Client name.
+    - 取得客戶端名稱。
 
-        1. Click **Clients** in the left navigator.
-        2. Find the name of the client you created previously.
+        1. 在左側導航器中點擊 **Clients**。
+        2. 找到您先前建立的客戶端的名稱。
 
-    - Get the Client Secret.
+    - 取得客戶端密鑰。
 
-        1. Clicking **Clients** and then select your Client.
-        2. Click the **Credentials** tab. 
-        3. In the **Client Secret** field, click the **Copy to clipboard** icon to copy to clipboard the client secret.
+        1. 點擊 **Clients**,然後選擇您的客戶端。
+        2. 點擊 **Credentials** 標籤。
+        3. 在 **Client Secret** 欄位中,點擊 **Copy to clipboard** 圖示將客戶端密鑰複製到剪貼簿。
 
-    - Get the Base URL.
+    - 取得基礎 URL。
 
-        1. Go to **Realm settings**.
-        2. At the bottom of the **General** tab, click the `OpenID Endpoint Configuration` link. A JSON will display.
-        3. Find the key `"issuer"`, it's value is the value of the Base URL.  
+        1. 前往 **Realm settings**。
+        2. 在 **General** 標籤底部,點擊 `OpenID Endpoint Configuration` 連結。將顯示 JSON。
+        3. 找到鍵 `"issuer"`,其值就是基礎 URL 的值。
 
-### 2. Update `notes.ini`.
+### 2. 更新 `notes.ini`。
 
-- Add `$$TEST_JWTIDVAULT=1` to the Domino Administrator client's `notes.ini` and restart Domino Administrator. This is necessary for certain functionalities to be exposed.
+- 將 `$$TEST_JWTIDVAULT=1` 新增到 Domino Administrator 客戶端的 `notes.ini` 並重新啟動 Domino Administrator。這對於公開某些功能是必要的。
 
-### 3. Configure Domino.
+### 3. 配置 Domino。
 
-1. Go to **People / Policies / Settings** and edit the **Security Settings** document for the vault.  
+1. 前往 **People / Policies / Settings** 並編輯保管庫的 **Security Settings** 文件。
   
-    1. Set `Allow Notes-based programs to use the Notes ID Vault` to `Yes`.
-    2. Set `Bearer token (JWT)` to `Yes`
-    3. Save and close.
+    1. 將 `Allow Notes-based programs to use the Notes ID Vault` 設定為 `Yes`。
+    2. 將 `Bearer token (JWT)` 設定為 `Yes`
+    3. 儲存並關閉。
 
-2. Go to **Configuration / Web / Internet sites** and edit the website document for this host.
+2. 前往 **Configuration / Web / Internet sites** 並編輯此主機的網站文件。
   
     !!! note
 
-        You must have an Internet site document for this specific hostname and not use the `DEFAULT_SITE` configuration.
+        您必須為此特定主機名稱建立網際網路網站文件,而不是使用 `DEFAULT_SITE` 配置。
   
-    1. Go to the `Security` tab and set `Bearer token (JWT)` to `Yes`.
-    2. Save and close.
+    1. 前往 `Security` 標籤並將 `Bearer token (JWT)` 設定為 `Yes`。
+    2. 儲存並關閉。
 
-3. Open the IdP Catalog (idpcat.nsf) and click `OIDC Providers` in the navigator.
+3. 開啟 IdP Catalog (idpcat.nsf) 並在導航器中點擊 `OIDC Providers`。
 
-    1. If you have an existing OIDC provider, edit that document; otherwise, create a new document.
-    2. In `Host Name or addresses mapped to this site`, this should contain your site's host address that you should be able to select with the dropdown, but then add `; bearer.vault.{Same host address}`.
+    1. 如果您有現有的 OIDC 提供者,請編輯該文件;否則,建立新文件。
+    2. 在 `Host Name or addresses mapped to this site` 中,這應該包含您網站的主機位址,您應該能夠使用下拉選單選擇,但然後新增 `; bearer.vault.{Same host address}`。
 
-        **Example**: `my.site.com; bearer.vault.my.site.com`  
+        **範例**: `my.site.com; bearer.vault.my.site.com`
 
         !!!note
 
-            Make sure to note the bearer.vault address as it will be used in the ID Vault.
+            請務必記下 bearer.vault 位址,因為它將在 ID Vault 中使用。
   
-    3. The Provider name can be anything. As an example, you can call it `keycloak`.
-    4. The Base URL is the URL you took earlier from Keycloak, typically in the form `https://keycloakserver/realms/yourrealm`.
-    5. The `Client ID` is the client name you took earlier from Keycloak.
-    6. The `Client secret` is the client secret you took earlier from Keycloak.
-    7. Set `Client authentication type` to `Private key JWT`.
-    8. Save and close.
+    3. Provider name 可以是任何名稱。例如,您可以稱之為 `keycloak`。
+    4. Base URL 是您之前從 Keycloak 取得的 URL,通常格式為 `https://keycloakserver/realms/yourrealm`。
+    5. `Client ID` 是您之前從 Keycloak 取得的客戶端名稱。
+    6. `Client secret` 是您之前從 Keycloak 取得的客戶端密鑰。
+    7. 將 `Client authentication type` 設定為 `Private key JWT`。
+    8. 儲存並關閉。
 
-4. Open the ID Vault database itself.
+4. 開啟 ID Vault 資料庫本身。
 
-    1. Click Configuration in the left-hand navigator.
-    2. Edit the Vault configuration document.
-    3. Set the `Bearer token (JWT) approved OIDC provider configurations` with the same `bearer.vault` that you entered in the IdP catalog.
+    1. 在左側導航器中點擊 Configuration。
+    2. 編輯 Vault 配置文件。
+    3. 將 `Bearer token (JWT) approved OIDC provider configurations` 設定為您在 IdP 目錄中輸入的相同 `bearer.vault`。
 
-        **Example**: `bearer.vault.my.site.com`
+        **範例**: `bearer.vault.my.site.com`
 
-    4. Save and close.
+    4. 儲存並關閉。
   
-### 4. Configure Domino REST API.
+### 4. 配置 Domino REST API。
 
-When you configured Keycloak using the documentation, it had you set a configuration setting in the `keepconfig.d` directory. You'll be modifying this same file because it needs to change a little based on the following configuration. If you didn't create this configuration, create a new JSON file in `keepconfig.d` that contains the following configuration.
+當您使用文件配置 Keycloak 時,它要求您在 `keepconfig.d` 目錄中設定配置設定。您將修改此相同檔案,因為它需要根據以下配置進行一些變更。如果您沒有建立此配置,請在 `keepconfig.d` 中建立一個包含以下配置的新 JSON 檔案。
 
 ```json
 {
@@ -152,12 +152,12 @@ When you configured Keycloak using the documentation, it had you set a configura
 }
 ```
 
-**wherein:**
+**其中:**
 
-- The `jwt` object from the [Keycloak documentation](../IdP/configuringKeycloak.md) is changed to `oidc-idpcat`.
-- The `providerUrl` is the Base URL you took earlier from Keycloak.
-- The `additionalClientIds` array should contain the client name you took earlier from Keycloak.
+- [Keycloak 文件](../IdP/configuringKeycloak.md)中的 `jwt` 物件變更為 `oidc-idpcat`。
+- `providerUrl` 是您之前從 Keycloak 取得的基礎 URL。
+- `additionalClientIds` 陣列應包含您之前從 Keycloak 取得的客戶端名稱。
 
-### 5. Restart Domino.
+### 5. 重新啟動 Domino。
 
-You need to restart Domino.
+您需要重新啟動 Domino。

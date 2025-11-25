@@ -1,32 +1,32 @@
-# Enable HTTPS using Domino Certificate Manager
+# 使用 Domino Certificate Manager 啟用 HTTPS
 
 !!! note
 
-    This feature is only available starting from the Domino REST API v1.1.0 release.
+    此功能僅從 Domino REST API v1.1.0 版本開始提供。
 
-Domino REST API can now enable HTTPS setup in Domino using Domino's certificate configuration.
+Domino REST API 現在可以使用 Domino 的憑證配置在 Domino 中啟用 HTTPS 設定。
 
-## About this task
+## 關於此任務
 
-The procedure guides you on how Domino REST API can enable HTTPS setup in Domino using Domino's certificate configuration.
+本程序將引導您了解 Domino REST API 如何使用 Domino 的憑證配置在 Domino 中啟用 HTTPS 設定。
 
-## Before you begin
+## 開始之前
 
-For Domino REST API to enable HTTPS setup in Domino using Domino's certificate configuration, the following conditions must be met:
+要讓 Domino REST API 使用 Domino 的憑證配置在 Domino 中啟用 HTTPS 設定,必須滿足以下條件:
 
-- Certs are stored using the Domino Certificate Manager.
+- 憑證使用 Domino Certificate Manager 儲存。
 
     !!! note
 
-        The `certsrv` method is not supported.
+        不支援 `certsrv` 方法。
             
-- An entry matching the Domino FQDN exists.
+- 存在與 Domino FQDN 相符的條目。
 
-To learn more about Domino Certificate Manager, see [Managing TLS certificates with Certificate Manager](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html?hl=certificate%2Cmanager).
+要了解更多關於 Domino Certificate Manager 的資訊,請參閱[使用 Certificate Manager 管理 TLS 憑證](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html?hl=certificate%2Cmanager)。
 
-## Procedure
+## 程序
 
-1. Create or update a JSON file in the `{notesdata}/keepconfig.d` directory with the following configuration:
+1. 在 `{notesdata}/keepconfig.d` 目錄中建立或更新 JSON 檔案,包含以下配置:
 
     ```json
     {
@@ -34,9 +34,9 @@ To learn more about Domino Certificate Manager, see [Managing TLS certificates w
     }
     ```
 
-2. Restart Domino REST API on all servers with this new configuration.
+2. 在所有伺服器上使用此新配置重新啟動 Domino REST API。
 
-This configuration will attempt to load a certificate matching the server's "Fully qualified Internet host name" from the server document, either directly or with a matching wildcard certificate. To specify one or more certificate host names to load, use this configuration:
+此配置將嘗試從伺服器文件的「完全限定的網際網路主機名稱」載入相符的憑證,可以是直接相符或使用相符的萬用字元憑證。要指定一個或多個要載入的憑證主機名稱,請使用此配置:
 
 ```json
 {
@@ -45,6 +45,6 @@ This configuration will attempt to load a certificate matching the server's "Ful
 }
 ```
 
-`TLSCertStoreName` can be a string or array. When multiple are specified, they will be matched to requests via SNI.
+`TLSCertStoreName` 可以是字串或陣列。當指定多個時,它們將透過 SNI 與請求相符。
 
-For more information on creating or updating a JSON file, see [Modify configuration of Domino REST API](../install/configparam.md).
+有關建立或更新 JSON 檔案的更多資訊,請參閱[修改 Domino REST API 的配置](../install/configparam.md)。

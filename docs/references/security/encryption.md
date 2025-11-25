@@ -1,55 +1,55 @@
-# Encryption Keys
+# 加密金鑰
 
-There are three areas in Domino REST API where encryption keys are needed:
+Domino REST API 中有三個需要加密金鑰的領域:
 
-- HTTPS certificates for Domino REST API ports
-- JSON Web Token (JWT) signing
-- ID vault signing requests
+- Domino REST API 端口的 HTTPS 憑證
+- JSON Web Token (JWT) 簽名
+- ID vault 簽名請求
 
-This page documents the creation of those keys. Check the [security](./index.md) page for configuration details.
+本頁記錄了這些金鑰的建立。有關配置詳細資訊,請查看[安全性](./index.md)頁面。
 
-## HTTPs certificates for Domino REST API ports
+## Domino REST API 端口的 HTTPS 憑證
 
-When your server is facing the internet or you can't distribute custom (root) CAs (certificate authorities) to your users, you should consider using a certificate from an official source such as [LetsEncrypt](https://letsencrypt.org/). (This documentation does not describe how to do that.) You can run Domino REST API without encryption; however, in a production environment this is not recommended, unless you run on a container service like Kubernetes or OpenShift, where the container handles encryption.
+當您的伺服器面向網際網路或您無法將自訂(根)CA(憑證授權單位)分發給您的使用者時,您應該考慮使用來自官方來源的憑證,例如 [LetsEncrypt](https://letsencrypt.org/)。(本文件不描述如何執行此操作。)您可以在沒有加密的情況下執行 Domino REST API;但是,在生產環境中不建議這樣做,除非您在容器服務(如 Kubernetes 或 OpenShift)上執行,其中容器處理加密。
 
-If you create your own CA, you must:
+如果您建立自己的 CA,您必須:
 
-- Create the private key and root certificate.
-- Create an intermediate key and certificate.
-- Create certificates for your servers.
-- Convert them if necessary, for example for import in Java KeyStore.
-- Make the public key of the root and intermediate certificates available.
-- Import these certificates in all browsers and runtimes used for testing.
+- 建立私鑰和根憑證。
+- 建立中間金鑰和憑證。
+- 為您的伺服器建立憑證。
+- 如有必要,轉換它們,例如用於匯入 Java KeyStore。
+- 提供根憑證和中間憑證的公鑰。
+- 將這些憑證匯入用於測試的所有瀏覽器和執行時。
 
-Follow the [detailed instructions](https://www.wissel.net/blog/2019/10/create-your-own-ca.html) and the [follow up](https://www.wissel.net/blog/2019/10/a-certificate-wants-a-san.html).
+遵循[詳細說明](https://www.wissel.net/blog/2019/10/create-your-own-ca.html)和[後續](https://www.wissel.net/blog/2019/10/a-certificate-wants-a-san.html)。
 
-Again, **it's generally better to use [LetsEncrypt](https://letsencrypt.org/)**.
+再次強調,**通常最好使用 [LetsEncrypt](https://letsencrypt.org/)**。
 
-## Encryption key for JWT signing
+## JWT 簽名的加密金鑰
 
-Domino REST API uses JWT for authentication. When you get started with Domino REST API, you probably log in with a Domino username and password. Domino REST API, out of the box, uses an ephemeral symmetric encryption key to sign requests. Since you can't see the key or share it, this configuration is reasonably secure. When you restart Domino REST API, a new key is used.
+Domino REST API 使用 JWT 進行身份驗證。當您開始使用 Domino REST API 時,您可能會使用 Domino 使用者名稱和密碼登入。Domino REST API 開箱即用,使用臨時對稱加密金鑰來簽署請求。由於您看不到金鑰或共享它,因此此配置相當安全。當您重新啟動 Domino REST API 時,會使用新金鑰。
 
-To use a key that can be deployed to an external identity provider (IdP) or used to send requests to the Domino ID vault service, you must generate a public/private key pair and configure the [security](index.md) settings. **Never share the private key**.
+要使用可以部署到外部身份提供者 (IdP) 或用於向 Domino ID vault 服務發送請求的金鑰,您必須產生公鑰/私鑰對並配置[安全性](index.md)設定。**永遠不要共享私鑰**。
 
-Use the [OpenSSL](https://www.openssl.org/) tool to generate a key. The key is an [RSA](<https://en.wikipedia.org/wiki/RSA_(cryptosystem)>) key:
+使用 [OpenSSL](https://www.openssl.org/) 工具產生金鑰。金鑰是 [RSA](<https://en.wikipedia.org/wiki/RSA_(cryptosystem)>) 金鑰:
 
 ```bash
 ssh-keygen -t rsa -b 4096 -m PEM -f private.key
 openssl rsa -in private.key -pubout -outform PEM -out public.pem
 ```
 
-If you prefer [Elliptic-curve](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) keys (smaller, more modern), use this:
+如果您偏好[橢圓曲線](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography)金鑰(更小、更現代),請使用:
 
 ```bash
 openssl ecparam -genkey -name secp521r1 -noout -out privatekey.pem
 openssl ec -in privatekey.pem -pubout -out publickey.pem
 ```
 
-The parameter `-name secp521r1` defines the **ES512** encryption algorithm. Don't change the parameter.
+參數 `-name secp521r1` 定義 **ES512** 加密演算法。不要變更參數。
 
-## Encryption key to sign ID vault requests
+## 簽署 ID vault 請求的加密金鑰
 
-The required key is an ES512 elliptic-curve as described above. Keep the private key safe and configure it in [security](./index.md). The public key must be imported into the ID vault. Check the documentation there.
+所需的金鑰是如上所述的 ES512 橢圓曲線。保持私鑰安全並在[安全性](./index.md)中配置它。公鑰必須匯入 ID vault。請查看那裡的文件。
 
 ```bash
 openssl ecparam -genkey -name secp521r1 -noout -out privatekey_ec.pem
@@ -57,32 +57,32 @@ openssl pkcs8 -topk8 -nocrypt -in privatekey_ec.pem -out privatekey.pem
 openssl ec -in privatekey.pem -pubout -out publickey.pem
 ```
 
-## Using the Management Console for encryption operations
+## 使用管理控制台進行加密操作
 
-The management UI offers convenience functions for encryption and certificate related activities.
+管理 UI 為加密和憑證相關活動提供便利功能。
 
 ![Domino REST API Management Console](../../assets/images/mngmntconsole.png)
 
-### Hashing a salted password
+### 雜湊加鹽密碼
 
-The shutdown key, as well as the metrics credential password are stored salted and hashed in the Domino REST API configuration ini files. To change one of them, the `salt` button can be used to compute a replacement value. Enter the password, it isn't hidden here, click on `Salt` and the salted and hashed version will be shown in the UI, where you can copy & paste it for use in a configuration json file.
+關閉金鑰以及指標憑證密碼在 Domino REST API 配置 ini 檔案中以加鹽和雜湊方式儲存。要變更其中一個,可以使用 `salt` 按鈕來計算替換值。輸入密碼,這裡不會隱藏,點擊 `Salt`,加鹽和雜湊版本將顯示在 UI 中,您可以在其中複製並貼上以在配置 json 檔案中使用。
 
-### Generate keys and certificates for SAML and JWT
+### 為 SAML 和 JWT 產生金鑰和憑證
 
-Domino REST API used X509 certificates and a public/private key pair for [SAML](../../howto/IdP/keepsaml.md) interaction with the Domino R12 IDVault<!-- [IDVault](TODO: link to vault) -->. The management console offers a convenient way to generate those and the needed configuration entries.
+Domino REST API 使用 X509 憑證和公鑰/私鑰對與 Domino R12 IDVault<!-- [IDVault](TODO: link to vault) --> 進行 [SAML](../../howto/IdP/keepsaml.md) 互動。管理控制台提供了一種方便的方式來產生這些以及所需的配置條目。
 
-Note: You need access to the Domino server's file system to collect the keys/cert.
+注意:您需要存取 Domino 伺服器的檔案系統來收集金鑰/憑證。
 {: .alert .alert-danger}
 
-Enter a certificate name, don't use spaces or special characters, stick to: `0-9,a-z,A-z,-,_`.
-Then enter the `Shutdown key` (masked input) and click on `Create IdP Certificate. 4 things will happen:
+輸入憑證名稱,不要使用空格或特殊字元,堅持使用:`0-9,a-z,A-z,-,_`。
+然後輸入 `Shutdown key`(遮罩輸入)並點擊 `Create IdP Certificate`。將發生 4 件事:
 
-- Creation of an `X509` certificate
-- Creation of a public/private key pair
-- Creation of a configuration json file
-- Update of the IdP Cert button on the management page
+- 建立 `X509` 憑證
+- 建立公鑰/私鑰對
+- 建立配置 json 檔案
+- 更新管理頁面上的 IdP Cert 按鈕
 
-The 4 files get created in your `keepconfig.d` directory. Distribute them to all Domino REST API servers to achieve single login and decryption capabilities. For example, when you specified **AcmeKeepTest** as your `Certificate Name`, you get this configuration file:
+這 4 個檔案在您的 `keepconfig.d` 目錄中建立。將它們分發到所有 Domino REST API 伺服器以實現單一登入和解密功能。例如,當您將 **AcmeKeepTest** 指定為您的 `Certificate Name` 時,您會得到此配置檔案:
 
 ```json
 {
@@ -96,20 +96,20 @@ The 4 files get created in your `keepconfig.d` directory. Distribute them to all
 }
 ```
 
-## Example of how to create and set up Domino REST API on multiple Domino servers to use the same JWT keys
+## 如何在多個 Domino 伺服器上建立和設定 Domino REST API 以使用相同 JWT 金鑰的範例
 
-- Log in to the Management console (Port 8889).
-- Type a name you want to call this certificate into the **Certificate Name**. There should be no spaces or special characters.
+- 登入管理控制台(端口 8889)。
+- 在 **Certificate Name** 中輸入您要稱呼此憑證的名稱。不應有空格或特殊字元。
 
-    - for example: MultiDomain
+    - 例如:MultiDomain
 
-- Click **Create IdP Certificate**.
-- Domino REST API generates 4 files in this server's `[notesdata]/keepconfig.d` directory:
+- 點擊 **Create IdP Certificate**。
+- Domino REST API 在此伺服器的 `[notesdata]/keepconfig.d` 目錄中產生 4 個檔案:
 
     - MultiDomain.cert.pem
     - MultiDomain.json
     - MultiDomain.private.key.pem
     - MultiDomain.public.key.pem
 
-- Copy these 4 files to your other Domino servers into the `[notesdata]/keepconfig.d` directory.
-- Restart Domino REST API on all servers with this new configuration and they will now share the same JWT keys.
+- 將這 4 個檔案複製到您的其他 Domino 伺服器的 `[notesdata]/keepconfig.d` 目錄中。
+- 使用此新配置在所有伺服器上重新啟動 Domino REST API,它們現在將共享相同的 JWT 金鑰。

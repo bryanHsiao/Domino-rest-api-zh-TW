@@ -1,31 +1,31 @@
-# Functional accounts
+# 功能帳戶
 
-There are a series of endpoints that aren't associated with regular user ids:
+有一系列端點與一般使用者 ID 無關:
 
-- Management console (Port 8889)
-- Metrics endpoint (Port 8890)
-- Health check (Port 8886)
+- 管理控制台(端口 8889)
+- 指標端點(端口 8890)
+- 健康檢查(端口 8886)
 
     !!! tip
 
-        You can also configure access to Health check (Port 8886) using the following environment parameters:
+        您也可以使用以下環境參數配置對健康檢查(端口 8886)的存取:
         
         - HEALTHCHECK_USER
         - HEALTHCHECK_PASSWORD
 
-To enable access to those, you need functional accounts. The same applies to the use of Domino REST API in a local context when running on a client.
+要啟用對這些端點的存取,您需要功能帳戶。在客戶端上執行時,在本地上下文中使用 Domino REST API 也適用相同的情況。
 
-There are many reasons to keep these users separate from your enterprise directory:
+將這些使用者與您的企業目錄分開有許多原因:
 
-- They need to be available when the directory isn't available.
-- They don't need access to regular end points.
+- 當目錄不可用時,它們需要可用。
+- 它們不需要存取一般端點。
 
 !!! note
 
-    Functional account names are verbatim. Domino REST API doesn't accept any variations as you expect in a Domino login.
+    功能帳戶名稱是逐字的。Domino REST API 不接受您在 Domino 登入中期望的任何變體。
   
 
-For information on setting up a functional account, see [Set up a functional account](../tutorial/installconfig/configuration/setupfunctionalaccount.md).
+有關設定功能帳戶的資訊,請參閱[設定功能帳戶](../tutorial/installconfig/configuration/setupfunctionalaccount.md)。
 
 <!--
 ## Functional users configuration file

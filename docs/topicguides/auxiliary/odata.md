@@ -1,16 +1,16 @@
 # OData
 
-## Overview
+## 概覽
 
-[OData](https://www.odata.org/) or *Open Data Protocol* <!--is the love child of SAP and Microsoft. It--> allows compliant software, for example Excel on Windows, Salesforce, Power BI, to read and potentially write REST data.
+[OData](https://www.odata.org/) 或 *Open Data Protocol* <!--is the love child of SAP and Microsoft. It--> 允許相容軟體(例如 Windows 上的 Excel、Salesforce、Power BI)讀取並可能寫入 REST 資料。
 
-OData doesn't use [JSON Schema](https://json-schema.org/) but its own definition format, which is a mix on JSON, XML, and dot-notation. We tested with Salesforce and Microsoft Excel, and we'd love to hear what you are using.
+OData 不使用 [JSON Schema](https://json-schema.org/),而是使用自己的定義格式,這是 JSON、XML 和點符號的混合。我們已使用 Salesforce 和 Microsoft Excel 進行測試,我們很想聽聽您正在使用什麼。
 
-## Tutorials
+## 教學課程
 
-- [OData tutorials](../../tutorial/odata/index.md)
+- [OData 教學課程](../../tutorial/odata/index.md)
 
-## References
+## 參考資料
 
-- [Reserved Form mode names](../../references/usingdominorestapi/modenames.md#odata)
+- [保留的表單模式名稱](../../references/usingdominorestapi/modenames.md#odata)
 
