@@ -3,91 +3,91 @@ hide:
   - toc
 ---
 
-# What's new
+# 最新消息
 
-The What's new contains information about the latest features, improvements, fixes, and changes, which include breaking changes, related to Domino REST API. Kindly read them carefully.
+最新消息包含有關 Domino REST API 的最新功能、改進、修復和變更的資訊,其中包括重大變更。請仔細閱讀。
 
-!!! note "Important"
+!!! note "重要"
 
-    Always be aware of features that have been deprecated in the current and earlier releases by checking [deprecated features](../references/deprecated.md).
+    請務必透過檢查[已棄用的功能](../references/deprecated.md)來了解當前和早期版本中已棄用的功能。
 
 ## Domino REST API v1.1.6
 
-???+ info "Release summary"
+???+ info "版本摘要"
 
-    Release date: November 18, 2025
+    發布日期: 2025 年 11 月 18 日
 
-    !!! danger "If you are upgrading from Domino REST API v1.1.2 or an earlier version, refer to important information regarding [CORS using Regex](v1.1.3.md#cors-is-now-using-regex)."
+    !!! danger "如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關[使用 Regex 的 CORS](v1.1.3.md#cors-is-now-using-regex) 的重要資訊。"
 
-    - **4** New features
-    - **8** Improvements
+    - **4** 項新功能
+    - **8** 項改進
     <!-- **0** Resolved issues-->
     <!-- **0** New features-->
     <!-- **0** Breaking change-->
     <!-- **X** Preview features-->
 
-[Read the full details](v1.1.6.md)
+[閱讀完整詳細資訊](v1.1.6.md)
 
 ## Domino REST API v1.1.5
 
-??? info "Release summary"
+??? info "版本摘要"
 
-    Release date: September 3, 2025
+    發布日期: 2025 年 9 月 3 日
 
-    !!! danger "If you are upgrading from Domino REST API v1.1.2 or an earlier version, refer to important information regarding [CORS using Regex](v1.1.3.md#cors-is-now-using-regex)."
+    !!! danger "如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關[使用 Regex 的 CORS](v1.1.3.md#cors-is-now-using-regex) 的重要資訊。"
 
-    - **1** New
-    - **6** Improvements
-    - **3** Resolved issues
+    - **1** 項新功能
+    - **6** 項改進
+    - **3** 項已解決的問題
     <!-- **0** New features-->
     <!-- **0** Breaking change-->
     <!-- **X** Preview features-->
 
-[Read the full details](v1.1.5.md)
+[閱讀完整詳細資訊](v1.1.5.md)
 
 ## Domino REST API v1.1.4
 
-??? info "Release summary"
+??? info "版本摘要"
 
-    Release date: June 16, 2025
+    發布日期: 2025 年 6 月 16 日
 
-    !!! danger "If you are upgrading from Domino REST API v1.1.2 or an earlier version, refer to important information regarding [CORS using Regex](v1.1.3.md#cors-is-now-using-regex)."
+    !!! danger "如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關[使用 Regex 的 CORS](v1.1.3.md#cors-is-now-using-regex) 的重要資訊。"
 
 
-    - **2** Preview features
-    - **7** Improvements
-    - **4** Resolved issues
+    - **2** 項預覽功能
+    - **7** 項改進
+    - **4** 項已解決的問題
     <!-- **0** New features-->
     <!-- **0** Breaking change-->
 
-[Read the full details](v1.1.4.md)
+[閱讀完整詳細資訊](v1.1.4.md)
 
 ## Domino REST API v1.1.3.1
 
-??? info "Release summary"
+??? info "版本摘要"
 
-    Release date: April 30, 2025
+    發布日期: 2025 年 4 月 30 日
     
-    !!! danger "Domino REST API v1.1.3.1 supersedes and should be used in place of v1.1.3." 
+    !!! danger "Domino REST API v1.1.3.1 取代 v1.1.3,應使用 v1.1.3.1 代替 v1.1.3。" 
 
-    - **4** New features
-    - **4** Improvements
-    - **3** Resolved issues
-    - **1** Breaking change
+    - **4** 項新功能
+    - **4** 項改進
+    - **3** 項已解決的問題
+    - **1** 項重大變更
 
-[Read the full details](v1.1.3.md)
+[閱讀完整詳細資訊](v1.1.3.md)
 
-## Domino REST API v1.1.2 and earlier
+## Domino REST API v1.1.2 及更早版本
 
-??? note "Important"
+??? note "重要"
 
-    Items marked in <span style="color:red">**red**</span> are API changes that may impact your applications and should be reviewed before upgrading. These API changes happened in the following previous releases:
+    標記為<span style="color:red">**紅色**</span>的項目是可能影響您的應用程式的 API 變更,在升級前應進行審查。這些 API 變更發生在以下先前版本中:
 
         - Domino REST API v1.0.10
         - Domino REST API v1.0.2
         - Domino REST API v1.0.1
 
-[Read the full details](whatisnew.md)
+[閱讀完整詳細資訊](whatisnew.md)
 
 <!--
 - Released: [insert release date]
