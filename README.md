@@ -1,8 +1,10 @@
 # HCL Domino REST API 文件：繁體中文社群翻譯
 
-> ⚠️ **這是非官方的社群翻譯，與 HCL 無關。** 內容可能落後於英文原文或有翻譯錯誤，一切以 [英文官方文件](https://opensource.hcltechsw.com/Domino-rest-api/) 為準。
+📖 **線上閱讀：<https://bryanhsiao.github.io/Domino-rest-api-zh-TW/>**
+
+> ⚠️ **這是非官方的社群翻譯。** 我們盡力翻譯並持續跟上英文原文，但內容仍可能落後或有翻譯錯誤，一切以 [英文官方文件](https://opensource.hcltechsw.com/Domino-rest-api/) 為準。
 >
-> *This is an unofficial, community-maintained Traditional Chinese (zh-TW) translation of the [HCL Domino REST API documentation](https://github.com/HCL-TECH-SOFTWARE/Domino-rest-api). It is not affiliated with or endorsed by HCL. The English original is authoritative.*
+> *This is an unofficial, community-maintained Traditional Chinese (zh-TW) translation of the [HCL Domino REST API documentation](https://github.com/HCL-TECH-SOFTWARE/Domino-rest-api). It aims to keep up with the English original, which remains authoritative.*
 
 ## 這是什麼
 
@@ -18,7 +20,7 @@
 |---|---|
 | 翻譯基準 | 原文 PR #239（2025-11，DRAPI v1.1.6） |
 | 原文最新 | v1.1.8 |
-| 同步作業 | 進行中，分支 `sync/v1.1.8` |
+| 同步作業 | 進行中：中小幅改動已同步；大幅改動的 56 頁與新增的 16 頁陸續翻譯中 |
 
 ## 不翻譯的內容
 

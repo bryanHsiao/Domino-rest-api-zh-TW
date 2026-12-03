@@ -48,7 +48,7 @@ markdown_extensions:
 # Copyright
 copyright: >-
   原文 Copyright &copy; 2022-2026, HCL America, Inc.，依 <a href="https://github.com/bryanHsiao/Domino-rest-api-zh-TW/blob/main/LICENSE" target="_blank">Apache License 2.0</a> 授權 <br/>
-  本站為非官方的繁體中文社群翻譯，與 HCL 無關，內容以 <a href="https://opensource.hcltechsw.com/Domino-rest-api/" target="_blank">英文原文</a> 為準
+  本站為非官方的繁體中文社群翻譯，內容以 <a href="https://opensource.hcltechsw.com/Domino-rest-api/" target="_blank">英文原文</a> 為準
 
 extra:
   productversion: 1.1.8

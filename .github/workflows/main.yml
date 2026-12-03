@@ -1,8 +1,18 @@
 name: Run Mkdocs Deploy
 
-# 社群翻譯版：先改為手動部署，同步到最新版並確認後再開放自動部署
+# 社群翻譯版：push 到 main 時自動部署到 GitHub Pages（gh-pages 分支），也可手動執行
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: true
 
 jobs:
   build:
