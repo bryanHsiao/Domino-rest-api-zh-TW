@@ -1,0 +1,414 @@
+{
+  "template": "<tr class=\"lostLinkItem\"><td class=\"title\"></td><td class=\"old\"></td><td class=\"lostLinkItem\"><a href=\"#\">new</a></td></tr>",
+  "sites": [
+    {
+      "title": "Welcome: Introducing the Domino Rest API",
+      "old": "index.html",
+      "new": "topicguides/introducingrestapi.html"
+    },
+
+    {
+      "title": "What's new in Domino REST API?",
+      "old": "references/whatisnew.html",
+      "new": "whatsnew/index.html"
+    },
+
+    {
+      "title": "v1.0.12 - What's new or changed",
+      "old": "references/whatisnew.html#v1012-whats-new-or-changed",
+      "new": "whatsnew/whatisnew.html#v1012-whats-new-or-changed"
+    },
+
+    {
+      "title": "v1.0.14 - What's new or changed",
+      "old": "references/whatisnew.html#v1014-whats-new-or-changed",
+      "new": "whatsnew/whatisnew.html#v1014-whats-new-or-changed"
+    },
+
+    {
+      "title": "v1.1 - What's new or changed",
+      "old": "references/whatisnew.html#v11-whats-new-or-changed",
+      "new": "whatsnew/whatisnew.html#v11-whats-new-or-changed"
+    },
+
+    {
+      "title": "v1.1.1 - What's new or changed",
+      "old": "references/whatisnew.html#v111-whats-new-or-changed",
+      "new": "whatsnew/whatisnew.html#v111-whats-new-or-changed"
+    },
+
+    {
+      "title": "v1.1.2 - What's new or changed",
+      "old": "references/whatisnew.html#v112-whats-new-or-changed",
+      "new": "whatsnew/whatisnew.html#v112-whats-new-or-changed"
+    },
+
+    {
+      "title": "v1.1.3 - What's new or changed",
+      "old": "references/whatisnew.html#v113-whats-new-or-changed",
+      "new": "whatsnew/v1.1.3.html"
+    },
+
+    {
+      "title": "System Requirements",
+      "old": "https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789",
+      "new": "references/index.html"
+    },
+
+    {
+      "title": "Quick start",
+      "old": "quickstart",
+      "new": "tutorial/quickstart.html"
+    },
+
+    {
+      "title": "Understanding the Domino REST API",
+      "old": "quickstart/understanding.html",
+      "new": "topicguides/understanding.html"
+    },
+
+    {
+      "title": "Use cases",
+      "old": "quickstart/usecases.html",
+      "new": "topicguides/usecases.html"
+    },
+
+    {
+      "title": "Planning your application",
+      "old": "topicguides/planning.html",
+      "new": "howto/production/planning.html"
+    },
+
+    { "title": "Tutorial", "old": "tutorial", "new": "tutorial/index.html" },
+
+    {
+      "title": "OData",
+      "old": "tutorial/odata.html",
+      "new": "tutorial/odata/index.html"
+    },
+
+    {
+      "title": "Installation and configuration",
+      "old": "installconfig",
+      "new": "tutorial/installconfig/index.html"
+    },
+
+    {
+      "title": "Installation",
+      "old": "installconfig/installation",
+      "new": "tutorial/installconfig/install/index.html"
+    },
+
+    {
+      "title": "Docker",
+      "old": "installconfig/installation/docker.html",
+      "new": "tutorial/installconfig/install/docker.html"
+    },
+
+    {
+      "title": "Linux",
+      "old": "installconfig/installation/linux.html",
+      "new": "tutorial/installconfig/install/linux.html"
+    },
+
+    {
+      "title": "Mac",
+      "old": "installconfig/installation/mac.html",
+      "new": "tutorial/installconfig/install/mac.html"
+    },
+
+    {
+      "title": "Windows",
+      "old": "installconfig/installation/win.html",
+      "new": "tutorial/installconfig/install/win.html"
+    },
+
+    {
+      "title": "Post Installation Tasks",
+      "old": "installconfig/installation/postinstallation.html",
+      "new": "tutorial/installconfig/configuration/index.html"
+    },
+
+    {
+      "title": "Functional Accounts",
+      "old": "installconfig/installation/functionalUsers.html",
+      "new": "references/functionalUsers.html"
+    },
+
+    {
+      "title": "Configuration",
+      "old": "installconfig/configuration",
+      "new": "tutorial/installconfig/index.html"
+    },
+
+    {
+      "title": "Configuring ports",
+      "old": "installconfig/configuration/configuringPorts.html",
+      "new": "topicguides/configuringPorts.html"
+    },
+
+    {
+      "title": "Client config",
+      "old": "installconfig/configuration/notesclient.html",
+      "new": "howto/install/notesclient.html"
+    },
+
+    {
+      "title": "Parameters",
+      "old": "installconfig/configuration/parameters.html",
+      "new": "references/configuration/parameters.html"
+    },
+
+    {
+      "title": "Metrics",
+      "old": "references/usingdominorestapi/metrics.html",
+      "new": "howto/production/metrics.html"
+    },
+
+    {
+      "title": "Troubleshooting",
+      "old": "installconfig/troubleshooting.html",
+      "new": "references/troubleshooting.html"
+    },
+
+    {
+      "title": "Uninstalling",
+      "old": "installconfig/installation/uninstall.html",
+      "new": "howto/install/uninstall.html"
+    },
+
+    {
+      "title": "Security",
+      "old": "security",
+      "new": "references/security/index.html"
+    },
+
+    {
+      "title": "Auth*",
+      "old": "security/authentication.html",
+      "new": "references/security/authentication.html"
+    },
+
+    {
+      "title": "Configuration parameters",
+      "old": "security/configurationParameters.html",
+      "new": "references/configuration/parameters.html"
+    },
+
+    {
+      "title": "Configuring certificates",
+      "old": "security/configuringCertificates.html",
+      "new": "howto/IdP/configuringCertificates.html"
+    },
+
+    {
+      "title": "Configuring identity provider",
+      "old": "security/configuringIdentityProvider.html",
+      "new": "howto/IdP/configuringIdentityProvider.html"
+    },
+
+    {
+      "title": "Configuring Keycloak",
+      "old": "security/configuringKeycloak.html",
+      "new": "howto/IdP/configuringKeycloak.html"
+    },
+
+    {
+      "title": "Securing Domino REST API endpoints",
+      "old": "security/securingKEEPEndpoints.html",
+      "new": "references/security/securingKEEPEndpoints.html"
+    },
+
+    {
+      "title": "config.json",
+      "old": "security/configjson.html",
+      "new": "references/configuration/parameters.html"
+    },
+
+    {
+      "title": "config.json",
+      "old": "references/security/configjson.html",
+      "new": "references/configuration/parameters.html"
+    },
+
+    {
+      "title": "Encryption Keys",
+      "old": "security/encryption.html",
+      "new": "references/security/encryption.html"
+    },
+
+    {
+      "title": "Domino REST API SAML configuration",
+      "old": "security/keepsaml.html",
+      "new": "howto/IdP/keepsaml.html"
+    },
+
+    {
+      "title": "security.json",
+      "old": "security/securityjson.html",
+      "new": "references/configuration/parameters.html"
+    },
+
+    {
+      "title": "HTTPS - multi domain",
+      "old": "security/httpsproxy.html",
+      "new": "howto/web/httpsproxy.html"
+    },
+
+    {
+      "title": "HTTPS - single domain",
+      "old": "security/httpsproxy2.html",
+      "new": "howto/web/httpsproxy2.html"
+    },
+
+    {
+      "title": "Custom Identity Provider (IdP)",
+      "old": "security/customIdp.html",
+      "new": "references/security/customIdp.html"
+    },
+
+    {
+      "title": "Using the API",
+      "old": "usingkeep",
+      "new": "references/usingdominorestapi/index.html"
+    },
+
+    {
+      "title": "The Domino REST API task",
+      "old": "usingkeep/restapitask.html",
+      "new": "references/usingdominorestapi/restapitask.html"
+    },
+
+    {
+      "title": "Domino REST API roles",
+      "old": "usingkeep/roles.html",
+      "new": "references/usingdominorestapi/roles.html"
+    },
+
+    {
+      "title": "Enabling a Database",
+      "old": "usingkeep/enablingadb.html",
+      "new": "howto/database/enablingadb.html"
+    },
+
+    {
+      "title": "RichText",
+      "old": "usingkeep/richtext.html",
+      "new": "references/usingdominorestapi/richtext/index.html"
+    },
+
+    {
+      "title": "Using Admin UI",
+      "old": "usingkeep/administrationui.html",
+      "new": "references/usingwebui/index.html"
+    },
+
+    {
+      "title": "Agent Processing",
+      "old": "usingkeep/agents.html",
+      "new": "topicguides/agents.html"
+    },
+
+    {
+      "title": "Domino REST API Applications",
+      "old": "usingkeep/keepapplications.html",
+      "new": "references/usingdominorestapi/keepapplications.html"
+    },
+
+    {
+      "title": "Domino REST API is Different",
+      "old": "topicguides/keepdifference.html",
+      "new": "references/limitation.html"
+    },
+
+    {
+      "title": "The Domino REST API CLI",
+      "old": "usingkeep/keepcli.html",
+      "new": "references/usingdominorestapi/keepcli.html"
+    },
+
+    {
+      "title": "Domino data with Salesforce",
+      "old": "usingkeep/salesforce.html",
+      "new": "tutorial/odata/salesforce.html"
+    },
+
+    {
+      "title": "DataFormats",
+      "old": "usingkeep/dataformats.html",
+      "new": "references/usingdominorestapi/dataformats.html"
+    },
+
+    {
+      "title": "How it works",
+      "old": "topicguides/howkeepworks.html",
+      "new": "references/extensibility/howkeepworks.html"
+    },
+
+    {
+      "title": "Factories and Caches",
+      "old": "topicguides/KeepFactory-and-caches.html",
+      "new": "references/extensibility/KeepFactory-and-caches.html"
+    },
+
+    {
+      "title": "The Barbican",
+      "old": "topicguides/barbican.html",
+      "new": "references/extensibility/barbican.html"
+    },
+
+    {
+      "title": "The EventBus",
+      "old": "topicguides/eventbus.html",
+      "new": "references/extensibility/eventbus.html"
+    },
+
+    {
+      "title": "The HTTP Handler",
+      "old": "topicguides/httpHandler.html",
+      "new": "references/extensibility/httpHandler.html"
+    },
+
+    {
+      "title": "Domino REST API Flows",
+      "old": "topicguides/keepFlows.html",
+      "new": "references/extensibility/keepFlows.html"
+    },
+
+    {
+      "title": "Scopes",
+      "old": "references/usingdominorestapi/scopes.html",
+      "new": "references/schemacomponents/scopes.html"
+    },
+
+    {
+      "title": "Dominojnx",
+      "old": "howkeepworks/dominojnx",
+      "new": "topicguides/dominojnx.html"
+    },
+
+    {
+      "title": "References",
+      "old": "references",
+      "new": "references/index.html"
+    },
+
+    {
+      "title": "Glossary",
+      "old": "references/quickreference/glossary.html",
+      "new": "references/standards.html"
+    },
+
+    {
+      "title": "Standards",
+      "old": "references/quickreference/standards.html",
+      "new": "references/standards.html"
+    },
+
+    {
+      "title": "Usertools",
+      "old": "references/usertools",
+      "new": "references/usertools.html"
+    }
+  ]
+}
