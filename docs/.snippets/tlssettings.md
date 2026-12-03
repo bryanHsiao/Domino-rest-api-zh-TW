@@ -1,6 +1,6 @@
 <!--To configure a certificate for HTTPS-->
 
-Use the following entry to configure TLS for JKS or PFX (set TLSType to the correct type):
+使用下列項目設定 JKS 或 PFX 的 TLS（請將 TLSType 設為正確的類型）：
 
 ```json
 {
@@ -10,7 +10,7 @@ Use the following entry to configure TLS for JKS or PFX (set TLSType to the corr
 }
 ```
 
-Use the following to configure TLS for PEM:
+使用下列項目設定 PEM 的 TLS：
 
 ```json
 {
@@ -21,19 +21,19 @@ Use the following to configure TLS for PEM:
 ```
 <!-- prettier-ignore -->
 !!!note
-    - `TLSfile` must point to private key, while the `PEMCert` must point to the certificate chain.
-    - If you won't define a password, you must set the value of `TLSPassword` to `""`.
+    - `TLSfile` 必須指向私密金鑰，而 `PEMCert` 必須指向憑證鏈。
+    - 如果不設定密碼，必須將 `TLSPassword` 的值設為 `""`。
 
-- **JKS**: [Java KeyStore](https://en.wikipedia.org/wiki/Java_KeyStore). Only used by Java. Refer to the [JKS documentation](https://docs.oracle.com/cd/E19509-01/820-3503/ggfen/index.html) for details.
+- **JKS**：[Java KeyStore](https://en.wikipedia.org/wiki/Java_KeyStore)。僅供 Java 使用。詳細資訊請參閱 [JKS 文件](https://docs.oracle.com/cd/E19509-01/820-3503/ggfen/index.html)。
 
-- **PEM**: defined in [RFC 1422](https://www.rfc-editor.org/rfc/rfc1422), and commonly used in HTTP server
+- **PEM**：定義於 [RFC 1422](https://www.rfc-editor.org/rfc/rfc1422)，常用於 HTTP 伺服器
 
-- **PFX**: defined in [RFC 7292](https://www.rfc-editor.org/rfc/rfc7292), the RSA provided Public-Key Cryptography Standards
+- **PFX**：定義於 [RFC 7292](https://www.rfc-editor.org/rfc/rfc7292)，屬於 RSA 提出的公開金鑰密碼學標準（Public-Key Cryptography Standards）
 
 <!-- prettier-ignore -->
 !!! tip
 
-    It's your choice which key you want to use. Main considerations are the assessment of your security team and the ease of acquisition of a specific key format in your organization.
+    要使用哪種金鑰由您決定。主要考量是資安團隊的評估，以及在貴組織中取得特定金鑰格式的難易度。
 
 <!--
 ## Example of private key and a self-signed certificate using openSSL:

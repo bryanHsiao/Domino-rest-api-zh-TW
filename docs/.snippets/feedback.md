@@ -1,8 +1,8 @@
 <!-- prettier-ignore -->
-!!! info "Let's connect!"
+!!! info "保持聯繫！"
 
-    Your opinion matters. Let us know all your questions, discussions, ideas, and feedback.
+    您的意見很重要。歡迎告訴我們您的任何問題、討論、想法和意見回饋。
 
-    Join the Domino REST API discussion in the HCL Domino forum at the [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"} or join the [OpenNTF Discord channel](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}.
+    歡迎到 [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"} 的 HCL Domino 論壇參與 Domino REST API 討論，或加入 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}。
 
-    If you need customer support, learn and understand what information you need to provide to ensure that your support needs are met effectively. For more information, see [Contact support](/Domino-rest-api/references/support.html).
+    如果您需要客戶支援，請先了解需要提供哪些資訊，以確保您的支援需求能有效獲得處理。如需詳細資訊，請參閱[聯絡支援](/Domino-rest-api/references/support.html)。

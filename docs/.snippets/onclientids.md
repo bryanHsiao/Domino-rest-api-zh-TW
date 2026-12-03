@@ -1,14 +1,14 @@
-## Client Ids
+## 客戶端 ID {: #client-ids}
 
-When configuring an external identity provider using OpenID Connect (OIDC) or OIDC-idpcat with HCL Domino and the Domino REST API, you must specify a client ID. The default recommendation is to use `Domino` as the client ID for the Domino REST API server. However, your identity provider administrator might require a different value depending on your organization’s configuration.
+使用 OpenID Connect（OIDC）或 OIDC-idpcat 為 HCL Domino 和 Domino REST API 設定外部身分提供者時，必須指定客戶端 ID。預設建議使用 `Domino` 作為 Domino REST API 伺服器的客戶端 ID。不過，視貴組織的設定而定，身分提供者的管理員可能會要求使用其他值。
 
-Separate client IDs (application registrations) are required to support the **Admin UI** and Office Forms Based Authentication (OFBA). To support these features, configure at least the following clients in your identity provider:
+**Admin UI** 和 Office Forms Based Authentication（OFBA）需要各自獨立的客戶端 ID（應用程式註冊）。若要支援這些功能，請至少在身分提供者中設定下列客戶端：
 
-- A client used by the Domino REST API server. You can name the client `Domino` or any descriptive name. The client secret might be managed through `idpcat.nsf`.
-- A client used by the Domino REST API **Admin UI**. You can name the client `keepadminui` or any descriptive name. Configure this client if you want administrators to authenticate through the external identity provider.
-- A client used for OFBA round-trip editing of Office documents. You can name the client `keepofba` or any descriptive name.
+- Domino REST API 伺服器使用的客戶端。您可以將此客戶端命名為 `Domino` 或任何具描述性的名稱。客戶端密碼可以透過 `idpcat.nsf` 管理。
+- Domino REST API **Admin UI** 使用的客戶端。您可以將此客戶端命名為 `keepadminui` 或任何具描述性的名稱。如果希望管理員透過外部身分提供者進行驗證，請設定此客戶端。
+- 用於 OFBA 往返編輯 Office 文件的客戶端。您可以將此客戶端命名為 `keepofba` 或任何具描述性的名稱。
 
-You should also create separate clients for each custom application that connects to the Domino REST API.
+您也應該為每個連線至 Domino REST API 的自訂應用程式分別建立客戶端。
 <!--
 - Use a client secret for server-side applications.
 - Use PKCE for public or browser-based clients.

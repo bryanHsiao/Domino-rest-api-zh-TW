@@ -1,10 +1,10 @@
-|Parameter|Description|
+|參數|說明|
 |:----|:----|
-|PORT: 8880|HTTP(S) port for the Domino REST API service.|
-|METRICSPORT: 8890|Endpoint for [Prometheus](https://prometheus.io/) Metrics.|
-|JwtDuration|Lifetime in seconds for the internal JWT provider. Default value is 2 hours.|
-|maxJwtDuration|Maximum lifetime in seconds that the JWT tokens get accepted. Default value is 24 hours.|
-|TLSFile|TLS file with key for JKS, PEM, or PFX.|
-|TLSPassword|Password for JKS and PFX key file.|
-|HEALTHCHECK_USER|Username for accessing Health check (Port 8886)|
-|HEALTHCHECK_PASSWORD|Password for accessing Health check (Port 8886)|
+|PORT: 8880|Domino REST API 服務的 HTTP(S) 連接埠。|
+|METRICSPORT: 8890|[Prometheus](https://prometheus.io/) 指標的端點。|
+|JwtDuration|內部 JWT 提供者的有效期限（秒）。預設值為 2 小時。|
+|maxJwtDuration|JWT 權杖可被接受的最長有效期限（秒）。預設值為 24 小時。|
+|TLSFile|含有金鑰的 TLS 檔案，格式為 JKS、PEM 或 PFX。|
+|TLSPassword|JKS 和 PFX 金鑰檔案的密碼。|
+|HEALTHCHECK_USER|存取健康檢查（連接埠 8886）的使用者名稱|
+|HEALTHCHECK_PASSWORD|存取健康檢查（連接埠 8886）的密碼|

@@ -1,4 +1,4 @@
 <!-- prettier-ignore -->
 !!! note
 
-    We're continuously enhancing the Domino REST API and expanding its documentation to make it even more useful. This page is currently being developed with additional content and examples. If there's anything you'd like to see covered here, kindly share your [feedback](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab").
+    Domino REST API 及其文件持續改進與擴充中，力求更加實用。此頁面目前仍在編寫中，將陸續加入更多內容和範例。如果您希望這裡涵蓋任何主題，歡迎提供您的[意見回饋](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab")。

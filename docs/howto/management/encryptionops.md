@@ -1,65 +1,65 @@
-# Use Management console for encryption operations
+# 使用管理控制台進行加密操作
 
-The **Management console** (UI) provides convenient functions for encryption and certificate-related tasks.
+**Management console**（UI）提供方便的功能，可處理加密與憑證相關的工作。
 
 ![Domino REST API Management Console](../../assets/images/mngmntconsole.png)
 
-## About this task
+## 關於此任務 {: #about-this-task}
 
-This guide walks you through using the **Management console** to perform these encryption operations:
+本指南將引導您使用 **Management console** 執行以下加密操作：
 
-- Hashing a salted password
-- Generating keys and certificates for SAML and JWT authentication
+- 雜湊加鹽密碼
+- 產生用於 SAML 和 JWT 驗證的金鑰與憑證
 
-## Before you begin
+## 開始之前 {: #before-you-begin}
 
-You must have access to the **Management console**.
+您必須有權存取 **Management console**。
 
 !!! note
 
-    - Make sure the **Management console** is secure. For more information, see [Functional Accounts](../../references/functionalUsers.md).
-    - Credentials for the **Management console** aren't managed by the configured IdP, but are derived from the [configuration of functional accounts](../../references/functionalUsers.md).
+    - 請確保 **Management console** 是安全的。有關更多資訊，請參閱[功能帳戶](../../references/functionalUsers.md)。
+    - **Management console** 的登入憑證不是由設定的 IdP 管理，而是由[功能帳戶的設定](../../references/functionalUsers.md)衍生而來。
 
-## Procedures
+## 程序 {: #procedures}
 
-### Hash a salted password
+### 雜湊加鹽密碼 {: #hash-a-salted-password}
 
 <!--The shutdown key and the metrics credential password are stored in the Domino REST API configuration `.ini` files, salted and hashed. 
 
 To change one of them:-->
 
-1. Login into the **Management console** (Port 8889).
-2. Enter a password in the **Salt this** text field and click **Salt**.
+1. 登入 **Management console**（連接埠 8889）。
+2. 在 **Salt this** 文字欄位中輸入密碼，然後點擊 **Salt**。
 
-The salted and hashed version of the entered password is shown, and you can copy and use it in a configuration JSON file.
+畫面會顯示所輸入密碼經加鹽和雜湊後的版本，您可以複製後用在設定 JSON 檔案中。
 
-### Generate keys and certificates for SAML and JWT
+### 產生 SAML 和 JWT 的金鑰與憑證 {: #generate-keys-and-certificates-for-saml-and-jwt}
 
-Domino REST API uses X509 certificates and a public/private key pair for [SAML](../../howto/IdP/keepsaml.md) interaction with the Domino R12 ID Vault. The **Management Console** offers a convenient way to generate those and the needed configuration entries.
+Domino REST API 使用 X509 憑證和公鑰／私鑰對，與 Domino R12 ID Vault 進行 [SAML](../../howto/IdP/keepsaml.md) 互動。**Management Console** 提供了產生這些檔案以及所需設定項目的便捷方式。
 
 !!! note
 
-    You need access to the Domino server's file system to collect the keys/cert.
+    您需要能存取 Domino 伺服器的檔案系統，才能取得這些金鑰／憑證。
 
-1. Login into the **Management console** (Port 8889).
-2. Enter a certificate name in the **Certificate Name** text field.
+1. 登入 **Management console**（連接埠 8889）。
+2. 在 **Certificate Name** 文字欄位中輸入憑證名稱。
 
     !!! tip
 
-        Use only **`0-9,a-z,A-z,-,_`**. No spaces or special characters.
+        只能使用 **`0-9,a-z,A-z,-,_`**，不可包含空格或特殊字元。
 
-3. Select the **Algorithm**, either **RSA** or **Elliptic Curve**.
-4. Click **Create IdP Certificate**.
+3. 選擇 **Algorithm**：**RSA** 或 **Elliptic Curve**。
+4. 點擊 **Create IdP Certificate**。
 
-The following events happen:
+接著會發生以下事件：
 
-- The `X509` certificate, the public/private key pair, and the configuration file are created in the `keepconfig.d` directory.
+- 在 `keepconfig.d` 目錄中建立 `X509` 憑證、公鑰／私鑰對以及設定檔。
 
-    You can distribute them to all Domino REST API servers to achieve single login and decryption capabilities.
+    您可以將這些檔案分發到所有 Domino REST API 伺服器，以達成單一登入和解密功能。
 
-- The IdP list, accessible by clicking the **IdPs** button on the **Management console** page, is updated.
+- 更新 IdP 清單（在 **Management console** 頁面點擊 **IdPs** 按鈕即可查看）。
 
-As an example, when you enter **AcmeKeepTest** in the **Certificate Name** field, you get the following configuration file:
+舉例來說，當您在 **Certificate Name** 欄位中輸入 **AcmeKeepTest** 時，會得到以下設定檔：
 
 ```json
 {

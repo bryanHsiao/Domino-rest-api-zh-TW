@@ -1,2 +1,2 @@
 <!--!!! tip "Check that the REST API is running"-->
-The installation, unless told otherwise, added `restapi` to the `servertasks` in the `notes.ini`. You can check on the Domino console if the REST API is running by using `sh ta`. In case `restapi` isn't listed as a running task, load it using `load restapi`. The Domino console outputs a message on the success or failure to load.
+除非另有指定，安裝程式會將 `restapi` 加入 `notes.ini` 的 `servertasks` 中。您可以在 Domino 主控台使用 `sh ta` 檢查 REST API 是否正在執行。如果 `restapi` 沒有列在執行中的工作裡，請使用 `load restapi` 載入。Domino 主控台會輸出載入成功或失敗的訊息。

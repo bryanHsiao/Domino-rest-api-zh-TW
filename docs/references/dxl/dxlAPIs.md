@@ -1,28 +1,28 @@
-# DXL extension API endpoints
+# DXL 擴充功能 API 端點
 
-!!! warning "Important"
+!!! warning "重要"
 
-    **The DXL Extension API is experimental and is provided for users to try and evaluate. It is not yet supported for production use.**
+    **DXL 擴充功能 API 屬於實驗性功能，供使用者試用與評估，尚未支援用於生產環境。**
 
-    The DXL Extension API is disabled by default. To enable it, see [Enable CalDav, CardDav, and DXL extension APIs](../../howto/production/davdxl.md).
+    DXL 擴充功能 API 預設為停用。若要啟用，請參閱[啟用 CalDAV、CardDAV 與 DXL 擴充功能 API](../../howto/production/davdxl.md)。
 
-    For any feedback, questions, or issues, you may post them in the [OpenNTF Discord channel](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}.
+    如有任何意見回饋、疑問或問題，歡迎發表在 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-The following tables show the DXL extension API endpoints, including their HTTP method, path, required ACL, and purpose.
+下表列出 DXL 擴充功能 API 的各個端點，包括其 HTTP 方法、路徑、所需的 ACL 與用途。
 
 !!! tip
 
-    All endpoints use the standard HCL Domino REST API authentication model, which requires a JWT bearer token. The interactive Swagger UI is available at `http://<host>:8880/openapi/swagger-ui/?url=/api/dxl/schema/openapi.dxlext.json`.
+    所有端點都採用標準的 HCL Domino REST API 驗證模型，需要 JWT bearer 權杖。互動式 Swagger UI 位於 `http://<host>:8880/openapi/swagger-ui/?url=/api/dxl/schema/openapi.dxlext.json`。
 
-## Database properties
+## 資料庫屬性 {: #database-properties}
 
 ### GET /database
 
-=== "Description"
+=== "說明"
 
-    Returns the database properties, including the title, replica ID, file path, design template name, and launch settings (Notes client and web browser) in JSON format.
+    以 JSON 格式傳回資料庫屬性，包括標題、複本 ID、檔案路徑、設計範本名稱，以及啟動設定（Notes 用戶端與網頁瀏覽器）。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/database`
 
@@ -30,18 +30,18 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/database?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -60,15 +60,15 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     !!! note
     
-        The `launchSettings` object is extracted by exporting the database icon note as DXL. If the database has no explicit launch settings, `launchSettings` will be an empty object. If the DXL parse fails, a `parseError` field is included but basic fields, such as title and replicaId, are always returned.
+        `launchSettings` 物件是將資料庫圖示 note 匯出為 DXL 後擷取而得。若資料庫沒有明確的啟動設定，`launchSettings` 會是空物件。若 DXL 解析失敗，回應會包含 `parseError` 欄位，但標題、replicaId 等基本欄位一律會傳回。
 
 ### PUT /database
 
-=== "Description"
+=== "說明"
 
-    Updates the database title and launch settings. Only the fields included in the request are modified, while omitted fields remain unchanged.
+    更新資料庫標題與啟動設定。只會修改請求中包含的欄位，省略的欄位維持不變。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/database`
 
@@ -76,9 +76,9 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Manager
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/database?nsfPath=apps/myapp.nsf
@@ -94,28 +94,28 @@ The following tables show the DXL extension API endpoints, including their HTTP 
     }
     ```    
 
-    **Notes client `whenOpened` values**
+    **Notes 用戶端的 `whenOpened` 值**
 
-    | Value | Effect |
+    | 值 | 效果 |
     |:---|:---|
-    | `openaboutdocument` | Show About document |
-    | `openframeset` | Open a specific frameset |
-    | `restorelastview` | Restore the last-used view |
-    | `openfirstdocument` | Open the first document |
-    | `openpage` | Open a named page |
-    | `openxpage` | Open an XPage |
-    | `opencompapp` | Open a composite application |
+    | `openaboutdocument` | 顯示 About 文件 |
+    | `openframeset` | 開啟指定的框架集 |
+    | `restorelastview` | 還原上次使用的視圖 |
+    | `openfirstdocument` | 開啟第一份文件 |
+    | `openpage` | 開啟指定名稱的頁面 |
+    | `openxpage` | 開啟 XPage |
+    | `opencompapp` | 開啟複合應用程式 |
 
-    **Web `whenOpened` values:**
+    **Web 的 `whenOpened` 值：**
 
     - `page` 
     - `view`
     - `url`
     - `doclink`
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -126,15 +126,15 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
 ---
 
-## Design summary
+## 設計摘要 {: #design-summary}
 
 ### GET /designsummary
 
-=== "Description"
+=== "說明"
 
-    Returns every design elements in the database, grouped by type. Each element includes its name, aliases, UNID, and note ID. No DXL is returned, keeping the response lightweight. Design element types with no entries are omitted.
+    傳回資料庫中的所有設計元素，並依類型分組。每個元素都包含名稱、別名、UNID 與 note ID。回應不含 DXL，因此保持輕量。沒有任何項目的設計元素類型會省略。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/designsummary`
 
@@ -142,18 +142,18 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/designsummary?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -182,19 +182,19 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     !!! note
 
-        Elements without aliases omit the `aliases` field entirely. The `database` and `replicaId` fields make the response self-describing, which is useful when working with multiple databases.
+        沒有別名的元素會完全省略 `aliases` 欄位。`database` 與 `replicaId` 欄位讓回應能自我描述，在同時處理多個資料庫時很實用。
 
 ---
 
-## Design elements
+## 設計元素 {: #design-elements}
 
 ### GET /{type}
 
-=== "Description"
+=== "說明"
 
-    Lists every design element of the requested type with name, UNID, and note ID.
+    列出所請求類型的所有設計元素，包含名稱、UNID 與 note ID。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/{type}`
 
@@ -202,18 +202,18 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/form?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -228,11 +228,11 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
 ### GET /{type}/{name}
 
-=== "Description"
+=== "說明"
 
-    Exports a single design element as DXL wrapped in a JSON response.
+    將單一設計元素匯出為 DXL，並包裝在 JSON 回應中傳回。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/{type}/{name}`
 
@@ -240,18 +240,18 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/form/MainForm?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -265,17 +265,17 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     !!! note
     
-        The `dxl` field contains the raw element DXL without an XML declaration or DOCTYPE.
+        `dxl` 欄位包含元素的原始 DXL，不含 XML 宣告或 DOCTYPE。
 
 ### PUT /{type}/{name}
 
-=== "Description"
+=== "說明"
 
-    Imports a single design element from raw DXL. The element is created if it does not exist, or it is replaced if it already does. The DXL body must be the element fragment, and not a full `<database>` document. The imported element is automatically signed after import. 
+    從原始 DXL 匯入單一設計元素。元素不存在時會建立，已存在時則會取代。DXL 主體必須是元素片段，而不是完整的 `<database>` 文件。匯入的元素會在匯入後自動簽署。
     
-    When the calling user is authenticated via a method compatible with ID Vault, such as SAML or OAuth, the note is signed with their own identity to preserve an audit trail of who deployed the element. When the user's ID cannot be retrieved, the note is signed with the server ID instead. Either way, agents and script libraries are immediately runnable.
+    當呼叫的使用者是透過與 ID Vault 相容的方式（例如 SAML 或 OAuth）通過驗證時，note 會以該使用者本身的身分簽署，以保留是誰部署此元素的稽核軌跡。若無法取得使用者的 ID，則改用伺服器 ID 簽署 note。無論哪種情況，代理程式與腳本程式庫都能立即執行。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/{type}/{name}`
 
@@ -283,9 +283,9 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/form/MainForm?nsfPath=apps/myapp.nsf
@@ -299,11 +299,11 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     !!! note
 
-        Do not include an `<?xml ...?>` declaration or DOCTYPE at the top of the body. The importer wraps your fragment in a `<database>` element before parsing, which makes an XML declaration illegal and causes a fatal parse error. For more information, see [DXL format](dxlguide.md#dxl-format).
+        請勿在主體開頭加上 `<?xml ...?>` 宣告或 DOCTYPE。匯入器在解析前會將您的片段包在 `<database>` 元素中，此時 XML 宣告會變成不合法，導致嚴重的解析錯誤。如需詳細資訊，請參閱 [DXL 格式](dxlguide.md#dxl-format)。
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -315,11 +315,11 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
 ### DELETE /{type}/{name}
 
-=== "Description"
+=== "說明"
 
-    Permanently removes the named element from the database.
+    從資料庫中永久移除指定名稱的元素。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/{type}/{name}`
 
@@ -327,18 +327,18 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     DELETE /api/dxl/form/MainForm?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -351,11 +351,11 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
     !!! note
 
-        Returns a **404 Not Found** response if the specified design element does not exist.
+        若指定的設計元素不存在，會傳回 **404 Not Found** 回應。
 
-### Supported `{type}` values
+### 支援的 `{type}` 值 {: #supported-type-values}
 
-|Type|DbDesign method|DocumentClass|
+|類型|DbDesign 方法|DocumentClass|
 |:---|:---|:---|
 |`form`|`getForm()` / `getForms()`|FORM|
 |`subform`|`getSubform()` / `getSubforms()`|FORM|
@@ -374,17 +374,17 @@ The following tables show the DXL extension API endpoints, including their HTTP 
 
 ---
 
-## Framesets
+## 框架集 {: #framesets}
 
-Framesets have two additional endpoints that work with a structured JSON representation of the frameset layout instead of raw DXL, making them easier to create and parse programmatically.
+框架集另外有兩個端點，使用框架集版面配置的結構化 JSON 表示法，而非原始 DXL，因此更容易以程式建立與解析。
 
 ### GET /frameset/{name}/layout
 
-=== "Description"
+=== "說明"
 
-    Returns the frameset as a structured JSON tree.
+    以結構化的 JSON 樹狀結構傳回框架集。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/frameset/{name}/layout`
 
@@ -392,18 +392,18 @@ Framesets have two additional endpoints that work with a structured JSON represe
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/frameset/MainFrameset/layout?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -433,17 +433,17 @@ Framesets have two additional endpoints that work with a structured JSON represe
 
     !!! note
 
-        - The value of `orientation` is `rows` if frames are stacked vertically, or `columns` if frames are side by side.
-        - `sizes` has one entry per frame. A plain number like `"1"` means "take remaining space."
-        - Returns a **404 Not Found** response if the frameset does not exist.
+        - 框架垂直堆疊時，`orientation` 的值為 `rows`；框架左右並排時則為 `columns`。
+        - `sizes` 中每個框架各有一個項目。像 `"1"` 這樣的純數字表示「佔用剩餘空間」。
+        - 若框架集不存在，會傳回 **404 Not Found** 回應。
 
 ### PUT /frameset/{name}/layout
 
-=== "Description"
+=== "說明"
 
-    Converts the JSON layout to DXL and imports it, or creates the frameset from the JSON spec if it does not exist.
+    將 JSON 版面配置轉換為 DXL 並匯入；若框架集不存在，則依 JSON 規格建立框架集。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/frameset/{name}/layout`
 
@@ -451,9 +451,9 @@ Framesets have two additional endpoints that work with a structured JSON represe
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/frameset/MainFrameset/layout?nsfPath=apps/myapp.nsf
@@ -481,12 +481,12 @@ Framesets have two additional endpoints that work with a structured JSON represe
     ```
     !!! note
 
-        - The **frame target kinds** are `page`, `view`, `form`, `frameset`, and `url`.
-        - For nested framesets, include a content item of `"type": "frameset"` with its own `orientation`, `sizes`, and `content` array.
+        - **框架目標種類**有 `page`、`view`、`form`、`frameset` 與 `url`。
+        - 若要建立巢狀框架集，請加入一個 `"type": "frameset"` 的 content 項目，並為其指定自己的 `orientation`、`sizes` 與 `content` 陣列。
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -498,17 +498,17 @@ Framesets have two additional endpoints that work with a structured JSON represe
 
 ---
 
-## Outlines
+## 大綱 {: #outlines}
 
-Outlines have two additional endpoints that work with a structured JSON representation of the entry hierarchy instead of raw DXL. This makes it straightforward to add, reorder, or rename outline entries without having to modify the DXL directly. This is particularly useful in hybrid-mode workflows where an outline is copied from a reference database and its view targets need to be updated.
+大綱另外有兩個端點，使用項目階層的結構化 JSON 表示法，而非原始 DXL。如此一來，不必直接修改 DXL，就能輕鬆新增、重新排序或重新命名大綱項目。這在混合模式的工作流程中特別實用，例如從參考資料庫複製大綱後，需要更新其視圖目標的情況。
 
 ### GET /outline/{name}/entries
 
-=== "Description"
+=== "說明"
 
-    Returns the outline's entry hierarchy as a label/target/children tree. Supports both flat level-based and nested DXL formats, including the `imageref` properties.
+    以 label/target/children 樹狀結構傳回大綱的項目階層。同時支援以層級區分的扁平 DXL 格式與巢狀 DXL 格式，包括 `imageref` 屬性。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/outline/{name}/entries`
 
@@ -516,18 +516,18 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/outline/MainOutline/entries?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -554,15 +554,15 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     !!! note
 
-        Returns a **404 Not Found** response if the outline does not exist.
+        若大綱不存在，會傳回 **404 Not Found** 回應。
 
 ### PUT /outline/{name}/entries
 
-=== "Description"
+=== "說明"
 
-    Converts the JSON entry tree to flat DXL with level attributes for hierarchy and imports it. Supports nested children arrays and optional `imageref` per entry. Creates the outline if it does not exist, or replaces it entirely if it does.
+    將 JSON 項目樹轉換為以 level 屬性表示階層的扁平 DXL 並匯入。支援巢狀的 children 陣列，每個項目也可選擇性指定 `imageref`。大綱不存在時會建立，已存在時則會整個取代。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/outline/{name}/entries`
 
@@ -570,9 +570,9 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/outline/MainOutline/entries?nsfPath=apps/myapp.nsf
@@ -600,28 +600,28 @@ Outlines have two additional endpoints that work with a structured JSON represen
     }
     ```
 
-    **Entry fields**
+    **項目欄位**
 
-    | Field | Type | Description |
+    | 欄位 | 類型 | 說明 |
     |---|---|---|
-    | `label` | string (required) | Display text for the entry |
-    | `frame` | string | Target frame that opens when a link from this entry is clicked |
-    | `alias` | string | Alternate name |
-    | `expanded` | boolean | Whether the entry is expanded by default |
-    | `target` | object | Where the entry navigates to (see below) |
-    | `children` | array | Nested entries — supports any depth |
+    | `label` | string（必要） | 項目的顯示文字 |
+    | `frame` | string | 點選此項目的連結時所開啟的目標框架 |
+    | `alias` | string | 別名 |
+    | `expanded` | boolean | 項目是否預設展開 |
+    | `target` | object | 項目要導覽到的位置（請參閱下方說明） |
+    | `children` | array | 巢狀項目，支援任意深度 |
 
-    **Target object**
+    **Target 物件**
 
-    | Field | Description |
+    | 欄位 | 說明 |
     |---|---|
-    | `kind` | One of `view`, `form`, `page`, `frameset`, `navigator`, `url` |
-    | `name` | Design element name (all kinds except `url`) |
-    | `url` | URL string (kind `url` only) |
+    | `kind` | `view`、`form`、`page`、`frameset`、`navigator`、`url` 其中之一 |
+    | `name` | 設計元素名稱（`url` 以外的所有種類） |
+    | `url` | URL 字串（僅限 `url` 種類） |
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -632,15 +632,15 @@ Outlines have two additional endpoints that work with a structured JSON represen
     ```
 ---
 
-## DXL export
+## DXL 匯出 {: #dxl-export}
 
 ### GET /export
 
-=== "Description"
+=== "說明"
 
-    Exports design elements from the database as a DXL `<database>` document fully or filtered by type.
+    將資料庫中的設計元素匯出為 DXL `<database>` 文件，可完整匯出，或依類型篩選。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/export`
 
@@ -648,35 +648,35 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
-    **Full export**: includes database properties, ACL, and all design elements
+    **完整匯出**：包含資料庫屬性、ACL 與所有設計元素
 
     ```http
     GET /api/dxl/export?nsfPath=apps/myapp.nsf&full=true
     Authorization: Bearer <token>
     ```
 
-    **Filtered export by type**: exports only the listed element types
+    **依類型篩選匯出**：只匯出列出的元素類型
 
     ```http
     GET /api/dxl/export?nsfPath=apps/myapp.nsf&types=form,view
     Authorization: Bearer <token>
     ```
 
-    **Filtered export with database properties**: adds `include=properties`
+    **篩選匯出並包含資料庫屬性**：加上 `include=properties`
 
     ```http
     GET /api/dxl/export?nsfPath=apps/myapp.nsf&types=form&include=properties
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
-    For **full export** that includes database properties, ACL, and all design elements
+    **完整匯出**，包含資料庫屬性、ACL 與所有設計元素
 
     ```json
     {
@@ -685,7 +685,7 @@ Outlines have two additional endpoints that work with a structured JSON represen
     }
     ```
 
-    For **filtered export by type** that exports only the listed element types
+    **依類型篩選匯出**，只匯出列出的元素類型
 
     ```json
     {
@@ -696,7 +696,7 @@ Outlines have two additional endpoints that work with a structured JSON represen
     }
     ```
 
-    For **filtered export with database properties** that add `include=properties`
+    **篩選匯出並包含資料庫屬性**，加上 `include=properties`
 
     ```json
     {
@@ -710,19 +710,19 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     !!! note
     
-        The `propertiesDxl` field is a separate DXL document containing only database-level properties (useful for replicating launch settings without copying design elements).
+        `propertiesDxl` 欄位是另一份獨立的 DXL 文件，只包含資料庫層級的屬性（適合在不複製設計元素的情況下複製啟動設定）。
 
 ---
 
-## DXL validate
+## DXL 驗證 {: #dxl-validate}
 
 ### POST /validate
 
-=== "Description"
+=== "說明"
 
-    Performs a two-pass validation: first verifies that the XML is well-formed, then runs the importer in dry-run mode without writing any changes. Use this endpoint before starting an asynchronous import operation.
+    執行兩階段驗證：先確認 XML 格式正確（well-formed），再以 dry-run 模式執行匯入器，不寫入任何變更。請在開始非同步匯入作業之前使用此端點。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/validate`
 
@@ -730,9 +730,9 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     POST /api/dxl/validate?nsfPath=apps/myapp.nsf
@@ -746,13 +746,13 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
     !!! note
 
-        The DXL must be wrapped in a `<database>` element. A leading UTF-8 BOM is accepted and stripped automatically.
+        DXL 必須包在 `<database>` 元素中。開頭的 UTF-8 BOM 可以接受，並會自動移除。
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
-    **Valid response**
+    **有效的回應**
 
     ```json
     {
@@ -762,7 +762,7 @@ Outlines have two additional endpoints that work with a structured JSON represen
     }
     ```
 
-    **Invalid response**
+    **無效的回應**
 
     ```json
     {
@@ -774,21 +774,21 @@ Outlines have two additional endpoints that work with a structured JSON represen
 
 ---
 
-## DXL import (Async)
+## DXL 匯入（非同步） {: #dxl-import-async}
 
-Large DXL imports run asynchronously. Start the import by sending a `POST /import` request, then poll `GET /import/{jobId}` until the job completes.
+大型 DXL 匯入會以非同步方式執行。請先傳送 `POST /import` 請求開始匯入，再輪詢 `GET /import/{jobId}`，直到作業完成。
 
 ### POST /import
 
-=== "Description"
+=== "說明"
 
-    Starts an async DXL import job.
+    開始一個非同步 DXL 匯入作業。
 
     !!! note
 
-        Before the import begins, the DXL is automatically preprocessed. Any leading UTF-8 byte order mark (BOM) and whitespace before the first `<` character are removed, allowing imports to succeed even with files exported from, for example, PowerShell.
+        匯入開始前，DXL 會先自動進行前置處理。開頭的 UTF-8 位元組順序標記（BOM）以及第一個 `<` 字元之前的空白都會移除，因此即使是從 PowerShell 等工具匯出的檔案也能成功匯入。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/import`
 
@@ -796,9 +796,9 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     POST /api/dxl/import?nsfPath=apps/myapp.nsf
@@ -815,15 +815,15 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
     }
     ```
 
-    **Options**
+    **選項**
 
-    | Field | Default | Description |
+    | 欄位 | 預設值 | 說明 |
     |---|---|---|
-    | `designOption` | `replaceElseCreate` | How to handle existing design elements |
-    | `documentsOption` | `ignore` | How to handle documents in the DXL |
-    | `replaceDbProperties` | `false` | Whether to update database-level properties |
+    | `designOption` | `replaceElseCreate` | 如何處理既有的設計元素 |
+    | `documentsOption` | `ignore` | 如何處理 DXL 中的文件 |
+    | `replaceDbProperties` | `false` | 是否更新資料庫層級的屬性 |
 
-    **Option values:** 
+    **選項值：** 
     
     - `replaceElseCreate`
     - `replaceElseIgnore`
@@ -831,9 +831,9 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
     - `create`
     - `ignore`
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -845,11 +845,11 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
 ### GET /import/{jobId}
 
-=== "Description"
+=== "說明"
 
-    Returns the current status of an async DXL import job.
+    傳回非同步 DXL 匯入作業目前的狀態。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/import/{jobId}`
 
@@ -857,20 +857,20 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/import/f47ac10b-58cc-4372-a567-0e02b2c3d479?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
-    **Status: running**
+    **狀態：running**
 
     ```json
     {
@@ -879,7 +879,7 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
     }
     ```
 
-    **Status: complete**
+    **狀態：complete**
 
     ```json
     {
@@ -890,7 +890,7 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
     }
     ```
 
-    **Status: error**
+    **狀態：error**
 
     ```json
     {
@@ -902,19 +902,19 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     !!! note
 
-        Returns a **404 Not Found** response if the job ID is unknown or has expired.
+        若作業 ID 不明或已過期，會傳回 **404 Not Found** 回應。
 
 ---
 
-## ACL management
+## ACL 管理 {: #acl-management}
 
 ### GET /acl
 
-=== "Description"
+=== "說明"
 
-    Returns all ACL entries and the list of roles defined in the database.
+    傳回所有 ACL 項目，以及資料庫中定義的角色清單。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/acl`
 
@@ -922,18 +922,18 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     Manager
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/acl?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -959,15 +959,15 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     !!! note
     
-        The `roles` array lists every role defined in the ACL, whether assigned or not.
+        `roles` 陣列會列出 ACL 中定義的每個角色，不論是否已指派。
 
 ### PUT /acl/entry/{aclEntryName}
 
-=== "Description"
+=== "說明"
 
-    Creates the named ACL entry if it does not exist, or replaces it with the supplied level, roles, type, and flags.
+    若指定名稱的 ACL 項目不存在則建立；若已存在，則以提供的層級、角色、類型與旗標取代。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/acl/entry/{aclEntryName}`
 
@@ -975,9 +975,9 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     Manager
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/acl/entry/CN%3DAlice%20Example%2FO%3DMyOrg?nsfPath=apps/myapp.nsf
@@ -994,27 +994,27 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     !!! note 
 
-        - URL-encode the entry name (slashes, equals signs, spaces). 
-        - `level` is required while all other fields are optional and default to empty.
-        - Roles must already be defined in the ACL. If a role does not exist, the request fails with a `400 Bad Request` error.
+        - 項目名稱需經過 URL 編碼（斜線、等號、空格）。
+        - `level` 為必要欄位，其他欄位皆為選擇性，預設為空。
+        - 角色必須已在 ACL 中定義。若角色不存在，請求會失敗並傳回 `400 Bad Request` 錯誤。
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
-    The response is the saved entry as JSON.
+    回應為已儲存項目的 JSON。
 
 ### DELETE /acl/entry/{aclEntryName}
 
-=== "Description"
+=== "說明"
 
-    Removes the named entry from the ACL.
+    從 ACL 中移除指定名稱的項目。
     
     !!! note
     
-        The entries `-Default-` and `LocalDomainServers` are protected and cannot be removed.
+        `-Default-` 與 `LocalDomainServers` 項目受到保護，無法移除。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/acl/entry/{aclEntryName}`
 
@@ -1022,18 +1022,18 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
     Manager
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     DELETE /api/dxl/acl/entry/CN%3DAlice%20Example%2FO%3DMyOrg?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1044,28 +1044,28 @@ Large DXL imports run asynchronously. Start the import by sending a `POST /impor
 
 ---
 
-## Help documents
+## 說明文件 {: #help-documents}
 
-Every NSF contains two special notes intended for user-facing documentation:
+每個 NSF 都包含兩個特殊的 note，用來提供給使用者閱讀的說明文件：
 
-|Document|NoteID|Purpose|
+|文件|NoteID|用途|
 |:---|:---|:---|
-|**About**|`0xFFFF0002`|Shown when the database opens if configured to display in the launch settings|
-|**Using**|`0xFFFF0100`|Available from **Help**&nbsp;&rarr;&nbsp;**Using This Database** in the Notes client|
+|**About**|`0xFFFF0002`|若已在啟動設定中設定為顯示，會在開啟資料庫時顯示|
+|**Using**|`0xFFFF0100`|可在 Notes 用戶端中從 **Help**&nbsp;&rarr;&nbsp;**Using This Database** 開啟|
 
-Use the following endpoints to read, replace, or delete either document programmatically.
+您可以使用下列端點，以程式方式讀取、取代或刪除這兩份文件。
 
 !!! note
 
-    The `docType` path parameter accepts the values `about` and `using`. The values are case-insensitive.
+    `docType` 路徑參數接受 `about` 與 `using` 兩個值，不區分大小寫。
 
 ### GET /helpdoc/{docType}
 
-=== "Description"
+=== "說明"
 
-    Returns the database's **About** or **Using** help document as DXL.
+    以 DXL 傳回資料庫的 **About** 或 **Using** 說明文件。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/helpdoc/{docType}`
 
@@ -1073,18 +1073,18 @@ Use the following endpoints to read, replace, or delete either document programm
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/helpdoc/about?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1097,15 +1097,15 @@ Use the following endpoints to read, replace, or delete either document programm
 
     !!! note
     
-        The `dxl` field contains the full DXL representation of the help document, including its rich-text body.
+        `dxl` 欄位包含說明文件完整的 DXL 表示法，包括其 Rich Text 本文。
 
 ### PUT /helpdoc/{docType}
 
-=== "Description"
+=== "說明"
 
-    Creates or replaces the database's **About** or **Using** help document.
+    建立或取代資料庫的 **About** 或 **Using** 說明文件。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/helpdoc/{docType}`
 
@@ -1113,9 +1113,9 @@ Use the following endpoints to read, replace, or delete either document programm
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/helpdoc/about?nsfPath=apps/myapp.nsf
@@ -1134,16 +1134,16 @@ Use the following endpoints to read, replace, or delete either document programm
 
     !!! note
 
-        The DXL element name must match the document type: 
+        DXL 元素名稱必須與文件類型相符：
         
-        - `<helpaboutdocument>` for **About**
-        - `<helpusingdocument>` for **Using**. 
+        - **About** 使用 `<helpaboutdocument>`
+        - **Using** 使用 `<helpusingdocument>`。
         
-        The easiest approach is to `GET` the existing document, modify the rich text content, and `PUT` it back.
+        最簡單的做法是先 `GET` 既有的文件，修改 Rich Text 內容後，再 `PUT` 回去。
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1156,15 +1156,15 @@ Use the following endpoints to read, replace, or delete either document programm
 
     !!! note
     
-        The imported note is automatically signed with the calling user's identity when it is available via ID Vault, or with the server ID.
+        若可透過 ID Vault 取得呼叫使用者的身分，匯入的 note 會自動以該身分簽署，否則以伺服器 ID 簽署。
 
 ### DELETE /helpdoc/{docType}
 
-=== "Description"
+=== "說明"
 
-    Removes the database's **About** or **Using** help document permanently.
+    永久移除資料庫的 **About** 或 **Using** 說明文件。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/helpdoc/{docType}`
 
@@ -1172,18 +1172,18 @@ Use the following endpoints to read, replace, or delete either document programm
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     DELETE /api/dxl/helpdoc/about?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1196,23 +1196,23 @@ Use the following endpoints to read, replace, or delete either document programm
 
     !!! note
 
-        Returns a **404 Not Found** response if the help document does not exist in the database.
+        若資料庫中沒有該說明文件，會傳回 **404 Not Found** 回應。
 
 ---
 
-## Database icon note
+## 資料庫圖示 note {: #database-icon-note}
 
-Every NSF includes a special icon note (`DocumentClass.ICON`, NoteID `0xFFFF0010`) that controls the database's workspace icon in the Notes client. This icon note is separate from the `$DBIcon` image resource, which stores the higher-resolution database icon used by Domino Designer and supported web clients.
+每個 NSF 都包含一個特殊的圖示 note（`DocumentClass.ICON`，NoteID `0xFFFF0010`），用來控制資料庫在 Notes 用戶端工作區中的圖示。此圖示 note 與 `$DBIcon` 影像資源是分開的；後者儲存的是 Domino Designer 與支援的 Web 用戶端所使用、解析度較高的資料庫圖示。
 
-To ensure the database icon displays consistently across supported clients, both the icon note and the `$DBIcon` image resource must be present.
+為確保資料庫圖示在各支援的用戶端中顯示一致，圖示 note 與 `$DBIcon` 影像資源兩者都必須存在。
 
 ### GET /dbicon
 
-=== "Description"
+=== "說明"
 
-    Returns the database icon note as DXL.
+    以 DXL 傳回資料庫圖示 note。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/dbicon`
 
@@ -1220,18 +1220,18 @@ To ensure the database icon displays consistently across supported clients, both
 
     Reader
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     GET /api/dxl/dbicon?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1244,15 +1244,15 @@ To ensure the database icon displays consistently across supported clients, both
 
     !!! note
 
-        The `dxl` field contains the full icon note DXL, which includes the icon bitmap and the database launch settings.
+        `dxl` 欄位包含完整的圖示 note DXL，其中包括圖示點陣圖與資料庫啟動設定。
 
 ### PUT /dbicon
 
-=== "Description"
+=== "說明"
 
-    Creates or replaces the database icon note.
+    建立或取代資料庫圖示 note。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/dbicon`
 
@@ -1260,9 +1260,9 @@ To ensure the database icon displays consistently across supported clients, both
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     PUT /api/dxl/dbicon?nsfPath=apps/myapp.nsf
@@ -1276,15 +1276,15 @@ To ensure the database icon displays consistently across supported clients, both
 
     !!! tip
 
-        The recommended approach is to `GET` the icon note from a working database and `PUT` it into the target database.
+        建議的做法是從運作正常的資料庫 `GET` 圖示 note，再 `PUT` 到目標資料庫。
         
-    !!! note "Launch settings preservation"
+    !!! note "保留啟動設定"
 
-        The icon note also stores the database launch settings (`<launchsettings>`), such as whether the database opens to a frameset or page. When the icon is replaced, the server automatically snapshots the current launch settings before the import and restores them after the import. This ensures that replacing the icon does not accidentally reset the database's launch configuration.
+        圖示 note 也儲存了資料庫的啟動設定（`<launchsettings>`），例如資料庫開啟時要顯示框架集還是頁面。取代圖示時，伺服器會在匯入前自動擷取目前啟動設定的快照，並在匯入後還原，確保取代圖示時不會意外重設資料庫的啟動設定。
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1298,16 +1298,16 @@ To ensure the database icon displays consistently across supported clients, both
 
     !!! note
 
-        - The `propsRestored` field indicates whether the database launch settings were preserved and restored during the icon replacement operation. If its value is true, the launch settings existed and were successfully restored. If its value is false, no launch settings were available to restore, or the settings could not be restored because the snapshot failed.
-        - The imported note is automatically signed with the calling user's identity when it is available via ID Vault, or with the server ID.
+        - `propsRestored` 欄位表示在取代圖示的過程中，資料庫啟動設定是否已保留並還原。值為 true 表示原本有啟動設定，且已成功還原。值為 false 表示沒有可還原的啟動設定，或因快照失敗而無法還原。
+        - 若可透過 ID Vault 取得呼叫使用者的身分，匯入的 note 會自動以該身分簽署，否則以伺服器 ID 簽署。
 
 ### DELETE /dbicon
 
-=== "Description"
+=== "說明"
 
-    Removes the database icon note permanently.
+    永久移除資料庫圖示 note。
 
-=== "Path"
+=== "路徑"
 
     `/api/dxl/dbicon`
 
@@ -1315,18 +1315,18 @@ To ensure the database icon displays consistently across supported clients, both
 
     Designer
 
-=== "Request"
+=== "請求"
 
-    Sample request:
+    請求範例：
 
     ```http
     DELETE /api/dxl/dbicon?nsfPath=apps/myapp.nsf
     Authorization: Bearer <token>
     ```
 
-=== "Response"
+=== "回應"
 
-    Sample response:
+    回應範例：
 
     ```json
     {
@@ -1339,4 +1339,4 @@ To ensure the database icon displays consistently across supported clients, both
 
     !!! note
 
-        Returns a **404 Not Found** response if the icon note does not exist in the database. After deletion, the database reverts to the default Domino icon on the Notes workspace.
+        若資料庫中沒有圖示 note，會傳回 **404 Not Found** 回應。刪除後，資料庫在 Notes 工作區上會恢復為預設的 Domino 圖示。

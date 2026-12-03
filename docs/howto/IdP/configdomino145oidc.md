@@ -1,31 +1,31 @@
-# Configure Domino REST API to use Domino 14.5 as OIDC provider
+# 設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
 
-## About this task
+## 關於此任務 {: #about-this-task}
 
-This guide walks you through configuring HCL Domino 14.5 as an OIDC provider and setting up the Domino REST API to trust it on a single Domino server.
+本指南將引導您在單一 Domino 伺服器上，將 HCL Domino 14.5 設定為 OIDC 提供者，並設定 Domino REST API 信任它。
 
-## Before you begin
+## 開始之前 {: #before-you-begin}
 
-- Ensure that Domino 14.5 is installed.
-- Ensure that Domino REST API v1.1.4 or later is installed.
+- 確認已安裝 Domino 14.5。
+- 確認已安裝 Domino REST API v1.1.4 或更新版本。
 
-## Procedure
+## 程序 {: #procedure}
 
 !!! note
 
-    Make sure Internet site documents are enabled in the server document.
+    請確認已在伺服器文件中啟用網際網路網站文件（Internet site documents）。
 
-1. Create two Internet site documents in the Domino Directory (`names.nsf`), one for the OIDC provider and another one as a placeholder website to trust it.
+1. 在 Domino 目錄（`names.nsf`）中建立兩份網際網路網站文件，一份給 OIDC 提供者使用，另一份作為信任它的預留位置網站。
 
-    Domino requires at least one Internet site document mapped to the server to be configured for it to trust. The Internet site document for the OIDC provider cannot serve this role, so you need a second one.
+    Domino 至少需要一份對應到該伺服器的網際網路網站文件，作為設定信任的對象。OIDC 提供者本身的網際網路網站文件無法擔任這個角色，所以您需要第二份。
 
-    The configured host names in the Internet site documents must point to the same server and also have usable TLS certificates in `certstore.nsf`.
+    網際網路網站文件中設定的主機名稱必須指向同一台伺服器，而且在 `certstore.nsf` 中要有可用的 TLS 憑證。
 
-    For details on creating Internet site documents, see [Preparing the OIDC provider's Internet Site document](https://help.hcl-software.com/domino/14.5.0/admin/secu_configure_domino_as_oidc_provider.html?scLang=en#secu_configure_domino_as_oidc_provider__section_hll_1t5_ncc "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} topic in the Domino documentation.
+    有關建立網際網路網站文件的詳細資訊，請參閱 Domino 文件中的[準備 OIDC 提供者的網際網路網站文件](https://help.hcl-software.com/domino/14.5.0/admin/secu_configure_domino_as_oidc_provider.html?scLang=en#secu_configure_domino_as_oidc_provider__section_hll_1t5_ncc "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}主題。
 
-    Expand the sections and use the following images as references when creating the Internet site documents.
+    展開以下各節，建立網際網路網站文件時可參考其中的圖片。
 
-    ??? example "Example: Internet site document for OIDC Provider"
+    ??? example "範例：OIDC 提供者的網際網路網站文件"
 
         ![Domino OIDC Provider](../../assets/images/domino145oidc1.png)
 
@@ -33,46 +33,46 @@ This guide walks you through configuring HCL Domino 14.5 as an OIDC provider and
 
         ![Domino OIDC Provider](../../assets/images/domino145oidc3.png)
 
-    ??? example "Example: Internet site document for placeholder client site"
+    ??? example "範例：預留位置用戶端網站的網際網路網站文件"
 
         ![Domino OIDC Provider](../../assets/images/domino145oidc4.png)
 
         ![Domino OIDC Provider](../../assets/images/domino145oidc5.png)
 
-2. Create a Domino OIDC provider.
+2. 建立 Domino OIDC 提供者。
 
-    Refer to the procedure for [creating a Domino OIDC provider](https://help.hcl-software.com/domino/14.5.0/admin/secu_configure_domino_as_oidc_provider.html?scLang=en#secu_configure_domino_as_oidc_provider__section_mf1_1t5_ncc "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} in the Domino documentation for specific details.
+    詳細步驟請參閱 Domino 文件中[建立 Domino OIDC 提供者](https://help.hcl-software.com/domino/14.5.0/admin/secu_configure_domino_as_oidc_provider.html?scLang=en#secu_configure_domino_as_oidc_provider__section_mf1_1t5_ncc "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}的程序。
 
-    You can use the following example image as reference when creating the Domino OIDC provider.
+    建立 Domino OIDC 提供者時，可參考以下範例圖片。
 
     ![Domino OIDC Provider](../../assets/images/domino145oidc6.png){: style="height:60%;width:60%"}
 
-3. Register an OAuth client.
+3. 註冊 OAuth 用戶端。
 
-    Refer to the procedure for [registering a new OAuth client](https://help.hcl-software.com/domino/14.5.0/admin/secu_register_oauth_client.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} in the Domino documentation for specific details.
+    詳細步驟請參閱 Domino 文件中[註冊新的 OAuth 用戶端](https://help.hcl-software.com/domino/14.5.0/admin/secu_register_oauth_client.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}的程序。
 
-    You can use the following example image as reference when registering an OAuth client.
+    註冊 OAuth 用戶端時，可參考以下範例圖片。
 
     ![Registered OAuth Client](../../assets/images/domino145oidc7.png){: style="height:60%;width:60%"}
 
     !!! tip
 
-        - For **Audience(s)**, you can set the value to any value as long as you use the same value later when configuring Domino REST API as shown in the example configuration below. 
-        - For **Scope(s)**, `$DATA` is useful for the Domino REST API as it allows you to access everything you have access rights to. You can also narrow it down to give per-app access.
-        - For **Redirect URI(s)**, you can set them to your actual login flow destination. 
+        - **Audience(s)** 可以設為任意值，只要之後設定 Domino REST API 時使用相同的值即可，如下方範例設定所示。
+        - **Scope(s)** 設為 `$DATA` 對 Domino REST API 很實用，因為它讓您能存取所有您有存取權的內容。您也可以縮小範圍，只授予個別應用程式的存取權。
+        - **Redirect URI(s)** 可以設為您實際登入流程的目的地。
 
-4. Configure a trusted OIDC provider.
+4. 設定受信任的 OIDC 提供者。
 
-    Refer to the procedure for [configuring trusted OIDC providers](https://help.hcl-software.com/domino/14.5.0/admin/secu_config_http_bearer_auth_t.html?hl=configuring%2Ctrusted%2Coidc%2Cproviders "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} in the Domino documentation for specific details.
+    詳細步驟請參閱 Domino 文件中[設定受信任的 OIDC 提供者](https://help.hcl-software.com/domino/14.5.0/admin/secu_config_http_bearer_auth_t.html?hl=configuring%2Ctrusted%2Coidc%2Cproviders "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}的程序。
 
-    You can use the following example image as reference when configuring the trusted OIDC provider.
+    設定受信任的 OIDC 提供者時，可參考以下範例圖片。
 
     ![Trusted OIDC provider](../../assets/images/domino145oidc8.png)
 
-5. Configure Domino REST API to use the configured trusted OIDC provider.
+5. 設定 Domino REST API 使用已設定好的受信任 OIDC 提供者。
 
-    1. Create a JSON file using a text editor.
-    2. Copy the JSON object to the JSON file and set the values. Refer to the table for details.
+    1. 使用文字編輯器建立 JSON 檔案。
+    2. 將 JSON 物件複製到 JSON 檔案中並設定各項值。詳細說明請參閱下表。
 
         ```json
         {
@@ -87,23 +87,23 @@ This guide walks you through configuring HCL Domino 14.5 as an OIDC provider and
         }
         ```
 
-        | Items | Description |
+        | 項目 | 說明 |
         | :--- | :--- |
-        | `active` | **Optional** - Can be useful for setting to `false` to temporarily disable something without deleting the config entirely. |
-        | `providerUrl` | The base URL that includes the name of the OIDC Domino server.<br/><br/>Example: `https://auth.h.test.us/auth/protocol/oidc`<br/>The provided example is based on the details in the example configuration shown in the example images. |
-        | `scope` | A scope that is expected to be included in the token from the OIDC provider. For example, `$DATA`,`email`, etc. |
-        | `aud` | A string or array of strings of audiences expected to be included in the token. Make sure to use the same value as set in the registered OAuth Client. |
+        | `active` | **選用**：若想暫時停用某項設定而不整個刪除，可將其設為 `false`。 |
+        | `providerUrl` | 包含 OIDC Domino 伺服器名稱的基底 URL。<br/><br/>範例：`https://auth.h.test.us/auth/protocol/oidc`<br/>此範例依據範例圖片中所示的範例設定。 |
+        | `scope` | 預期包含在 OIDC 提供者所發權杖中的 scope，例如 `$DATA`、`email` 等。 |
+        | `aud` | 預期包含在權杖中的 audience，可以是字串或字串陣列。請務必使用與已註冊 OAuth 用戶端中相同的值。 |
 
-    3. Save the JSON file in the `keepconfig.d` directory.
+    3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
         !!! tip
 
-            Use a filename for the JSON file that reveals its purpose. To learn more on how JSON files in `keepconfig.d` are processed, see [Configuration management and overlay hierarchy](../../references/configuration/understandingconfig.md).
+            JSON 檔案請使用能看出用途的檔名。若要進一步了解 `keepconfig.d` 中的 JSON 檔案如何處理，請參閱[設定管理與覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-6. Restart Domino and Domino REST API.
+6. 重新啟動 Domino 和 Domino REST API。
 
-## Additional information
+## 其他資訊 {: #additional-information}
 
-After completing the configuration, you can obtain a token from the Domino OIDC provider and use it to access Domino REST API endpoints. You can use the `/api/v1/userinfo` endpoint as a test endpoint since it does not require additional setup and has the benefit of showing you log in details.
+完成設定後，您可以從 Domino OIDC 提供者取得權杖，並用它存取 Domino REST API 端點。`/api/v1/userinfo` 端點很適合用來測試，因為它不需要額外設定，還會顯示您的登入詳細資料。
 
-You can add `DEBUG_OIDCLogin=1` to `notes.ini` for basic logging that includes token validation details.
+您可以在 `notes.ini` 中加入 `DEBUG_OIDCLogin=1` 啟用基本記錄，其中包含權杖驗證的詳細資料。

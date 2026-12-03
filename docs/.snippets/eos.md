@@ -1,3 +1,3 @@
-!!! warning "End of Support (EOS)"
+!!! warning "終止支援（EOS）"
 
-    HCL Domino REST API version 1.0.14 and earlier have reached End of Support (EOS), effective November 30, 2026. Kindly upgrade to a later version to continue receiving support.
+    HCL Domino REST API 1.0.14 版及更早版本已於 2026 年 11 月 30 日終止支援（EOS）。請升級至較新的版本，以繼續獲得支援。

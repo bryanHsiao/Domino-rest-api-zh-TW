@@ -1,20 +1,20 @@
-# Set the correct field type for a datetime field in a form schema
+# 為表單 schema 中的日期時間欄位設定正確的欄位類型
 
-## About this task
+## 關於此任務 {: #about-this-task}
 
-This task explains how to set the correct field type when adding a *datetime* field to a form schema in the **Admin UI** based on how the field is defined on the form.
+本任務說明在 **Admin UI** 中將 *datetime* 欄位加入表單 schema 時，如何依據該欄位在表單上的定義方式，設定正確的欄位類型。
 
-## Before you begin
+## 開始之前 {: #before-you-begin}
 
-Ensure that you are familiar with [changing the form configuration](../../references/usingwebui/schemaui.md#change-form-configuration) in the **Admin UI**.
+請確認您熟悉如何在 **Admin UI** 中[變更表單設定](../../references/usingwebui/schemaui.md#change-form-configuration)。
 
-## Procedure
+## 程序 {: #procedure}
 
-1. In **Field Setting**, click the **Field Type** drop-down.
-2. Select the appropriate option:
+1. 在 **Field Setting** 中，按一下 **Field Type** 下拉式選單。
+2. 選取適當的選項：
 
-    - **date-time** when the *datetime* field is defined to display date and time information
-    - **date** when the *datetime* field is defined to display only the date
-    - **string** when the *datetime* field is defined to display only the time
+    - **date-time**：*datetime* 欄位定義為顯示日期和時間資訊時
+    - **date**：*datetime* 欄位定義為只顯示日期時
+    - **string**：*datetime* 欄位定義為只顯示時間時
 
-3. Continue with the steps in [changing the form configuration](../../references/usingwebui/schemaui.md#change-form-configuration).
+3. 繼續執行[變更表單設定](../../references/usingwebui/schemaui.md#change-form-configuration)中的步驟。

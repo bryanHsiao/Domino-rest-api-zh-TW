@@ -1,3 +1,3 @@
 <!-- prettier-ignore -->
-!!! info "Important"
-    This new feature might undergo improvement changes in future releases that might require you to make modifications to adapt to this feature's improvement changes.
+!!! info "重要"
+    此新功能在未來版本中可能會有改進與變更，屆時您可能需要配合調整。

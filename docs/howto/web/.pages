@@ -1,5 +1,5 @@
 nav:
     - index.md
-    - Configure CSP for front-end app: csp.md
+    - 為前端應用程式設定 CSP: csp.md
     - httpsproxy.md
     - httpsproxy2.md

@@ -1,10 +1,10 @@
 <!-- prettier-ignore -->
-!!! warning "Important"
+!!! warning "重要"
 
-    - **Starting Domino REST API version 1.0.7**, the installer jar filename now includes the Domino version, for example, `restapiInstall-r12.jar`.
-    - **Starting Domino REST API version 1.1.5**, there will be three installer jar files:
+    - **自 Domino REST API 1.0.7 版起**，安裝程式 jar 檔名包含 Domino 版本，例如 `restapiInstall-r12.jar`。
+    - **自 Domino REST API 1.1.5 版起**，提供三個安裝程式 jar 檔案：
 
-        - For Domino 14.5, use `restapiInstall-r145.jar`.
-        - For Domino 14, use `restapiInstall-r14.jar`.
-        - For Domino 12, use `restapiInstall-r12.jar`.
+        - Domino 14.5 請使用 `restapiInstall-r145.jar`。
+        - Domino 14 請使用 `restapiInstall-r14.jar`。
+        - Domino 12 請使用 `restapiInstall-r12.jar`。
         

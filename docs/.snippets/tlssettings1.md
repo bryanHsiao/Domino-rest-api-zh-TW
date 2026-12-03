@@ -1,32 +1,32 @@
-## Example of private key and a self-signed certificate using openSSL
+## 使用 openSSL 產生私密金鑰和自我簽署憑證的範例 {: #example-of-private-key-and-a-self-signed-certificate-using-openssl}
 
-Bash commands for:
+以下 Bash 指令分別用於：
 
-- Generating a private key
+- 產生私密金鑰
 
     ```bash
     openssl genpkey -algorithm RSA -out server-key.pem
     ```
 
-- Generating a certificate signing request (CSR)
+- 產生憑證簽署要求（CSR）
 
     ```bash
     openssl req -new -key server-key.pem -out server.csr
     ```
 
-- Self-signing the certificate
+- 自我簽署憑證
 
     ```bash
     openssl x509 -req -days 365 -in server.csr -signkey server-key.pem -out server-cert.pem
     ```
 
-- Generating a CA certificate
+- 產生 CA 憑證
 
     ```bash
     openssl req -new -x509 -days 365 -key server-key.pem -out ca-cert.pem
     ```
 
-The TLS configuration for PEM would look like this:
+PEM 的 TLS 設定如下所示：
 
 ```json
 {
