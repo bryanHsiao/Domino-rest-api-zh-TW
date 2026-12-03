@@ -1412,7 +1412,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#-ping" class="md-nav__link">
+  <a href="#basic-check-ping" class="md-nav__link">
     <span class="md-ellipsis">
       
         基本檢查 - PING
@@ -1423,7 +1423,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#http" class="md-nav__link">
+  <a href="#http-connectivity" class="md-nav__link">
     <span class="md-ellipsis">
       
         HTTP 連線
@@ -1435,7 +1435,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#client-access" class="md-nav__link">
     <span class="md-ellipsis">
       
         客戶端存取
@@ -1446,7 +1446,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#privileged-access" class="md-nav__link">
     <span class="md-ellipsis">
       
         特權存取
@@ -1462,7 +1462,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7820,7 +7820,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#-ping" class="md-nav__link">
+  <a href="#basic-check-ping" class="md-nav__link">
     <span class="md-ellipsis">
       
         基本檢查 - PING
@@ -7831,7 +7831,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#http" class="md-nav__link">
+  <a href="#http-connectivity" class="md-nav__link">
     <span class="md-ellipsis">
       
         HTTP 連線
@@ -7843,7 +7843,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#client-access" class="md-nav__link">
     <span class="md-ellipsis">
       
         客戶端存取
@@ -7854,7 +7854,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#privileged-access" class="md-nav__link">
     <span class="md-ellipsis">
       
         特權存取
@@ -7870,7 +7870,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7996,7 +7996,7 @@
 <p class="admonition-title">Note</p>
 <p>避免使用 <code>localhost</code> 或任何 <code>*.local</code> 網域名稱。它們無法路由。</p>
 </div>
-<h2 id="-ping">基本檢查 - PING</h2>
+<h2 id="basic-check-ping">基本檢查 - PING</h2>
 <p>在伺服器的命令列上執行以下命令：</p>
 <div class="highlight"><pre><span></span><code>ping<span class="w"> </span>domino.acme.com
 ping<span class="w"> </span>tango
@@ -8008,13 +8008,13 @@ ping<span class="w"> </span>tango
 ::1<span class="w">           </span>tango
 </code></pre></div>
 <p>在 Linux 或 macOS 上，編輯 <code>/etc/hosts</code>。在 Windows 上，編輯 <code>C:\Windows\System32\drivers\etc\hosts</code>。</p>
-<h2 id="http">HTTP 連線</h2>
+<h2 id="http-connectivity">HTTP 連線</h2>
 <p>在以下範例中將使用 <code>http</code>。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>如果您配置了 <code>https</code>（您應該這樣做），請使用它。此外，當您選擇<a href="../../../howto/web/httpsproxy.html">代理配置</a>時，您可能不需要連接埠 <code>8880</code>。您可以<a href="../../../topicguides/configuringPorts.html">在此處了解有關連接埠的更多資訊</a>。</p>
 </div>
-<h3 id="_2">客戶端存取</h3>
+<h3 id="client-access">客戶端存取</h3>
 <p>在任何想要使用 Domino REST API 的機器上，使用以下命令。它需要成功。</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://domino.acme.com:8880/api
 </code></pre></div>
@@ -8024,7 +8024,7 @@ curl<span class="w"> </span>-v<span class="w"> </span>http://domino.acme.com:888
 curl<span class="w"> </span>-v<span class="w"> </span>http://domino.acme.com:8886/
 </code></pre></div>
 <p>如果您收到 HTTP 4xx 狀態，則表示該連接埠可連線，這是一個安全漏洞。關閉它並與您的防火牆管理員聯繫。</p>
-<h3 id="_3">特權存取</h3>
+<h3 id="privileged-access">特權存取</h3>
 <p>透過防火牆規則或 <a href="https://www.ssh.com/academy/ssh/tunneling-example">ssh 通道</a>允許存取以下連接埠：</p>
 <ul>
 <li>
@@ -8040,7 +8040,7 @@ curl<span class="w"> </span>-v<span class="w"> </span>http://domino.acme.com:888
 <p>允許以 <a href="https://prometheus.io/">Prometheus</a> 格式收集指標資料的連接埠。只有 Prometheus 伺服器才應具有存取權限。用於 <a href="https://grafana.com/">Grafana</a> 等儀表板。</p>
 </li>
 </ul>
-<h2 id="_4">下一步</h2>
+<h2 id="next-step">下一步</h2>
 <p>前往<a href="secureport.html">安全連接埠</a>。</p>
 
 
@@ -8062,7 +8062,7 @@ curl<span class="w"> </span>-v<span class="w"> </span>http://domino.acme.com:888
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

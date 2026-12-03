@@ -2353,7 +2353,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
         先決條件
@@ -2364,7 +2364,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#drapi" class="md-nav__link">
+  <a href="#locate-and-install-drapi-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         尋找並安裝 DRAPI 依賴項
@@ -2375,7 +2375,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#create-the-directory-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
         建立目錄結構
@@ -2386,7 +2386,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pomxml" class="md-nav__link">
+  <a href="#add-the-pomxml" class="md-nav__link">
     <span class="md-ellipsis">
       
         新增 pom.xml
@@ -2397,7 +2397,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#configure-version-control" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置版本控制
@@ -2408,7 +2408,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7823,7 +7823,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
         先決條件
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#drapi" class="md-nav__link">
+  <a href="#locate-and-install-drapi-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         尋找並安裝 DRAPI 依賴項
@@ -7845,7 +7845,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#create-the-directory-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
         建立目錄結構
@@ -7856,7 +7856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pomxml" class="md-nav__link">
+  <a href="#add-the-pomxml" class="md-nav__link">
     <span class="md-ellipsis">
       
         新增 pom.xml
@@ -7867,7 +7867,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#configure-version-control" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置版本控制
@@ -7878,7 +7878,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7976,7 +7976,7 @@
 
 <h1 id="java-maven">設定 Java Maven 專案</h1>
 <p>您將安裝 Domino REST API 依賴項，配置 <code>pom.xml</code> 和 Maven 標準目錄結構。手動步驟如下所述。您的 IDE 可能有一些自動化功能可以更快地完成工作。</p>
-<h2 id="_1">先決條件</h2>
+<h2 id="prerequisites">先決條件</h2>
 <ul>
 <li>您需要安裝相符的 JDK，因為 Domino 不附帶 JDK；<ul>
 <li>Domino 12 使用 Java 8</li>
@@ -7989,7 +7989,7 @@
 <li>一個 IDE，但如果您知道如何退出 <code>vi</code>，也可以使用它</li>
 </ul>
 <p>安裝 JDK 時請小心，它可能有授權要求，例如 Oracle 版本，因此請堅持使用 OpenJDK。</p>
-<h2 id="drapi">尋找並安裝 DRAPI 依賴項</h2>
+<h2 id="locate-and-install-drapi-dependencies">尋找並安裝 DRAPI 依賴項</h2>
 <p>Maven 在編譯時依賴於 <code>~/.m2</code> 目錄結構中的依賴項，因此您需要手動將 DRAPI 的 jar 檔案安裝到那裡，因為它們沒有發布到 Maven central，無法自動下載。</p>
 <p>找到 DRAPI 安裝目錄並進入該目錄。它通常類似於 <code>/opt/hcl/keep</code> 或 <code>C:\Program files\HCL\restapi</code>。確保您看到以下檔案：</p>
 <ul>
@@ -8009,7 +8009,7 @@ mvn<span class="w"> </span>install:install-file<span class="w"> </span>-dfile<sp
 mvn<span class="w"> </span>install:install-file<span class="w"> </span>-dfile<span class="o">=</span>keep-extension-1.38.0.jar
 mvn<span class="w"> </span>install:install-file<span class="w"> </span>-dfile<span class="o">=</span>keep-extension-1.38.0-javadoc.jar
 </code></pre></div>
-<h2 id="_2">建立目錄結構</h2>
+<h2 id="create-the-directory-structure">建立目錄結構</h2>
 <p>將所有程式碼保存在 <code>~/Code</code>（Windows 為 <code>%HOME%\Code</code>）中。不要將受版本控制的檔案放在 <code>Documents</code> 或 <code>Desktop</code> 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。</p>
 <p>選擇一個組織識別碼。通常它是依據您的網域名稱反向排列而成。例如，如果您的網域是 <code>acme.com</code>，則使用 <code>com.acme</code> 作為組織識別碼。此識別碼是您的封包層次結構的入口。本教學使用的組織識別碼是 <code>io.projectkeep</code>。</p>
 <p><img alt="Directory Structure" src="../../assets/images/DirectoryStructure.png" /></p>
@@ -8028,7 +8028,7 @@ mkdir "extension-tutorial\src\test\java\io\projectkeep\domino\keep\dbrequests\ap
 mkdir "extension-tutorial\src\test\resources"
 </code></pre></div>
 <p>該結構遵循 Maven 預設值和 Domino REST API 中使用的套件命名。</p>
-<h2 id="pomxml">新增 <code>pom.xml</code></h2>
+<h2 id="add-the-pomxml">新增 <code>pom.xml</code></h2>
 <p>在本教學中，僅新增絕對必要的部分。根據您的企業標準，您可能會新增其他項目，列出開發人員、版本控制、檢查樣式、文件建立等。</p>
 <details class="info">
 <summary>pom.xml</summary>
@@ -8152,14 +8152,14 @@ mkdir "extension-tutorial\src\test\resources"
 <span class="nt">&lt;/project&gt;</span>
 </code></pre></div>
 </details>
-<h2 id="_3">配置版本控制</h2>
+<h2 id="configure-version-control">配置版本控制</h2>
 <p>在專案的根目錄中建立檔案 <code>.gitignore</code>。從這個<a href="https://github.com/github/gitignore/blob/main/Maven.gitignore">檔案</a>或這個<a href="https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore">檔案</a>中獲取靈感。也<strong>強烈</strong>建議建立檔案 <a href="https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes"><code>.gitattributes</code></a>。建立後，初始化並填充儲存庫：</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>init
 git<span class="w"> </span>add<span class="w"> </span>--all
 git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s1">'initial creation'</span>
 </code></pre></div>
 <p>透過頻繁地提交到您的本機 Git，您可以確保在發生任何問題或錯誤時可以恢復。</p>
-<h2 id="_4">下一步</h2>
+<h2 id="next-step">下一步</h2>
 <p>前往<a href="openapi.html">OpenAPI 規範</a>。</p>
 
 
@@ -8181,7 +8181,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

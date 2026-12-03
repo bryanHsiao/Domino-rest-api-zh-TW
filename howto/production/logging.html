@@ -4111,7 +4111,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#logging-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         日誌概覽
@@ -4122,7 +4122,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -4133,7 +4133,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#before-you-begin" class="md-nav__link">
     <span class="md-ellipsis">
       
         開始之前
@@ -4144,7 +4144,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#procedure" class="md-nav__link">
     <span class="md-ellipsis">
       
         程序
@@ -4155,7 +4155,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#additional-information" class="md-nav__link">
     <span class="md-ellipsis">
       
         其他資訊
@@ -7812,7 +7812,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#logging-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         日誌概覽
@@ -7823,7 +7823,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#before-you-begin" class="md-nav__link">
     <span class="md-ellipsis">
       
         開始之前
@@ -7845,7 +7845,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#procedure" class="md-nav__link">
     <span class="md-ellipsis">
       
         程序
@@ -7856,7 +7856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#additional-information" class="md-nav__link">
     <span class="md-ellipsis">
       
         其他資訊
@@ -7953,16 +7953,16 @@
 
 
 <h1 id="_1">提供您自己的日誌配置</h1>
-<h2 id="_2">日誌概覽</h2>
+<h2 id="logging-overview">日誌概覽</h2>
 <p>Domino REST API 使用 <a href="https://logging.apache.org/log4j/2.x/">Apache log4j2</a> 日誌框架。預設情況下,日誌儲存在 Notes/Domino 資料目錄的 <code>IBM_TECHNICAL_SUPPORT</code> 子目錄中的 <code>domino-keep.log</code> 檔案中。</p>
 <p>日誌檔案設定為每天或達到 10 MB 大小時滾動。日誌保留期限為 <strong>30 天</strong>。</p>
 <p>預設的 <code>log4j2.properties</code> 檔案控制所有這些設定。如果您需要變更日誌記錄,例如修改檔案名稱、調整日誌記錄目的地或修改日誌級別,您可以設定自己的日誌記錄參數。</p>
 <p>可以有多個配置檔案,但在任何給定時間只有一個是活動的。</p>
-<h2 id="_3">關於此任務</h2>
+<h2 id="about-this-task">關於此任務</h2>
 <p>引導您如何建立自己的日誌配置以滿足您的需求,例如臨時調整日誌級別(如 <code>DEBUG</code> 和 <code>TRACE</code>)或整合工具(如 <a href="https://www.elastic.co/guide/en/logstash/current/logging.html#log4j2">LogStash</a>)。</p>
-<h2 id="_4">開始之前</h2>
+<h2 id="before-you-begin">開始之前</h2>
 <p>強烈建議熟悉 <a href="https://logging.apache.org/log4j/2.x/">Apache log4j2</a>。</p>
-<h2 id="_5">程序</h2>
+<h2 id="procedure">程序</h2>
 <ol>
 <li>
 <p>為 <code>Notes/Domino</code> 指定配置檔案的位置。您可以選擇任何您喜歡的名稱,而不是 <code>log4j2.properties</code>。</p>
@@ -7987,7 +7987,7 @@
 <p class="admonition-title">Note</p>
 <p>您可以在 <code>keep-core jar</code> 檔案中找到預設的 <code>log4j2.properties</code> 檔案。</p>
 </div>
-<h2 id="_6">其他資訊</h2>
+<h2 id="additional-information">其他資訊</h2>
 <ul>
 <li>"<code>jar</code>" 元件包含在您的 Java 安裝中。如果您的路徑沒有指向那裡,請指向您的 <code>java\bin</code> 資料夾。</li>
 <li>如果您想提取預設的 <code>log4j2.properties</code> 檔案,請指定您的 <code>keep-core jar</code> 檔案的版本</li>
@@ -8015,7 +8015,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

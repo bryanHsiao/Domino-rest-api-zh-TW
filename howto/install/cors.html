@@ -2842,7 +2842,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -2853,7 +2853,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#procedure" class="md-nav__link">
     <span class="md-ellipsis">
       
         程序
@@ -2865,7 +2865,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#a-few-pointers" class="md-nav__link">
     <span class="md-ellipsis">
       
         一些指標
@@ -2881,7 +2881,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#expected-result" class="md-nav__link">
     <span class="md-ellipsis">
       
         預期結果
@@ -2892,7 +2892,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api" class="md-nav__link">
+  <a href="#calling-domino-rest-api-from-your-browser-based-application" class="md-nav__link">
     <span class="md-ellipsis">
       
         從基於瀏覽器的應用程式呼叫 Domino REST API
@@ -7818,7 +7818,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -7829,7 +7829,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#procedure" class="md-nav__link">
     <span class="md-ellipsis">
       
         程序
@@ -7841,7 +7841,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#a-few-pointers" class="md-nav__link">
     <span class="md-ellipsis">
       
         一些指標
@@ -7857,7 +7857,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#expected-result" class="md-nav__link">
     <span class="md-ellipsis">
       
         預期結果
@@ -7868,7 +7868,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api" class="md-nav__link">
+  <a href="#calling-domino-rest-api-from-your-browser-based-application" class="md-nav__link">
     <span class="md-ellipsis">
       
         從基於瀏覽器的應用程式呼叫 Domino REST API
@@ -7965,13 +7965,13 @@
 
 
 <h1 id="admin-uioauth-cors">為 Admin UI、OAuth 和您的應用程式配置 CORS</h1>
-<h2 id="_1">關於此任務</h2>
+<h2 id="about-this-task">關於此任務</h2>
 <p><a href="https://fetch.spec.whatwg.org/#http-cors-protocol">CORS 協定</a>旨在防止意外的資料洩漏。客戶端(例如瀏覽器、curl、Postman、Bruno)向 Domino REST API 提供 <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin"><code>origin</code></a> 以獲得對有效回應的存取權限。當來源架構、主機名稱或<strong>連接埠</strong>與 Domino REST API 不同時,瀏覽器會自動執行此操作。命令列或開發者工具(如 curl 或 Bruno)不會自動發送 <code>origin</code> 標頭,因此不受 CORS 檢查的約束。這同樣適用於伺服器程式碼,如 NodeJS、Java 或 GO。</p>
 <div class="admonition tip">
 <p class="admonition-title">您可以避免 CORS</p>
 <p>Domino REST API 允許<a href="../../references/usingdominorestapi/keepapplications.html#hosting-static-applications">託管您的靜態應用程式</a>,除了您的主機之外,不需要額外的 CORS 設定。</p>
 </div>
-<h2 id="_2">程序</h2>
+<h2 id="procedure">程序</h2>
 <p>假設以下設定:</p>
 <ul>
 <li>您的 Domino REST API 主機是 <code>https://drapi.company.com:8880</code>。</li>
@@ -7989,7 +7989,7 @@
 <p class="admonition-title">Note</p>
 <p>在 JSON 中,Regex 的 <code>\</code> 會被轉義為 <code>\\</code>。</p>
 </div>
-<h3 id="_3">一些指標</h3>
+<h3 id="a-few-pointers">一些指標</h3>
 <ul>
 <li><code>^</code> &rarr; 字串的開頭</li>
 <li><code>http</code> &rarr; 字面字串 <code>http</code></li>
@@ -8000,7 +8000,7 @@
 <li><code>(?:\\:\\d+)?</code> &rarr; 雙重轉義的可選冒號和連接埠號</li>
 <li><code>$</code> &rarr; 字串的結尾</li>
 </ul>
-<h2 id="_4">預期結果</h2>
+<h2 id="expected-result">預期結果</h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"CORS"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"^https?:\\/\\/localhost(?:\\:\\d+)?$"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -8020,7 +8020,7 @@
 <p class="admonition-title">Tip</p>
 <p>要檢查 Domino REST API 設定,請參閱<a href="../management/checksettings.html">檢查 Domino REST API 設定</a>。</p>
 </div>
-<h2 id="domino-rest-api">從基於瀏覽器的應用程式呼叫 Domino REST API</h2>
+<h2 id="calling-domino-rest-api-from-your-browser-based-application">從基於瀏覽器的應用程式呼叫 Domino REST API</h2>
 <p>您可以使用瀏覽器內建的 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Fetch API</a> 與一個簡單的函數:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">drapiFetch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">method</span><span class="p">,</span><span class="w"> </span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -8067,7 +8067,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

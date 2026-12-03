@@ -3229,7 +3229,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -3240,7 +3240,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nginx-https-_1" class="md-nav__link">
+  <a href="#configuring-nginx-as-an-https-proxy-single-domain" class="md-nav__link">
     <span class="md-ellipsis">
       
         將 nginx 配置為 HTTPS 代理 - 單一網域
@@ -3251,7 +3251,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#initial-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
         初始配置
@@ -3262,7 +3262,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#expected-result" class="md-nav__link">
     <span class="md-ellipsis">
       
         預期結果
@@ -7801,7 +7801,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -7812,7 +7812,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nginx-https-_1" class="md-nav__link">
+  <a href="#configuring-nginx-as-an-https-proxy-single-domain" class="md-nav__link">
     <span class="md-ellipsis">
       
         將 nginx 配置為 HTTPS 代理 - 單一網域
@@ -7823,7 +7823,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#initial-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
         初始配置
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#expected-result" class="md-nav__link">
     <span class="md-ellipsis">
       
         預期結果
@@ -7931,9 +7931,9 @@
 
 
 <h1 id="nginx-https-">將 nginx 配置為 HTTPS 代理 - 單一網域</h1>
-<h2 id="_1">關於此任務</h2>
+<h2 id="about-this-task">關於此任務</h2>
 <p>本節中的資訊將指導您將 nginx 配置為 HTTPS 代理 - 單一網域。</p>
-<h2 id="nginx-https-_1">將 nginx 配置為 HTTPS 代理 - 單一網域</h2>
+<h2 id="configuring-nginx-as-an-https-proxy-single-domain">將 nginx 配置為 HTTPS 代理 - 單一網域</h2>
 <p>當安裝需要限制為單一網域時,需要基於路徑配置路由。
 同樣,Domino 將在連接埠 81 上執行,但此版本使用路徑設定而不是子網域。如果您更喜歡使用子網域,請改為查看<a href="httpsproxy.html">這些說明</a>。</p>
 <p>路徑分配如下所示:</p>
@@ -7952,7 +7952,7 @@
 <li>所有其他: 連接埠 81 上的 Domino</li>
 </ul>
 <p>此範例使用 <a href="https://www.nginx.com/">nginx</a> 和 <a href="https://letsencrypt.org/">Let's Encrypt</a>。我們從連接埠 80 配置開始,然後讓 <a href="https://certbot.eff.org/">CertBot</a> 處理 SSL 配置。</p>
-<h2 id="_2">初始配置</h2>
+<h2 id="initial-configuration">初始配置</h2>
 <p>根據您的平台,在 nginx 的配置目錄中放置以下 <code>keep.conf</code>,通常是 <code>conf.d</code> 或 <code>sites-enabled</code>:</p>
 <div class="highlight"><pre><span></span><code>server<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span>server_name<span class="w"> </span>domino.projectkeep.rocks<span class="p">;</span>
@@ -8045,7 +8045,7 @@
 <span class="o">}</span>
 </code></pre></div>
 <p>部署後,使用 <a href="https://certbot.eff.org/">Certbot</a> 啟用 SSL。記得調整您的主機名稱。</p>
-<h2 id="_3">預期結果</h2>
+<h2 id="expected-result">預期結果</h2>
 <p>結果系統佈局如下所示。Domino REST API 也可以直接與 Domino 一起安裝在伺服器(或虛擬機器)上,但圖表仍然適用。</p>
 <p><img alt="Proxy system diagram" src="../../assets/images/ProxySetup.png" /></p>
 <p>如您所見,流程與<a href="httpsproxy.html">多子網域流程</a>相同。關鍵是 nginx 配置。</p>
@@ -8069,7 +8069,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

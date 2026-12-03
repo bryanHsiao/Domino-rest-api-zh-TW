@@ -3501,7 +3501,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -3512,7 +3512,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#identity-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
         身分提供者
@@ -3523,7 +3523,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt" class="md-nav__link">
+  <a href="#example-for-encode-jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
         JWT 編碼範例
@@ -3534,7 +3534,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#idp" class="md-nav__link">
+  <a href="#add-your-own-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
         新增您自己的 IdP
@@ -3545,7 +3545,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#idp_1" class="md-nav__link">
+  <a href="#obtaining-the-public-key-directly-from-the-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
         直接從 IdP 取得公鑰
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -7845,7 +7845,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#identity-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
         身分提供者
@@ -7856,7 +7856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt" class="md-nav__link">
+  <a href="#example-for-encode-jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
         JWT 編碼範例
@@ -7867,7 +7867,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#idp" class="md-nav__link">
+  <a href="#add-your-own-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
         新增您自己的 IdP
@@ -7878,7 +7878,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#idp_1" class="md-nav__link">
+  <a href="#obtaining-the-public-key-directly-from-the-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
         直接從 IdP 取得公鑰
@@ -8005,9 +8005,9 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
     IdP client configurations.
 -->
 
-<h2 id="_2">關於此任務</h2>
+<h2 id="about-this-task">關於此任務</h2>
 <p>提供的資訊將指導您配置自己的 IdP 和驗證流程以用於實際部署。</p>
-<h2 id="_3">身分提供者</h2>
+<h2 id="identity-providers">身分提供者</h2>
 <p>Domino REST API 支援可以產生 JWT 存取令牌的身分提供者。一些範例包括:</p>
 <ul>
 <li>Microsoft Active Directory</li>
@@ -8030,7 +8030,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <p class="admonition-title">Tip</p>
 <p>查看 <a href="configuringKeycloak.html">Keycloak</a> 範例配置。</p>
 </div>
-<h2 id="jwt">JWT 編碼範例</h2>
+<h2 id="example-for-encode-jwt">JWT 編碼範例</h2>
 <p>您可以使用<a href="https://jwt.io/">官方 JWT 網站</a>來解碼和檢查編碼的令牌。</p>
 <p><img alt="JWT Encode &amp; Decode" src="../../assets/images/JWTEncode%26Decode.png" /></p>
 <div class="highlight"><pre><span></span><code>eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJUaGUgRGVtbyBXaXp6YXJkIiwic3ViIjoiQ049RG9jdG9yIE5vdGVzL0
@@ -8076,7 +8076,7 @@ mF1ZCI6IkRvbWlubyJ9.HJC2MTu8OPT8KnsZnLWqIIc3CoPaEmzQwnygEaRjapk
 
 <span class="err">)</span><span class="w"> </span><span class="err">secre</span><span class="kc">t</span><span class="w"> </span><span class="err">base</span><span class="mi">64</span><span class="w"> </span><span class="err">e</span><span class="kc">n</span><span class="err">coded</span>
 </code></pre></div>
-<h2 id="idp">新增您自己的 IdP</h2>
+<h2 id="add-your-own-idp">新增您自己的 IdP</h2>
 <p>要新增 IdP:</p>
 <ol>
 <li>在 <code>keepconfig.d</code> 目錄中建立 JSON 檔案。</li>
@@ -8104,7 +8104,7 @@ mF1ZCI6IkRvbWlubyJ9.HJC2MTu8OPT8KnsZnLWqIIc3CoPaEmzQwnygEaRjapk
 <li><code>keyFile</code>: 公鑰檔案(PEM 格式)的路徑,相對於 <code>keepconfig.d</code> 或絕對路徑。</li>
 </ul>
 <p>Domino REST API 支援多個 IdP,透過範例中的名稱 <code>my-idp</code> 來區分。您配置的身分提供者越多,存取檢查需要的時間就越長,因為 Domino REST API 會檢查每個提供者的金鑰,直到找到匹配項。</p>
-<h2 id="idp_1">直接從 IdP 取得公鑰</h2>
+<h2 id="obtaining-the-public-key-directly-from-the-idp">直接從 IdP 取得公鑰</h2>
 <p>為了簡化配置並簡化金鑰輪換,可以直接從金鑰伺服器取得用於 JWT 驗證的公鑰。您有責任僅使用受信任的連線。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"disableJwtExpiryCheck"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
@@ -8140,7 +8140,7 @@ mF1ZCI6IkRvbWlubyJ9.HJC2MTu8OPT8KnsZnLWqIIc3CoPaEmzQwnygEaRjapk
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

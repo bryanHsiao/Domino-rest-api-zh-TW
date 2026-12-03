@@ -7012,7 +7012,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#endpoint-auth" class="md-nav__link">
     <span class="md-ellipsis">
       
         端點驗證
@@ -7023,7 +7023,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#areas-of-security-to-assess-and-implement" class="md-nav__link">
     <span class="md-ellipsis">
       
         要評估和實作的安全領域
@@ -7779,7 +7779,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#endpoint-auth" class="md-nav__link">
     <span class="md-ellipsis">
       
         端點驗證
@@ -7790,7 +7790,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#areas-of-security-to-assess-and-implement" class="md-nav__link">
     <span class="md-ellipsis">
       
         要評估和實作的安全領域
@@ -7895,14 +7895,14 @@
 <p><img alt="The call hierarchy" src="../../assets/images/ActualConfiguration.png" style="height:70%;width:70%" /></p>
 <p>預設配置設定的範例在這裡,<a href="../configuration/parameters.html">config.json</a>。每當您進行新的 Domino REST API 安裝時,這些設定和 <code>projectkeep.jar</code> 檔案都會被覆寫,但在 <code>keepconfig.d</code> 中所做的任何變更都保持不變。</p>
 <p>因此,您的配置變更必須位於 <code>keepconfig.d</code> 目錄中,以便在重新安裝或更新 Domino REST API 版本時保持不變。</p>
-<h2 id="_1">端點驗證</h2>
+<h2 id="endpoint-auth">端點驗證</h2>
 <ul>
 <li>REST API 端點 (8880) 是安全的,需要有效的 JWT 權杖才能存取。此權杖需要從 IdP 獲得。為了方便配置,Domino 可以充當此 IdP。</li>
 <li>指標端點 (8890) 使用 BASIC 身份驗證,使用者名稱設定在配置變數 <code>metrics/metricsUser</code> 中,加鹽和加密的密碼設定在配置變數 <code>metrics/metricsPassword</code> 中。請更新這些值,並僅與指標擁有者共享。指標端點是唯讀的。</li>
 <li>管理端點 (8889) 使用基本身份驗證。它可以為配置的 <code>managementAPI</code> 鍵中配置的多個使用者提供服務。</li>
 </ul>
 <p class="alert alert-danger">管理端點的憑證<strong>故意不</strong>從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(最後的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。</p>
-<h2 id="_2">要評估和實作的安全領域</h2>
+<h2 id="areas-of-security-to-assess-and-implement">要評估和實作的安全領域</h2>
 <ul>
 <li>
 <p>要開啟和關閉哪些端口:</p>
@@ -7960,7 +7960,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

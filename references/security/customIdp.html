@@ -6984,7 +6984,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#sample-function" class="md-nav__link">
     <span class="md-ellipsis">
       
         範例函數
@@ -6995,7 +6995,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#the-template" class="md-nav__link">
     <span class="md-ellipsis">
       
         範本
@@ -7006,7 +7006,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         相依性
@@ -7017,7 +7017,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#keys-you-need" class="md-nav__link">
     <span class="md-ellipsis">
       
         您需要的金鑰
@@ -7801,7 +7801,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#sample-function" class="md-nav__link">
     <span class="md-ellipsis">
       
         範例函數
@@ -7812,7 +7812,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#the-template" class="md-nav__link">
     <span class="md-ellipsis">
       
         範本
@@ -7823,7 +7823,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         相依性
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#keys-you-need" class="md-nav__link">
     <span class="md-ellipsis">
       
         您需要的金鑰
@@ -7938,7 +7938,7 @@
 <p>仔細檢查您信任哪些系統來提供身份。它們掌握著資料存取的鑰匙。</p>
 </div>
 <p>當現有的 IdP 解決方案都不符合您的需求時,您可以使用產生 JWT 權杖的自訂提供者。只要確保這樣的程式碼不會被濫用為未經授權的冒充。</p>
-<h2 id="_1">範例函數</h2>
+<h2 id="sample-function">範例函數</h2>
 <p>此函數將給定的使用者名稱和範圍轉換為簽名的 JWT 權杖。</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'./template.json'</span><span class="p">);</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">jwt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'jsonwebtoken'</span><span class="p">);</span>
@@ -7960,20 +7960,20 @@
 <span class="nx">module</span><span class="p">.</span><span class="k">export</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">renderJwt</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
 <p>為了清晰起見,省略了錯誤處理。</p>
-<h2 id="_2">範本</h2>
+<h2 id="the-template">範本</h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Joe and the wailors"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Domino"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"expSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="_3">相依性</h2>
+<h2 id="dependencies">相依性</h2>
 <p>這是 <code>package.json</code> 的相關部分。</p>
 <div class="highlight"><pre><span></span><code><span class="nt">"dependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"jsonwebtoken"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^8.5.1"</span>
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
-<h2 id="_4">您需要的金鑰</h2>
+<h2 id="keys-you-need">您需要的金鑰</h2>
 <p>您需要產生公鑰/私鑰對。</p>
 <div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span><span class="w"> </span>-m<span class="w"> </span>PEM<span class="w"> </span>-f<span class="w"> </span>private.key
 openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>private.key<span class="w"> </span>-pubout<span class="w"> </span>-outform<span class="w"> </span>PEM<span class="w"> </span>-out<span class="w"> </span>public.key.pub
@@ -7998,7 +7998,7 @@ openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

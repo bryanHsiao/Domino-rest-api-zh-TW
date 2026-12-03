@@ -79,7 +79,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#oauth" class="md-skip">
+        <a href="#oauth-consents" class="md-skip">
           跳轉至
         </a>
       
@@ -6759,7 +6759,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         概覽
@@ -6770,7 +6770,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#oauth-consents" class="md-nav__link">
+  <a href="#access-oauth-consents-page" class="md-nav__link">
     <span class="md-ellipsis">
       
         存取 OAuth Consents 頁面
@@ -6781,7 +6781,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#oauth_1" class="md-nav__link">
+  <a href="#view-oauth-consents" class="md-nav__link">
     <span class="md-ellipsis">
       
         查看 OAuth 同意
@@ -6792,7 +6792,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#oauth_2" class="md-nav__link">
+  <a href="#filter-oauth-consents" class="md-nav__link">
     <span class="md-ellipsis">
       
         篩選 OAuth 同意
@@ -6803,7 +6803,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#revoke-authorized-user-consent" class="md-nav__link">
     <span class="md-ellipsis">
       
         撤銷授權使用者的同意
@@ -7812,7 +7812,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         概覽
@@ -7823,7 +7823,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#oauth-consents" class="md-nav__link">
+  <a href="#access-oauth-consents-page" class="md-nav__link">
     <span class="md-ellipsis">
       
         存取 OAuth Consents 頁面
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#oauth_1" class="md-nav__link">
+  <a href="#view-oauth-consents" class="md-nav__link">
     <span class="md-ellipsis">
       
         查看 OAuth 同意
@@ -7845,7 +7845,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#oauth_2" class="md-nav__link">
+  <a href="#filter-oauth-consents" class="md-nav__link">
     <span class="md-ellipsis">
       
         篩選 OAuth 同意
@@ -7856,7 +7856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#revoke-authorized-user-consent" class="md-nav__link">
     <span class="md-ellipsis">
       
         撤銷授權使用者的同意
@@ -7952,11 +7952,11 @@
   
 
 
-<h1 id="oauth">OAuth 同意</h1>
-<h2 id="_1">概覽</h2>
+<h1 id="oauth-consents">OAuth 同意</h1>
+<h2 id="overview">概覽</h2>
 <p><strong>Admin UI</strong> 中的 <strong>OAuth Consents</strong> 頁面讓使用者能夠查看、篩選、檢視和撤銷授予與 Domino REST API 整合之應用程式的 OAuth 授權。這對於有效管理使用者同意和應用程式權限至關重要。</p>
 <p>在 Domino REST API 的脈絡中，<em>OAuth 同意</em>是一筆紀錄，表示特定使用者已透過標準 OAuth/OIDC 授權流程，授權某個應用程式存取特定的 Domino 資源。</p>
-<h2 id="oauth-consents">存取 OAuth Consents 頁面</h2>
+<h2 id="access-oauth-consents-page">存取 OAuth Consents 頁面</h2>
 <ol>
 <li>登入 <strong>Admin UI</strong>。</li>
 <li>
@@ -7968,7 +7968,7 @@
 <p class="admonition-title">Note</p>
 <p>屬於 <code>LocalKeepAdmins</code> 群組或在 <code>oauth.nsf</code> ACL 中具有 <em>Manager</em> 存取層級的使用者，可以查看並撤銷所有同意。</p>
 </div>
-<h2 id="oauth_1">查看 OAuth 同意</h2>
+<h2 id="view-oauth-consents">查看 OAuth 同意</h2>
 <p><strong>OAuth Consents</strong> 頁面會顯示現有的 OAuth 同意以及相關詳細資訊，例如使用者身分、應用程式名稱和到期資訊。</p>
 <p><img alt="OAuth Consent page" src="../../assets/images/oauthConsent.png" /></p>
 <p>您可以：</p>
@@ -7981,7 +7981,7 @@
 <li>點擊 OAuth 同意旁的展開箭頭圖示，以顯示其範圍和回呼 URL。</li>
 <li>點擊 <strong>Expand all</strong> 以顯示所有現有 OAuth 同意的範圍和回呼 URL，點擊 <strong>Collapse all</strong> 則可隱藏。</li>
 </ul>
-<h2 id="oauth_2">篩選 OAuth 同意</h2>
+<h2 id="filter-oauth-consents">篩選 OAuth 同意</h2>
 <p><strong>Filter</strong> 窗格讓您可以根據下列主要屬性，篩選要顯示的 OAuth 同意：</p>
 <table>
 <thead>
@@ -8020,7 +8020,7 @@
 <li>點擊 <strong>Show Results</strong>。</li>
 </ol>
 <p>若要清除所有篩選器，請點擊 <strong>Reset</strong>。</p>
-<h2 id="_2">撤銷授權使用者的同意</h2>
+<h2 id="revoke-authorized-user-consent">撤銷授權使用者的同意</h2>
 <p>當應用程式不應再存取使用者的資源時：</p>
 <ol>
 <li>在清單中找到對應的 OAuth 同意。</li>
@@ -8048,7 +8048,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

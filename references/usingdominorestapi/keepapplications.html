@@ -6272,7 +6272,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api_1" class="md-nav__link">
+  <a href="#connecting-your-application-to-domino-rest-api" class="md-nav__link">
     <span class="md-ellipsis">
       
         將您的應用程式連接到 Domino REST API
@@ -6284,7 +6284,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#browser-based-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         基於瀏覽器的應用程式
@@ -6295,7 +6295,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#hosting-static-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         託管靜態應用程式
@@ -6306,7 +6306,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#server-based-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         基於伺服器的應用程式
@@ -6317,7 +6317,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#desktop-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         桌面應用程式
@@ -7818,7 +7818,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api_1" class="md-nav__link">
+  <a href="#connecting-your-application-to-domino-rest-api" class="md-nav__link">
     <span class="md-ellipsis">
       
         將您的應用程式連接到 Domino REST API
@@ -7830,7 +7830,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#browser-based-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         基於瀏覽器的應用程式
@@ -7841,7 +7841,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#hosting-static-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         託管靜態應用程式
@@ -7852,7 +7852,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#server-based-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         基於伺服器的應用程式
@@ -7863,7 +7863,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#desktop-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         桌面應用程式
@@ -7965,10 +7965,10 @@
 
 
 <h1 id="domino-rest-api">Domino REST API 應用程式</h1>
-<h2 id="domino-rest-api_1">將您的應用程式連接到 Domino REST API</h2>
+<h2 id="connecting-your-application-to-domino-rest-api">將您的應用程式連接到 Domino REST API</h2>
 <p>任何程式語言都能夠連接到 REST API。根據您的方法,有一些特殊性需要注意。</p>
 <p>我們區分基於客戶端和基於伺服器的應用程式。<strong>基於客戶端的應用程式</strong>可以存取已標記為 <strong>Open Access</strong> 的資料庫,而<strong>基於伺服器的應用程式</strong>可以提供應用程式 ID 和應用程式密鑰以獲得不同層級的存取權限。</p>
-<h3 id="_1">基於瀏覽器的應用程式</h3>
+<h3 id="browser-based-applications">基於瀏覽器的應用程式</h3>
 <p>基於瀏覽器的應用程式(ReactJS、Angular、Vue、VanillaJS)可以託管在與 Domino REST API 的 URL 不同的伺服器上。要啟用對 Domino REST API 的存取(除了使用者的憑證之外),需要配置 <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">CORS</a> 以允許從提供靜態檔案的伺服器存取 Domino REST API。這在 <code>security.json</code> 的 <code>CORS</code> 部分中配置。您需要新增您的網域並將其設定為 <code>true</code>。為了簡化企業部署,我們僅檢查網域結尾。這意味著 <code>acme.com</code> 涵蓋 <code>www.acme.com</code>、<code>hr.acme.com</code> 甚至 <code>one.two.three.acme.com</code>。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">從 Domino REST API v1.1.3 開始</label><label for="__tabbed_1_2">從 Domino REST API v1.0 到 v1.1.2</label></div>
 <div class="tabbed-content">
@@ -8032,11 +8032,11 @@
 </div>
 </div>
 </div>
-<h3 id="_2">託管靜態應用程式</h3>
+<h3 id="hosting-static-applications">託管靜態應用程式</h3>
 <p>Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、ReactJS 或 Svelte)建立 Web 使用者介面。這些框架通常會產生包含一組靜態檔案的 <code>build</code> 目錄。</p>
 <p>您可以將此目錄複製到 Domino 資料目錄中的 <code>keepweb.d</code> 目錄,Domino REST API 將在 <code>/keepweb/</code> URL 路徑上提供這些檔案。這種方法消除了對 <a href="#browser-based-applications">CORS</a> 配置的需求。</p>
 <p>此功能類似於 Domino 從其 <code>domino/html</code> 目錄提供靜態檔案的方式。</p>
-<h3 id="_3">基於伺服器的應用程式</h3>
+<h3 id="server-based-applications">基於伺服器的應用程式</h3>
 <p>在 <strong>Admin UI</strong> 或 <a href="../usingwebui/index.html">Admin API</a> 中,您可以定義一個「應用程式」,其中包括:</p>
 <!--[![Application](../../assets/images/Application.png)](../../assets/images/Application.png "CLick to open in a new tab"){: target="_blank" rel="noopener noreferrer"}-->
 
@@ -8058,7 +8058,7 @@
 <p>建立新應用程式時,輸入應用程式名稱、應用程式描述、回呼 URL 或 URL 以及一個或多個範圍。範圍提供對應用程式想要從中獲取資料的 Domino REST API 架構的存取。</p>
 <p>當應用程式在請求的標頭中呈現 App ID 和 App Secret 時,即使資料庫未定義為 <em>Open Access</em>,它也可以存取資料庫。應用程式使用 OAuth 流程獲得對資料的存取需要此資訊。因此,應用程式伺服器可以比瀏覽器應用程式擁有更多存取權限。</p>
 <p>Domino REST API 提供 OAuth/OIDC 控制的存取。</p>
-<h3 id="_4">桌面應用程式</h3>
+<h3 id="desktop-applications">桌面應用程式</h3>
 <p>這些是使用 Java 或 .NET、Electron 或帶有 curl 的 shell 腳本設計的應用程式。</p>
 <p>由於桌面應用程式無法保守秘密,我們將它們視為瀏覽器應用程式。它們只能存取標記為 <em>Open Access</em> 的 Domino 資料庫。您不需要擔心 CORS 設定,除非您執行本地 HTTP 伺服器。這就是為什麼 localhost 在預設 CORS 權限列表中的原因。</p>
 
@@ -8081,7 +8081,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

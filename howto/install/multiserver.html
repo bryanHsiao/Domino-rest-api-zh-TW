@@ -2926,7 +2926,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#planning" class="md-nav__link">
     <span class="md-ellipsis">
       
         規劃
@@ -2937,7 +2937,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       
         安裝
@@ -2948,7 +2948,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置
@@ -2960,7 +2960,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tls-web" class="md-nav__link">
+  <a href="#tls-to-secure-web-traffic" class="md-nav__link">
     <span class="md-ellipsis">
       
         TLS 以保護 Web 流量
@@ -2982,7 +2982,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#jwt-drapi" class="md-nav__link">
+  <a href="#shared-jwt-keys-to-login-to-drapi" class="md-nav__link">
     <span class="md-ellipsis">
       
         共享 JWT 金鑰以登入 DRAPI
@@ -2998,7 +2998,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#limit-admin-access" class="md-nav__link">
     <span class="md-ellipsis">
       
         限制管理員存取
@@ -7840,7 +7840,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#planning" class="md-nav__link">
     <span class="md-ellipsis">
       
         規劃
@@ -7851,7 +7851,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       
         安裝
@@ -7862,7 +7862,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置
@@ -7874,7 +7874,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tls-web" class="md-nav__link">
+  <a href="#tls-to-secure-web-traffic" class="md-nav__link">
     <span class="md-ellipsis">
       
         TLS 以保護 Web 流量
@@ -7896,7 +7896,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#jwt-drapi" class="md-nav__link">
+  <a href="#shared-jwt-keys-to-login-to-drapi" class="md-nav__link">
     <span class="md-ellipsis">
       
         共享 JWT 金鑰以登入 DRAPI
@@ -7912,7 +7912,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#limit-admin-access" class="md-nav__link">
     <span class="md-ellipsis">
       
         限制管理員存取
@@ -8016,7 +8016,7 @@
 </div>
 <!--!!!info "我們正在努力改進配置共享。"-->
 
-<h2 id="_1">規劃</h2>
+<h2 id="planning">規劃</h2>
 <p>您需要了解以下內容才能正確規劃:</p>
 <ul>
 <li>參與的伺服器如何複製?您需要平衡及時性(以避免複製衝突)與資源消耗。重新審視<a href="https://www.wissel.net/blog/2009/06/picking-your-routing-and-replication-architecture.html">這些考慮因素</a>。</li>
@@ -8024,7 +8024,7 @@
 <li>您是否有或計劃 DRAPI 擴充功能?</li>
 <li>您計劃將哪些 <a href="https://developer.mozilla.org/en-US/docs/Glossary/SPA">SPA</a> 部署到 <code>keepweb.d</code>?</li>
 </ul>
-<h2 id="_2">安裝</h2>
+<h2 id="installation">安裝</h2>
 <ul>
 <li>遵循<a href="../../tutorial/installconfig/index.html">安裝步驟</a>在您的主伺服器上安裝 DRAPI,以下稱為中樞(hub)。</li>
 <li>使用 Domino 控制台命令 <code>load restapi</code> 在中樞上啟動 DRAPI。這將建立資料庫 <code>KeepConfig.nsf</code>。當您升級 DRAPI 時,需要從 <code>KeepConfig.ntf</code> 重新整理 <code>KeepConfig.nsf</code> 的設計。</li>
@@ -8033,7 +8033,7 @@
 <li>在參與的伺服器(以下稱為分支 spoke)和中樞之間建立或驗證排程或叢集複製。</li>
 <li>現在在分支上安裝 DRAPI。</li>
 </ul>
-<h2 id="_3">配置</h2>
+<h2 id="configuration">配置</h2>
 <p>您需要配置三個區域:</p>
 <ul>
 <li>TLS 以保護 Web 流量</li>
@@ -8041,7 +8041,7 @@
 <li>共享 JWT 金鑰以登入 DRAPI(如果不使用外部 IdP)</li>
 </ul>
 <p>所有這些都會將其配置項目寫入 <code>keepconfig.d</code>。目前,在伺服器之間手動複製它們,直到有更方便的解決方案可用。請小心只複製您想要共享的設定。</p>
-<h3 id="tls-web">TLS 以保護 Web 流量</h3>
+<h3 id="tls-to-secure-web-traffic">TLS 以保護 Web 流量</h3>
 <p><strong>強烈</strong>建議的方式是使用 <a href="../production/dominohttps.html">Domino Certificate Manager</a>。這是最安全的選項,也是最少的工作量。建立一個檔案 <code>keepconfig.d\DominoCertMgr.json</code>,內容如下:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"TLSCertStore"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
@@ -8054,7 +8054,7 @@
 <li>要啟用 DRAPI 的 OAuth 支援,<a href="../IdP/configuredrapiIdP.html">請遵循這些步驟</a>。您可能希望將 JSON 檔案拆分為兩個,並取出唯一的伺服器特定項目 <code>url</code> - 除非所有參與的伺服器都位於提供相同 URL 的代理後面。</li>
 <li>對於通用 IdP,請遵循<a href="../IdP/configuringIdentityProvider.html">這些步驟</a>,對於 Microsoft Entra ID(以前稱為 Azure Active Directory),請遵循<a href="../IdP/configuringAD.html">這些步驟</a>。</li>
 </ul>
-<h3 id="jwt-drapi">共享 JWT 金鑰以登入 DRAPI</h3>
+<h3 id="shared-jwt-keys-to-login-to-drapi">共享 JWT 金鑰以登入 DRAPI</h3>
 <p>當使用 DRAPI 作為您的 JWT 提供者,而不是像 Keycloak 這樣的外部身分提供者時,跨伺服器共享 JWT 發行憑證可能很有用。最好的方法是將它們儲存在 Domino Certificate Manager 中。要做到這一點,建立一個檔案 <code>keepconfig.d\DominoCertMgr.json</code>,內容如下:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"JWTCertStore"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -8066,7 +8066,7 @@
 <p>要啟用其他伺服器對此憑證的存取,請開啟<a href="https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html">憑證存儲資料庫</a>並找到新建立的憑證文件。在該文件中,修改 <strong>Servers with access**</strong> 欄位以包含將存取它的其他 Domino 伺服器,然後點擊 <strong>Submit Request</strong>。這會導致 Certificate Manager 以與每個命名伺服器相容的方式加密憑證。</p>
 <p>然後,在每個伺服器上將 <code>KeepCertStoreNameJWT</code> notes.ini 參數設定為第一個伺服器的通用名稱,例如 <code>MyServer</code>。</p>
 <p>或者,要在沒有憑證存儲的情況下共享憑證,請遵循<a href="../management/jwtmultiserver.html">步驟</a>並跨伺服器複製 4 個檔案。</p>
-<h2 id="_4">限制管理員存取</h2>
+<h2 id="limit-admin-access">限制管理員存取</h2>
 <p>您不需要在分支伺服器上存取 <strong>Admin UI</strong>,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 <a href="../../tutorial/walkthrough/lab-11.html#disable-admin-endpoints-and-ui">Lab 11</a> 概述了停用 <strong>Admin UI</strong> 和管理端點的步驟。建立一個檔案 <code>keepconfig.d/disableadmin.json</code> 並將其複製到所有分支,但不要複製到中樞。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"versions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8122,7 +8122,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

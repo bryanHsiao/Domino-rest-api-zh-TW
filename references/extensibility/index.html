@@ -7708,7 +7708,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#components-involved" class="md-nav__link">
     <span class="md-ellipsis">
       
         涉及的元件
@@ -7719,7 +7719,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#skills-and-tools-you-need" class="md-nav__link">
     <span class="md-ellipsis">
       
         您需要的技能和工具
@@ -7730,7 +7730,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#planning-your-extension" class="md-nav__link">
     <span class="md-ellipsis">
       
         規劃您的擴展
@@ -7742,7 +7742,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#richtext" class="md-nav__link">
+  <a href="#richtext-processors" class="md-nav__link">
     <span class="md-ellipsis">
       
         RichText 處理器
@@ -7753,7 +7753,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#api" class="md-nav__link">
+  <a href="#api-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
         API 端點
@@ -7764,7 +7764,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#verticle" class="md-nav__link">
+  <a href="#custom-verticles" class="md-nav__link">
     <span class="md-ellipsis">
       
         自訂 Verticle
@@ -7780,7 +7780,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#tutorial" class="md-nav__link">
     <span class="md-ellipsis">
       
         教學
@@ -7878,7 +7878,7 @@
 
 <h1 id="_1">可擴展性</h1>
 <p>Domino REST API 從一開始就被設計為可擴展的。雖然已經花費了努力來簡化可擴展性,但仍需要對架構、工具和擴展點有一些基本的了解。本頁將作為介紹。</p>
-<h2 id="_2">涉及的元件</h2>
+<h2 id="components-involved">涉及的元件</h2>
 <p>DRAPI 是用 <a href="https://www.java.com/en/">Java</a> 編寫的,在 <a href="https://support.hcl-software.com/csm?id=kb_article&amp;sysparm_article=KB0037886">JVM 上執行,該 JVM 是</a> Domino 安裝的一部分:Domino 12 使用 Java8,Domino 14 使用 Java17,Domino 14.5 使用 Java 21。</p>
 <p>它使用 <a href="https://opensource.hcltechsw.com/domino-jnx/">DominoJNX</a> 和用 RUST 編寫的伺服器任務 <code>restapi</code> 連接到 Domino 的核心 C 函式庫。</p>
 <p>網路連接、應用程式邏輯、存取控制和事件處理由 <a href="https://vertx.io/">Eclipse vert.x</a> 框架提供(該框架也支援 <a href="https://quarkus.io/">Quarkus</a>)。需要了解的重要概念是 <a href="https://vertx.io/docs/vertx-core/java/#_verticles">Verticles</a>、<a href="https://vertx.io/docs/vertx-core/java/#event_bus">The Event Bus</a> 和使用 <a href="https://vertx.io/docs/vertx-core/java/#_future_results">Futures</a> 的非同步程式設計。</p>
@@ -7890,7 +7890,7 @@
 <p>測試使用 <a href="https://www.baeldung.com/junit-5">JUnit5</a>、<a href="https://site.mockito.org/">Mockito</a>、vert.x 測試擴展和 <a href="https://rest-assured.io/">Rest-assured</a> 完成</p>
 <p>最後但同樣重要的是,所有介面定義都以 JSON 格式維護為 <a href="https://spec.openapis.org/oas/v3.0.4.html">OpenAPI 3.0.x</a> 規範。</p>
 <p><img alt="Keep block layout" src="../../assets/images/KEEPLayout.png" /></p>
-<h2 id="_3">您需要的技能和工具</h2>
+<h2 id="skills-and-tools-you-need">您需要的技能和工具</h2>
 <ul>
 <li>Java 技能,良好的技能</li>
 <li>了解 OpenAPI(我喜歡 <a href="https://apigit.com/">APIGit</a> 作為工具)</li>
@@ -7898,16 +7898,16 @@
 <li>IDE,例如 VSCode、IntelliJ 或 Eclipse</li>
 <li>可選,但強烈建議:容器技能</li>
 </ul>
-<h2 id="_4">規劃您的擴展</h2>
+<h2 id="planning-your-extension">規劃您的擴展</h2>
 <p>有三個起點可以編寫擴展(複雜性遞增):</p>
 <ul>
 <li>建立自訂 <a href="../richtextension.html">RichText 處理器</a></li>
 <li>建立您自己的 API 端點,例如用於批准的端點:<code>/api/v1-workflow/approve</code>。</li>
 <li>使用可以執行任何操作的自訂 <a href="https://vertx.io/docs/vertx-core/java/#_verticles">Verticle</a>,例如定期呼叫 Web 服務。</li>
 </ul>
-<h3 id="richtext">RichText 處理器</h3>
+<h3 id="richtext-processors">RichText 處理器</h3>
 <p>建立您自己的 RichText 處理器在<a href="../richtextension.html">此參考條目</a>中介紹。簡而言之:您建立一個 <code>jar</code> 檔案放入 DRAPI 的 <code>libs/</code> 目錄,實作介面 <code>IncomingRichtextProcessor</code> 和 <code>OutgoingRichtextProcessor</code>,並在 <code>resources/META-INF/services</code> 中宣告它們</p>
-<h3 id="api">API 端點</h3>
+<h3 id="api-endpoints">API 端點</h3>
 <p>建立您自己的 API 端點需要更多規劃和更多步驟:</p>
 <ol>
 <li>以 JSON 格式建立您的 OpenAPI 3.0.x 規範。請注意,OpenAPI 規範的最新版本是 3.1.x,由於 Java8 限制,DRAPI 1.1.x 目前不支援該版本。您需要以 JSON 格式儲存規範,我們不支援 YAML。有關檔案位置和命名的詳細資訊可以在<a href="../../tutorial/extensibility/index.html">教學中</a>找到。</li>
@@ -7916,7 +7916,7 @@
 <li>實作執行您的業務邏輯的類別。只要您的 API 只發送和接收 JSON,您只需要實作一個擴展抽象類別 <code>AsyncDominoJNXJson</code> 的類別,並在該類別中實作單個方法 <code>process</code>,該方法使您可以存取會話、資料庫和傳入請求。您可以使用 <code>@Annotations</code> 來定義存取要求。詳細資訊可以在<a href="../../tutorial/extensibility/index.html">教學中</a>找到</li>
 <li>部署就像將您的 jar 放入 <code>libs/</code> 目錄一樣簡單。對於容器化部署,您可以使用利用 <a href="https://github.com/GoogleContainerTools/jib">jib</a> 的自訂 Domino 容器。詳細資訊可以在<a href="../../tutorial/extensibility/index.html">教學中</a>找到</li>
 </ol>
-<h3 id="verticle">自訂 Verticle</h3>
+<h3 id="custom-verticles">自訂 Verticle</h3>
 <p><a href="https://vertx.io/">vert.x</a> 執行時允許部署您自己的 <a href="https://vertx.io/docs/vertx-core/java/#_verticles">verticle</a> 作為計算單元。您可以實作甚至與核心 REST 功能無關的功能。一些範例:</p>
 <ul>
 <li>自訂快取</li>
@@ -7924,7 +7924,7 @@
 <li>呼叫 Web 服務 (REST / SOAP)</li>
 <li>基於 Websocket 的功能</li>
 </ul>
-<h2 id="_5">教學</h2>
+<h2 id="tutorial">教學</h2>
 <p><a href="../../tutorial/extensibility/index.html">教學</a>引導您完成基礎批准服務的範例,該服務可以在多個資料相容的資料庫上工作。</p>
 
 
@@ -7946,7 +7946,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

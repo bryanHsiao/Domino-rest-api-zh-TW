@@ -3462,7 +3462,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -3473,7 +3473,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#obtain-certificates" class="md-nav__link">
     <span class="md-ellipsis">
       
         取得憑證
@@ -3484,7 +3484,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt" class="md-nav__link">
+  <a href="#configure-a-certificate-for-issuing-a-jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置用於發行 JWT 的憑證
@@ -3495,7 +3495,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt_1" class="md-nav__link">
+  <a href="#configure-certificates-for-jwt-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置用於 JWT 驗證的憑證
@@ -3506,7 +3506,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#https" class="md-nav__link">
+  <a href="#configure-a-certificate-for-https" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置用於 HTTPS 的憑證
@@ -3518,7 +3518,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#domino-certificate-manager-https" class="md-nav__link">
+  <a href="#enabling-https-using-domino-certificate-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
         使用 Domino Certificate Manager 啟用 HTTPS
@@ -7840,7 +7840,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -7851,7 +7851,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#obtain-certificates" class="md-nav__link">
     <span class="md-ellipsis">
       
         取得憑證
@@ -7862,7 +7862,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt" class="md-nav__link">
+  <a href="#configure-a-certificate-for-issuing-a-jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置用於發行 JWT 的憑證
@@ -7873,7 +7873,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt_1" class="md-nav__link">
+  <a href="#configure-certificates-for-jwt-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置用於 JWT 驗證的憑證
@@ -7884,7 +7884,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#https" class="md-nav__link">
+  <a href="#configure-a-certificate-for-https" class="md-nav__link">
     <span class="md-ellipsis">
       
         配置用於 HTTPS 的憑證
@@ -7896,7 +7896,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#domino-certificate-manager-https" class="md-nav__link">
+  <a href="#enabling-https-using-domino-certificate-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
         使用 Domino Certificate Manager 啟用 HTTPS
@@ -8009,7 +8009,7 @@
 
 
 <h1 id="_1">配置憑證</h1>
-<h2 id="_2">關於此任務</h2>
+<h2 id="about-this-task">關於此任務</h2>
 <p>這些程序將指導您取得和配置憑證。</p>
 <p>Domino REST API 使用憑證用於:</p>
 <ul>
@@ -8017,7 +8017,7 @@
 <li>驗證受信任的身分提供者 (IdP) 發行的 JWT 令牌 - 0..n 個憑證</li>
 <li>保護 HTTPS 流量 - 0..1 個憑證</li>
 </ul>
-<h2 id="_3">取得憑證</h2>
+<h2 id="obtain-certificates">取得憑證</h2>
 <p>對於 HTTPS 流量,支援 JKS、PEM 和 PFX 憑證格式。對於公鑰和私鑰對,支援 RSA 和 EC。HTTPS 憑證必須被您的瀏覽器和 HTTP 工具接受,因此請取得有效的憑證。</p>
 <p>要取得有效的憑證,請使用以下任何方法:</p>
 <ul>
@@ -8038,7 +8038,7 @@
 <ul>
 <li>對於公鑰/私鑰生成(用於 JWT),使用 Domino REST API 管理 API/UI 並讓它生成公鑰/私鑰檔案對和憑證。</li>
 </ul>
-<h2 id="jwt">配置用於發行 JWT 的憑證</h2>
+<h2 id="configure-a-certificate-for-issuing-a-jwt">配置用於發行 JWT 的憑證</h2>
 <!--To configure a certificate for issuing a JWT:-->
 
 <ul>
@@ -8059,7 +8059,7 @@
 <p class="admonition-title">Info</p>
 <p>當您<a href="../management/encryptionops.html">使用 Domino REST API 管理 API(連接埠 8889)</a> 建立檔案時,會自動建立 JSON 檔案。</p>
 </div>
-<h2 id="jwt_1">配置用於 JWT 驗證的憑證</h2>
+<h2 id="configure-certificates-for-jwt-validation">配置用於 JWT 驗證的憑證</h2>
 <!-- prettier-ignore -->
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -8082,7 +8082,7 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="https">配置用於 HTTPS 的憑證</h2>
+<h2 id="configure-a-certificate-for-https">配置用於 HTTPS 的憑證</h2>
 <p>配置 TLS 時,您可以使用 JSON 值或<a href="../../references/configuration/parameters.html#environment">環境變數</a>。您可以使用其中一種。當兩者都使用時,環境變數將優先。</p>
 <!--To configure a certificate for HTTPS-->
 
@@ -8151,7 +8151,7 @@ The configuration for TLS for pem would look like:
 </code></pre></div>
 -->
 
-<h3 id="domino-certificate-manager-https">使用 Domino Certificate Manager 啟用 HTTPS</h3>
+<h3 id="enabling-https-using-domino-certificate-manager">使用 Domino Certificate Manager 啟用 HTTPS</h3>
 <p>如果您使用 Domino 14 或更高版本,並且您的憑證儲存在 Domino Certificate Manager 中,您可能能夠自動啟用 HTTPS。有關更多資訊,請參閱<a href="../production/dominohttps.html">使用 Domino Certificate Manager 啟用 HTTPS</a>。</p>
 <p>要了解更多關於 Domino Certificate Manager 的資訊,請參閱<a href="https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html?hl=certificate%2Cmanager">使用 Certificate Manager 管理 TLS 憑證</a>。</p>
 <h2 id="example-of-private-key-and-a-self-signed-certificate-using-openssl">Example of private key and a self-signed certificate using openSSL</h2>
@@ -8205,7 +8205,7 @@ The configuration for TLS for pem would look like:
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

@@ -7237,7 +7237,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#flowchart" class="md-nav__link">
     <span class="md-ellipsis">
       
         流程圖
@@ -7249,7 +7249,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#eventbus_1" class="md-nav__link">
+  <a href="#anatomy-of-the-eventbus-message" class="md-nav__link">
     <span class="md-ellipsis">
       
         EventBus 訊息的結構
@@ -7265,7 +7265,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#initial-request-header" class="md-nav__link">
     <span class="md-ellipsis">
       
         初始請求標頭
@@ -7276,7 +7276,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#initial-reply" class="md-nav__link">
     <span class="md-ellipsis">
       
         初始回覆
@@ -7287,7 +7287,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#data-replies" class="md-nav__link">
     <span class="md-ellipsis">
       
         資料回覆
@@ -7298,7 +7298,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#reactive-wrapper" class="md-nav__link">
     <span class="md-ellipsis">
       
         反應式包裝器
@@ -7829,7 +7829,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#flowchart" class="md-nav__link">
     <span class="md-ellipsis">
       
         流程圖
@@ -7841,7 +7841,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#eventbus_1" class="md-nav__link">
+  <a href="#anatomy-of-the-eventbus-message" class="md-nav__link">
     <span class="md-ellipsis">
       
         EventBus 訊息的結構
@@ -7857,7 +7857,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#initial-request-header" class="md-nav__link">
     <span class="md-ellipsis">
       
         初始請求標頭
@@ -7868,7 +7868,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#initial-reply" class="md-nav__link">
     <span class="md-ellipsis">
       
         初始回覆
@@ -7879,7 +7879,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#data-replies" class="md-nav__link">
     <span class="md-ellipsis">
       
         資料回覆
@@ -7890,7 +7890,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#reactive-wrapper" class="md-nav__link">
     <span class="md-ellipsis">
       
         反應式包裝器
@@ -7998,7 +7998,7 @@
 <li>標頭確定它是資料、錯誤還是完成。(見下文。)</li>
 <li>一旦發送了所有資料,DbHandler 就會將「資料結束」通知發送回 EventBus。</li>
 </ul>
-<h2 id="_1">流程圖</h2>
+<h2 id="flowchart">流程圖</h2>
 <p><img alt="FlowChart of eventbus" src="../../assets/images/EventBus.png" /></p>
 <div class="highlight"><pre><span></span><code>title<span class="w"> </span>EventBus<span class="w"> </span>use<span class="w"> </span><span class="k">in</span><span class="w"> </span>KEEP
 
@@ -8039,11 +8039,11 @@ WebHandler-&gt;EventBus:<span class="w"> </span>unsubscribe<span class="w"> </sp
 WebHandler-&gt;HttpListener:<span class="w"> </span>notify<span class="w"> </span>end
 HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </span>end
 </code></pre></div>
-<h3 id="eventbus_1">EventBus 訊息的結構</h3>
+<h3 id="anatomy-of-the-eventbus-message">EventBus 訊息的結構</h3>
 <p>EventBus 使用標頭值來傳輸中繼資料。
 主體(通常是 JSON)具有包含請求資料的「payload」屬性。</p>
 <p><img alt="FlowChart of Eventbus" src="../../assets/images/HTTPtoEventBus.png" /></p>
-<h2 id="_2">初始請求標頭</h2>
+<h2 id="initial-request-header">初始請求標頭</h2>
 <p>以下是使用 <a href="https://vertx.io/docs/apidocs/io/vertx/core/eventbus/EventBus.html#request-java.lang.String-java.lang.Object-io.vertx.core.eventbus.DeliveryOptions-io.vertx.core.Handler-"><code>EventBus.request()</code></a> 透過 EventBus 發送的初始請求中的值</p>
 <ul>
 <li>db: 請求資料庫的 Domino REST API 別名名稱(Quattro 為 <code>MAIL</code>)</li>
@@ -8053,7 +8053,7 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
 <li>operationId: OpenApiSpec 中定義的 <code>operationId</code></li>
 <li>replyAddress: 處理器將監聽回覆的位址</li>
 </ul>
-<h2 id="_3">初始回覆</h2>
+<h2 id="initial-reply">初始回覆</h2>
 <ul>
 <li>status: 可以是「failure」或「success」</li>
 <li>cause: 解釋潛在失敗的字串</li>
@@ -8061,14 +8061,14 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
 <li>ErrorClass: 基於 <code>com.hcl.domino.keep.exceptions</code> 的錯誤類型</li>
 </ul>
 <p>另請參閱 <code>DeliveryOpts</code> 類別</p>
-<h2 id="_4">資料回覆</h2>
+<h2 id="data-replies">資料回覆</h2>
 <p>資料回覆類似於初始回覆,但 <code>status</code> 中有更多選項:</p>
 <ul>
 <li><code>data</code>: 主體中的實際資料</li>
 <li><code>complete</code>: 不再期待更多資料,主體中沒有資料</li>
 <li><code>failure</code> : 如上所述,說明出了什麼問題</li>
 </ul>
-<h2 id="_5">反應式包裝器</h2>
+<h2 id="reactive-wrapper">反應式包裝器</h2>
 <p>為了簡化處理器和請求者的建立,建立了輔助類別。
 它們封裝了 EventBus 上來回的過程,遵循 <a href="http://reactivex.io/">Reactive</a> 模式。這允許靈活地對透過 EventBus 發送的資料進行前/後處理。</p>
 <div class="admonition note">
@@ -8095,7 +8095,7 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

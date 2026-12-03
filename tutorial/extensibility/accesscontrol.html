@@ -2465,7 +2465,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#access-annotations" class="md-nav__link">
     <span class="md-ellipsis">
       
         存取註釋
@@ -2476,7 +2476,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#helper-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
         輔助方法
@@ -2487,7 +2487,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#privileged-operations" class="md-nav__link">
     <span class="md-ellipsis">
       
         特權操作
@@ -2498,7 +2498,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7801,7 +7801,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#access-annotations" class="md-nav__link">
     <span class="md-ellipsis">
       
         存取註釋
@@ -7812,7 +7812,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#helper-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
         輔助方法
@@ -7823,7 +7823,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#privileged-operations" class="md-nav__link">
     <span class="md-ellipsis">
       
         特權操作
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7932,7 +7932,7 @@
 
 <h1 id="_1">存取控制</h1>
 <p>Domino REST API 遵循 Domino 的存取控制，沒有例外。但是，您可以進一步加強安全性，以針對個別存取需求進行非常具體的設定。</p>
-<h2 id="_2">存取註釋</h2>
+<h2 id="access-annotations">存取註釋</h2>
 <p>您可以使用一系列 <a href="https://en.wikipedia.org/wiki/Java_annotation">Java 註釋</a>來裝飾每個請求類別，以記錄並早期強制執行存取需求：</p>
 <ul>
 <li><code>@MinimumAcl(AclLevel)</code> - 指定所需的 ACL 存取權限。雖然 <em>Editor</em> 存取權限足以更新文件，但您可以指定此函數需要 <em>Designer</em> 存取權限。</li>
@@ -7952,7 +7952,7 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="_3">輔助方法</h2>
+<h2 id="helper-methods">輔助方法</h2>
 <p>有許多輔助方法可用於執行常見檢查。其中大多數可以在 <code>KeepJnxSession</code> 中找到，或者作為 <code>DocumentFunctions</code> 中的靜態方法。查看 JavaDoc 以獲取詳細資訊：</p>
 <ul>
 <li><code>Optional&lt;Document&gt; session.getDocumentByUNID(request.db, unid, DocumentScope.VALID_DOCUMENTS_ONLY)</code></li>
@@ -7971,7 +7971,7 @@
 <span class="c1">// Create a new doc</span>
 <span class="kd">final</span><span class="w"> </span><span class="n">Document</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">optionalNote</span><span class="p">.</span><span class="na">orElse</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="na">createDocument</span><span class="p">());</span>
 </code></pre></div>
-<h2 id="_4">特權操作</h2>
+<h2 id="privileged-operations">特權操作</h2>
 <p>Web 應用程式中的典型需求是需要操作特定的提升權限。例如，如果您希望 <code>ApprovalLog.nsf</code> 的預設存取權限為 Reader，以便沒有人可以手動建立或更改文件，但 <code>SubmitDecision</code> 中的程式碼需要能夠建立。對於這種情況，<code>KeepJnxSession</code> 允許使用伺服器權限作為伺服器執行操作。</p>
 <p>來自<a href="businesslogic.html">業務邏輯</a>的修改後程式碼如下所示：</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">KeepClient</span><span class="w"> </span><span class="n">kc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">request</span><span class="p">.</span><span class="na">session</span><span class="p">.</span><span class="na">getClientAsIDUser</span><span class="p">();</span><span class="w"> </span><span class="c1">// Session as server</span>
@@ -7994,7 +7994,7 @@
 <p class="admonition-title">重要</p>
 <p>雖然這允許進行嚴格的存取控制，但如果不仔細實作，可能會適得其反。</p>
 </div>
-<h2 id="_5">下一步</h2>
+<h2 id="next-step">下一步</h2>
 <p>前往<a href="deployment.html">部署</a>。</p>
 
 
@@ -8016,7 +8016,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

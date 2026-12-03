@@ -6356,7 +6356,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino" class="md-nav__link">
+  <a href="#domino-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino 開發人員
@@ -6367,7 +6367,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dominodomino-rest-api" class="md-nav__link">
+  <a href="#dominodomino-rest-api-administrator" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino/Domino REST API 管理員
@@ -6378,7 +6378,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#volt-mx" class="md-nav__link">
+  <a href="#volt-mx-administrator" class="md-nav__link">
     <span class="md-ellipsis">
       
         Volt MX 管理員
@@ -6389,7 +6389,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#volt-mx_1" class="md-nav__link">
+  <a href="#volt-mx-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         Volt MX 開發人員
@@ -6400,7 +6400,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#web" class="md-nav__link">
+  <a href="#web-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         Web 開發人員
@@ -6411,7 +6411,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#mobile-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         行動開發人員
@@ -7823,7 +7823,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino" class="md-nav__link">
+  <a href="#domino-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino 開發人員
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dominodomino-rest-api" class="md-nav__link">
+  <a href="#dominodomino-rest-api-administrator" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino/Domino REST API 管理員
@@ -7845,7 +7845,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#volt-mx" class="md-nav__link">
+  <a href="#volt-mx-administrator" class="md-nav__link">
     <span class="md-ellipsis">
       
         Volt MX 管理員
@@ -7856,7 +7856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#volt-mx_1" class="md-nav__link">
+  <a href="#volt-mx-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         Volt MX 開發人員
@@ -7867,7 +7867,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#web" class="md-nav__link">
+  <a href="#web-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         Web 開發人員
@@ -7878,7 +7878,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#mobile-developer" class="md-nav__link">
     <span class="md-ellipsis">
       
         行動開發人員
@@ -7977,20 +7977,20 @@
 <h1 id="domino-rest-api">Domino REST API 角色</h1>
 <p>每個組織的規模和結構各不相同,由組織決定一個人或團隊是否可以擔任多個角色,或者組織可能有代表每個角色的專業團隊(或兩者兼而有之)。</p>
 <p><img alt="Roles in Domino REST API" src="../../assets/images/DominoAdminDeveloperMXDeveloper.png" /></p>
-<h2 id="domino">Domino 開發人員</h2>
+<h2 id="domino-developer">Domino 開發人員</h2>
 <p>此角色建立<strong>架構</strong>,定義可以在 Domino 資料庫中存取哪些資料。架構可以使用 Domino REST API、Domino REST API <strong>Admin UI</strong> 或 Domino designer 編輯架構 JSON 檔案來建立。架構遵循標準繼承規則,因此範本中的架構將由從中衍生的資料庫繼承。要建立、更新或刪除架構,Domino 開發人員必須對應用程式資料庫具有 <em>Designer</em> 存取權限或更高角色。</p>
-<h2 id="dominodomino-rest-api">Domino/Domino REST API 管理員</h2>
+<h2 id="dominodomino-rest-api-administrator">Domino/Domino REST API 管理員</h2>
 <p>此角色建立並啟動<strong>範圍</strong>,定義如何存取資料。還建立(可選)具有 <code>client_id</code> 和 <code>client_secret</code> 屬性的 OAuth 相容應用程式。這些活動可以使用 Domino REST API 或 Domino REST API GUI 完成。管理員需要對 <code>KeepConfig.nsf</code> 資料庫具有 <code>Editor</code>(或至少具有 <code>[KeepAdmin]</code> 角色的 <code>Author</code>)權限。</p>
-<h2 id="volt-mx">Volt MX 管理員</h2>
+<h2 id="volt-mx-administrator">Volt MX 管理員</h2>
 <p>此角色配置 Volt MX 的 foundry 中介軟體,以使用 foundry Domino REST API 適配器與 Domino REST API 互動。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 <code>Reader</code>。Domino 適配器將使用者權限編組到 Domino REST API。沒有保存所有連接的「資料庫使用者」,而是個別使用者權限。</p>
-<h2 id="volt-mx_1">Volt MX 開發人員</h2>
+<h2 id="volt-mx-developer">Volt MX 開發人員</h2>
 <p>此角色使用 Volt Iris IDE 開發利用 Domino REST API 端點、Volt MX 服務的應用程式。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 <code>Reader</code>。當應用程式想要更新 Notes 中的資料時,將需要更高的存取權限。</p>
 <p>您不僅限於 Domino 和 Volt MX 特定角色。傳統開發也是可能的!</p>
 <!-- {: .alert .alert-info} -->
 
-<h2 id="web">Web 開發人員</h2>
+<h2 id="web-developer">Web 開發人員</h2>
 <p>此角色使用前端工具(如 VS Code、Bootstrap 或任何選擇的工具和框架)開發利用 Domino REST API 端點、Volt MX 服務的應用程式。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 <code>Reader</code>。當應用程式想要更新 Notes 中的資料時,將需要更高的存取權限。</p>
-<h2 id="_1">行動開發人員</h2>
+<h2 id="mobile-developer">行動開發人員</h2>
 <p>此角色使用行動作業系統原生的 SDK(如 Xcode 或 Android Studio)開發應用程式。需要能夠從 Domino REST API 範圍讀取資料,因此最低存取權限為 <code>Reader</code>。當應用程式想要更新 Notes 中的資料時,將需要更高的存取權限。</p>
 <p><strong>Volt Iris IDE</strong> 允許建立多裝置體驗,而不會迷失在裝置細節中。</p>
 <!-- {: .alert .alert-danger} -->
@@ -8014,7 +8014,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

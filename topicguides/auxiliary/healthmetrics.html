@@ -5573,7 +5573,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         概覽
@@ -5584,7 +5584,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
         運作方式
@@ -5596,7 +5596,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#health" class="md-nav__link">
     <span class="md-ellipsis">
       
         健康檢查
@@ -5607,7 +5607,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
         指標
@@ -5623,7 +5623,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#tutorials" class="md-nav__link">
     <span class="md-ellipsis">
       
         教學課程
@@ -5634,7 +5634,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#how-to-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
         操作指南
@@ -5645,7 +5645,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考資料
@@ -7840,7 +7840,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         概覽
@@ -7851,7 +7851,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
         運作方式
@@ -7863,7 +7863,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#health" class="md-nav__link">
     <span class="md-ellipsis">
       
         健康檢查
@@ -7874,7 +7874,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
         指標
@@ -7890,7 +7890,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#tutorials" class="md-nav__link">
     <span class="md-ellipsis">
       
         教學課程
@@ -7901,7 +7901,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#how-to-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
         操作指南
@@ -7912,7 +7912,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考資料
@@ -8009,22 +8009,22 @@
 
 
 <h1 id="_1">健康檢查與指標</h1>
-<h2 id="_2">概覽</h2>
+<h2 id="overview">概覽</h2>
 <p>雲端和 Kubernetes 相容的健康監控和系統指標,採用 <a href="https://prometheus.io/">Prometheus</a> 格式。</p>
-<h2 id="_3">運作方式</h2>
-<h3 id="_4">健康檢查</h3>
+<h2 id="how-it-works">運作方式</h2>
+<h3 id="health">健康檢查</h3>
 <p>Domino REST API 的運作透過健康檢查連接埠 8886 進行檢查。這使得管理容器的任何自動化工具能夠定期檢查,並在 Domino REST API 不再運作時自動採取行動。這是 Docker 和 Kubernetes 環境的標準方法。</p>
-<h3 id="_5">指標</h3>
+<h3 id="metrics">指標</h3>
 <p>指標在其專用連接埠上公開,即配置中的 <strong>METRICSPORT</strong>。如果未設定,預設為連接埠 8890。Domino REST API 支援由 MicroMeter 產生的指標,採用 Prometheus 相容格式,可從指標連接埠輪詢。</p>
-<h2 id="_6">教學課程</h2>
+<h2 id="tutorials">教學課程</h2>
 <ul>
 <li><a href="../../tutorial/installconfig/configuration/setupfunctionalaccount.html">設定功能帳戶以存取健康檢查和指標連接埠</a></li>
 </ul>
-<h2 id="_7">操作指南</h2>
+<h2 id="how-to-guide">操作指南</h2>
 <ul>
 <li><a href="../../howto/production/prodports.html">在生產環境中配置連接埠</a></li>
 </ul>
-<h2 id="_8">參考資料</h2>
+<h2 id="references">參考資料</h2>
 <ul>
 <li><a href="../../howto/production/metrics.html">指標</a></li>
 <li><a href="../configuringPorts.html#healthcheck-port-8886">健康檢查連接埠 (8886)</a></li>
@@ -8050,7 +8050,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

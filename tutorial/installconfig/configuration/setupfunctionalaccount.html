@@ -1468,7 +1468,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -1479,7 +1479,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#management-console" class="md-nav__link">
+  <a href="#create-user-and-password-to-initially-access-the-management-console" class="md-nav__link">
     <span class="md-ellipsis">
       
         建立使用者和密碼以初始存取 Management console
@@ -1490,7 +1490,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#generate-salted-password" class="md-nav__link">
     <span class="md-ellipsis">
       
         產生加鹽密碼
@@ -1501,7 +1501,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#create-functional-accounts" class="md-nav__link">
     <span class="md-ellipsis">
       
         建立功能帳戶
@@ -1512,7 +1512,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#expected-output" class="md-nav__link">
     <span class="md-ellipsis">
       
         預期輸出
@@ -1523,7 +1523,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7825,7 +7825,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
         關於此任務
@@ -7836,7 +7836,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#management-console" class="md-nav__link">
+  <a href="#create-user-and-password-to-initially-access-the-management-console" class="md-nav__link">
     <span class="md-ellipsis">
       
         建立使用者和密碼以初始存取 Management console
@@ -7847,7 +7847,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#generate-salted-password" class="md-nav__link">
     <span class="md-ellipsis">
       
         產生加鹽密碼
@@ -7858,7 +7858,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#create-functional-accounts" class="md-nav__link">
     <span class="md-ellipsis">
       
         建立功能帳戶
@@ -7869,7 +7869,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#expected-output" class="md-nav__link">
     <span class="md-ellipsis">
       
         預期輸出
@@ -7880,7 +7880,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -8001,9 +8001,9 @@
 <li>指標端點 (Port 8890)</li>
 <li>健康檢查 (Port 8886)</li>
 </ul>
-<h2 id="_2">關於此任務</h2>
+<h2 id="about-this-task">關於此任務</h2>
 <p>本程序引導您設定功能帳戶。</p>
-<h2 id="management-console">建立使用者和密碼以<strong>初始</strong>存取 Management console</h2>
+<h2 id="create-user-and-password-to-initially-access-the-management-console">建立使用者和密碼以<strong>初始</strong>存取 Management console</h2>
 <p>您需要存取 <strong>Management console</strong> 才能使用其實用功能對密碼進行加鹽和加密。</p>
 <ol>
 <li>
@@ -8029,7 +8029,7 @@
 <p class="admonition-title">Tip</p>
 <p><strong>不要在您的系統中保留預設密碼</strong>。完成產生新的加鹽密碼後，請安全地備份 <code>tempmanagement.json</code> 以防止未經授權的存取，然後重新啟動 Domino REST API。</p>
 </div>
-<h2 id="_3">產生加鹽密碼</h2>
+<h2 id="generate-salted-password">產生加鹽密碼</h2>
 <p>此程序使您能夠產生加鹽和加密的密碼，以用於您的功能帳戶。</p>
 <ol>
 <li>使用使用者名稱 <code>Doctor Notes</code> 和密碼 <code>password</code> 登入 <strong>Management console</strong> (Port 8889)。</li>
@@ -8038,7 +8038,7 @@
 <li>儲存密碼和加鹽密碼。</li>
 </ol>
 <p>您在登入端點時使用密碼，而在設定功能帳戶以存取端點時使用加鹽密碼。</p>
-<h2 id="_4">建立功能帳戶</h2>
+<h2 id="create-functional-accounts">建立功能帳戶</h2>
 <ol>
 <li>
 <p>在 <code>keepconfig.d</code> 目錄中建立一個具有以下 JSON 結構的 JSON 檔案：</p>
@@ -8104,7 +8104,7 @@
 <p>使用此新配置在所有伺服器上重新啟動 Domino REST API。</p>
 </li>
 </ol>
-<h2 id="_5">預期輸出</h2>
+<h2 id="expected-output">預期輸出</h2>
 <p>使用提供的範例，您的 <code>tempmanagement.json</code> 檔案可能類似於以下範例 JSON 結構：</p>
 <div class="highlight"><pre><span></span><code><span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"identity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8132,7 +8132,7 @@
 </code></pre></div>
 <p>根據範例，您可以使用使用者名稱 <em>Doctor Notes</em> 登入 <strong>Management console</strong> (Port 8889)，使用使用者名稱 <em>metrics</em> 登入指標端點 (Port 8890)，並使用使用者名稱 <em>John Doe</em> 登入健康檢查 (Port 8886)。您必須使用與您為每個使用者名稱配置的加鹽密碼相對應的密碼。</p>
 <p>有關更多資訊，請參閱<a href="../../../references/functionalUsers.html">功能帳戶</a>。</p>
-<h2 id="_6">下一步</h2>
+<h2 id="next-step">下一步</h2>
 <p>前往<a href="jwtconfig.html">配置 JWT</a>。</p>
 
 
@@ -8154,7 +8154,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

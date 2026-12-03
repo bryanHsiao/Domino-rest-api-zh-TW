@@ -7153,7 +7153,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api_1" class="md-nav__link">
+  <a href="#selected-flows-in-the-domino-rest-api-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino REST API 架構中的選定流程
@@ -7164,7 +7164,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api_2" class="md-nav__link">
+  <a href="#domino-rest-api-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino REST API 啟動
@@ -7175,7 +7175,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#openapi" class="md-nav__link">
+  <a href="#loading-of-openapi-defined-routes" class="md-nav__link">
     <span class="md-ellipsis">
       
         載入 OpenAPI 定義的路由
@@ -7186,7 +7186,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#serving-requests-on-the-loaded-routes" class="md-nav__link">
     <span class="md-ellipsis">
       
         在載入的路由上提供請求
@@ -7198,7 +7198,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#http" class="md-nav__link">
+  <a href="#accepting-requests-on-http" class="md-nav__link">
     <span class="md-ellipsis">
       
         在 HTTP 上接受請求
@@ -7209,7 +7209,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#eventbus" class="md-nav__link">
+  <a href="#processing-requests-from-eventbus" class="md-nav__link">
     <span class="md-ellipsis">
       
         從 EventBus 處理請求
@@ -7829,7 +7829,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api_1" class="md-nav__link">
+  <a href="#selected-flows-in-the-domino-rest-api-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino REST API 架構中的選定流程
@@ -7840,7 +7840,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api_2" class="md-nav__link">
+  <a href="#domino-rest-api-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino REST API 啟動
@@ -7851,7 +7851,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#openapi" class="md-nav__link">
+  <a href="#loading-of-openapi-defined-routes" class="md-nav__link">
     <span class="md-ellipsis">
       
         載入 OpenAPI 定義的路由
@@ -7862,7 +7862,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#serving-requests-on-the-loaded-routes" class="md-nav__link">
     <span class="md-ellipsis">
       
         在載入的路由上提供請求
@@ -7874,7 +7874,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#http" class="md-nav__link">
+  <a href="#accepting-requests-on-http" class="md-nav__link">
     <span class="md-ellipsis">
       
         在 HTTP 上接受請求
@@ -7885,7 +7885,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#eventbus" class="md-nav__link">
+  <a href="#processing-requests-from-eventbus" class="md-nav__link">
     <span class="md-ellipsis">
       
         從 EventBus 處理請求
@@ -7987,23 +7987,23 @@
 
 
 <h1 id="domino-rest-api">Domino REST API 流程</h1>
-<h2 id="domino-rest-api_1">Domino REST API 架構中的選定流程</h2>
+<h2 id="selected-flows-in-the-domino-rest-api-architecture">Domino REST API 架構中的選定流程</h2>
 <p>要完全了解 Domino REST API,了解主要流程很有幫助,Domino REST API 有三個主要流程:</p>
 <ul>
 <li>Domino REST API 啟動</li>
 <li>載入 OpenAPI 定義的路由</li>
 <li>在載入的路由上提供請求</li>
 </ul>
-<h2 id="domino-rest-api_2">Domino REST API 啟動</h2>
+<h2 id="domino-rest-api-boot">Domino REST API 啟動</h2>
 <p><a href="../../assets/images/LaunchFlow.png" rel="noopener noreferrer" target="_blank"><img alt="Domino REST API Boot" src="../../assets/images/LaunchFlow.png" style="height:40%;width:40%" /></a></p>
 <p><a href="../../assets/images/DBVerticleFlow.png" rel="noopener noreferrer" target="_blank"><img alt="DBVerticle" src="../../assets/images/DBVerticleFlow.png" style="height:40%;width:40%" /></a></p>
-<h2 id="openapi">載入 OpenAPI 定義的路由</h2>
+<h2 id="loading-of-openapi-defined-routes">載入 OpenAPI 定義的路由</h2>
 <p><a href="../../assets/images/HttpLaunchFlow.png" rel="noopener noreferrer" target="_blank"><img alt="OpenAPI" src="../../assets/images/HttpLaunchFlow.png" style="height:40%;width:40%" /></a></p>
-<h2 id="_1">在載入的路由上提供請求</h2>
-<h3 id="http">在 HTTP 上接受請求</h3>
+<h2 id="serving-requests-on-the-loaded-routes">在載入的路由上提供請求</h2>
+<h3 id="accepting-requests-on-http">在 HTTP 上接受請求</h3>
 <p>請求在成功接受後被放到 EventBus 上。</p>
 <p><a href="../../assets/images/HttpRequestFlow.png" rel="noopener noreferrer" target="_blank"><img alt="HTTPRequest" src="../../assets/images/HttpRequestFlow.png" style="height:40%;width:40%" /></a></p>
-<h3 id="eventbus">從 EventBus 處理請求</h3>
+<h3 id="processing-requests-from-eventbus">從 EventBus 處理請求</h3>
 <p>實際的資料庫通訊在這裡發生:</p>
 <p><a href="../../assets/images/DBRequestFlow.png" rel="noopener noreferrer" target="_blank"><img alt="DBRequest" src="../../assets/images/DBRequestFlow.png" style="height:40%;width:40%" /></a></p>
 <p><a href="../../assets/images/DBRequestFlow2.png" rel="noopener noreferrer" target="_blank"><img alt="DBRequest2" src="../../assets/images/DBRequestFlow2.png" style="height:40%;width:40%" /></a></p>
@@ -8027,7 +8027,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

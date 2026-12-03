@@ -2459,7 +2459,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dbrequestparameters" class="md-nav__link">
+  <a href="#primer-on-dbrequestparameters" class="md-nav__link">
     <span class="md-ellipsis">
       
         DbRequestParameters&lt;?&gt; 入門
@@ -2471,7 +2471,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#errors-to-throw" class="md-nav__link">
     <span class="md-ellipsis">
       
         要拋出的錯誤
@@ -2509,7 +2509,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#testing" class="md-nav__link">
     <span class="md-ellipsis">
       
         測試
@@ -2520,7 +2520,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -7873,7 +7873,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dbrequestparameters" class="md-nav__link">
+  <a href="#primer-on-dbrequestparameters" class="md-nav__link">
     <span class="md-ellipsis">
       
         DbRequestParameters&lt;?&gt; 入門
@@ -7885,7 +7885,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#errors-to-throw" class="md-nav__link">
     <span class="md-ellipsis">
       
         要拋出的錯誤
@@ -7923,7 +7923,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#testing" class="md-nav__link">
     <span class="md-ellipsis">
       
         測試
@@ -7934,7 +7934,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -8045,7 +8045,7 @@
 <p>所有這些都已處理完畢。</p>
 <h2 id="dbrequests">DBRequests</h2>
 <p>有兩個 OperationID 需要處理：<code>getApprovals</code> 和 <code>submitDecision</code>。它們都作用於 <code>dataSource</code> 查詢參數中指定的資料庫，並接受/返回 JSON 資料。<!--There is some overlap in utility methods needed, we shall entertain a utility class for that.-->鑑於所需的實用方法有所重疊，可考慮為此使用一個實用類別。兩者都繼承抽象類別 <code>AsyncDominoJNXJson</code>，該類別只需要實作 <code>process</code> 方法。</p>
-<h2 id="dbrequestparameters">DbRequestParameters&lt;?&gt; 入門</h2>
+<h2 id="primer-on-dbrequestparameters">DbRequestParameters&lt;?&gt; 入門</h2>
 <p>該類別提供了對實作自訂功能所需的一切的便捷存取：</p>
 <table>
 <thead>
@@ -8090,7 +8090,7 @@
 </table>
 <p>還有更多，請查看 JavaDoc 以獲取詳細資訊。</p>
 <p>簡而言之，<code>process</code> 方法需要至少呼叫 <code>emit()</code> 一次或拋出錯誤。當返回類型是陣列時，它可以多次呼叫 <code>emit()</code>。</p>
-<h3 id="_2">要拋出的錯誤</h3>
+<h3 id="errors-to-throw">要拋出的錯誤</h3>
 <p>雖然您可以拋出任何 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html">Exception</a> 來終止失敗的操作，但 DRAPI 有一組 Exception 類別，用於確定異常如何映射到 HTTP 狀態碼。</p>
 <p><img alt="KEEP Exceptions" src="../../assets/images/KeepErrors.png" style="height:80%;width:80%" /></p>
 <h3 id="getapprovals">GetApprovals</h3>
@@ -8227,9 +8227,9 @@
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">doc</span><span class="p">;</span>
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
-<h2 id="_3">測試</h2>
+<h2 id="testing">測試</h2>
 <p>編譯 Jar 並將其放入 Domino REST API 的 <code>libs</code> 資料夾中。重新啟動 Domino REST API，它應該會出現，然後使用 curl 或 Bruno 進行測試。</p>
-<h2 id="_4">下一步</h2>
+<h2 id="next-step">下一步</h2>
 <p>前往<a href="accesscontrol.html">存取控制</a>。</p>
 <!--## Let's connect
 
@@ -8254,7 +8254,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     

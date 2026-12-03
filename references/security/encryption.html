@@ -6928,7 +6928,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api-https" class="md-nav__link">
+  <a href="#https-certificates-for-domino-rest-api-ports" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino REST API 端口的 HTTPS 憑證
@@ -6939,7 +6939,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt" class="md-nav__link">
+  <a href="#encryption-key-for-jwt-signing" class="md-nav__link">
     <span class="md-ellipsis">
       
         JWT 簽名的加密金鑰
@@ -6950,7 +6950,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#id-vault" class="md-nav__link">
+  <a href="#encryption-key-to-sign-id-vault-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
         簽署 ID vault 請求的加密金鑰
@@ -6961,7 +6961,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#additional-information" class="md-nav__link">
     <span class="md-ellipsis">
       
         其他資訊
@@ -7801,7 +7801,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api-https" class="md-nav__link">
+  <a href="#https-certificates-for-domino-rest-api-ports" class="md-nav__link">
     <span class="md-ellipsis">
       
         Domino REST API 端口的 HTTPS 憑證
@@ -7812,7 +7812,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jwt" class="md-nav__link">
+  <a href="#encryption-key-for-jwt-signing" class="md-nav__link">
     <span class="md-ellipsis">
       
         JWT 簽名的加密金鑰
@@ -7823,7 +7823,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#id-vault" class="md-nav__link">
+  <a href="#encryption-key-to-sign-id-vault-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
         簽署 ID vault 請求的加密金鑰
@@ -7834,7 +7834,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#additional-information" class="md-nav__link">
     <span class="md-ellipsis">
       
         其他資訊
@@ -7938,7 +7938,7 @@
 <li>ID vault 簽名請求</li>
 </ul>
 <p>本頁記錄了這些金鑰的建立。有關配置詳細資訊,請查看<a href="index.html">安全性</a>頁面。</p>
-<h2 id="domino-rest-api-https">Domino REST API 端口的 HTTPS 憑證</h2>
+<h2 id="https-certificates-for-domino-rest-api-ports">Domino REST API 端口的 HTTPS 憑證</h2>
 <p>當您的伺服器面向網際網路或您無法將自訂(根)CA(憑證授權單位)分發給您的使用者時,您應該考慮使用來自官方來源的憑證,例如 <a href="https://letsencrypt.org/">Let's Encrypt</a>。本文件不描述如何執行此操作。您可以在沒有加密的情況下執行 Domino REST API;但是,在生產環境中不建議這樣做,除非您在容器服務(如 Kubernetes 或 OpenShift)上執行,其中容器處理加密。</p>
 <p>如果您建立自己的 CA,您必須:</p>
 <ul>
@@ -7951,7 +7951,7 @@
 </ul>
 <p>遵循<a href="https://www.wissel.net/blog/2019/10/create-your-own-ca.html">詳細說明</a>和<a href="https://www.wissel.net/blog/2019/10/a-certificate-wants-a-san.html">後續</a>。</p>
 <p>再次強調,<strong>通常最好使用 <a href="https://letsencrypt.org/">LetsEncrypt</a></strong>。</p>
-<h2 id="jwt">JWT 簽名的加密金鑰</h2>
+<h2 id="encryption-key-for-jwt-signing">JWT 簽名的加密金鑰</h2>
 <p>Domino REST API 使用 JWT 進行身份驗證。當您開始使用 Domino REST API 時,您可能會使用 Domino 使用者名稱和密碼登入。Domino REST API 開箱即用,使用臨時對稱加密金鑰來簽署請求。由於您看不到金鑰或共享它,因此此配置相當安全。當您重新啟動 Domino REST API 時,會使用新金鑰。</p>
 <p>要使用可以部署到外部身份提供者 (IdP) 或用於向 Domino ID vault 服務發送請求的金鑰,您必須產生公鑰/私鑰對並配置<a href="index.html">安全性</a>設定。<strong>永遠不要共享私鑰</strong>。</p>
 <p>使用 <a href="https://www.openssl.org/">OpenSSL</a> 工具產生金鑰。金鑰是 <a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)">RSA</a> 金鑰:</p>
@@ -7963,13 +7963,13 @@ openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </
 openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </span>privatekey.pem<span class="w"> </span>-pubout<span class="w"> </span>-out<span class="w"> </span>publickey.pem
 </code></pre></div>
 <p>參數 <code>-name secp521r1</code> 定義 <strong>ES512</strong> 加密演算法。不要變更參數。</p>
-<h2 id="id-vault">簽署 ID vault 請求的加密金鑰</h2>
+<h2 id="encryption-key-to-sign-id-vault-requests">簽署 ID vault 請求的加密金鑰</h2>
 <p>所需的金鑰是如上所述的 ES512 橢圓曲線。保持私鑰安全並在<a href="index.html">安全性</a>中配置它。公鑰必須匯入 ID vault。請查看那裡的文件。</p>
 <div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>ecparam<span class="w"> </span>-genkey<span class="w"> </span>-name<span class="w"> </span>secp521r1<span class="w"> </span>-noout<span class="w"> </span>-out<span class="w"> </span>privatekey_ec.pem
 openssl<span class="w"> </span>pkcs8<span class="w"> </span>-topk8<span class="w"> </span>-nocrypt<span class="w"> </span>-in<span class="w"> </span>privatekey_ec.pem<span class="w"> </span>-out<span class="w"> </span>privatekey.pem
 openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </span>privatekey.pem<span class="w"> </span>-pubout<span class="w"> </span>-out<span class="w"> </span>publickey.pem
 </code></pre></div>
-<h2 id="_2">其他資訊</h2>
+<h2 id="additional-information">其他資訊</h2>
 <p>請查看如何使用<a href="../../howto/management/encryptionops.html">管理控制台進行加密操作</a>以了解更多資訊。</p>
 <p>您也可以查看 <a href="../../howto/management/jwtmultiserver.html">JWT 多伺服器</a>指南,了解如何在多個 Domino 伺服器上設定 Domino REST API 以使用相同的 JWT 金鑰。</p>
 <!--
@@ -8051,7 +8051,7 @@ Domino REST API 使用 X509 憑證和公鑰/私鑰對與 Domino R12 IDVault [IDV
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:37:09 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 10:51:53 UTC">2026年12月3日</span>
   </span>
 
     
