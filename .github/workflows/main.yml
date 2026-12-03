@@ -1,8 +1,7 @@
 name: Run Mkdocs Deploy
 
+# 社群翻譯版：先改為手動部署，同步到最新版並確認後再開放自動部署
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:

@@ -1,6 +1,6 @@
 #Project Information
-site_name: HCL Domino REST API Documentation
-site_url: https://opensource.hcltechsw.com/Domino-rest-api/
+site_name: HCL Domino REST API 文件（繁體中文社群翻譯）
+site_url: https://bryanhsiao.github.io/Domino-rest-api-zh-TW/
 site_description: HCL Domino REST API, formerly Project KEEP, provides a secure REST API with access into HCL Domino servers and databases.
 use_directory_urls: false
 # Theme Configuration
@@ -46,31 +46,21 @@ markdown_extensions:
 
 # Copyright
 copyright: >-
-  Copyright &copy; 2022-2025, HCL America, Inc. | <a href="https://www.hcl-software.com/legal/privacy" target="_blank">隱私權聲明</a> | <a href="https://www.hcl-software.com/legal/terms-use" target="_blank">使用條款</a> <br/>
-  <a href="#__consent">變更 Cookie 設定</a>
+  原文 Copyright &copy; 2022-2025, HCL America, Inc.，依 <a href="https://github.com/bryanHsiao/Domino-rest-api-zh-TW/blob/main/LICENSE" target="_blank">Apache License 2.0</a> 授權 <br/>
+  本站為非官方的繁體中文社群翻譯，與 HCL 無關，內容以 <a href="https://opensource.hcltechsw.com/Domino-rest-api/" target="_blank">英文原文</a> 為準
 
 extra:
   productversion: 1.1.6
   flexnet_url: "https://hclsoftware.flexnetoperations.com/flexnet/operationsportal/entitledDownloadFile.action?downloadPkgId=HCL%20Domino%20REST%20API%20Early%20Access%20Release"
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/HCL-TECH-SOFTWARE/Domino-rest-api
+      link: https://github.com/bryanHsiao/Domino-rest-api-zh-TW
   version:
     provider: mike
-  analytics:
-    provider: google
-    property: UA-169645537-2
-  consent:
-    title: Cookie 同意聲明
-    description: >-
-      我們使用 Cookie 來識別您的重複訪問和偏好，以及衡量我們文檔的有效性以及使用者是否找到了他們正在尋找的內容。徵得您的同意，您將幫助我們改進我們的文檔。
-    actions:
-      - accept
-      - manage
 
 # Repository
-repo_url: https://github.com/HCL-TECH-SOFTWARE/Domino-rest-api
-repo_name: HCL-TECH-SOFTWARE/Domino-rest-api
+repo_url: https://github.com/bryanHsiao/Domino-rest-api-zh-TW
+repo_name: bryanHsiao/Domino-rest-api-zh-TW
 edit_uri: edit/main/docs
 
 # Customization
