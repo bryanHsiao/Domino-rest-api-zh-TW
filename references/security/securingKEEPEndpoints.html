@@ -4133,7 +4133,7 @@
   <span class="md-ellipsis">
     
   
-    設定計算表單
+    設定 Compute with Form
   
 
     
@@ -7889,7 +7889,7 @@
 <h1 id="domino-rest-api">保護 Domino REST API 端點</h1>
 <p>Domino REST API 使用三個端點:</p>
 <p><img alt="Domino REST API Endpoints" src="../../assets/images/PortUse.png" style="height:70%;width:70%" /></p>
-<p>只有一個必須可供使用者(人類或伺服器)存取。相應地設定您的防火牆,並最終使用<a href="../../howto/web/httpsproxy.html">代理</a>。</p>
+<p>只有一個必須可供使用者(人類或伺服器)存取。相應地設定您的防火牆,並視需要使用<a href="../../howto/web/httpsproxy.html">代理</a>。</p>
 <p>要能夠安全有效地將 Domino REST API 部署到生產環境中,您必須了解 Domino REST API 設定的工作原理。有關更深入的了解,請參閱<a href="../configuration/index.html">設定概覽</a>。</p>
 <p>Domino REST API 設定包括 Domino REST API 二進位目錄、<code>keepconfig.d</code> 和環境變數。</p>
 <p><img alt="The call hierarchy" src="../../assets/images/ActualConfiguration.png" style="height:70%;width:70%" /></p>
@@ -7901,7 +7901,7 @@
 <li>指標端點 (8890) 使用 BASIC 身分驗證,使用者名稱設定在設定變數 <code>metrics/metricsUser</code> 中,加鹽和加密的密碼設定在設定變數 <code>metrics/metricsPassword</code> 中。請更新這些值,並僅與指標擁有者共享。指標端點是唯讀的。</li>
 <li>管理端點 (8889) 使用基本身分驗證。它可以為設定的 <code>managementAPI</code> 鍵中設定的多個使用者提供服務。</li>
 </ul>
-<p class="alert alert-danger">管理端點的憑證<strong>故意不</strong>從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(最後的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。</p>
+<p class="alert alert-danger">管理端點的憑證<strong>故意不</strong>從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(作為最後仍能運作的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。</p>
 <h2 id="areas-of-security-to-assess-and-implement">要評估和實作的安全領域</h2>
 <ul>
 <li>
@@ -7960,7 +7960,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 13:42:22 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 14:05:39 UTC">2026年12月3日</span>
   </span>
 
     

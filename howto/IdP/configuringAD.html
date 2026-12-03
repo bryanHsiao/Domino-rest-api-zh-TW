@@ -3608,7 +3608,7 @@
   <a href="#rinse-and-repeat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        沖洗並重複
+        重複上述步驟
       
     </span>
   </a>
@@ -4371,7 +4371,7 @@
   <span class="md-ellipsis">
     
   
-    設定計算表單
+    設定 Compute with Form
   
 
     
@@ -8113,7 +8113,7 @@
   <a href="#rinse-and-repeat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        沖洗並重複
+        重複上述步驟
       
     </span>
   </a>
@@ -8252,7 +8252,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Supported account types</td>
-<td style="text-align: left;">選擇可以登入的物件。</td>
+<td style="text-align: left;">選擇哪些人可以登入。</td>
 </tr>
 <tr>
 <td style="text-align: left;">Redirect URI</td>
@@ -8568,8 +8568,8 @@
 </li>
 </ol>
 <div class="admonition danger">
-<p class="admonition-title">Azure AD / Entra ID 是一個移動目標</p>
-<p>根據您的設定,您需要調整設定檔中的 <code>aud</code> 和 <code>iss</code> 值。要確定正確的值,請使用下面的測試應用程式來檢查 Azure 存取權杖實際發送的值。對於 <code>aud</code>,您可能會獲得應用程式 ID 和 <code>iss</code> 的不同內容。此外,演算法可能包含在某處。使用下面的測試應用程式!</p>
+<p class="admonition-title">Azure AD / Entra ID 會不斷變動</p>
+<p>根據您的設定,您需要調整設定檔中的 <code>aud</code> 和 <code>iss</code> 值。要確定正確的值,請使用下面的測試應用程式來檢查 Azure 存取權杖實際發送的值。<code>aud</code> 可能會是應用程式 ID,而 <code>iss</code> 也可能是不同的內容。此外,演算法可能包含在某處。使用下面的測試應用程式!</p>
 </div>
 <h2 id="test-the-application">測試應用程式</h2>
 <ol>
@@ -8604,7 +8604,7 @@ node<span class="w"> </span>server.js
 <p>指定 scope 時,請在測試表單中包含 <strong>Include the Application ID URI</strong>。URI 會從產生的 JWT 權杖中移除。</p>
 <p>因此,要在 JWT 中獲得 <code>scp : "$DATA MAIL demo"</code>,請指定 <code>api://dominorest/$DATA api://dominorest/MAIL api://dominorest/demo</code>,其中 <code>api://dominorest</code> 是您指定為 <strong>Application ID URI</strong> 的任何內容。</p>
 </div>
-<p>Azure 將您重新導向到 <code>/redirect</code> URL。通常,此頁面會自動處理,但您想要欣賞授權碼。當您點擊 <strong>Exchange token</strong> 時,ExpressJS 伺服器會將程式碼交換為 JWT 並傳回設定的端點清單作為範例。您無法僅使用瀏覽器執行此操作,<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">CORS</a> 會阻止它。</p>
+<p>Azure 將您重新導向到 <code>/redirect</code> URL。通常,此頁面會自動處理,但您想要欣賞授權碼。當您點擊 <strong>Exchange token</strong> 時,ExpressJS 伺服器會將授權碼交換為 JWT 並傳回設定的端點清單作為範例。您無法僅使用瀏覽器執行此操作,<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">CORS</a> 會阻止它。</p>
 <p><img alt="Azure app registration" src="../../assets/images/configuringAD-21.png" style="height:70%;width:70%" /></p>
 <p>檢查結果:</p>
 <p><img alt="Azure app registration" src="../../assets/images/configuringAD-22.png" style="height:70%;width:70%" /></p>
@@ -8657,7 +8657,7 @@ Microsoft Entra ID 對 JWT 相容性有自己的想法:
 - `aud` 屬性固定為應用程式的 ID,而不是像通常那樣固定為目標系統的 URL。
 - 沒有 `scope` 屬性,而是使用 `scp` 來描述請求的 scope。
 -->
-<h2 id="rinse-and-repeat">沖洗並重複</h2>
+<h2 id="rinse-and-repeat">重複上述步驟</h2>
 <ul>
 <li>
 <p><a href="roundtripidp.html">為 Office Round Trip Experience 設定外部 IdP</a></p>
@@ -8691,7 +8691,7 @@ Microsoft Entra ID 對 JWT 相容性有自己的想法:
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 13:42:22 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 14:05:39 UTC">2026年12月3日</span>
   </span>
 
     

@@ -4133,7 +4133,7 @@
   <span class="md-ellipsis">
     
   
-    設定計算表單
+    設定 Compute with Form
   
 
     
@@ -7947,7 +7947,7 @@
 <h2 id="schema">Schema</h2>
 <p>Schema 是位於 NSF 資料庫內部的設計元素。它定義了透過 REST API 可以讀取和寫入哪些資料。對於視圖、資料夾和代理程式,schema 從現有的 Domino 設計元素中縮小範圍。</p>
 <h3 id="form-item-not-form-design-element">表單項目,而非表單設計元素</h3>
-<p>在 schema 中提到<strong>表單</strong>時,這是不同的。<strong>表單</strong>定義適用於具有指定值的表單項目的文件。即使 NSF 中沒有表單設計元素,REST API 也能運作,否則在 Notes 用戶端或使用 nhttp 時將難以使用。</p>
+<p>在 schema 中提到<strong>表單</strong>時,這是不同的。<strong>表單</strong>定義適用於具有指定值的表單項目的文件。即使 NSF 中沒有表單設計元素,REST API 也能運作;而這樣的 NSF 若在 Notes 用戶端或透過 nhttp 使用,會相當困難。</p>
 <p>換句話說:</p>
 <ul>
 <li>表單設計元素對於用戶端中的文件,就像表單 schema 對於 REST API 一樣。</li>
@@ -7956,7 +7956,7 @@
 </ul>
 <h2 id="scope">Scope</h2>
 <p>Scope 是資料庫呈現給 REST API 使用者的名稱。一旦發布,變更 scope 就很困難,因為所有 API 使用者都需要更新其參考。這使得 scope 成為比使用 NSF 檔案路徑或副本 ID 更穩定和可管理的識別碼。</p>
-<p>每個 scope 都透過 REST 目錄中的條目映射到 NSF 資料庫,目前是 <code>KeepConfig.nsf</code>。管理 scope 是 Domino 管理員的責任。</p>
+<p>每個 scope 都透過 REST 目錄(目前是 <code>KeepConfig.nsf</code>)中的條目映射到 NSF 資料庫。管理 scope 是 Domino 管理員的責任。</p>
 <p>有關更多資訊,請參閱 <a href="scopes.html">Scope</a>。</p>
 <h2 id="useful-links">有用的連結</h2>
 <p>教學</p>
@@ -8005,7 +8005,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 13:42:22 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 14:05:39 UTC">2026年12月3日</span>
   </span>
 
     

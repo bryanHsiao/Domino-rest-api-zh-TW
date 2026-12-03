@@ -4133,7 +4133,7 @@
   <span class="md-ellipsis">
     
   
-    設定計算表單
+    設定 Compute with Form
   
 
     
@@ -8340,7 +8340,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>providerUrl</code></td>
-<td style="text-align: left;">這是 OIDC 提供者特定的 URL。它是 Keycloak 的常見形式,但 Azure 和其他形式看起來不同。</td>
+<td style="text-align: left;">這是 OIDC 提供者特定的 URL。範例是 Keycloak 常見的形式,Azure 和其他提供者的形式則不同。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>scope</code></td>
@@ -8374,10 +8374,10 @@
 <li>您可以在以前使用「JWT」設定區塊的相同位置使用 <code>oidc-idpcat</code> 身分驗證,只需與核心 Domino 進行一些協調。</li>
 <li>「JWT」在 Domino 14 上的工作方式相同。如果 Domino REST API 和 Domino 具有完全不同的身分驗證提供者,則沒有衝突。</li>
 <li>
-<p>如果您:</p>
+<p>如果您符合下列情況,「oidc-idpcat」就會發揮作用:</p>
 <ul>
 <li>希望 Domino REST API 和核心 Domino 使用相同的提供者。</li>
-<li>在 Domino 14 或更高版本上,則「oidc-idpcat」發揮作用。如果您使用「jwt」或「oidc」而不設定 Domino,或者即使它們碰巧指向同一位置,也沒有害處。</li>
+<li>使用 Domino 14 或更高版本。如果您使用「jwt」或「oidc」而不設定 Domino,或者即使它們碰巧指向同一位置,也沒有害處。</li>
 </ul>
 </li>
 </ul>
@@ -8459,7 +8459,7 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>「oidc」類似於「oidc-idpcat」或「jwt」。金鑰可以是任何內容,如「any-name」。這與<a href="#external-jwtoidc-providers">外部 JWT 提供者設定</a>中記錄的想法相同。</p>
+<p>「oidc」類似於「oidc-idpcat」或「jwt」。其下的鍵名可以是任何內容,如「any-name」。這與<a href="#external-jwtoidc-providers">外部 JWT 提供者設定</a>中記錄的想法相同。</p>
 <table>
 <thead>
 <tr>
@@ -8474,7 +8474,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>providerURL</code></td>
-<td style="text-align: left;">這是 OIDC 提供者特定的 URL。它是 Keycloak 的常見形式,但 Azure 和其他形式看起來不同。</td>
+<td style="text-align: left;">這是 OIDC 提供者特定的 URL。範例是 Keycloak 常見的形式,Azure 和其他提供者的形式則不同。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>clientId</code></td>
@@ -8502,14 +8502,14 @@
 </div>
 <p>查看<a href="../../howto/IdP/configureoidc.html">設定 Domino REST API 以使用 OIDC 提供者</a>。</p>
 <h2 id="jwt-authorization">JWT 授權</h2>
-<p>Domino REST API 中的所有操作都使用 JWT 保護。對於初學者,Domino 提供登入端點,該端點發出有效的 JWT 權杖以存取 Domino REST API,以交換 Domino 憑證(使用者名稱和 HTTP 密碼)。</p>
+<p>Domino REST API 中的所有操作都使用 JWT 保護。首先,Domino 提供登入端點,讓您以 Domino 憑證(使用者名稱和 HTTP 密碼)換取用來存取 Domino REST API 的有效 JWT 權杖。</p>
 <p>Domino 產生的 JWT:</p>
 <ul>
 <li>使用隨機對稱金鑰,該金鑰在每次 Domino REST API 重新啟動時變更,並且僅儲存在記憶體中。</li>
 <li>與一個 Domino 伺服器一起使用。</li>
 <li>可以在 Domino REST API 設定中使用 <code>"disableDominoLogin" :true</code> 停用。</li>
 </ul>
-<p>如果 Domino 使用永久 JWT 金鑰,您可以使用公鑰/私鑰對並將其新增到 Domino REST API 設定中:</p>
+<p>如果要讓 Domino 使用永久 JWT 金鑰,您可以使用公鑰/私鑰對並將其新增到 Domino REST API 設定中:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"JwtUsePubPrivKey"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"JwtUsePemFile"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -8733,7 +8733,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 -->
 
 <h2 id="domino-rest-api-and-oauth">Domino REST API 和 OAuth</h2>
-<p>Domino REST API 旨在使用存取權杖。此權杖可以是 OAuth 舞蹈的結果,或僅僅是交換 Domino 憑證的結果。Domino REST API 提供執行 OAuth 舞蹈的 IdP。</p>
+<p>Domino REST API 旨在使用存取權杖。此權杖可以是 OAuth 流程的結果,或僅僅是交換 Domino 憑證的結果。Domino REST API 提供執行 OAuth 流程的 IdP。</p>
 <details class="tip">
 <summary>搭配應用程式伺服器的 OAuth 流程</summary>
 <p><img alt="Flow Diagram" src="../../assets/images/WebAuth.png" style="height:80%;width:80%" /></p>
@@ -8762,7 +8762,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 13:42:22 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 14:05:39 UTC">2026年12月3日</span>
   </span>
 
     

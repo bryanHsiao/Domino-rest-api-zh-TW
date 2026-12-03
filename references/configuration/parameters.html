@@ -4133,7 +4133,7 @@
   <span class="md-ellipsis">
     
   
-    設定計算表單
+    設定 Compute with Form
   
 
     
@@ -8287,7 +8287,7 @@
 <h1 id="_1">設定參數</h1>
 <p>本主題詳細說明了可用的廣泛設定參數範圍,以及一組環境參數。了解這些參數及其用法對於自訂、保護和優化 Domino REST API 至關重要。</p>
 <p>環境參數被使用是因為它們是在虛擬環境(如 Docker、IBM Cloud 和 Kubernetes)中設定實例的常見且方便的方法。</p>
-<p>Domino REST API 附帶儲存在內部檔案 <code>config.json</code> 和 <code>security.json</code> 中的預設設定。<strong>這些檔案不受使用者修改</strong>。</p>
+<p>Domino REST API 附帶儲存在內部檔案 <code>config.json</code> 和 <code>security.json</code> 中的預設設定。<strong>使用者不應修改這些檔案</strong>。</p>
 <p>要變更設定參數,您可以設定環境參數或在 <code>keepconfig.d</code> 目錄中建立 JSON 檔案。有關詳細說明,請參閱<a href="../../howto/install/configparam.html">修改 Domino REST API 的設定</a>。</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -8690,7 +8690,7 @@
 <tr>
 <td style="text-align: left;">worker</td>
 <td style="text-align: left;">Boolean</td>
-<td style="text-align: left;">使其成為 <a href="https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab">worker verticle</a>。Worker verticle 在自己的事件循環執行緒上執行,從預設定的 20 個執行緒池中提取。用於重型 verticle。</td>
+<td style="text-align: left;">使其成為 <a href="https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab">worker verticle</a>。Worker verticle 在自己的事件循環執行緒上執行,該執行緒取自預先設定、含 20 個執行緒的執行緒池。用於重型 verticle。</td>
 </tr>
 <tr>
 <td style="text-align: left;">threadTimeout</td>
@@ -8946,7 +8946,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 13:42:22 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 14:05:39 UTC">2026年12月3日</span>
   </span>
 
     

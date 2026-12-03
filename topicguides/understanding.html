@@ -4133,7 +4133,7 @@
   <span class="md-ellipsis">
     
   
-    設定計算表單
+    設定 Compute with Form
   
 
     
@@ -7955,11 +7955,11 @@
 
 
 <h1 id="hcl-domino-rest-api">了解 HCL Domino REST API</h1>
-<p>HCL Domino REST API 是連接 Notes &amp; Domino 與現代 REST API 的中介軟體，主要消費和生產 JSON 資料。每個元素都有其自己的屬性（您可能會稱之為怪癖），需要考慮和決策。畢竟，設計功能就是在相互競爭的方法之間平衡權衡。</p>
+<p>HCL Domino REST API 是連接 Notes &amp; Domino 與現代類 REST API 的中介軟體，主要消費和生產 JSON 資料。每個元素都有其自己的屬性（您可能會稱之為怪癖），需要考慮和決策。畢竟，設計功能就是在相互競爭的方法之間平衡權衡。</p>
 <p><a href="../assets/images/UnderstandingKEEP.png"><img alt="Understanding Domino REST API" src="../assets/images/UnderstandingKEEP640.png" /></a></p>
 <h2 id="a-note-can-contain-anything-an-api-shouldnt">Note 可以包含任何東西；API 不應該</h2>
 <p>Notes 資料庫中的文件 note（又稱文件）可以包含任意數量的項目。這些項目通常被稱為 <em>欄位</em>，但這個說法其實不準確。這些項目是自成一體的，描述了它們的資料類型、基數（單值或多值）和內容。與任何定義欄位的表單沒有固定的關係。</p>
-<p>按照 <em>慣例</em>，文件包含一個名為 <code>Form</code> 的項目，指向文件暫時可能包含的內容。<strong>暫時！</strong> 文件可能不包含所引用表單中每個欄位的項目，可能包含由操作、代理或外部程式碼建立的項目，而這些項目在表單中沒有匹配的欄位，或者項目的資料類型與欄位定義不匹配。</p>
+<p>按照 <em>慣例</em>，文件包含一個名為 <code>Form</code> 的項目，指向文件「推定」可能包含的內容。<strong>只是推定！</strong> 文件可能不包含所引用表單中每個欄位的項目，可能包含由操作、代理或外部程式碼建立的項目，而這些項目在表單中沒有匹配的欄位，或者項目的資料類型與欄位定義不匹配。</p>
 <p>此外，文件在其生命週期中可能會使用不同的表單查看，和/或更改其表單項目的值。</p>
 <p>這些自由的功能不適合在 API 中公開。一個聲明「你會得到一些 JSON，但不能告訴你是什麼」的 API 用處有限。因此，如何定義要公開的資料形狀始終是需要考量的問題。最初的方法是在執行時直接使用表單設計，但發現這太受限制了。現在，<em>Schema 和 Scope 管理 UI</em>（又稱 <strong>Admin UI</strong>）使用表單設計作為輸入來定義接近 <a href="https://json-schema.org">JSON Schema</a> 的 schema。最終的決定/限制是：</p>
 <ul>
@@ -7975,7 +7975,7 @@
 <p><a href="https://wissel.net/blog/2014/02/domino-development-back-to-basics-part-6-better-safe-than-sorry-security.html">Notes 的安全性</a> 使用 ACL 條目和特殊的項目類型 <code>Reader</code>、<code>Name</code> 和 <code>Author</code> 來定義存取權限。由於這對所有應用程式都至關重要，因此 API 需要支援這一點：</p>
 <ul>
 <li>schema 的格式包含 <code>date-time</code> 或 <code>int64</code> 等值，已擴充為包括 <code>readers</code>、<code>names</code>、<code>authors</code> 和 <code>richtext</code>。這允許適當的資料映射。</li>
-<li>JSON 的布林資料類型映射為 0 and 1。</li>
+<li>JSON 的布林資料類型映射為 0 和 1。</li>
 </ul>
 <h2 id="who-are-you-it-depends">你是誰？視情況而定</h2>
 <p>Domino 提供自己的身分來源，即 Domino 目錄。然而，這並不是客戶環境中使用的唯一選項。此外，應用程式需要 <strong>代表您</strong> 存取資料。為了適應這一點，Domino REST API 使用 <a href="https://jwt.io">JWT</a> 權杖、定義的 <a href="../references/schemacomponents/scopes.html">scope</a> 和符合 <a href="https://oauth.net/2/">OAuth 2.0</a> 的授權服務：</p>
@@ -7983,7 +7983,7 @@
 <li>授權是使用定義允許 scope 和使用者身分的 JWT 權杖提供的。</li>
 <li>為使用者提供直接登入，可以將其停用。</li>
 <li>可以設定信任第三方 JWT，因此可以使用您的企業 <a href="https://en.wikipedia.org/wiki/Identity_provider">IdP</a> 簽發有效的 JWT。</li>
-<li>API 允許設定 OAuth 應用程式，提供 <code>client_id</code> 和 <code>client_secret</code>，以授權使用者存取定義 scope 的 API。</li>
+<li>API 允許設定 OAuth 應用程式，提供 <code>client_id</code> 和 <code>client_secret</code>，讓使用者能授權應用程式在定義的 scope 範圍內存取 API。</li>
 <li>管理 (8889)、指標 (8890) 和健康檢查 (8886) 端點使用儲存在 Domino REST API 設定中的 <code>identities : { ... }</code> 中的身分。預設情況下，未設定任何身分。</li>
 </ul>
 <h2 id="databases-schemas-and-scopes">資料庫、schema 和 scope</h2>
@@ -8007,7 +8007,7 @@
 <li>在 OAuth 週期中，如果應用程式請求未定義的 scope 或未知的回調，請求將被拒絕。</li>
 </ul>
 <h2 id="rich-text">Rich Text</h2>
-<p>在 <a href="../references/usingdominorestapi/richtext/index.html">深入細節</a> 之前，先回顧一下 IT 歷史。<a href="https://en.wikipedia.org/wiki/Rich_Text_Format">Rich Text (RTF)</a> 由 Microsoft 於 1987 年指定。Notes/Domino 使用類似的規範。它本質上是一種容器格式，旨在支援 <a href="https://www.youtube.com/watch?v=_mZBa3sqTrI">純文字</a>、格式化文字、圖片、附件、嵌入物件和佈局資訊。它是 <a href="https://twitter.com/jordwalke/status/1272431278868987904">空白敏感的</a>，這是一個花哨的術語，意思是：能夠通過重複按空白鍵來「格式化」某些內容。</p>
+<p>在 <a href="../references/usingdominorestapi/richtext/index.html">深入細節</a> 之前，先回顧一下 IT 歷史。<a href="https://en.wikipedia.org/wiki/Rich_Text_Format">Rich Text (RTF)</a> 由 Microsoft 於 1987 年制定。Notes/Domino 使用類似的規範。它本質上是一種容器格式，旨在支援 <a href="https://www.youtube.com/watch?v=_mZBa3sqTrI">純文字</a>、格式化文字、圖片、附件、嵌入物件和佈局資訊。它是 <a href="https://twitter.com/jordwalke/status/1272431278868987904">空白敏感的</a>，這是一個花哨的術語，意思是：能夠通過重複按空白鍵來「格式化」某些內容。</p>
 <p>今天類似這些功能的容器格式有 <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-376/">ECMA-376 (ISO/IEC-29500)</a> (又稱 Office Open XML)、<a href="http://www.oasis-open.org/committees/download.php/19274/OpenDocument-v1.0ed2-cs1.pdf">ISO/IEC 26300:2006</a> (又稱 Open Document Format)，它們都是基於 XML 的，以及廣泛用於電子郵件的 <a href="https://datatracker.ietf.org/doc/html/rfc1341">MIME (RFC 1341)</a>。主要用於文字處理器的 XML 格式不是 Web 原生的，而 MIME 沒有規定（畢竟它是 <strong>多用途</strong> 的）其內容部分 <strong>並且</strong> 也不是 Web 瀏覽器原生的。</p>
 <p>基於源環境和目標環境的這種不匹配，設計了 Domino REST API 中 <a href="../references/usingdominorestapi/richtext/index.html">處理 Rich Text</a> 的選項。</p>
 <h2 id="roles">角色</h2>
@@ -8045,7 +8045,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 13:42:22 UTC">2026年12月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 14:05:39 UTC">2026年12月3日</span>
   </span>
 
     
