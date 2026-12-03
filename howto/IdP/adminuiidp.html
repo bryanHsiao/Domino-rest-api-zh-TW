@@ -31,7 +31,7 @@
     
     
       
-        <title>為 Admin UI IdP 設定外部 IdP - HCL Domino REST API 文件（繁體中文社群翻譯）</title>
+        <title>為 Admin UI 登入設定外部 IdP - HCL Domino REST API 文件（繁體中文社群翻譯）</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#admin-ui-idp-idp" class="md-skip">
+        <a href="#admin-ui-idp" class="md-skip">
           跳轉至
         </a>
       
@@ -169,7 +169,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              為 Admin UI IdP 設定外部 IdP
+              為 Admin UI 登入設定外部 IdP
             
           </span>
         </div>
@@ -3552,7 +3552,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -3570,7 +3570,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -3598,17 +3598,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#client-ids" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Client Ids
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3620,18 +3609,28 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#id" class="md-nav__link">
     <span class="md-ellipsis">
       
-        配置
+        客戶端 ID
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="配置">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        開始之前
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3640,13 +3639,14 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="設定外部 IdP">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#admin-ui-idp" class="md-nav__link">
+  <a href="#microsoft-entra-id-admin-ui-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        設定 Admin UI 外部 IdP 登入配置
+        將 Microsoft Entra ID 設定為 Admin UI 登入的外部 IdP
       
     </span>
   </a>
@@ -3659,6 +3659,46 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#admin-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定 Admin UI 配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定 Admin UI 配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#admin-ui-microsoft-entra-id-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定 Admin UI 配置以使用 Microsoft Entra ID 作為外部 IdP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        其他資訊
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="其他資訊">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#admin-ui-idp_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3668,24 +3708,12 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        範例
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="範例">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#azure" class="md-nav__link">
+  <a href="#keycloak-idp-admin-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Azure
+        使用 Keycloak 作為外部 IdP 的 Admin UI 配置範例
       
     </span>
   </a>
@@ -3693,10 +3721,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#keycloak" class="md-nav__link">
+  <a href="#jwt-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keycloak
+        JWT 與 IdP 疑難排解
       
     </span>
   </a>
@@ -7864,17 +7892,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#client-ids" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Client Ids
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7886,18 +7903,28 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#id" class="md-nav__link">
     <span class="md-ellipsis">
       
-        配置
+        客戶端 ID
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="配置">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        開始之前
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7906,13 +7933,14 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="設定外部 IdP">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#admin-ui-idp" class="md-nav__link">
+  <a href="#microsoft-entra-id-admin-ui-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        設定 Admin UI 外部 IdP 登入配置
+        將 Microsoft Entra ID 設定為 Admin UI 登入的外部 IdP
       
     </span>
   </a>
@@ -7925,6 +7953,46 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#admin-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定 Admin UI 配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定 Admin UI 配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#admin-ui-microsoft-entra-id-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定 Admin UI 配置以使用 Microsoft Entra ID 作為外部 IdP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        其他資訊
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="其他資訊">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#admin-ui-idp_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7934,24 +8002,12 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        範例
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="範例">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#azure" class="md-nav__link">
+  <a href="#keycloak-idp-admin-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Azure
+        使用 Keycloak 作為外部 IdP 的 Admin UI 配置範例
       
     </span>
   </a>
@@ -7959,10 +8015,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#keycloak" class="md-nav__link">
+  <a href="#jwt-idp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keycloak
+        JWT 與 IdP 疑難排解
       
     </span>
   </a>
@@ -8060,64 +8116,338 @@
   
 
 
-<h1 id="admin-ui-idp-idp">為 Admin UI IdP 設定外部 IdP</h1>
-<h2 id="client-ids">Client Ids</h2>
-<p>When configuring an external identity provider using OpenID Connect (OIDC) or OIDC-idpcat with HCL Domino and the Domino REST API, you must specify a client ID. The default recommendation is to use <code>Domino</code> as the client ID for the Domino REST API server. However, your identity provider administrator might require a different value depending on your organization’s configuration.</p>
-<p>Separate client IDs (application registrations) are required to support the <strong>Admin UI</strong> and Office Forms Based Authentication (OFBA). To support these features, configure at least the following clients in your identity provider:</p>
-<ul>
-<li>A client used by the Domino REST API server. You can name the client <code>Domino</code> or any descriptive name. The client secret might be managed through <code>idpcat.nsf</code>.</li>
-<li>A client used by the Domino REST API <strong>Admin UI</strong>. You can name the client <code>keepadminui</code> or any descriptive name. Configure this client if you want administrators to authenticate through the external identity provider.</li>
-<li>A client used for OFBA round-trip editing of Office documents. You can name the client <code>keepofba</code> or any descriptive name.</li>
-</ul>
-<p>You should also create separate clients for each custom application that connects to the Domino REST API.</p>
-<!--
-- Use a client secret for server-side applications.
-- Use PKCE for public or browser-based clients.
--->
-<!--
-When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide a clientId. It's recommended to use `Domino`, but the admins of your IdP might have other ideas. In any case, that's the clientId for the REST server. It's _NOT_ the one for the **Admin UI** or the Office Forms Based Authentication (OFBA) for attachment editing. To be fully operational, you need to configure at least three clients on your IdP:
-
-- `Domino` for the server (client secret might be handeled by `idpcat.nsf`).
-- `keepadminui` for the Domino REST API admin client. If you also want to use your IdP for Domino REST API **Admin UI** login.
-- `keepofba` for the Office document round trip experience. If you also want to use your IdP for Domino REST API OFBA round trip editing authentication.
-- One each for your custom client applications (with clientSecret for servers or PKCE for clients).
-
-!!! tip "Use the internal IdP as learning resource"
-
-    The application configuration provided by the internal IdP makes it easy to configure and retrieve client-specific JWT that have all the required fields. Test your application with that and use the defined properties, scopes foremost, to requests the external
-    IdP client configurations.
--->
-
+<h1 id="admin-ui-idp">為 Admin UI 登入設定外部 IdP</h1>
 <h2 id="_1">關於此任務</h2>
-<p>您可以新增自己的 IdP 用於 Admin UI 登入。這使用 PKCE 登入流程。</p>
-<h2 id="_2">配置</h2>
-<h3 id="idp">設定外部 IdP</h3>
-<p>在配置檔案中配置您的外部 IdP。有關更多資訊,請參閱<a href="index.html">配置外部 IdP</a>以配置您選擇的外部 IdP。</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
+<p>此任務將指導您設定外部 IdP,用於登入 <strong>Admin UI</strong>。<!--這使用 PKCE 登入流程。--></p>
+<h2 id="id">客戶端 ID</h2>
+<p>在 HCL Domino 和 Domino REST API 中使用 OpenID Connect (OIDC) 或 OIDC-idpcat 配置外部身分提供者時,必須指定客戶端 ID。預設建議使用 Domino 作為 Domino REST API 伺服器的客戶端 ID。不過,視您組織的配置而定,您的身分提供者管理員可能會要求使用不同的值。</p>
+<p>支援 <strong>Admin UI</strong> 需要另一個獨立的客戶端 ID。為此,您需要在外部 IdP 中配置一個獨立的客戶端。您可以自行指定客戶端 ID 的值,或者該值可能取決於您組織的 IdP 配置。</p>
+<!--8<-- "onclientids.md"-->
+
+<h2 id="_2">開始之前</h2>
+<p>如果您要使用 Microsoft Entra ID 作為外部 IdP:</p>
+<ul>
+<li>確保您已經在 Azure 入口網站中註冊了一個供 Domino REST API 伺服器使用的應用程式。有關更多資訊,請參閱<a href="configuringAD.html">將 Microsoft Entra ID 配置為 IdP</a>。</li>
+<li>確保已將範圍 <code>$SETUP</code> 新增到供 Domino REST API 伺服器使用的已註冊應用程式。</li>
+</ul>
+<h2 id="idp">設定外部 IdP</h2>
+<p>配置您選擇的外部 IdP。有關更多資訊,請參閱<a href="index.html">配置外部 IdP</a>。</p>
+<div class="admonition warning">
+<p class="admonition-title">重要</p>
 <p>配置外部 IdP 時,請確保將 <code>{{ origin }}/admin/ui/callback</code> 設定為您的重新導向 URI 之一。</p>
 </div>
-<h3 id="admin-ui-idp">設定 Admin UI 外部 IdP 登入配置</h3>
-<p>在您選擇的外部 IdP 中配置 <code>adminui</code> 屬性。有關更多資訊,請參閱 <a href="../../references/configuration/parameters.html#jwt-parameters">JWT 參數</a>。</p>
-<h2 id="admin-ui-idp_1">Admin UI 外部 IdP 登入</h2>
+<h3 id="microsoft-entra-id-admin-ui-idp">將 Microsoft Entra ID 設定為 Admin UI 登入的外部 IdP</h3>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Admin UI 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 Admin UI 顯示所有 IdP 登入,請將 <code>AdminUIOIDCLogin</code> 參數的值設定為 <code>false</code>。要停用使用密碼按鈕登入,請將 <code>AdminUIKeepLogin</code> 參數設定為 <code>false</code>。有關如何修改配置的更多資訊,請參閱<a href="../install/configparam.html">修改配置參數</a>。</p>
+<p>將 Microsoft Entra ID 配置為外部身分提供者 (IdP) 時,必須指定客戶端 ID。此值必須與您在 Microsoft Entra ID 中配置的客戶端應用程式的應用程式 (客戶端) ID 相符。</p>
+<p>此處說明的客戶端 ID 僅適用於 <strong>Admin UI</strong>。支援 Domino REST API 伺服器需要另一個獨立的客戶端 ID (應用程式註冊)。有關更多資訊,請參閱<a href="configuringAD.html">將 Microsoft Entra ID 配置為 IdP</a>。</p>
 </div>
-<p>配置完成後,Admin UI 登入應如以下範例圖片所示。在範例圖片中,使用 <em>Keycloak</em> 作為外部 IdP。</p>
+<ol>
+<li>
+<p>註冊應用程式。</p>
+<ol>
+<li>
+<p>前往 <a href="https://portal.azure.com" rel="noopener noreferrer" target="_blank" title="Opens a new tab">Azure portal</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" /> 並登入。</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>確保您位於正確的目錄中。選擇 Azure 入口網站右上角的個人資料圖示,然後選擇 <strong>Switch directory</strong>。請使用與您計劃註冊應用程式的目錄相同的目錄中的帳戶。</p>
+</div>
+</li>
+<li>
+<p>在 <strong>Microsoft Entra ID</strong> 中,選擇 <strong>App registrations</strong>,然後選擇 <strong>New registration</strong>。</p>
+</li>
+<li>
+<p>在 <strong>App registrations</strong> 頁面上,輸入下表所述的應用程式註冊詳細資訊。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">表單輸入名稱</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">輸入應用程式的描述性名稱。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Supported account types</td>
+<td style="text-align: left;">選擇誰可以登入。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Redirect URI</td>
+<td style="text-align: left;">指定驗證回應應傳送到的位置。<br/><br/>選擇 <strong>Single-page application (SPA)</strong> 作為平台,並使用 <code>{{ origin }}/admin/ui/callback</code> 作為 Redirect URI。<br/><br/>其中:<code>{{ origin }}</code> 是範本預留位置,代表託管 Domino REST API 伺服器的基本 URL。</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Azure app registration" src="../../assets/images/entraID16.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>點擊 <strong>Register</strong>。</p>
+</li>
+</ol>
+<p>註冊後,您會看到 <strong>Overview</strong> 頁面。記下 <strong>Application (client) ID</strong> 的值。</p>
+</li>
+<li>
+<p>新增客戶端憑證。</p>
+<ol>
+<li>在 <strong>Manage</strong> 下,選擇 <strong>Certificates &amp; secrets</strong> &rarr; <strong>Client secrets</strong> &rarr; <strong>New client secret</strong>。</li>
+<li>
+<p>為您的客戶端密鑰新增描述,並為密鑰選擇到期時間或指定自訂的有效期限。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID31.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>點擊 <strong>Add</strong>。</p>
+</li>
+<li>
+<p>記錄客戶端密鑰的 <strong>Value</strong>。離開此頁面後,此密鑰值將不再顯示。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID32.png" style="height:70%;width:70%" /></p>
+</li>
+</ol>
+</li>
+<li>
+<p>新增 Application ID URI。</p>
+<ol>
+<li>在 <strong>Manage</strong> 下,選擇 <strong>Expose an API</strong>。</li>
+<li>
+<p>在頁面頂端,選擇 <strong>Application ID URI</strong> 旁邊的 <strong>Add</strong>。</p>
+<p>預設值為 <code>api://&lt;application-client-id&gt;</code>。請記下此值,在 Domino REST API 的配置中會用到。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID33.png" style="height:70%;width:70%" /></p>
+</li>
+</ol>
+</li>
+<li>
+<p>配置 API 權限。</p>
+<ol>
+<li>在 <strong>Manage</strong> 下,選擇 <strong>API permissions</strong>。<strong>API permissions</strong> 頁面開啟,其中已預先配置 <code>User.Read</code> 權限。</li>
+<li>點擊 <strong>Add a permission</strong>。<strong>Request API permissions</strong> 窗格開啟。</li>
+<li>
+<p>選擇 <strong>APIs my organization uses</strong> 標籤,然後從清單中選擇您為 Domino REST API 伺服器配置的應用程式。詳細資訊請參閱<a href="#before-you-begin">開始之前</a>一節。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID17.png" style="height:70%;width:70%" /></p>
+<p>範例圖片中選擇的是 <strong>DRAPI-API</strong> 應用程式,也就是<a href="#before-you-begin">開始之前</a>一節所述供 Domino REST API 伺服器使用的應用程式。</p>
+</li>
+<li>
+<p>在 <strong>Select permissions</strong> 下,選擇所需的範圍,然後點擊 <strong>Add permissions</strong>。確保已選擇範圍 <code>$SETUP</code> 和 <code>$DATA</code>。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID18.png" style="height:70%;width:70%" /></p>
+<p>新增權限後,您應該會在 <strong>API permissions</strong> 頁面的 <strong>Configured permissions</strong> 下看到所選的權限。</p>
+</li>
+<li>
+<p>點擊 <strong>Grant admin consent for {your tenant}</strong>,為應用程式配置的權限授予管理員同意。</p>
+</li>
+<li>
+<p>在 <strong>Grant admin consent confirmation</strong> 對話框中,點擊 <strong>Yes</strong>。授予同意後,需要管理員同意的權限會顯示為已授予同意。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID34.png" style="height:70%;width:70%" /></p>
+</li>
+</ol>
+</li>
+<li>
+<p>指派擁有者。</p>
+<ol>
+<li>在 <strong>Manage</strong> 下,選擇 <strong>Owners</strong>,然後選擇 <strong>Add owners</strong>。<strong>Owners</strong> 窗格開啟。</li>
+<li>
+<p>搜尋並選擇您想要成為應用程式擁有者的使用者帳戶。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID11.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>點擊 <strong>Select</strong>,將您選擇的使用者帳戶新增為應用程式的擁有者。</p>
+</li>
+</ol>
+</li>
+<li>
+<p>檢查驗證。</p>
+<ol>
+<li>在 <strong>Manage</strong> 下,選擇 <strong>Authentication</strong>。</li>
+<li>
+<p>在 <strong>Redirect URI configuration</strong> 標籤上,確保所選和輸入的值正確。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID35.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>在 <strong>Supported accounts</strong> 標籤上,確保已選擇正確的支援帳戶類型。</p>
+</li>
+<li>
+<p>在 <strong>Settings</strong> 標籤上,確保已選擇 <strong>Access token</strong>。</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID36.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>如果您做了任何變更,請點擊 <strong>Save</strong>。</p>
+</li>
+</ol>
+</li>
+<li>
+<p>調整應用程式清單。</p>
+<ol>
+<li>在 <strong>Manage</strong> 下,選擇 <strong>Manifest</strong>。基於 Web 的清單編輯器開啟,允許您編輯清單。</li>
+<li>
+<p>將 <code>accessTokenAcceptedVersion</code> 的值從 <code>null</code> 變更為 <code>2</code>。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">變更前</label><label for="__tabbed_1_2">變更後</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Azure app registration" src="../../assets/images/configuringAD-16.png" style="height:60%;width:60%" /></p>
+</div>
+<div class="tabbed-block">
+<p><img alt="Azure app registration" src="../../assets/images/configuringAD-17.png" style="height:60%;width:60%" /></p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>點擊 <strong>Save</strong>。</p>
+</li>
+</ol>
+</li>
+<li>
+<p>檢查應用程式端點。</p>
+<p>選擇頂端選單中的 <strong>Endpoints</strong> 以開啟 <strong>Endpoints</strong> 頁面,其中顯示應用程式的驗證端點。記下以下端點:</p>
+<ul>
+<li><code>OpenID Connect metadata document</code></li>
+<li><code>OAuth 2.0 authorization endpoint (v2)</code></li>
+<li><code>OAuth 2.0 token endpoint (v2)</code></li>
+</ul>
+</li>
+</ol>
+<h2 id="admin-ui">設定 Admin UI 配置</h2>
+<p>要使用已配置的外部 IdP 登入 <strong>Admin UI</strong>,您需要在儲存於 <code>keepconfig.d</code> 的外部 IdP 配置檔案中加入 <code>adminui</code> 屬性。有關 <code>adminui</code> 屬性的更多資訊,請參閱 <a href="../../references/configuration/parameters.html#jwt-parameters">JWT 參數</a>。</p>
+<h3 id="admin-ui-microsoft-entra-id-idp">設定 Admin UI 配置以使用 Microsoft Entra ID 作為外部 IdP</h3>
+<ol>
+<li>
+<p>開啟您在配置 Domino REST API 使用 Microsoft Entra ID 作為外部 IdP 時所用、儲存在 <code>keepconfig.d</code> 目錄中的 JSON 檔案。</p>
+</li>
+<li>
+<p>將以下 JSON 物件新增到 JSON 檔案中的 Microsoft Entra ID 配置。</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">"adminui"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[value of Application (client) ID]"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"application_id_uri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[value of the Application ID URI]"</span>
+<span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+<p>其中:</p>
+<ul>
+<li><code>client_id</code> 參數的值應為 Azure 入口網站中已註冊應用程式的 <strong>Application (client) ID</strong>。</li>
+<li><code>application_id_uri</code> 參數的值應為 Azure 入口網站中已註冊應用程式的 <strong>Application ID URI</strong>。它應以 <code>/</code> 結尾。</li>
+</ul>
+<p>請查看 Azure 入口網站中應用程式的 <strong>Overview</strong> 頁面。請參考以下範例圖片:</p>
+<p><img alt="Azure app registration" src="../../assets/images/entraID37.png" style="height:70%;width:70%" /></p>
+<p>新增 JSON 物件後,配置應類似於以下內容:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">      </span><span class="nt">"jwt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"AzureIdP"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"providerUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[value of the OpenID Connect metadata document endpoint of the app used by the Domino REST API server]"</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[value of the Application (client) ID of the app used by the Domino REST API server]"</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[issuer value]"</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RS256"</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"adminui"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[value of Application (client) ID]"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"application_id_uri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[value of the Application ID URI]"</span>
+<span class="w">                  </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>有關 <code>providerUrl</code>、<code>aud</code> 和 <code>iss</code> 鍵的定義與值的更多資訊,請參閱 <a href="configuringAD.html#configuration-in-domino-rest-api">Domino REST API 中的配置</a>,了解 Microsoft Entra ID 配置的詳細資訊。</p>
+</li>
+<li>
+<p>儲存變更並重新啟動 Domino REST API。</p>
+</li>
+</ol>
+<h2 id="_3">其他資訊</h2>
+<h3 id="admin-ui-idp_1">Admin UI 外部 IdP 登入</h3>
+<p><strong>Admin UI</strong> 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 <strong>Admin UI</strong> 顯示所有 IdP 登入,請將 <code>AdminUIOIDCLogin</code> 參數的值設定為 <code>false</code>。要停用使用密碼按鈕登入,請將 <code>AdminUIKeepLogin</code> 參數設定為 <code>false</code>。有關如何修改配置的更多資訊,請參閱<a href="../install/configparam.html">修改配置參數</a>。</p>
+<!--
+!!! note
+
+    Admin UI 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
+-->
+
+<h3 id="keycloak-idp-admin-ui">使用 Keycloak 作為外部 IdP 的 Admin UI 配置範例</h3>
+<p>以下是 Keycloak IdP 的範例配置:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jwt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"KeycloakIdP"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"providerUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://{keycloak_host}/realms/{realm_name}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"adminui"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{client_id}"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="jwt-idp">JWT 與 IdP 疑難排解</h3>
+<p>A few tips to troubleshoot setup issues when changing configuration endpoints:</p>
+<ul>
+<li>
+<p>Decode the JWT payload.</p>
+<ul>
+<li>Option 1: Paste your JWT token into <a href="https://jwt.io">JWT.io</a> to inspect the payload.</li>
+<li>
+<p>Option 2: If your company policy restricts using external websites, extract the string between the two dots (<code>.</code>) in your JWT token and run:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="o">[</span>the<span class="w"> </span>string<span class="o">]</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>確保在您選擇的 IdP 中新增 <code>{DRAPI_HOST}/admin/ui/callback</code> 作為重新導向 URI。</p>
+<p>The <code>| jq</code> is optional and used only for formatted JSON output. </p>
 </div>
-<p><img alt="external IdP for Admin UI login" src="../../assets/images/AdminUiLoginExternalIdP.png" /></p>
-<p>點擊 <strong>Sign in with {external_idp_name}</strong> 開始授權碼流程。</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Admin UI 外部 IdP 登入使用帶有 PKCE 的授權碼流程。</p>
-</div>
-<h2 id="_3">範例</h2>
-<h3 id="azure">Azure</h3>
-<p>以下是 Azure IdP 的範例配置:</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Compare the <code>iss</code> value in your JWT token with the <code>issuer</code> value from the <code>openid-configuration</code> endpoint. If they do not match, add the <code>iss</code> value to your configuration file in <code>keepconfig.d</code>.</p>
+</li>
+<li>
+<p>Compare the <code>aud</code> value in your JWT token with the <code>aud</code> value defined in your configuration file. Update the configuration file if there is any mismatch.</p>
+</li>
+<li>
+<p>Check the scope (<code>scp</code> or <code>scope</code>) claim to ensure it contains the expected values matching the settings in the application configuration in the <strong>Admin UI</strong>. If values are missing or incorrect, update the scope in either your Domino REST API application in the <strong>Admin UI</strong> or within your IdP's application settings.</p>
+</li>
+</ul>
+<!--
+## 關於此任務
+
+您可以新增自己的 IdP 用於 Admin UI 登入。這使用 PKCE 登入流程。
+
+## 配置
+
+### 設定外部 IdP
+
+在配置檔案中配置您的外部 IdP。有關更多資訊,請參閱[配置外部 IdP](../IdP/index.md)以配置您選擇的外部 IdP。
+
+!!! note
+
+    配置外部 IdP 時,請確保將 `{{ origin }}/admin/ui/callback` 設定為您的重新導向 URI 之一。
+
+### 設定 Admin UI 外部 IdP 登入配置
+
+在您選擇的外部 IdP 中配置 `adminui` 屬性。有關更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
+
+## Admin UI 外部 IdP 登入
+
+!!! note
+
+    Admin UI 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 Admin UI 顯示所有 IdP 登入,請將 `AdminUIOIDCLogin` 參數的值設定為 `false`。要停用使用密碼按鈕登入,請將 `AdminUIKeepLogin` 參數設定為 `false`。有關如何修改配置的更多資訊,請參閱[修改配置參數](../install/configparam.md)。
+
+配置完成後,Admin UI 登入應如以下範例圖片所示。在範例圖片中,使用 _Keycloak_ 作為外部 IdP。
+
+!!! note
+
+    確保在您選擇的 IdP 中新增 `{DRAPI_HOST}/admin/ui/callback` 作為重新導向 URI。
+
+![external IdP for Admin UI login](../../assets/images/AdminUiLoginExternalIdP.png)
+
+點擊 **Sign in with {external_idp_name}** 開始授權碼流程。
+
+!!! note
+
+    Admin UI 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
+
+## 範例
+
+### Azure
+
+以下是 Azure IdP 的範例配置:
+
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"jwt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"AzureIdP"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8135,8 +8465,11 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="keycloak">Keycloak</h3>
-<p>以下是 Keycloak IdP 的範例配置:</p>
+
+### Keycloak
+
+以下是 Keycloak IdP 的範例配置:
+
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"jwt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"KeycloakIdP"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8150,6 +8483,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+-->
 
 
 
@@ -8170,7 +8504,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:30:15 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

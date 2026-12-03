@@ -3541,7 +3541,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7929,63 +7929,15 @@
 <li>執行 DQL 查詢。可以使用 <code>@Formula</code> 進一步微調存取權限。</li>
 <li>發布程式碼片段(JS 或 Groovy)以供執行。</li>
 <li>如果使用者擁有合適的金鑰,則解密加密項目。</li>
-<li>指定要在 API 上公開的視圖。</li>
-<li>
-<p>指定要在 API 上公開的代理程式。</p>
-</li>
-<li>
-<p>指定要在 API 上公開的表單。在這裡,<a href="../../references/extensibility/barbican.html">Barbican 的功能</a>用於根據文件資料和當前使用者調整欄位存取,允許基於 API 的資料完整性。</p>
-</li>
+<li>指定要在 API 上公開的表單、視圖和代理程式。</li>
 </ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>如需更多資訊,請查看 <a href="../../references/extensibility/barbican.html">Barbican 的功能</a>,它會根據文件資料和當前使用者調整欄位存取,以確保基於 API 的資料完整性。</p>
+</div>
 <p><img alt="Domino REST API 屬性" src="../../assets/images/access/KEEPproperties.png" /></p>
 </li>
 </ol>
-<!--
-# Planning your application
-
-Domino REST API allows a very flexible approach to utilize Domino as your NoSQL data store. This flexibility requires that you plan well and consider a number of questions, based on Domino REST API's properties.
-
-## Application type
-
-Determine what type of application you want to build.
-
-If the planned application is mobile, desktop (including Excel), or just uses a command line with curl, it would use direct access.
-
-![Local applications](../../assets/images/access/LocalApp.png)
-
-If the planned application is a web application, build using ReactJS, Angular, etc, you can host the static application files in `keepweb.d` directory or your Domino server of choice.
-
-![Domino REST API Properties](../assets/images/access/WebApp-local.png)
-
-![Domino REST API Properties](../assets/images/access/WebApp-nginx.png)
-
-Finally, if the planned application is application-server-based, like NodeJS, Ruby, SpringBoot, PHP RUST or Go, it can sit between Domino REST API and the application. This type of application doesn't support open access and requires additional credentials.
-
-![Application server](../assets/images/access/AppServer-App.png)
-
-## Authentication
-
-Domino REST API provides an endpoint to exchange a Domino user name and password for a JWT Access Token. This is a great way to get started.
-
-For more robust and flexible authentication, the use of an external identity provider (IdP) that generates the JWT access token as result of an OAuth flow is recommended.
-
-![Domino REST API Properties](../assets/images/OAuthDance.png)
-
-## Detailed access management
-
-The Domino REST API configuration allows you to fine tune access permissions. Domino REST API allows you to:
-
-- Execute DQL queries. Further access can be fine tuned using an `@Formula`.
-- Post code snippets (JS or Groovy) for execution.
-- Decrypt encrypted items, if the user has a suitable key.
-- Specify which views to expose on the API.
-- Specify which agents to expose on the API.
-
-- Specify which forms to expose on the API. Here, [the Barbican's capabilities](../references/extensibility/barbican.md) is used to tailor field access based on document data and current user, allowing for API-based data integrity.
-
-![Domino REST API Properties](../assets/images/access/KEEPproperties.png)
--->
-
 <div class="footnote">
 <hr />
 <ol>
@@ -8014,7 +7966,7 @@ The Domino REST API configuration allows you to fine tune access permissions. Do
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

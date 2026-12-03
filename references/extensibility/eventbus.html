@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7304,17 +7304,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#todo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TODO: 更多關於包裝器的資訊
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -7907,17 +7896,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#todo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TODO: 更多關於包裝器的資訊
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -8017,7 +7995,7 @@
 <li>一旦發送了所有資料,DbHandler 就會將「資料結束」通知發送回 EventBus。</li>
 </ul>
 <h2 id="_1">流程圖</h2>
-<p><img alt="FlowChart of our Eventbus" src="../../assets/images/EventBus.png" /></p>
+<p><img alt="FlowChart of eventbus" src="../../assets/images/EventBus.png" /></p>
 <div class="highlight"><pre><span></span><code>title<span class="w"> </span>EventBus<span class="w"> </span>use<span class="w"> </span><span class="k">in</span><span class="w"> </span>KEEP
 
 participant<span class="w"> </span>HttpClient
@@ -8060,7 +8038,7 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
 <h3 id="eventbus_1">EventBus 訊息的結構</h3>
 <p>EventBus 使用標頭值來傳輸中繼資料。
 主體(通常是 JSON)具有包含請求資料的「payload」屬性。</p>
-<p><img alt="FlowChart of our Eventbus" src="../../assets/images/HTTPtoEventBus.png" /></p>
+<p><img alt="FlowChart of Eventbus" src="../../assets/images/HTTPtoEventBus.png" /></p>
 <h2 id="_2">初始請求標頭</h2>
 <p>以下是使用 <a href="https://vertx.io/docs/apidocs/io/vertx/core/eventbus/EventBus.html#request-java.lang.String-java.lang.Object-io.vertx.core.eventbus.DeliveryOptions-io.vertx.core.Handler-"><code>EventBus.request()</code></a> 透過 EventBus 發送的初始請求中的值</p>
 <ul>
@@ -8068,7 +8046,7 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
 <li>jwtclaim: 使用者進行身份驗證的 JWT 字串</li>
 <li>appId: (可選) 呼叫伺服器應用程式的 ID</li>
 <li>appSecret: (可選) 呼叫伺服器應用程式的密鑰</li>
-<li>operationId: OpenApiSpec 中定義的 operationId</li>
+<li>operationId: OpenApiSpec 中定義的 <code>operationId</code></li>
 <li>replyAddress: 處理器將監聽回覆的位址</li>
 </ul>
 <h2 id="_3">初始回覆</h2>
@@ -8089,8 +8067,10 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
 <h2 id="_5">反應式包裝器</h2>
 <p>為了簡化處理器和請求者的建立,建立了輔助類別。
 它們封裝了 EventBus 上來回的過程,遵循 <a href="http://reactivex.io/">Reactive</a> 模式。這允許靈活地對透過 EventBus 發送的資料進行前/後處理。</p>
-<h2 id="todo">TODO: 更多關於包裝器的資訊</h2>
-<p>包裝器類別可以在套件 <code>com.hcl.domino.keep.eventbus</code> 中找到</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>包裝器類別可以在套件 <code>com.hcl.domino.keep.eventbus</code> 中找到。</p>
+</div>
 
 
 
@@ -8111,7 +8091,7 @@ HttpListener-&gt;HttpClient:<span class="w"> </span>response<span class="w"> </s
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

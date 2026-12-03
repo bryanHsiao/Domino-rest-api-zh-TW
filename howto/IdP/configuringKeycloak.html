@@ -3583,13 +3583,24 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        預期結果
+        其他資訊
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="預期結果">
+    <nav class="md-nav" aria-label="其他資訊">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jwt-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JWT 與 IdP 疑難排解
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#postman" class="md-nav__link">
@@ -3599,34 +3610,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="在 Postman 中測試應用程式特定範圍結果">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        開始之前
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        程序
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -3714,7 +3697,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7944,13 +7927,24 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        預期結果
+        其他資訊
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="預期結果">
+    <nav class="md-nav" aria-label="其他資訊">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jwt-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JWT 與 IdP 疑難排解
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#postman" class="md-nav__link">
@@ -7960,34 +7954,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="在 Postman 中測試應用程式特定範圍結果">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        開始之前
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        程序
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -8120,12 +8086,12 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <ul>
 <li><strong>Realm</strong>: Keycloak 身分管理的起點,包含所有其他元素。</li>
 <li><strong>Client</strong>: 每個存取應用程式、客戶端應用程式、單頁應用程式或伺服器應用程式都將有一個客戶端項目。客戶端項目包含應用程式 ID,如果需要,還包含應用程式密鑰。此外,它還分配了映射器和客戶端範圍。</li>
-<li><strong>Client Scopes</strong>: Domino REST API 中的每個範圍都將在 Keycloak 中有一個客戶端範圍,因此 Keycloak 管理員可以將它們分配給客戶端</li>
+<li><strong>Client Scopes</strong>: Domino REST API 中的每個範圍都將在 Keycloak 中有一個客戶端範圍,因此 Keycloak 管理員可以將它們分配給客戶端。</li>
 <li><strong>Mapper</strong>: 配置項目,用於確定客戶端和/或客戶端範圍中可用的資訊。每個客戶端都有一個獨立於分配的客戶端範圍的映射器預設項目</li>
 <li><strong>Users</strong>: 分配給使用者的標準屬性,例如使用者名稱、名字、姓氏、電子郵件、憑證以及任何自訂屬性。例如,Domino REST API 使用 <code>CN</code> 作為 Domino 樣式名稱。</li>
 </ul>
 <h2 id="_2">程序</h2>
-<p>在此範例中,您將學習並在 Keycloak 應用程式中建立領域、使用者、客戶端範圍、客戶端和客戶端範圍映射器。</p>
+<p>在此範例中,學習如何在 Keycloak 應用程式中建立領域、使用者、客戶端範圍、客戶端和客戶端範圍映射器。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>螢幕截圖是使用 Keycloak 版本 25.0 擷取的。</p>
@@ -8203,7 +8169,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <p><img alt="Create users screen" src="../../assets/images/keyusers.png" /></p>
 </li>
 <li>
-<p>填寫必填欄位作為儲存的最低要求。您可以在這裡看到您在 <strong>Realm Settings</strong> 上建立的使用者設定檔 <strong>attribute</strong>。例如,<em>Domino common name</em>。對於直接存取授權,您必須有名字、姓氏和電子郵件,即使它們未標記為必填。</p>
+<p>填寫必填欄位作為儲存的最低要求。您可以在這裡看到您在 <strong>Realm Settings</strong> 上建立的使用者設定檔 <strong>attribute</strong>。例如,<em>Domino common name</em>。對於直接存取授權,您必須提供名字、姓氏和電子郵件,即使它們未標記為必填。</p>
 <p>填寫以下內容:</p>
 <p><strong>Username</strong>: <code>harrychen</code>。</p>
 <p><strong>Email</strong>: <code>harrychen@ameca.org</code></p>
@@ -8280,7 +8246,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 </li>
 <li>
 <p>在 <strong>Login Settings</strong> 部分,點擊 <strong>Save</strong>。</p>
-<p><img alt="login settings and save screen" src="../../assets/images/keyURI.png" /></p>
+<p><img alt="Login settings and save screen" src="../../assets/images/keyURI.png" /></p>
 </li>
 </ol>
 </li>
@@ -8293,8 +8259,8 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 </li>
 <li>
 <p>點擊 <strong>Configure new mapper</strong>,或者如果有現有映射器,點擊 <strong>Add mappers</strong> &rarr; <strong>by Configuration</strong>。您需要在專用客戶端範圍內新增幾個映射器。</p>
-<p>在此範例中,您需要在 <strong>thespian-dedicated</strong> 客戶端範圍內有 2 個 <strong>Audience</strong> 映射器和 1 個 <strong>User Atrribute</strong>。</p>
-<p><img alt="add a new new mapper screen" src="../../assets/images/keynewmapper.png" /></p>
+<p>在此範例中,您需要在 <strong>thespian-dedicated</strong> 客戶端範圍內有 2 個 <strong>Audience</strong> 映射器和 1 個 <strong>User Attribute</strong>。</p>
+<p><img alt="Add a new mapper screen" src="../../assets/images/keynewmapper.png" /></p>
 <p>Mapper-1 作為 <strong>Audience</strong> 映射器</p>
 <ol>
 <li>點擊清單中的 <strong>Audience</strong> 映射。</li>
@@ -8320,9 +8286,12 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <p>Mapper-3 作為 <strong>User Attribute</strong> 映射器</p>
 <ol>
 <li>點擊清單中的 <strong>User Attribute</strong> 映射。</li>
-<li>填寫映射器名稱,例如 <code>DominoNameAttr</code>。</li>
-<li>填寫 <strong>User Attribute</strong> 為 <code>CN</code>。</li>
-<li>填寫 <strong>Token Claim Name</strong> 為 <code>CN</code>。</li>
+<li>填寫:<ul>
+<li>映射器名稱,例如 <code>DominoNameAttr</code>。</li>
+<li><strong>User Attribute</strong> 為 <code>CN</code>。</li>
+<li><strong>Token Claim Name</strong> 為 <code>CN</code>。</li>
+</ul>
+</li>
 <li>從 <strong>Claim JSON Type</strong> 的下拉選單中選擇 <code>String</code>。</li>
 <li>將 <strong>Add to access token</strong> 切換按鈕設定為 <code>On</code> 位置。</li>
 <li>
@@ -8340,11 +8309,11 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 </li>
 <li>
 <p>點擊 <strong>Add client scope</strong>。</p>
-<p><img alt="add client scope screen" src="../../assets/images/keyaddscopes.png" /></p>
+<p><img alt="Add client scope screen" src="../../assets/images/keyaddscopes.png" /></p>
 </li>
 <li>
 <p>勾選您想要新增到 <strong>thespian</strong> 客戶端範圍的客戶端範圍名稱,例如 <code>demo</code> 和 <code>$DATA</code>,然後點擊 <strong>Add</strong> 並選擇 <strong>Default</strong> 選項。</p>
-<p><img alt="add client scopes to client " src="../../assets/images/keycommon.png" /></p>
+<p><img alt="Add client scopes to client " src="../../assets/images/keycommon.png" /></p>
 </li>
 <li>
 <p>點擊 <strong>Client Scope</strong> &rarr; <strong>Evaluate</strong> 標籤。</p>
@@ -8352,7 +8321,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <li>填寫或選擇適用的 <strong>Users</strong>。</li>
 <li>
 <p>點擊 <strong>Generated access token</strong>。</p>
-<p><img alt="generate access token screen" src="../../assets/images/keyevaluate.png" /></p>
+<p><img alt="Generate access token screen" src="../../assets/images/keyevaluate.png" /></p>
 </li>
 </ol>
 </li>
@@ -8365,7 +8334,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <p>這是<strong>安全性</strong>,所以請了解 <a href="https://www.keycloak.org/guides#getting-started/">Keycloak</a>!</p>
 </div>
 <h2 id="domino-rest-api">配置 Domino REST API</h2>
-<p>您可以在<a href="configuringIdentityProvider.html">這裡</a>找到完整的說明。簡短版本:</p>
+<p>如需完整的說明,請參閱<a href="configuringIdentityProvider.html">配置身分提供者</a>。簡短版本:</p>
 <ul>
 <li>在 <code>keepconfig.d</code> 中建立 JSON 檔案以包含 Keycloak 相關資訊。</li>
 <li>重新啟動 Domino REST API。</li>
@@ -8393,11 +8362,11 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 </tr>
 <tr>
 <td>Ameca</td>
-<td>範例 Keycloak 領域名稱。它在 jwt 鍵中必須是唯一的。用您選擇的領域替換它</td>
+<td>範例 Keycloak 領域名稱。它在 JWT 鍵中必須是唯一的。用您選擇的領域替換它。</td>
 </tr>
 <tr>
 <td>providerUrl</td>
-<td>指向 Keycloak 的端點與公鑰。請注意,最後一段是領域名稱。字串區分大小寫</td>
+<td>指向 Keycloak 的端點與公鑰。請注意,最後一段是領域名稱。字串區分大小寫。</td>
 </tr>
 </tbody>
 </table>
@@ -8405,23 +8374,46 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
 <p class="admonition-title">Note</p>
 <p>Keycloak 的 <code>providerUrl</code> 與一般 IdP 使用 <code>/.well-known/openid-configuration</code> 的做法不同,主要是因為 Keycloak 可以處理多個領域,well-known 方法無法處理。因此您需要使用 <code>/auth/realms/[RealmName]</code></p>
 </div>
-<h2 id="_3">預期結果</h2>
-<h3 id="postman">在 Postman 中測試應用程式特定範圍結果</h3>
-<h4 id="_4">開始之前</h4>
+<h2 id="_3">其他資訊</h2>
+<h3 id="jwt-idp">JWT 與 IdP 疑難排解</h3>
+<p>A few tips to troubleshoot setup issues when changing configuration endpoints:</p>
 <ul>
-<li>配置的 Postman</li>
-<li>配置的 Keycloak</li>
+<li>
+<p>Decode the JWT payload.</p>
+<ul>
+<li>Option 1: Paste your JWT token into <a href="https://jwt.io">JWT.io</a> to inspect the payload.</li>
+<li>
+<p>Option 2: If your company policy restricts using external websites, extract the string between the two dots (<code>.</code>) in your JWT token and run:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="o">[</span>the<span class="w"> </span>string<span class="o">]</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code>| jq</code> is optional and used only for formatted JSON output. </p>
+</div>
+</li>
 </ul>
-<h4 id="_5">程序</h4>
+</li>
+<li>
+<p>Compare the <code>iss</code> value in your JWT token with the <code>issuer</code> value from the <code>openid-configuration</code> endpoint. If they do not match, add the <code>iss</code> value to your configuration file in <code>keepconfig.d</code>.</p>
+</li>
+<li>
+<p>Compare the <code>aud</code> value in your JWT token with the <code>aud</code> value defined in your configuration file. Update the configuration file if there is any mismatch.</p>
+</li>
+<li>
+<p>Check the scope (<code>scp</code> or <code>scope</code>) claim to ensure it contains the expected values matching the settings in the application configuration in the <strong>Admin UI</strong>. If values are missing or incorrect, update the scope in either your Domino REST API application in the <strong>Admin UI</strong> or within your IdP's application settings.</p>
+</li>
+</ul>
+<h3 id="postman">在 Postman 中測試應用程式特定範圍結果</h3>
+<p>要執行以下程序,您必須已配置 Postman 和 Keycloak。</p>
 <ol>
 <li>
 <p>透過 POST 修改令牌端點,使用 <code>{{ server }}/realms/{{ realm }}/protocol/openid-connect/token</code></p>
 </li>
 <li>
-<p>server: 您的 Keycloak 伺服器。</p>
+<p>server: 您的 Keycloak 伺服器</p>
 </li>
 <li>
-<p>realm: 您的領域名稱,例如 Ameca。</p>
+<p>realm: 您的領域名稱,例如 Ameca</p>
 </li>
 <li>
 <p>在 <code>Body</code> 中,提供來自您的 Keycloak 的 <code>client_id</code>、<code>client_secret</code>、<code>grant_type</code>、<code>user_name</code> 和 <code>password</code>。</p>
@@ -8478,7 +8470,7 @@ When configuring an external IdP using OIDC or OIDC-idpcat, you need to provide 
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:30:15 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

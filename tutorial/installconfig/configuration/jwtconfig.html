@@ -3694,7 +3694,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -8109,7 +8109,7 @@
 <p>要使用來自外部提供者的 JWT token，Domino REST API 需要存取提供者的公開金鑰。這可以透過兩種方式完成：</p>
 <ul>
 <li>
-<p>一種方式是在配置中提供 <a href="https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration" target="_blank"><code>/.well-known/openid-configuration</code> 端點</a> 的基本 URI 或完整 URI，如果您的外部提供者支援 <a href="https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration" target="_blank"><code>/.well-known/openid-configuration</code> 端點</a>。</p>
+<p>一種方式是在配置中提供 <a href="https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration" rel="noopener noreferrer" target="_blank" title="Opens a new tab"><code>/.well-known/openid-configuration</code> 端點</a>&nbsp;<img alt="link image" src="../../../assets/images/external-link.svg" style="height:15px;width:15px" /> 的基本 URI 或完整 URI，如果您的外部提供者支援 <code>/.well-known/openid-configuration</code> 端點。</p>
 <ol>
 <li>使用文字編輯器建立一個 JSON 檔案。</li>
 <li>
@@ -8130,7 +8130,7 @@
 <li>重新啟動 Domino REST API。</li>
 </ol>
 <p>在初始化期間，Domino REST API 將查詢此端點以獲取發行者和金鑰資訊，以信任來自該服務的公開金鑰。</p>
-<p>某些 IdP，例如 <a href="../../../howto/IdP/configuringAD.html">Microsoft Entra ID（前身為 Azure Active Directory）</a>，不提供完整資訊，缺少演算法或準確的發行者資訊。對於它們，可以指定額外的參數 <code>aud</code>、<code>iss</code> 和 <code>algoritm</code>，如下所示：</p>
+<p>某些 IdP，例如 <a href="../../../howto/IdP/configuringAD.html">Microsoft Entra ID（前身為 Azure Active Directory）</a>，不提供完整資訊，缺少演算法或準確的發行者資訊。對於它們，可以指定額外的參數 <code>aud</code>、<code>iss</code> 和 <code>algorithm</code>，如下所示：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="nt">"jwt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"AzureAD01"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8184,58 +8184,6 @@
 </ul>
 <h2 id="_5">下一步</h2>
 <p>前往<a href="admingroup.html">管理資料庫</a>。</p>
-<!--
-### JWT Payload
-
-The JWT requires the following format. Additional entries get ignored.
-
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Issuer Name"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CN=Common Name/O=Org"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MAIL $DATA"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"iat"</span><span class="p">:</span><span class="w"> </span><span class="mi">1618506339</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1618509939</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Domino"</span>
-<span class="p">}</span>
-</code></pre></div>
-
-All elements need to be present. *Audience* must be set to “Domino” and “scope” must be a space-separated list of database aliases, `MAIL`, and/or `$DATA`.
-
-- `MAIL` allows a request to attempt to access the mail file of a given user. Access is limited by Domino’s ACL entries.
-- `$DATA` allows a request to attempt to access any database configured for Domino REST API access. Access is limited by Domino’s ACL entries. Users can only access databases that grant them access in the ACL.
-- [KeepDBAliasName] allows a request to attempt to access a database configured under that alias name. Access is limited by Domino’s ACL.
-
-### Distinguished Names
-
-By default, Domino REST API will expect that incoming tokens contain a Domino-format distinguished name, for example `CN=John Doe/O=SomeOrg`, in either the `CN` or `sub` claims of the token payload. This can be configured in Domino REST API's JWT configuration to use an alternative property and to accept LDAP-format, for example `cn=John Doe,o=SomeOrg` names:
-
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"jwt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"some-name"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"providerUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://auth.example.com/auth/realms/master"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"userIdentifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dn"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"userIdentifierInLdapFormat"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-
-### Name resolution
-
-The Domino REST API probes for the existence of various claims in the JWT token to determine the username. The claims are probed in the following sequence. On the first available claim, the probing stops.
-
-1. keep.user.attr.dominoDn
-2. CN
-3. upn
-4. preferred_username
-5. email
-6. sub
-
-### References
-
-To learn more, see [JWT Authorization](../../../references/security/authentication.md#jwt-authorization) and [Encryption Keys](../../../references/security/encryption.md).
--->
 
 
 
@@ -8256,7 +8204,7 @@ To learn more, see [JWT Authorization](../../../references/security/authenticati
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

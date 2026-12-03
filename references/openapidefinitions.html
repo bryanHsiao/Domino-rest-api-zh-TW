@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -6041,6 +6041,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#caldav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CalDAV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#carddav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CardDAV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dxl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DXL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#openapi_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7933,6 +7966,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#caldav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CalDAV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#carddav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CardDAV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dxl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DXL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#openapi_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8057,7 +8123,7 @@
 <p><a href="https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.pim.json">使用 ReDoc 檢視器探索 PIM API</a></p>
 <p><a href="https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.pim.json">開啟 <code>openapi.pim.json</code> 檔案</a></p>
 <h2 id="poi">POI</h2>
-<p>我們以 <a href="https://poi.apache.org/">Apache 專案</a>的名義命名此 API,該專案可以存取 Microsoft office 格式。</p>
+<p>我們以 <a href="https://poi.apache.org/">Apache 專案</a>的名義命名此 API,該專案可以存取 Microsoft Office 格式。</p>
 <p><a href="https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json">使用 ReDoc 檢視器探索 POI API</a></p>
 <p><a href="https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json">開啟 <code>openapi.poi.json</code> 檔案</a></p>
 <h2 id="webdav">WebDAV</h2>
@@ -8070,6 +8136,27 @@
 <h2 id="wopi">WOPI</h2>
 <p><em>Web 應用程式開放平台介面</em>或 WOPI 協定提供一組端點,可在 Domino 中對文件附件進行線上協作編輯。WOPI 是一個有詳細文件的開放協定,有關更多資訊,請參閱 <a href="https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/">WOPI 文件</a>。</p>
 <p><a href="../assets/downloads/openapi.wopi.json">開啟 <code>openapi.wopi.json</code> 檔案</a></p>
+<h2 id="caldav">CalDAV</h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>CalDAV Extension APIs 為實驗性功能,尚未支援在生產環境中使用。</p>
+</div>
+<p><strong>CalDAV Extension APIs</strong> 允許用戶端使用 CalDAV 協定存取和管理 Domino 日曆資料,從而實現日曆的互通性。</p>
+<p><a href="../assets/downloads/openapi.caldav.json">開啟 <code>openapi.caldav.json</code> 檔案</a></p>
+<h2 id="carddav">CardDAV</h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>CardDAV Extension APIs 為實驗性功能,尚未支援在生產環境中使用。</p>
+</div>
+<p><strong>CardDAV Extension APIs</strong> 允許用戶端使用 CalDAV 協定存取和管理 Domino 日曆資料,從而實現日曆的互通性。</p>
+<p><a href="../assets/downloads/openapi.carddav.json">開啟 <code>openapi.carddav.json</code> 檔案</a></p>
+<h2 id="dxl">DXL</h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>DXL Extension APIs 為實驗性功能,尚未支援在生產環境中使用。</p>
+</div>
+<p><strong>DXL Extension APIs</strong> 透過基於 DXL 的操作,以程式設計方式存取 Domino 設計元素,從而擴展 Domino 的設計管理功能。</p>
+<p><a href="../assets/downloads/openapi.dxlext.json">開啟 <code>openapi.dxlext.json</code> 檔案</a></p>
 <h2 id="openapi_1">OpenAPI 擴展</h2>
 <p>OpenAPI 規範是可擴展的,一方面您可以定義超出<a href="https://spec.openapis.org/oas/v3.0.3#schema-object">預設類型</a>的新資料類型,另一方面您可以引入以 <code>x-</code> 為前綴的新方法屬性。
 我們新增了以下資料類型:</p>
@@ -8083,42 +8170,39 @@
 <table>
 <thead>
 <tr>
-<th>名稱</th>
-<th>值</th>
-<th>目的</th>
+<th style="text-align: left;">名稱</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">目的</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>x-keep-version</td>
-<td>number</td>
-<td>自哪個 API 版本起處於活動狀態,由 config.json 管理</td>
+<td style="text-align: left;">x-keep-version</td>
+<td style="text-align: left;">number</td>
+<td style="text-align: left;">自哪個 API 版本起處於活動狀態,由 <code>config.json</code> 管理</td>
 </tr>
 <tr>
-<td>x-keep-nofly</td>
-<td>enum (SERVER,CLIENT,EOS)</td>
-<td>在哪種模式 client、server、light 中此功能不可用</td>
+<td style="text-align: left;">x-keep-nofly</td>
+<td style="text-align: left;">enum (SERVER,CLIENT,EOS)</td>
+<td style="text-align: left;">在哪種模式 client、server、light 中此功能不可用</td>
 </tr>
 <tr>
-<td>x-preview</td>
-<td>boolean</td>
-<td>端點是否僅作為預覽版可用</td>
+<td style="text-align: left;">x-preview</td>
+<td style="text-align: left;">boolean</td>
+<td style="text-align: left;">端點是否僅作為預覽版可用</td>
 </tr>
 <tr>
-<td>x-keep-scope</td>
-<td>string</td>
-<td>ANY, $SETUP -&gt; 端點的範圍要求</td>
+<td style="text-align: left;">x-keep-scope</td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">ANY, $SETUP &rarr; 端點的範圍要求</td>
 </tr>
 <tr>
-<td>x-content-disposition</td>
-<td>string</td>
-<td>指定內容使用(附件 vs. 內嵌)</td>
+<td style="text-align: left;">x-content-disposition</td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">指定內容使用(附件 vs. 內嵌)</td>
 </tr>
 </tbody>
 </table>
-<!--## Let's connect
-
-"feedback.md"-->
 
 
 
@@ -8139,7 +8223,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

@@ -3678,7 +3678,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7995,37 +7995,15 @@
 
 
 <h1 id="swagger-ui">使用 Swagger UI</h1>
-<!--OpenAPI UI (a.k.a. Swagger)-->
-
 <h2 id="_1">概覽</h2>
 <p>本教學將引導您使用 Swagger UI 來視覺化並與 Domino REST API 端點進行互動。</p>
 <p>Swagger UI 是一個由 <a href="https://swagger.io">SmartBear</a> 支援和維護的開源組件，並打包成 <a href="https://www.webjars.org">WebJar</a> 以渲染構成 Domino REST API 的定義集合。它使您能夠在沒有任何實際實作邏輯的情況下視覺化並與 API 進行互動。這些 API 是從 <a href="https://swagger.io/specification/">OpenAPI 規範</a> 自動生成的，視覺化的文檔使得在後續階段實作後端程式碼變得更加容易。</p>
-<!--
-You can access the Swagger UI for Domino REST API at `http://localhost:8880`.
-
-!!! note
-
-    The URLs in this tutorial point to a local instance of the Domino REST API. When you want to follow it on your own remote server, you need to replace `http://localhost` with your server address.
-
-This tutorial shows how to use the Swagger UI to:
-
-- [create a JWT token for authorization](#create-a-jwt-token-for-authorization)
-- [create a document](#create-a-document-with-swagger-ui)
-- [list views](#list-views-with-swagger-ui)
-- [view Domino REST API databases](#view-specific-domino-rest-api-database)
-
-The [Swagger UI](https://github.com/swagger-api/swagger-ui) is an OpenSource component supported and maintained by [SmartBear](https://swagger.io) and packaged into a [WebJar](https://www.webjars.org) to render the collection of definitions that constitute the Domino REST API. For an introduction, see [Swagger UI](../references/usertools/swagger.md).
-
-
-!!! note "URLs in this tutorial"
-
-    The URLs in this tutorial point to a local instance of the Domino REST API. When you want to follow it on your own remote server, you need to replace `http://localhost` with your server address.
--->
 <h2 id="_2">開始之前</h2>
+<p>您已經：</p>
 <ul>
-<li>您已經使用 <code>Demo.nsf</code> 資料庫建立了一個架構 (schema)。</li>
-<li>您已經啟用了所建立架構的資料庫表單和視圖。</li>
-<li>您已經建立了一個範圍 (scope)。</li>
+<li>使用 <code>Demo.nsf</code> 資料庫建立了一個架構 (schema)。</li>
+<li>啟用了所建立架構的資料庫表單和視圖。</li>
+<li>建立了一個範圍 (scope)。</li>
 </ul>
 <p>更多資訊，請參閱 <a href="adminui.html">使用 Admin UI</a>。</p>
 <h2 id="_3">影片教學</h2>
@@ -8135,10 +8113,6 @@ The [Swagger UI](https://github.com/swagger-api/swagger-ui) is an OpenSource com
 </li>
 </ol>
 <p>您可以將特定的 Domino REST API 資料庫分享給其他同樣使用該資料庫 Domino REST API 的開發人員，只需複製 URL 並將其發送給這些開發人員即可。</p>
-<!--If you URL encode `/api/v1/openapi?dataSource=demo`, you can create a URL to share with developers who consume the Domino REST API for that database. The URL encoded value should be appended as the "url" querystring parameter. The resulting URL will look like `http://localhost:8880/openapi/index.html?url=/api/v1/openapi%3FdataSource%3Ddemo`, where the Domino REST API database name is after the `%3D` (url encoded "=").
-
-1. In the Explore field in the banner, enter `/api/v1/openapi?dataSource=demo`. This will display the KEEP OpenAPI specification specifically for the demo database.-->
-
 <h2 id="_6">附加資訊</h2>
 <ul>
 <li>Swagger UI 首頁: <a href="https://swagger.io/tools/swagger-ui/">https://swagger.io/tools/swagger-ui/</a></li>
@@ -8164,7 +8138,7 @@ The [Swagger UI](https://github.com/swagger-api/swagger-ui) is an OpenSource com
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

@@ -3688,7 +3688,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -8175,35 +8175,6 @@
 </details>
 <p>安裝程式會將 <code>restapi</code> 任務添加到自動啟動任務中。如果使用 <code>-n</code> 選擇退出，您必須手動將 <code>KeepInstallDir</code> 鍵值添加到您的 <code>notes.ini</code> 中，然後可以在 Domino 控制台中手動發出 <code>load restapi</code> 命令。</p>
 <p>有關更多資訊，請參閱 <a href="../../../references/usingdominorestapi/restapitask.html">Domino REST API 任務</a>。</p>
-<!--## Verify the installation
-
- On a new Domino REST API installation, perform the following actions:
-
- - Create the Domino REST API directory.
- - Copy all binary files needed by Domino REST API to that directory.
- - Copy `restapi` into the Domino directory.
- - Update the `ServerTasks` variable in `notes.ini` with `restapi`.
- - Add a variable `KeepInstallDir` to the `notes.ini` pointing to the Domino REST API directory.
-
- If an exiting installation is found at the location you specified as the `restapi` directory, the following additional actions are performed:
-
- - The installer checks for a file in your Domino REST API directory named `installerFiles.txt`.
-
-   - If this file exists, the installer uses this list as the list of files to remove before proceeding.
-
-     - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-     - If you didn't specify `-u`, you will be asked if you want to upgrade, answering `A <enter>` continues, removal of the old files and installation of the new is performed.
-
-   - If this file doesn't exist, which it didn't with `Domino REST API V1`, the installer checks to see if this is V1 by checking for the existence of the `keep-core-1.9.5.jar` file in the Domino REST API directory.
-
-     - If this is V1, the installer uses the list of known V1 files before proceeding.
-         - If you specified `-u` on the command line, old files are removed and installation of the new is performed.
-         - If you didn't specify `-u`, you'll be asked if you want to upgrade. Answering `A <enter>` continues the removal of the old files and the installation of the new. Pressing any other key aborts.
-
-     - If this isn't V1, you will be notified that an unknown version has been found and if you want to proceed you will need to force an upgrade to continue. Forcing an upgrade removes ALL files from the Domino REST API directory and it's subdirectories, so take care that any files you may have put there will be removed. Domino REST API doesn't store any configuration or user files in the Domino REST API directory, only it's runtime and libraries.
-         - If you specified `-f` on the command line, all files in the Domino REST API directory structure are removed and installation of the new version is performed.
-         - If you didn't specify `-f`, you will be asked if you want to force an upgrade, answering `A <enter>` continues, all files in the REST API directory structure are remove and installation of the new is performed. Pressing any other key aborts.
- -->
 <h2 id="_2">更新環境</h2>
 <ul>
 <li>
@@ -8234,15 +8205,20 @@
 <p class="alert alert-danger">在 Linux 上，您需要仔細檢查您的檔案和目錄擁有權以及存取權限是否設定正確。<strong>強烈</strong>建議的慣例是：</p>
 <ul>
 <li>運行 Domino 伺服器的使用者：<code>notes</code>。</li>
-<li>安裝在 <code>/opt/hcl/domino</code> 的 Domino -&gt; 由 <code>root</code> 擁有。</li>
-<li>安裝在 <code>/opt/hcl/restapi</code> 的 Domino REST API -&gt; 由 <code>root</code> 擁有。</li>
-<li>Domino data 目錄 <code>/local/notesdata</code> -&gt; 由 <code>notes</code> 擁有。</li>
+<li>安裝在 <code>/opt/hcl/domino</code> 的 Domino &rarr; 由 <code>root</code> 擁有。</li>
+<li>安裝在 <code>/opt/hcl/restapi</code> 的 Domino REST API &rarr; 由 <code>root</code> 擁有。</li>
+<li>Domino data 目錄 <code>/local/notesdata</code> &rarr; 由 <code>notes</code> 擁有。</li>
 <li><code>/opt</code> 中檔案和目錄的存取權限設定為 <code>755</code>。</li>
 <li><code>/local/notesdata</code> 中目錄的存取權限設定為 <code>770</code>。</li>
 <li><code>/local/notesdata</code> 中檔案的存取權限設定為 <code>660</code>。</li>
-<li>注意：目錄需要執行標誌 (1)，否則無法存取，因此目錄的存取權限必須始終是奇數。</li>
-<li>不要在任何地方將存取權限設定為 777。</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li>目錄必須具有執行 (x) 權限才能存取。對任何需要存取的使用者類別，請使用奇數的權限數字。</li>
+<li>避免使用 777 權限。</li>
+</ul>
+</div>
 <h2 id="domino-rest-api_1">檢查 Domino REST API 是否正在運行</h2>
 <!--!!! tip "Check that the REST API is running"-->
 <p>The installation, unless told otherwise, added <code>restapi</code> to the <code>servertasks</code> in the <code>notes.ini</code>. You can check on the Domino console if the REST API is running by using <code>sh ta</code>. In case <code>restapi</code> isn't listed as a running task, load it using <code>load restapi</code>. The Domino console outputs a message on the success or failure to load.</p>
@@ -8280,7 +8256,7 @@
 </ul>
 </li>
 <li>
-<p>如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除<strong>所有</strong>檔案，因此請注意，您放在那裡的任何檔案都將被移除。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。</p>
+<p>如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除<strong>所有</strong>檔案，放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的所有內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。</p>
 <ul>
 <li>如果您在命令列上指定了 <code>-f</code>，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。</li>
 <li>如果您沒有指定 <code>-f</code>，系統會詢問您是否要強制升級。回答 <code>A &lt;enter&gt;</code> 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。</li>
@@ -8311,7 +8287,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:32:11 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

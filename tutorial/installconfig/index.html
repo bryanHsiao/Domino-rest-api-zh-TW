@@ -31,7 +31,7 @@
     
     
       
-        <title>Index - HCL Domino REST API 文件（繁體中文社群翻譯）</title>
+        <title>安裝與配置 - HCL Domino REST API 文件（繁體中文社群翻譯）</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#domino-rest-api" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳轉至
         </a>
       
@@ -169,7 +169,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              安裝與配置
             
           </span>
         </div>
@@ -3543,7 +3543,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7694,6 +7694,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -7702,91 +7704,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        下載 Domino REST API
+        安裝
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="下載 Domino REST API">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#my-hclsoftware-portal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        透過 My HCLSoftware Portal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#hcl-software-license-and-download-portal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        透過 HCL Software License and Download Portal
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#downloads-download-selected-files-file-name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        在 Downloads 頁面上，選擇要下載的檔案然後點擊 Download Selected Files，或是在 File Name 欄位中點擊您想要下載的檔案名稱。
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="在 Downloads 頁面上，選擇要下載的檔案然後點擊 Download Selected Files，或是在 File Name 欄位中點擊您想要下載的檔案名稱。">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        參數說明
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        安裝回傳代碼
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        使用回應檔
+        安裝後工作
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -7794,29 +7729,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        配置與安全性
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        解除安裝
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        接下來閱讀什麼
+        其他資訊
       
     </span>
   </a>
@@ -7909,308 +7822,26 @@
   
 
 
-  <h1>Index</h1>
-
-<h3 id="domino-rest-api">下載 Domino REST API</h3>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><strong>從 Domino REST API 1.0.9 版本開始</strong>，將有四個安裝檔案可供下載。其中兩個用於 Domino 12，另外兩個用於 Domino 14。<strong>例如</strong>：</p>
-<p>對於 Domino 12</p>
-<ul>
-<li><code>Domino_REST_API_V1.0.9_R12_Docker.tar.gz</code></li>
-<li><code>Domino_REST_API_V1.0.9_R12_Installer.tar.gz</code></li>
-</ul>
-<p>對於 Domino 14</p>
-<ul>
-<li><code>Domino_REST_API_V1.0.9_R14_Docker.tar.gz</code></li>
-<li><code>Domino_REST_API_V1.0.9_R14_Installer.tar.gz</code></li>
-</ul>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">重要</p>
-<ul>
-<li>對於 <strong>Domino 客戶</strong>，請透過 <a href="#via-my-hclsoftware-portal">My HCLSoftware Portal</a> 下載 Domino REST API。</li>
-<li>對於 <strong>Volt MX Go 客戶</strong>，請透過 <a href="#via-hcl-software-license-and-download-portal">HCL Software License and Download Portal</a> 或 <a href="#via-my-hclsoftware-portal">My HCLSoftware Portal</a> 下載 Domino REST API。</li>
-</ul>
-</div>
-<h4 id="my-hclsoftware-portal">透過 My HCLSoftware Portal</h4>
-<ol>
-<li>
-<p>前往 <a href="https://my.hcltechsw.com/" rel="noopener noreferrer" target="_blank" title="Opens a new tab">My HCLSoftware Portal</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />。</p>
-</li>
-<li>
-<p>在登陸頁面上，點擊 <strong>Sign in</strong>。</p>
-</li>
-<li>在登入頁面上，使用您的憑證登入。</li>
-<li>在 <strong>Software Downloads</strong> 頁面上，點擊 <strong>HCL Domino</strong>。</li>
-<li>在 <strong>HCL Domino</strong> 頁面上，前往 <strong>Tools, Connectors, and Integrators</strong> 區段並點擊 <strong>Domino REST API</strong>。</li>
-<li>在 <strong>Releases</strong> 下，點擊您想要下載的版本。</li>
-<li>在 <strong>Downloads</strong> 下，點擊您想要下載的檔案對應的 <strong>Direct download</strong> 圖示。</li>
-</ol>
-<h4 id="hcl-software-license-and-download-portal">透過 HCL Software License and Download Portal</h4>
-<ol>
-<li>
-<p>前往 <a href="https://hclsoftware.flexnetoperations.com/" rel="noopener noreferrer" target="_blank" title="Opens a new tab">HCL Software License and Download Portal</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />。</p>
-</li>
-<li>
-<p>在登入頁面上，輸入您的使用者名稱並點擊 <strong>Next</strong>。<strong>License &amp; Download Portal</strong> 首頁將會開啟。</p>
-</li>
-<li>在 <strong>License &amp; Download Portal</strong> 首頁上，前往 <strong>Your Downloads</strong> 並搜尋並點擊 <strong>HCL Domino</strong>。<strong>Download Packages</strong> 頁面將會開啟。</li>
-<li>在 <strong>Download Packages</strong> 頁面的 <strong>New Versions</strong> 頁籤下，選擇您想要下載的 HCL Domino REST API 版本。</li>
-<li>在 <strong>Software Terms and Conditions</strong> 頁面上，針對 <strong>EULA Agreement</strong> 點擊 <strong>I agree</strong>。</li>
-<li>
-<p>在 <strong>Downloads</strong> 頁面上，選擇要下載的檔案然後點擊 <strong>Download Selected Files</strong>，或是在 <strong>File Name</strong> 欄位中點擊您想要下載的檔案名稱。</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>當第一次點擊 <strong>Download Selected Files</strong> 下載檔案時，您需要安裝一次 <strong>Download Manager Interface</strong>。請按照下載和安裝說明進行操作。安裝 <strong>Download Manager Interface</strong> 後，您可以恢復下載。</p>
-</div>
-</li>
-</ol>
-<p>--<strong>選項 2</strong></p>
-<ol>
-<li>
-<p>前往 <a href="https://hclsoftware.flexnetoperations.com/" rel="noopener noreferrer" target="_blank" title="Opens a new tab">HCL Software License and Download Portal</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />。</p>
-</li>
-<li>
-<p>在登入頁面上，輸入您的使用者名稱並點擊 <strong>Next</strong>。<strong>License &amp; Download Portal</strong> 首頁將會開啟。</p>
-</li>
-<li>前往 <strong>Downloads</strong> &rarr; <strong>Search Downloads</strong>。</li>
-<li>在 <strong>Download Search</strong> 頁面上，在 <strong>Search for</strong> 欄位中輸入 <code>HCL Domino REST API</code>，然後點擊 <strong>Search</strong>。</li>
-<li>從搜尋結果中選擇您想要下載的 HCL Domino REST API 版本。</li>
-<li>在 <strong>Software Terms and Conditions</strong> 頁面上，針對 <strong>EULA Agreement</strong> 點擊 <strong>I agree</strong>。</li>
-<li>
-<h2 id="downloads-download-selected-files-file-name">在 <strong>Downloads</strong> 頁面上，選擇要下載的檔案然後點擊 <strong>Download Selected Files</strong>，或是在 <strong>File Name</strong> 欄位中點擊您想要下載的檔案名稱。</h2>
-</li>
-</ol>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>如果您下載了 <code>Domino REST API Installer</code>，請在安裝前解壓縮 <code>.tar.gz</code> 檔案。</p>
-<p>根據您的作業系統執行以下操作：</p>
+<h1 id="_1">安裝與配置</h1>
+<p>本指南概述安裝 Domino REST API 的步驟，以及安裝後完成生產就緒部署所需的配置工作，確保您的 Domino 應用程式具備完整功能和安全的介面。</p>
+<h2 id="_2"><a href="install/index.html">安裝</a></h2>
+<p>詳細說明安裝 Domino REST API 的必要步驟：先確認您的系統符合所需規格，接著下載安裝程式，最後在相容的平台上安裝 Domino REST API。</p>
+<h2 id="_3"><a href="configuration/index.html">安裝後工作</a></h2>
+<p>詳細說明完成 Domino REST API 生產就緒部署所需的配置工作。</p>
+<h2 id="_4">其他資訊</h2>
+<p>完成安裝與安裝後工作之後：</p>
 <ul>
 <li>
-<p><code>macOS</code> / <code>linux</code> - 執行以下命令：
-     <code>tar xvf ./Domino_REST_API_V1_Installer.tar.gz --no-same-owner --no-same-permissions</code></p>
+<p>完成<a href="../walkthrough/index.html">逐步引導教學</a>。</p>
 </li>
 <li>
-<p><code>Windows</code> - 較新版本的 Windows 支援透過檔案總管解壓縮 <code>.tar.gz</code>，大多數第三方壓縮工具也支援解壓縮 <code>.tar.gz</code> -- 請參閱您的第三方工具文件以獲取更多資訊。</p>
-</li>
-</ul>
-<p>解壓縮 tar.gz 檔案時，您可以忽略任何以 <code>Ignoring unknown extended header keyword</code> 開頭的警告。</p>
-</div>
-<p>Domino REST API 可以安裝在：</p>
-<ul>
-<li>
-<p><a href="../installconfig/mac.md">macOS</a> 上的 Notes Client</p>
+<p>了解 <a href="../swagger.html">Swagger UI</a>。</p>
 </li>
 <li>
-<p><a href="../installconfig/win.md">Windows</a> 上的 Notes Client</p>
+<p>當您準備好調整預設配置時，請參閱<a href="../../references/configuration/understandingconfig.html">配置概覽</a>，了解如何進行調整。</p>
 </li>
 <li>
-<p><a href="../installconfig/win.md">Windows</a> 上的 Domino Server</p>
-</li>
-<li>
-<p><a href="../installconfig/linux.md">Linux</a> 上的 Domino Server</p>
-</li>
-<li>
-<p><a href="../installconfig/docker.md">Docker 或 Kubernetes</a> 上的 Domino Server
--- <a href="../installconfig/helm.md">Kubernetes</a> 上的 Domino Server--</p>
-</li>
-</ul>
-<p>除了 Kubernetes 或 Docker 使用容器（俗稱 Docker）映像檔外，所有平台都使用基於 Java 的安裝程式。您可以從您的 HCL Software License and Download Portal 或 My HCLSoftware Portal 帳戶下載安裝程式和 Docker 映像檔。如有任何問題，請聯繫您的 HCL 經銷商。</p>
-<div class="admonition warning">
-<p class="admonition-title">您確實關閉了 Domino，對吧？</p>
-<p>強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 <code>notes.ini</code>，這可能會與正在運行的 Domino 伺服器發生衝突。</p>
-</div>
-<p>安裝程式需要一系列參數：</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>sudo<span class="o">]</span><span class="w"> </span>java<span class="w"> </span>-jar<span class="w"> </span>restapiInstall.jar<span class="w"> </span><span class="o">[</span>-ahnsyV<span class="o">]</span><span class="w"> </span>-d<span class="o">=</span>&lt;dataDir&gt;<span class="w"> </span>-i<span class="o">=</span>&lt;notesIni&gt;<span class="w"> </span>-r<span class="o">=</span>&lt;restapiDir&gt;<span class="w"> </span>-p<span class="o">=</span>&lt;programDir&gt;
-</code></pre></div>
-<p>"jarfilename.md"</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Notes 和 Domino 會在您的電腦上安裝 JVM。您可以並且應該使用它來進行安裝。</p>
-<ul>
-<li>在 Linux 上，<code>/opt/hcl/domino/notes/latest/linux/jvm/bin</code></li>
-<li>在 Windows 上，<code>&lt;Notes installation directory&gt;/jvm/bin</code> (例如：<code>Program Files/HCL/Notes/jvm/bin</code>)</li>
-</ul>
-<p>您也可以透過開啟命令提示字元，前往安裝位置，然後輸入 <code>java -version</code> 來驗證 Java 版本。</p>
-</div>
-<h3 id="_1">參數說明</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">簡寫</th>
-<th>完整參數</th>
-<th style="text-align: center;">必要</th>
-<th>描述</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><code>-d</code></td>
-<td><code>--dataDir=&lt;dataDir&gt;</code></td>
-<td style="text-align: center;">✓</td>
-<td>您的 HCL Notes 或 Domino data 目錄。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-i</code></td>
-<td><code>--ini=&lt;notesIni&gt;</code></td>
-<td style="text-align: center;">✓</td>
-<td>HCL Notes/Domino notes.ini 檔案。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-r</code></td>
-<td><code>--restapiDir=&lt;restapiDir&gt;</code></td>
-<td style="text-align: center;">✓</td>
-<td>安裝 Domino REST API 檔案的目錄。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-p</code></td>
-<td><code>--programDir=&lt;programDir&gt;</code></td>
-<td style="text-align: center;">✓</td>
-<td>安裝 HCL Notes 或 Domino 的目錄。</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td></td>
-<td style="text-align: center;"></td>
-<td></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-u</code></td>
-<td><code>--upgrade</code></td>
-<td style="text-align: center;"></td>
-<td>從舊版本執行升級。升級將從 rest API 目錄中移除已知的<br />程式檔案和函式庫，並將新版本安裝到<br />同一目錄中。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-f</code></td>
-<td><code>--forceUpgrade</code></td>
-<td style="text-align: center;"></td>
-<td>不考慮舊版本強制執行升級。如果在 rest API 目錄中發現未知<br />版本或意外檔案，此選項將在安裝新版本之前<br />先刪除 rest API 目錄及其子目錄的全部內容。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-a</code></td>
-<td><code>--accept</code></td>
-<td style="text-align: center;"></td>
-<td>自動接受條款與條件。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-h</code></td>
-<td><code>--help</code></td>
-<td style="text-align: center;"></td>
-<td>顯示此說明訊息並退出。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-n</code></td>
-<td><code>--noIniUpdates</code></td>
-<td style="text-align: center;"></td>
-<td>安裝檔案，顯示更新的 ini 項目但不寫入。您需要負責自行更新 <a href="../../references/usingdominorestapi/restapitask.html"><code>notes.ini</code></a>，特別是將 <code>restapi</code> 添加到 <code>servertasks</code> 以自動啟動 REST API</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-o</code></td>
-<td><code>--oneTouchInstall</code></td>
-<td style="text-align: center;"></td>
-<td>如果將 restapi 作為 Domino One Touch Install 的一部分進行安裝，請使用此選項<br />以防止檢查 Notes / Domino 目錄和 notes.ini。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-y</code></td>
-<td><code>--dryRun</code></td>
-<td style="text-align: center;"></td>
-<td>不實際複製或更改檔案和設定。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-s</code></td>
-<td><code>--skipDirectoryCheck</code></td>
-<td style="text-align: center;"></td>
-<td>如果程式和資料目錄包含 Notes 或 Domino，則跳過檢查。</td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>-V</code></td>
-<td><code>--version</code></td>
-<td style="text-align: center;"></td>
-<td>列印版本資訊並退出。</td>
-</tr>
-</tbody>
-</table>
-<h3 id="_2">安裝回傳代碼</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">代碼</th>
-<th>說明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">0</td>
-<td>操作完成，無已知錯誤。</td>
-</tr>
-<tr>
-<td style="text-align: center;">1</td>
-<td>未接受授權。</td>
-</tr>
-<tr>
-<td style="text-align: center;">2</td>
-<td>無法確定安裝類型或不支援。</td>
-</tr>
-<tr>
-<td style="text-align: center;">3</td>
-<td>檢查/建立安裝目錄失敗。</td>
-</tr>
-<tr>
-<td style="text-align: center;">4</td>
-<td>解壓縮 Domino REST API 二進位檔和 JAR 失敗。</td>
-</tr>
-<tr>
-<td style="text-align: center;">5</td>
-<td>建立啟動 script/cmd 失敗。</td>
-</tr>
-<tr>
-<td style="text-align: center;">6</td>
-<td>更新 <code>notes.ini</code> 失敗。</td>
-</tr>
-<tr>
-<td style="text-align: center;">7</td>
-<td>使用者中止升級（在繼續升級前錯過了最後的 <strong>A</strong>）。</br></br>要解決此問題，請確保在按 <strong>[Enter]</strong> 繼續升級之前輸入 <strong>A</strong>。</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>您可以使用回應檔（見下文）來提供參數。</p>
-</div>
-<h3 id="_3">使用回應檔</h3>
-<p>除了在命令列上提供所有參數外，還可以使用<a href="https://picocli.info/#AtFiles">回應檔</a>呼叫 Domino REST API 安裝程式：</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>sudo<span class="o">]</span><span class="w"> </span>java<span class="w"> </span>-jar<span class="w"> </span>restapiInstaller.jar<span class="w"> </span>@responses.txt
-</code></pre></div>
-<p>該檔案每行包含一個參數。以 <code>#</code> 開頭的行會被忽略。帶有 <code>\</code> 的變數需要轉義為 <code>\\</code>：</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># 安裝程式回應檔範例</span>
-<span class="na">--dataDir</span><span class="o">=</span><span class="s">D:</span><span class="se">\\</span><span class="s">Domino</span><span class="se">\\</span><span class="s">data</span>
-<span class="na">--ini</span><span class="o">=</span><span class="s">D:</span><span class="se">\\</span><span class="s">Domino</span><span class="se">\\</span><span class="s">data</span><span class="se">\\</span><span class="s">notes.ini</span>
-<span class="na">--restapiDir</span><span class="o">=</span><span class="s">C:</span><span class="se">\\</span><span class="s">Program Files</span><span class="se">\\</span><span class="s">HCL</span><span class="se">\\</span><span class="s">restapi</span>
-<span class="na">--programDir</span><span class="o">=</span><span class="s">C:</span><span class="se">\\</span><span class="s">Program Files</span><span class="se">\\</span><span class="s">HCL</span><span class="se">\\</span><span class="s">Domino</span>
-<span class="na">--accept</span>
-</code></pre></div>
-<h2 id="_4">配置與安全性</h2>
-<p>Domino REST API 預先配置了允許您立即開始使用的設定。它將在連接埠 <strong>8880</strong> 上運行 <strong>http</strong>（非 https）。但是，在部署到生產環境之前，您應該熟悉所有<a href="../../references/configuration/parameters.html">配置參數</a>和<a href="../../references/security/index.html">安全性</a>設定。</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Domino REST API 遵循所有 Domino 存取控制機制，不允許匿名存取。有關更多資訊，請參閱<a href="../../references/accesscontrol.html">存取控制</a>。</p>
-</div>
-<h2 id="_5">解除安裝</h2>
-<p>請按照此<a href="../../howto/install/uninstall.html">指南</a>從您的系統中移除 Domino REST API。</p>
-<h2 id="_6">接下來閱讀什麼</h2>
-<ul>
-<li>
-<p>完成 <a href="../walkthrough/index.html">walkthrough tutorial</a>。</p>
-</li>
-<li>
-<p>了解 <a href="../swagger.html">OpenAPI Swagger UI</a>。</p>
-</li>
-<li>
-<p><a href="../../references/understandingconfig.md">了解配置</a>，一旦您準備好調整預設配置，您需要了解如何進行。</p>
-</li>
-<li>
-<p><a href="../../references/usingdominorestapi/keepapplications.html#hosting-static-applications">託管靜態應用程式</a>，通常稱為單頁應用程式 (SPA) 或瀏覽器應用程式。<a href="../walkthrough/index.html">教學</a>中有<a href="../walkthrough/lab-07.html">一個範例</a>。</p>
+<p>了解<a href="../../references/usingdominorestapi/keepapplications.html#hosting-static-applications">託管靜態應用程式</a>，通常稱為單頁應用程式 (SPA) 或瀏覽器應用程式。<a href="../walkthrough/index.html">教學</a>中有<a href="../walkthrough/lab-07.html">一個範例</a>可供參考。</p>
 </li>
 </ul>
 
@@ -8233,7 +7864,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

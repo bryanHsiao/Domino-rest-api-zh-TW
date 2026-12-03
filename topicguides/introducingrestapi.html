@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -8011,8 +8011,6 @@
 <p>HCL Domino REST API 提供了一個安全的 REST API，可用於存取 HCL Domino 伺服器和資料庫。</p>
 <p>Domino REST API 運行在 Windows/Linux/Mac 上的 Domino 和/或您的 Notes 客戶端上。擁有 Notes 和 Domino 使用經驗的人可以<a href="../tutorial/quickstart.html">快速上手</a> Domino REST API。</p>
 <p>Domino REST API 基於行業標準，允許從其他平台存取 Notes 和 Domino，遵循標準 API，具有可擴展性，並使用 Notes 和 Domino 的安全模型。Domino REST API 還將權力交還給開發人員，讓他們可以使用自己喜歡的程式語言進行開發。</p>
-<!--![Domino REST API](../assets/images/svg/DominoKeepAPI.svg)-->
-
 <p><em>您可以點擊圖片中的主題以了解更多資訊。</em></p>
 <object type="image/svg+xml" data="../assets/images/svg/keepblockdiagram.svg" width="100%">
 打開 <a href="../assets/images/svg/keepblockdiagram.svg">概覽</a>
@@ -8029,7 +8027,7 @@
 <p><img alt="Barbican1" src="../assets/images/BarbicanInActionPart1.png" /></p>
 <p>例如，在員工提交費用報告的情況下，批准者和員工只能編輯與其角色相對應的欄位。批准者可能只能批准和添加備註，而員工可能只能提供主題、描述和成本。</p>
 <p>這種透過配置管理的細粒度存取控制是 Domino REST API 獨一無二的地方。</p>
-<p>此外，在 Domino REST API 中，我們構建了現代 REST API，旨在將 Notes 和 Domino 帶入當前市場。Domino REST API 為 Domino 添加了 OpenAPI 指定的 REST API，並允許後者透過 http、https 或 http/2 與任何伺服器或客戶端通訊。使用 Domino REST API，任何使用 https 通訊的應用程式都可以存取 Domino 資料庫中的資料，從而將這些資料的可用性擴展到 Notes 客戶端之外。</p>
+<p>此外，在 Domino REST API 中，我們構建了現代 REST API，旨在將 Notes 和 Domino 帶入當前市場。Domino REST API 為 Domino 添加了 OpenAPI 指定的 REST API，並允許後者透過 HTTP、HTTPS 或 HTTP/2 與任何伺服器或客戶端通訊。使用 Domino REST API，任何使用 HTTPS 通訊的應用程式都可以存取 Domino 資料庫中的資料，從而將這些資料的可用性擴展到 Notes 客戶端之外。</p>
 <p><img alt="Basic KEEP Diagram" src="../assets/images/svg/Basic_KEEP_Diagram.svg" /></p>
 <p>例如，以前只能在 Notes 客戶端中查看的 Domino 資料庫資料，現在可以使用 Domino REST API 在行動應用程式上查看。請參閱 <a href="usecases.html">使用案例</a> 以獲取更多範例。</p>
 <p>Domino REST API 安全且符合標準，使其成為您的 Notes 和 Domino 生態系統的正確選擇。</p>
@@ -8046,22 +8044,22 @@
 <p>Domino REST API 旨在與以下應用程式配合使用：</p>
 <ul>
 <li>
-<p>直接存取 Domino 伺服器的桌面應用程式，可以用任何語言編寫，例如 Java、C#、Rust、<a href="https://www.electronjs.org/">Electron</a>、<a href="https://jupyter.org/">Jupyter</a>、<a href="https://www.python.org/">Python</a> 等。</p>
+<p>直接存取 Domino 伺服器的桌面應用程式，可以用任何語言編寫，例如 Java、C#、Rust、<a href="https://www.electronjs.org/">Electron</a>、<a href="https://jupyter.org/">Jupyter</a>、<a href="https://www.python.org/">Python</a></p>
 </li>
 <li>
-<p>託管在 Domino REST API 或其他地方的基於瀏覽器的應用程式，使用 HTML 和 JavaScript 編寫，例如 <a href="https://reactjs.org/">ReactJS</a>、<a href="https://vuejs.org/">VueJS</a>、<a href="https://svelte.dev/">Svelte</a>、<a href="https://angular.io/">Angular</a>、<a href="http://vanilla-js.com/">VanillaJS</a> 等。</p>
+<p>託管在 Domino REST API 或其他地方的基於瀏覽器的應用程式，使用 HTML 和 JavaScript 編寫，例如 <a href="https://reactjs.org/">ReactJS</a>、<a href="https://vuejs.org/">VueJS</a>、<a href="https://svelte.dev/">Svelte</a>、<a href="https://angular.io/">Angular</a>、<a href="http://vanilla-js.com/">VanillaJS</a></p>
 </li>
 <li>
-<p>基於應用程式伺服器的應用程式，例如 <a href="https://nodejs.org/en/">NodeJS</a>、<a href="https://www.hcltechsw.com/dx">HCL DX</a>、<a href="https://spring.io/projects/spring-framework">Spring</a>、<a href="https://spring.io/projects/spring-boot">SpringBoot</a>、<a href="https://vaadin.com">Vaadin</a>、<a href="https://vertx.io">Vert.x</a>、<a href="https://quarkus.io">Quarkus</a>、<a href="https://www.php.net/">PHP</a>、<a href="https://wordpress.com/">Wordpress</a>。</p>
+<p>基於應用程式伺服器的應用程式，例如 <a href="https://nodejs.org/en/">NodeJS</a>、<a href="https://www.hcltechsw.com/dx">HCL DX</a>、<a href="https://spring.io/projects/spring-framework">Spring</a>、<a href="https://spring.io/projects/spring-boot">SpringBoot</a>、<a href="https://vaadin.com">Vaadin</a>、<a href="https://vertx.io">Vert.x</a>、<a href="https://quarkus.io">Quarkus</a>、<a href="https://www.php.net/">PHP</a>、<a href="https://wordpress.com/">WordPress</a></p>
 </li>
 <li>
-<p>命令列介面 (CLI)，包括但不限於 <a href="../references/usertools.html">curl</a>。</p>
+<p>命令列介面 (CLI)，包括但不限於 <a href="../references/usertools.html">curl</a></p>
 </li>
 <li>
-<p><a href="https://www.odata.org">OData</a> 感知應用程式（例如 SAP、Salesforce、Microsoft Excel、<a href="https://help.tableau.com/current/pro/desktop/en-us/examples_odata.htm">Tableau</a> 等）。</p>
+<p><a href="https://www.odata.org">OData</a> 感知應用程式，例如 SAP、Salesforce、Microsoft Excel、<a href="https://help.tableau.com/current/pro/desktop/en-us/examples_odata.htm">Tableau</a></p>
 </li>
 <li>
-<p>低程式碼環境，如 <a href="https://www.hcltechsw.com/volt-mx">HCL Volt MX</a>、<a href="https://nodered.org/">NodeRED</a> 或其他。</p>
+<p>低程式碼環境，如 <a href="https://www.hcltechsw.com/volt-mx">HCL Volt MX</a>、<a href="https://nodered.org/">NodeRED</a></p>
 </li>
 </ul>
 <h3 id="domino-rest-api_3">Domino REST API 是安全的</h3>
@@ -8075,7 +8073,7 @@
 <h3 id="schemascope-app-web-gui">用於 Schema、Scope 和 App 管理的 Web GUI</h3>
 <p>我們提供了一個 <a href="../references/usingwebui/index.html">Web UI</a>，方便管理 Schema（架構）、Scope（範圍）和應用程式。</p>
 <h3 id="_2">設計、管理和資料</h3>
-<p>除了應用程式設計和管理功能外，Domino REST API 還允許對文件進行 CRUD 操作、檢索集合（即視圖和資料夾）、執行查詢以及提交存取控制、設計和程式碼，同時維護和擴展 Domino 的安全模型。</p>
+<p>除了應用程式設計和管理功能外，Domino REST API 還支援對文件進行 CRUD 操作、檢索集合（視圖和資料夾）、執行查詢，以及提交存取控制、設計和程式碼元素，同時維護和擴展 Domino 的安全模型。</p>
 
 
 
@@ -8096,7 +8094,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -5325,17 +5325,6 @@
     <span class="md-ellipsis">
       
         角色
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        待辦事項清單
       
     </span>
   </a>
@@ -7893,17 +7882,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        待辦事項清單
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -7976,15 +7954,15 @@
 <p>HCL Domino REST API 是連接 Notes &amp; Domino 與現代 REST API 的中介軟體，主要消費和生產 JSON 資料。每個元素都有其自己的屬性（您可能會稱之為怪癖），需要考慮和決策。畢竟，設計功能就是在相互競爭的方法之間平衡權衡。</p>
 <p><a href="../assets/images/UnderstandingKEEP.png"><img alt="Understanding Domino REST API" src="../assets/images/UnderstandingKEEP640.png" /></a></p>
 <h2 id="note-api">Note 可以包含任何東西；API 不應該</h2>
-<p>Notes 資料庫中的文件 note（又稱文件）可以包含任意數量的項目（俗稱 <em>欄位</em> - 這其實不準確），這些項目完全獨立，描述了它們的資料類型、基數（單值、多值）和內容。與任何定義欄位的表單沒有固定的關係。</p>
+<p>Notes 資料庫中的文件 note（又稱文件）可以包含任意數量的項目。這些項目通常被稱為 <em>欄位</em>，但這個說法其實不準確。這些項目是自成一體的，描述了它們的資料類型、基數（單值或多值）和內容。與任何定義欄位的表單沒有固定的關係。</p>
 <p>按照 <em>慣例</em>，文件包含一個名為 <code>Form</code> 的項目，指向文件暫時可能包含的內容。<strong>暫時！</strong> 文件可能不包含所引用表單中每個欄位的項目，可能包含由操作、代理或外部程式碼建立的項目，而這些項目在表單中沒有匹配的欄位，或者項目的資料類型與欄位定義不匹配。</p>
 <p>此外，文件在其生命週期中可能會使用不同的表單查看，和/或更改其表單項目的值。</p>
-<p>這些自由的功能不適合在 API 中公開。一個聲明「你會得到一些 JSON，但我們不能告訴你是什麼」的 API 用處有限。因此，我們考慮了如何定義要公開的資料形狀。我們最初的方法是在運行時直接使用表單設計，但發現這太受限制了。現在，<em>Schema（架構）和 Scope（範圍）管理 UI</em>（又稱 Admin UI）使用表單設計作為輸入來定義接近 <a href="https://json-schema.org">JSON Schema</a> 的架構。我們最終的決定/限制是：</p>
+<p>這些自由的功能不適合在 API 中公開。一個聲明「你會得到一些 JSON，但我們不能告訴你是什麼」的 API 用處有限。因此，如何定義要公開的資料形狀始終是需要考量的問題。我們最初的方法是在運行時直接使用表單設計，但發現這太受限制了。現在，<em>Schema（架構）和 Scope（範圍）管理 UI</em>（又稱 <strong>Admin UI</strong>）使用表單設計作為輸入來定義接近 <a href="https://json-schema.org">JSON Schema</a> 的架構。我們最終的決定/限制是：</p>
 <ul>
 <li>我們使用 <code>form</code> 項目的值將文件連結到 1:n 個架構。</li>
-<li>沒有 <code>form</code> 項目的文件在 API 中不可用，但可以對視圖/表單做出貢獻。</li>
+<li>沒有 <code>form</code> 項目的文件在 API 中不可用，但可以對視圖和表單做出貢獻。</li>
 <li>如果表單項目的值沒有匹配的架構定義，則它在 UI 中不可用。</li>
-<li>任何啟用的 <em>表單</em> 都有 1:n 個架構。在 Domino REST API 中，它們被稱為 <code>mode</code> 或 <code>formMode</code>。</li>
+<li>任何啟用的 <code>form</code> 都有 1:n 個架構。在 Domino REST API 中，它們被稱為 <code>mode</code> 或 <code>formMode</code>。</li>
 <li>您可以使用 API 為不存在的表單建立架構。這是有效的，因為我們使用的是文件表單項目的值，而不是表單本身。</li>
 <li>特定使用者可以使用哪種模式由 <code>@Formula</code> 決定，該公式可以包含項目值、使用者名稱、群組和角色進行計算。這允許在 API 層面上映射權限和工作流程。</li>
 <li>讀取和寫入將 note 項目值強制轉換為架構中定義的值。多值欄位作為陣列傳遞，而單值作為純量傳遞，無論項目內容為何。</li>
@@ -8025,7 +8003,7 @@
 <li>在 OAuth 週期中，如果應用程式請求未定義的範圍或未知的回調，請求將被拒絕。</li>
 </ul>
 <h2 id="rich-text">Rich Text (富文本)</h2>
-<p>在 <a href="../references/usingdominorestapi/richtext/index.html">深入細節</a> 之前，先回顧一下 IT 歷史。<a href="https://en.wikipedia.org/wiki/Rich_Text_Format">Rich Text (RTF)</a> 由 Microsoft 於 1987 年指定。Notes/Domino 使用類似的規範。它本質上是一種容器格式，旨在託管 <a href="https://www.youtube.com/watch?v=_mZBa3sqTrI">純文字</a>、格式化文字、圖片、附件、嵌入物件和佈局資訊。它是 <a href="https://twitter.com/jordwalke/status/1272431278868987904">空白敏感的</a>，這是一個花哨的術語，意思是：能夠通過重複按空白鍵來「格式化」某些內容。</p>
+<p>在 <a href="../references/usingdominorestapi/richtext/index.html">深入細節</a> 之前，先回顧一下 IT 歷史。<a href="https://en.wikipedia.org/wiki/Rich_Text_Format">Rich Text (RTF)</a> 由 Microsoft 於 1987 年指定。Notes/Domino 使用類似的規範。它本質上是一種容器格式，旨在支援 <a href="https://www.youtube.com/watch?v=_mZBa3sqTrI">純文字</a>、格式化文字、圖片、附件、嵌入物件和佈局資訊。它是 <a href="https://twitter.com/jordwalke/status/1272431278868987904">空白敏感的</a>，這是一個花哨的術語，意思是：能夠通過重複按空白鍵來「格式化」某些內容。</p>
 <p>今天類似這些功能的容器格式有 <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-376/">ECMA-376 (ISO/IEC-29500)</a> (又稱 Office Open XML)、<a href="http://www.oasis-open.org/committees/download.php/19274/OpenDocument-v1.0ed2-cs1.pdf">ISO/IEC 26300:2006</a> (又稱 Open Document Format)，它們都是基於 XML 的，以及廣泛用於電子郵件的 <a href="https://datatracker.ietf.org/doc/html/rfc1341">MIME (RFC 1341)</a>。主要用於文字處理器的 XML 格式不是 Web 原生的，而 MIME 沒有規定（畢竟它是 <strong>多用途</strong> 的）其內容部分 <strong>並且</strong> 也不是 Web 瀏覽器原生的。</p>
 <p>基於源環境和目標環境的這種不匹配，我們設計了 Domino REST API 中 <a href="../references/usingdominorestapi/richtext/index.html">處理 Rich Text</a> 的選項。</p>
 <h2 id="_4">角色</h2>
@@ -8033,16 +8011,16 @@
 <li><strong>Domino 開發人員</strong>：建立定義 NSF 資料庫中可存取資料的 <strong>架構 (schema)</strong>。</li>
 <li><strong>Domino 管理員</strong>：建立並啟用定義如何存取資料的 <strong>範圍 (scope)</strong>。還建立（可選）具有 <code>client_id</code> 和 <code>client_secret</code> 屬性的 OAuth 相容應用程式。</li>
 <li><strong>Volt MX 管理員</strong>：配置 Volt MX 的 foundry 中介軟體，使用 foundry Domino REST API 適配器與 Domino REST API 互動。</li>
-<li><strong>應用程式開發人員</strong>：利用 Domino REST API 端點、Volt MX 服務和前端工具（如 Volt MX Iris、VS Code 或任何選擇的工具和框架）開發應用程式。</li>
+<li><strong>應用程式開發人員</strong>：利用 Domino REST API 端點、Volt MX 服務和前端工具（如 Volt Iris、VS Code 或任何選擇的工具和框架）開發應用程式。</li>
 </ul>
 <p>在 <a href="../references/usingdominorestapi/roles.html">Domino REST API 角色</a> 中閱讀更多關於它們的資訊。</p>
-<h2 id="_5">待辦事項清單</h2>
-<p>我們還沒完成：</p>
-<ul>
-<li>架構醫生：比較架構和表單以標記不一致之處</li>
-<li>表單/文件掃描：檢查文件是否包含邊緣情況</li>
-<li>JSON schema 的更多選項</li>
-</ul>
+<!--
+## On the to-do list
+
+- Schema doctor comparing schema to form to flag inconsistencies
+- Form / document scan: check if documents contain edge cases
+- More options of the JSON schema
+-->
 
 
 
@@ -8063,7 +8041,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

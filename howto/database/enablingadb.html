@@ -3541,7 +3541,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -8348,7 +8348,7 @@
 <p>勇敢的開發人員可以使用 Domino designer 來建立或更新 schema。如果您手動修改 schema,請確保重新整理 schema 快取,詳細資訊請參閱 <a href="../../references/usingdominorestapi/restapitask.html#domino-rest-api-task-commands"><strong>Domino REST API task</strong></a>。</p>
 </li>
 <li>
-<p><strong>將 schema 連結到 scope</strong> scope 配置儲存在 <code>KeepConfig.nsf</code> 資料庫中。<code>scope</code> 和 <code>schema</code> 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 <code>dataSource</code> 的值。您可以使用 API 或 Admin UI 建立 scope。</p>
+<p><strong>將 schema 連結到 scope</strong> scope 配置儲存在 <code>KeepConfig.nsf</code> 資料庫中。<code>scope</code> 和 <code>schema</code> 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 <code>dataSource</code> 的值。您可以使用 API 或 <strong>Admin UI</strong> 建立 scope。</p>
 </li>
 <li>
 <p>可選 <strong>建立 OAuth 應用程式</strong> 當您使用 Domino REST API 作為您的 IdP 時,您可以建立一個或多個可以存取一個或多個已定義 scope 的 OAuth 應用程式。</p>
@@ -8358,7 +8358,7 @@
 <p>schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、文件和代理程式。對文件的存取是透過存取其 <code>Form</code> 項目並使用該值來查找存取定義來控制的,在 Domino REST API 的術語中稱為 <code>Mode</code>,它定義了可讀取或可寫入的項目名稱和屬性。</p>
 <p>由於確切的術語冗長,而且通俗地說通常不區分 document/item 和 form/field,簡短的版本是 <em>Domino REST API schema 控制對表單和欄位的存取</em>。</p>
 <p><img alt="From DB to schema to scope" src="../../assets/images/KeepSchemaToApp.png" /></p>
-<p>雖然 Admin UI 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。</p>
+<p>雖然 <strong>Admin UI</strong> 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。</p>
 <h2 id="schema">Schema 元件</h2>
 <!-- prettier-ignore -->
 <div class="admonition tip">
@@ -8381,15 +8381,15 @@
 </tr>
 <tr>
 <td><strong>description</strong></td>
-<td>在 Admin UI 中可見</td>
+<td>在 <strong>Admin UI</strong> 中可見</td>
 </tr>
 <tr>
 <td><strong>nsfPath</strong></td>
-<td>相對於資料目錄的 nsf 路徑</td>
+<td>相對於資料目錄的 NSF 路徑</td>
 </tr>
 <tr>
 <td><strong>iconName</strong></td>
-<td>UI 中使用的圖示名稱(固定集)。替代 <code>icon</code> 可以包含 Base64 svg</td>
+<td>UI 中使用的圖示名稱(固定集)。替代 <code>icon</code> 可以包含 Base64 SVG</td>
 </tr>
 <tr>
 <td><strong>isActive</strong></td>
@@ -8405,7 +8405,7 @@
 </tr>
 <tr>
 <td><strong>formulaEngine</strong></td>
-<td>domino(目前唯一選項)</td>
+<td>domino</td>
 </tr>
 <tr>
 <td><strong>openAccess</strong></td>
@@ -8442,57 +8442,56 @@
 </tbody>
 </table>
 <h3 id="views">Views</h3>
-<p>描述名稱、別名(如果有)和視圖設計元素的 UNID 的項目陣列。
-視圖將顯示包含的所有欄位。</p>
+<p>描述名稱、別名(如果有)和視圖設計元素的 UNID 的項目陣列。視圖將顯示包含的所有欄位。</p>
 <p><img alt="Schema component View" src="../../assets/images/SchemaView.png" /></p>
 <h3 id="agents">Agents</h3>
 <p>可以從 REST 端點呼叫的代理程式名稱陣列。API 不會檢查代理程式是否適合單獨呼叫,確保這一點是開發人員的責任。</p>
 <h3 id="forms-mode">Forms 和 Mode</h3>
 <p>form 陣列具有包含 2 個元素的 Form 項目:</p>
 <ul>
-<li><strong>formName</strong>: 理想情況下是儲存在「<code>Form</code>」項目中的值。由 <code>formAliases</code> 元素提供的別名解析</li>
-<li><strong>formModes</strong>: 表單的命名 schema,定義欄位和存取條件。表單需要至少一個 FormMode 才能在 Domino REST API 上使用文件。有三個具有特殊含義的模式名稱:</li>
-<li><strong>default</strong> : Domino REST API schema 中的第一個(也是最後一個)formMode</li>
-<li><strong>odata</strong> : 存取 Domino REST API 的 OData 端點時使用的模式</li>
-<li><strong>dql</strong> : 執行 DQL 查詢時使用的模式</li>
+<li><strong>formName</strong> 是儲存在「<code>Form</code>」項目中的值。由 <code>formAliases</code> 元素提供的別名解析</li>
+<li><strong>formModes</strong> 是表單的命名 schema,定義欄位和存取條件。表單需要至少一個 FormMode 才能在 Domino REST API 上使用文件。有三個具有特殊含義的模式名稱:</li>
+<li><strong>default</strong> 是 Domino REST API schema 中的第一個(也是最後一個)formMode。</li>
+<li><strong>odata</strong> 是存取 Domino REST API 的 OData 端點時使用的模式。</li>
+<li><strong>dql</strong> 是執行 DQL 查詢時使用的模式。</li>
 </ul>
 <p><img alt="Schema component View" src="../../assets/images/SchemaFormMode.png" /></p>
 <table>
 <thead>
 <tr>
-<th>項目</th>
-<th>描述</th>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">描述</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>modeName</td>
-<td>小寫字母,用於 URL 定址</td>
+<td style="text-align: left;">modeName</td>
+<td style="text-align: left;">小寫字母,用於 URL 定址</td>
 </tr>
 <tr>
-<td>fields</td>
-<td>定義欄位屬性的 KeepFields 陣列(見下文)</td>
+<td style="text-align: left;">fields</td>
+<td style="text-align: left;">定義欄位屬性的 KeepFields 陣列(見下文)</td>
 </tr>
 <tr>
-<td>readAccessFormula</td>
-<td>需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於讀取存取</td>
+<td style="text-align: left;">readAccessFormula</td>
+<td style="text-align: left;">需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於讀取存取</td>
 </tr>
 <tr>
-<td>writeAccessFormula</td>
-<td>需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於寫入存取</td>
+<td style="text-align: left;">writeAccessFormula</td>
+<td style="text-align: left;">需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於寫入存取</td>
 </tr>
 <tr>
-<td>deleteAccessFormula</td>
-<td>需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於刪除存取</td>
+<td style="text-align: left;">deleteAccessFormula</td>
+<td style="text-align: left;">需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於刪除存取</td>
 </tr>
 <tr>
-<td>required</td>
-<td>在建立或更新時必須提供的欄位名稱陣列。這裡遵循 JSON schema 規範</td>
+<td style="text-align: left;">required</td>
+<td style="text-align: left;">在建立或更新時必須提供的欄位名稱陣列。這裡遵循 JSON schema 規範</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_2">存取公式</h2>
-<p>存取公式的可用性遵循典型的 Notes 開發模式,其中操作根據公式條件(又稱 HideWhen 公式)呈現。通常,這些公式包括對使用者名稱、角色或群組成員資格以及項目值(如 <code>Status</code> 或 <code>Approver</code>)的引用</p>
+<p>存取公式的可用性遵循典型的 Notes 開發模式,其中操作根據公式條件(又稱 <code>HideWhen</code> 公式)呈現。通常,這些公式包括對使用者名稱、角色或群組成員資格以及項目值(如 <code>Status</code> 或 <code>Approver</code>)的引用</p>
 <h2 id="domino-rest-api-fields">Domino REST API Fields</h2>
 <p>我們遵循 <a href="https://json-schema.org">JSON schema</a> 提出的想法,目的是在某個時間點支援那裡可用的大部分約束。</p>
 <p><img alt="Domino REST API Fields" src="../../assets/images/SchemaKeepFields.png" /></p>
@@ -8518,23 +8517,15 @@
 </tr>
 <tr>
 <td>format</td>
-<td><a href="https://json-schema.org">JSON schema</a> 中指定的資料格式</td>
+<td><a href="https://json-schema.org">JSON schema</a> 中指定的資料格式,加上 Notes 特定的 <code>names</code>、<code>authors</code>、<code>readers</code></td>
 </tr>
 <tr>
-<td></td>
-<td>加上 Notes 特定的 <code>names</code>、<code>authors</code>、<code>readers</code></td>
-</tr>
-<tr>
-<td>readyOnly*</td>
+<td>readyOnly<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
 <td>欄位值可以讀取,但不能寫入</td>
 </tr>
 <tr>
-<td>writeOnly*</td>
+<td>writeOnly<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
 <td>欄位值可以寫入,但不能讀取</td>
-</tr>
-<tr>
-<td></td>
-<td>* 一次只能將一個設定為 true</td>
 </tr>
 <tr>
 <td>fieldGroup</td>
@@ -8583,12 +8574,12 @@
 -->
 
 <h3 id="form-aliases">Form aliases</h3>
-<p>form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。Admin UI 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束</p>
+<p>form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。<strong>Admin UI</strong> 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束</p>
 <h3 id="schema_1">範例 Schema</h3>
 <p><a href="../../assets/images/SchemaComplete.png"><img alt="Domino REST API Fields" src="../../assets/images/SchemaComplete.png" /></a></p>
 <h2 id="schema-scope">透過 Schema 和 Scope 啟用資料庫</h2>
-<p>按照教學中的說明了解如何使用 <a href="../../tutorial/adminui.html">Admin UI</a> 或 <a href="../../tutorial/postmancurl.html">Postman 或 curl</a> 執行此操作。</p>
-<p>值得注意的是,您可以使用 Admin UI 執行的所有操作也可以使用 Postman、curl 或任何類似工具來完成。
+<p>按照教學中的說明了解如何使用 <a href="../../tutorial/adminui.html"><strong>Admin UI</strong></a> 或 <a href="../../tutorial/postmancurl.html">Postman 或 curl</a> 執行此操作。</p>
+<p>值得注意的是,您可以使用 <strong>Admin UI</strong> 執行的所有操作也可以使用 Postman、curl 或任何類似工具來完成。
 以下是執行資料庫和應用程式管理的其他操作的一些範例,例如新增資料庫、列出視圖、代理程式和表單,以及列出和新增應用程式。</p>
 <p>一組 API 請求稱為集合。每個集合可能有子資料夾和多個請求。請求 URL 或端點用於識別 API 將與之通訊的連結。</p>
 <!-- prettier-ignore -->
@@ -9070,6 +9061,14 @@
 <span class="s1">}'</span>
 </code></pre></div>
 </details>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>一次只能將一個設定為 true。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
@@ -9090,7 +9089,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

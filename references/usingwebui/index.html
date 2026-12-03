@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7764,17 +7764,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        連結
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -7863,42 +7852,7 @@
 
 <h1 id="admin-ui">使用 Admin UI</h1>
 <h2 id="_1">概覽</h2>
-<p><strong>Admin UI</strong> 為多個 Domino REST API 提供使用者介面。因此,它作為使用 Domino REST API 的 <a href="https://reactjs.org/">React</a> 應用程式的範例。它涵蓋架構、範圍和應用程式管理。使用 Web UI 可以完成的任何操作也可以使用 Postman、curl、Swagger UI 或類似工具完成。有<a href="../../tutorial/index.html">教學</a>可以引導您完成相同的操作。</p>
-<!-- prettier-ignore -->
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>本節中的螢幕截圖可能有所不同。螢幕截圖基於最新的 Domino REST API 快照。請確保您是最新的。</p>
-</div>
-<p>這是登入頁面的樣子。</p>
-<p><img alt="Domino REST API" src="../../assets/images/AdminLogin.png" style="height:70%;width:70%" /></p>
-<p>(圖片:德國阿沙芬堡的 <a href="https://en.wikipedia.org/wiki/Schloss_Johannisburg">Johannisburg</a> 城堡)</p>
-<p>您需要管理員使用者名稱和密碼才能存取伺服器。</p>
-<p>要在 Domino REST API 中使用 Domino 資料庫,必須將其配置為在 API 中使用。從<a href="../downloads.html">資源</a>下載 <code>Demo.nsf</code> 並將其儲存在 Notes 資料目錄中。然後使用管理員使用者名稱和密碼登入 Domino REST API <strong>Admin UI</strong>。</p>
-<h2 id="_2">登入選項</h2>
-<p>有多種選項可以登入 Domino REST API <strong>Admin UI</strong>。</p>
-<h3 id="_3">使用密碼登入</h3>
-<p>此選項使用您的 Domino 管理員使用者名稱和密碼。您可以透過在 <strong>Username</strong> 和 <strong>Password</strong> 欄位中輸入管理員使用者名稱和密碼,然後點擊 <strong>LOG IN</strong> 來登入 <strong>Admin UI</strong>。</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>如果您已設定外部 IdP 來存取 <strong>Admin UI</strong>,則預設情況下 <strong>Username</strong> 和 <strong>Password</strong> 欄位將不可見。要顯示這些欄位,請點擊 <strong>LOG IN WITH PASSWORD</strong>。這允許您輸入憑證並使用<em>使用密碼登入</em>選項。</p>
-</div>
-<h3 id="passkey">使用 passkey 登入</h3>
-<p>此選項使使用者能夠使用 passkey 登入,該 passkey 使用生物識別感測器、PIN 或圖案登入網站,而無需記住和管理密碼。有關如何使用 passkey 登入的更多資訊,請參閱<a href="../../howto/install/passkey.html">使用 passkey 登入 Admin UI</a>。</p>
-<h3 id="oidc">使用 OIDC 登入</h3>
-<p>此選項預設使用 Domino REST API IdP,並實施需要使用者同意登入的 OAuth 流程。您可以透過點擊 <strong>LOG IN WITH OIDC</strong> 來登入 <strong>Admin UI</strong>。<strong>DRAPI</strong> 選項將是下拉欄位中唯一可用的選項。點擊 <strong>LOG IN</strong>。</p>
-<p><img alt="HCL Domino Login" src="../../assets/images/AdminLogin3.png" style="height:70%;width:70%" /></p>
-<p>在 <strong>HCL Domino Login</strong> 頁面的 <strong>Username</strong> 和 <strong>Password</strong> 欄位中輸入您的管理員使用者名稱和密碼,然後點擊 <strong>Login</strong>。</p>
-<p><img alt="HCL Domino Login" src="../../assets/images/AdminLogin2.png" style="height:70%;width:70%" /></p>
-<p>如果您已配置外部 IdP 來登入 Admin UI,則<em>使用 OIDC 登入</em>將是預設登入選項。有關所需配置的更多資訊,請參閱<a href="../../howto/IdP/adminuiidp.html">設定 Admin UI 外部 IdP 登入配置</a>。</p>
-<p>您可以透過從下拉列表中選擇您的外部 IdP 並點擊 <strong>LOG IN</strong> 來登入 <strong>Admin UI</strong>。使用您的外部 IdP 身份驗證憑證並遵循後續登入說明。</p>
-<!--If you have configured an external IdP to log in to the **Admin UI** and is only available after performing some configurations. For more information on the needed configurations, see [Set up Admin UI external IdP login configuration](../../howto/IdP/adminuiidp.md).
-
-Once configured, a **LOG IN WITH {configured IdP name}** button is available on the **Admin UI** login page. You can log in to the **Admin UI** by clicking **LOG IN WITH {configured IdP name}**, using your IdP authentication credentials to log in, and following succeeding login instructions.-->
-
-<p>以下圖片顯示了當使用者配置自己的外部 IdP 來登入 <strong>Admin UI</strong> 時 <strong>Admin UI</strong> 登入頁面的範例。</p>
-<p><img alt="HCL Domino Login" src="../../assets/images/AdminUiLoginExternalIdP.png" style="height:70%;width:70%" /></p>
-<h2 id="_4">連結</h2>
-<p>從 <strong>Admin UI</strong>,您可以存取以下內容:</p>
+<p><strong>Admin UI</strong> 為多個 Domino REST API 提供以瀏覽器為基礎的使用者介面。它展示了使用 Domino REST API 的 <a href="https://reactjs.org/">React</a> 應用程式能做到什麼，並包含以下功能：</p>
 <ul>
 <li>
 <p><a href="schemaui.html">架構管理</a></p>
@@ -7916,9 +7870,64 @@ Once configured, a **LOG IN WITH {configured IdP name}** button is available on 
 <p><a href="oauthconsentui.html">OAuth 同意</a></p>
 </li>
 </ul>
-<!--## Database Management - REST API
-
-Select **Database Management - REST API** from the home page.-->
+<p>凡是可以用 <strong>Admin UI</strong> 執行的操作，也都可以用 Postman、curl、Swagger UI 等工具完成。<a href="../../tutorial/index.html">教學</a>會逐步說明如何使用不同工具執行這些工作。</p>
+<p>要在 Domino REST API 中使用 Domino 資料庫,必須將其配置為在 API 中使用。舉例來說,從<a href="../downloads.html">資源</a>下載範例 Domino 資料庫 <code>Demo.nsf</code>,並將其儲存在 Domino 伺服器的 Notes 資料目錄中。然後使用管理員帳號登入 <strong>Admin UI</strong>,並配置該 Domino 資料庫。</p>
+<h2 id="_2">登入選項</h2>
+<p>依系統的設定方式而定，有多種選項可以登入 Domino REST API <strong>Admin UI</strong>。</p>
+<p><img alt="Domino REST API" src="../../assets/images/AdminLogin.png" style="height:70%;width:70%" /></p>
+<p>(圖片:德國阿沙芬堡的 <a href="https://en.wikipedia.org/wiki/Schloss_Johannisburg">Johannisburg</a> 城堡)</p>
+<h3 id="_3">使用密碼登入</h3>
+<p>要使用此選項，請在 <strong>Username</strong> 和 <strong>Password</strong> 欄位中輸入您的 Domino 管理員憑證，然後點擊 <strong>LOG IN</strong>。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>如果已設定外部身分提供者（IdP）來存取 <strong>Admin UI</strong>，預設情況下可能看不到 <strong>Username</strong> 和 <strong>Password</strong> 欄位。要使用這個登入選項，請點擊 <strong>LOG IN WITH PASSWORD</strong> 來顯示這些欄位。</p>
+</div>
+<h3 id="passkey">使用 passkey 登入</h3>
+<p>這個登入選項讓您以 passkey 取代密碼登入。您的裝置會透過生物辨識、PIN 或圖案等方式驗證您的身分。要了解如何使用 passkey 登入，請參閱<a href="../../howto/install/passkey.html">使用 passkey 登入 Admin UI</a>。</p>
+<h3 id="oidc">使用 OIDC 登入</h3>
+<p>OIDC 登入選項預設使用 Domino REST API IdP（身分提供者），並實作需要使用者同意的 OAuth 登入流程。</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>如果已設定外部身分提供者來登入 <strong>Admin UI</strong>，<em>使用 OIDC 登入</em>會是預設的登入選項。有關設定外部 IdP 來登入 <strong>Admin UI</strong> 的資訊，請參閱<a href="../../howto/IdP/adminuiidp.html">設定 Admin UI 外部 IdP 登入配置</a>。</p>
+</div>
+<p><strong>登入方式</strong>：</p>
+<ol>
+<li>點擊 <strong>LOG IN WITH OIDC</strong>。</li>
+<li>
+<p>選擇身分提供者。</p>
+<ul>
+<li>
+<p>如果只有預設的 Domino REST API IdP 選項可用：</p>
+<ol>
+<li>
+<p>點擊 <strong>LOG IN</strong>。</p>
+<p><img alt="HCL Domino Login" src="../../assets/images/AdminLogin3.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>在 <strong>HCL Domino Login</strong> 畫面輸入您的管理員使用者名稱和密碼。</p>
+<p><img alt="HCL Domino Login" src="../../assets/images/AdminLogin2.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>點擊 <strong>Login</strong>。</p>
+</li>
+</ol>
+</li>
+<li>
+<p>如果已設定外部身分提供者：</p>
+<ol>
+<li>
+<p>從下拉清單中選擇要使用的 IdP。</p>
+<p><img alt="HCL Domino Login" src="../../assets/images/AdminUiLoginExternalIdP.png" style="height:70%;width:70%" /></p>
+</li>
+<li>
+<p>點擊 <strong>LOG IN</strong>。</p>
+</li>
+<li>使用您的外部 IdP 驗證憑證，並依照該提供者的登入說明操作。</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
 
 
 
@@ -7939,7 +7948,7 @@ Select **Database Management - REST API** from the home page.-->
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

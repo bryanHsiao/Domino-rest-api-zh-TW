@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7891,15 +7891,15 @@
 <li>Java 技能,良好的技能</li>
 <li>了解 OpenAPI(我喜歡 <a href="https://apigit.com/">APIGit</a> 作為工具)</li>
 <li>熟悉 Domino</li>
-<li>IDE。我們的團隊使用 VSCode、IntelliJ 或 Eclipse</li>
-<li>可選,但強烈建議:容器(又名 Docker)技能</li>
+<li>IDE,例如 VSCode、IntelliJ 或 Eclipse</li>
+<li>可選,但強烈建議:容器技能</li>
 </ul>
 <h2 id="_4">規劃您的擴展</h2>
 <p>有三個起點可以編寫擴展(複雜性遞增):</p>
 <ul>
-<li>建立自訂 <a href="../richtextension.html">RichText 處理器</a>(每個人對 RichText 都有自己的看法,所以我們建立了一個擴展點)</li>
-<li>建立您自己的 API 端點。例如,您想要一個用於批准的端點 <code>/api/v1-workflow/approve</code>。</li>
-<li>建立可以執行任何操作的自訂 <a href="https://vertx.io/docs/vertx-core/java/#_verticles">Verticle</a>,例如定期呼叫 Web 服務。</li>
+<li>建立自訂 <a href="../richtextension.html">RichText 處理器</a></li>
+<li>建立您自己的 API 端點,例如用於批准的端點:<code>/api/v1-workflow/approve</code>。</li>
+<li>使用可以執行任何操作的自訂 <a href="https://vertx.io/docs/vertx-core/java/#_verticles">Verticle</a>,例如定期呼叫 Web 服務。</li>
 </ul>
 <h3 id="richtext">RichText 處理器</h3>
 <p>建立您自己的 RichText 處理器在<a href="../richtextension.html">此參考條目</a>中介紹。簡而言之:您建立一個 <code>jar</code> 檔案放入 DRAPI 的 <code>libs/</code> 目錄,實作介面 <code>IncomingRichtextProcessor</code> 和 <code>OutgoingRichtextProcessor</code>,並在 <code>resources/META-INF/services</code> 中宣告它們</p>
@@ -7922,9 +7922,6 @@
 </ul>
 <h2 id="_5">教學</h2>
 <p><a href="../../tutorial/extensibility/index.html">教學</a>引導您完成基礎批准服務的範例,該服務可以在多個資料相容的資料庫上工作。</p>
-<!--## Let's connect
-
-"feedback.md"-->
 
 
 
@@ -7945,7 +7942,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

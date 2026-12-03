@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -6646,6 +6646,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Config
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="quickconfigui.html" class="md-nav__link md-nav__link--active">
         
   
@@ -6662,6 +6680,49 @@
   
 
       </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概覽
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-config_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Quick Config
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -7707,6 +7768,36 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概覽
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-config_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Quick Config
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -7792,22 +7883,37 @@
 
 
 <h1 id="quick-config">Quick Config</h1>
-<p><strong>Quick Config</strong> 使您能夠同時建立架構和範圍。</p>
-<p><strong>快速配置架構和範圍</strong>:</p>
+<h2 id="_1">概覽</h2>
+<p><strong>Admin UI</strong> 中的 <strong>Quick Config</strong> 頁面讓您一次操作就能建立架構及其關聯的範圍。</p>
+<h2 id="quick-config_1">使用 Quick Config</h2>
 <ol>
+<li>開啟 <strong>Admin UI</strong>。</li>
 <li>
-<p>從側邊導航窗格中點擊 <strong>Quick Config</strong>。<strong>Quick Config</strong> 窗格開啟。</p>
-<p><img alt="Quick Config" src="../../assets/images/quickconfig1.png" /></p>
+<p>從側邊導航窗格中選擇 <strong>Quick Config</strong>。<strong>Quick Config</strong> 側邊抽屜隨即開啟。</p>
+<p><img alt="Quick Config" src="../../assets/images/quickconfig1.png" style="height:70%;width:70%" /></p>
 </li>
 <li>
-<p>從 <strong>Available Databases</strong> 列表中搜尋並選擇資料庫。</p>
+<p>在 <strong>Available Databases</strong> 中，搜尋並選擇您要啟用 REST 存取的目標資料庫。</p>
 </li>
-<li>輸入 <strong>Schema Name</strong>、<strong>Scope Name</strong> 和 <strong>Description</strong>。</li>
-<li>選擇 <strong>Schema Icon</strong>。</li>
+<li>
+<p>提供基本資訊：</p>
+<ul>
+<li><strong>Schema Name</strong>：架構的描述性名稱。</li>
+<li><strong>Scope Name</strong>：此架構之範圍的唯一識別碼。</li>
+<li><strong>Description</strong>：加上此配置用途的說明。</li>
+</ul>
+</li>
+<li>
+<p>選擇 <strong>Schema Icon</strong>，以便在視覺上辨識此架構。</p>
+</li>
 <li>根據需要選擇 <strong>Additional Modes</strong>。</li>
 <li>點擊 <strong>Add</strong>。</li>
 </ol>
-<p>完成步驟後,您現在可以在 <strong>Schema Management</strong> 頁面上看到建立的架構,在 <strong>Scope Management</strong> 頁面上看到建立的範圍。</p>
+<p>完成這些步驟後：</p>
+<ul>
+<li>建立的架構會顯示在 <strong>Schema Management</strong> 頁面上。</li>
+<li>建立的範圍會顯示在 <strong>Scope Management</strong> 頁面上。</li>
+</ul>
 
 
 
@@ -7828,7 +7934,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

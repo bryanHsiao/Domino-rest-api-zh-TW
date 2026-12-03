@@ -3675,7 +3675,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -8005,15 +8005,13 @@
 
 
 <h1 id="drapi">將 DRAPI 部署到多個伺服器</h1>
-<p>Domino REST API 設計為能夠在多個伺服器之間共享配置。要成功做到這一點,您需要仔細規劃並遵循此處概述的步驟。
-配置共享不僅適用於緊密耦合的系統,還適用於僅在同一組織中甚至跨網域邊界的伺服器(只要信任和複製設定正確且正常運作)。</p>
+<p>Domino REST API 設計為支援在多個伺服器之間共享配置。要有效做到這一點,請仔細規劃部署,並遵循此處概述的步驟。配置共享不僅適用於緊密耦合的系統,也適用於同一組織內甚至跨網域邊界的伺服器,前提是信任關係和複製已正確設定且正常運作。</p>
 <div class="admonition warning">
-<p class="admonition-title">並非所有內容都共享</p>
+<p class="admonition-title">重要</p>
 <p><code>KeepConfig.nsf</code> 中的設定(主要是範圍和 oauth 應用程式)會複製。<code>keepconfig.d</code> 和 <code>keepweb.d</code> 中的配置設定是針對每個伺服器的。當您想要共享這些設定時,需要手動複製它們。</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">我們正在努力改進配置共享。</p>
-</div>
+<!--!!!info "我們正在努力改進配置共享。"-->
+
 <h2 id="_1">規劃</h2>
 <p>您需要了解以下內容才能正確規劃:</p>
 <ul>
@@ -8024,11 +8022,11 @@
 </ul>
 <h2 id="_2">安裝</h2>
 <ul>
-<li>遵循<a href="../../tutorial/installconfig/index.html">此處概述的步驟</a>在您的主伺服器上安裝 DRAPI。我們將其稱為中樞(hub)。</li>
+<li>遵循<a href="../../tutorial/installconfig/index.html">安裝步驟</a>在您的主伺服器上安裝 DRAPI,以下稱為中樞(hub)。</li>
 <li>使用 Domino 控制台命令 <code>load restapi</code> 在中樞上啟動 DRAPI。這將建立資料庫 <code>KeepConfig.nsf</code>。當您升級 DRAPI 時,需要從 <code>KeepConfig.ntf</code> 重新整理 <code>KeepConfig.nsf</code> 的設計。</li>
-<li>使用 Domino 管理員在所有參與的伺服器上建立 <code>KeepConfig.nsf</code> 的副本。您必須保留名稱和位置。</li>
-<li>如果其中一個參與的伺服器已經有一個具有不同複製 ID 的 <code>KeepConfig.nsf</code>,您必須移除它。如果它沒有配置項目,只需刪除它。當有配置項目或您不確定時,請重新命名它並稍後處理。</li>
-<li>在參與的伺服器(以下稱為分支 spoke)和中樞之間建立和/或驗證排程(或叢集)複製。</li>
+<li>使用 Domino Administrator 在所有參與的伺服器上建立 <code>KeepConfig.nsf</code> 的副本。您必須保留名稱和位置。</li>
+<li>如果其中一個參與的伺服器已經有一個具有不同 <code>replicaId</code> 的 <code>KeepConfig.nsf</code>,您必須移除它。如果它沒有配置項目,只需刪除它。當有配置項目或您不確定時,請重新命名它並稍後處理。</li>
+<li>在參與的伺服器(以下稱為分支 spoke)和中樞之間建立或驗證排程或叢集複製。</li>
 <li>現在在分支上安裝 DRAPI。</li>
 </ul>
 <h2 id="_3">配置</h2>
@@ -8060,12 +8058,12 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><code>MyCertForKeep</code> 需要與 certstore.nsf 中現有的憑證鏈匹配。</p>
-<p>您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來<a href="../../references/security/encryption.html#using-the-management-console-for-encryption-operations">生成 JWT 的金鑰</a>。截至 2025 年,您應該偏好 <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">EC</a> 憑證。這將使用 Domino 伺服器的通用名稱在憑證存儲中建立憑證,並配置本地伺服器使用它。</p>
+<p>您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來<a href="../management/encryptionops.html">生成 JWT 的金鑰</a>。截至 2025 年,您應該偏好 <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">EC</a> 憑證。這將使用 Domino 伺服器的通用名稱在憑證存儲中建立憑證,並配置本地伺服器使用它。</p>
 <p>要啟用其他伺服器對此憑證的存取,請開啟<a href="https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html">憑證存儲資料庫</a>並找到新建立的憑證文件。在該文件中,修改 <strong>Servers with access**</strong> 欄位以包含將存取它的其他 Domino 伺服器,然後點擊 <strong>Submit Request</strong>。這會導致 Certificate Manager 以與每個命名伺服器相容的方式加密憑證。</p>
 <p>然後,在每個伺服器上將 <code>KeepCertStoreNameJWT</code> notes.ini 參數設定為第一個伺服器的通用名稱,例如 <code>MyServer</code>。</p>
-<p>或者,要在沒有憑證存儲的情況下共享憑證,請遵循<a href="../../references/security/encryption.html#example-of-how-to-create-and-set-up-domino-rest-api-on-multiple-domino-servers-to-use-the-same-jwt-keys">範例</a>並跨伺服器複製 4 個檔案。</p>
+<p>或者,要在沒有憑證存儲的情況下共享憑證,請遵循<a href="../management/jwtmultiserver.html">步驟</a>並跨伺服器複製 4 個檔案。</p>
 <h2 id="_4">限制管理員存取</h2>
-<p>您不需要在分支伺服器上存取 Admin UI,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 <a href="../../tutorial/walkthrough/lab-11.html#disable-admin-endpoints-and-ui">Lab 11</a> 概述了停用 Admin UI 和 Admin 端點的步驟。建立一個檔案 <code>keepconfig.d/disableadmin.json</code> 並將其複製到所有分支,但不要複製到中樞。</p>
+<p>您不需要在分支伺服器上存取 <strong>Admin UI</strong>,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 <a href="../../tutorial/walkthrough/lab-11.html#disable-admin-endpoints-and-ui">Lab 11</a> 概述了停用 <strong>Admin UI</strong> 和管理端點的步驟。建立一個檔案 <code>keepconfig.d/disableadmin.json</code> 並將其複製到所有分支,但不要複製到中樞。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"versions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"setup"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8097,13 +8095,9 @@
 <span class="p">}</span>
 </code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Swagger UI</p>
+<p class="admonition-title">Warning</p>
 <p>這也會停用 Swagger UI。因此請使用像 <a href="https://www.usebruno.com/">Bruno</a> 這樣的工具。</p>
 </div>
-<!--## Let's connect
-
-"feedback.md"
--->
 
 
 
@@ -8124,7 +8118,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:41:37 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

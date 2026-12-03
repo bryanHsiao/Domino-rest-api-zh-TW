@@ -3738,7 +3738,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -8164,7 +8164,7 @@
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>有關登入 Admin UI 的更多資訊，請參閱<a href="../../../references/usingwebui/index.html#log-in-options">其他登入選項</a>。</p>
+<p>有關登入 <strong>Admin UI</strong> 的更多資訊，請參閱<a href="../../../references/usingwebui/index.html#log-in-options">其他登入選項</a>。</p>
 </div>
 <h2 id="schema">建立 schema</h2>
 <p>Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫可以有多個 schema，以提供不同的資料集或不同層級的資料存取權限。</p>
@@ -8177,11 +8177,11 @@
 <li>從首頁選擇 <strong>Database Management - REST API</strong> 或從側邊導航窗格選擇 <strong>Schemas</strong> 以存取 <strong>Schema Management</strong> 頁面。</li>
 <li>
 <p>在 <strong>Schema Management</strong> 頁面上，點擊 <strong>Add Schema</strong>。</p>
-<p><img alt="Add schema" src="../../../assets/images/addSchema.png" /></p>
+<p><img alt="Add schema" src="../../../assets/images/addSchema.png" style="height:80%;width:80%" /></p>
 </li>
 <li>
 <p>在 <strong>Add New Schema</strong> 對話框中，點擊 <strong>Create Schema</strong>。</p>
-<p><img alt="Create a schema " src="../../../assets/images/createSchema.png" style="height:80%;width:80%" /></p>
+<p><img alt="Create a schema " src="../../../assets/images/createSchema.png" style="height:70%;width:70%" /></p>
 </li>
 <li>
 <p>在 <strong>Create Schema</strong> 對話框中：</p>
@@ -8201,9 +8201,7 @@
 <p>新 schema 現在可用並顯示在 <strong>Schema Management</strong> 頁面上。如果不可見，請確保將 <strong>Only show schemas configured with scopes</strong> 切換開關切換到關閉位置。</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<ul>
-<li>您也可以選擇匯入 schema。有關更多資訊，請參閱<a href="../../../references/usingwebui/schemaui.html#import-a-schema">匯入 schema</a>。</li>
-</ul>
+<p>您也可以選擇匯入 schema。有關更多資訊，請參閱<a href="../../../references/usingwebui/schemaui.html#add-a-schema">新增 schema</a>。</p>
 </div>
 <h3 id="form">啟用 form</h3>
 <ol>
@@ -8287,7 +8285,7 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
-<li>Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。Admin UI 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。</li>
+<li>Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。<strong>Admin UI</strong> 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。</li>
 <li>有關配置 form 的更多資訊，請參閱<a href="../../../references/usingwebui/schemaui.html#change-form-configuration">更改 form 配置</a>。</li>
 </ul>
 </div>
@@ -8296,7 +8294,7 @@
 <li>從麵包屑導航選單中點擊您的 schema 名稱以返回 Schema Management 頁面。</li>
 <li>
 <p>從選單欄中選擇 <strong>Database Views</strong>。這會列出所選 schema 的所有 view。</p>
-<p><img alt="List Views" src="../../../assets/images/ListOfViews1.png" /></p>
+<p><img alt="List Views" src="../../../assets/images/ListOfViews1.png" style="height:70%;width:70%" /></p>
 </li>
 <li>
 <p>選擇您想要啟用的 view，然後點擊 <strong>Status</strong> 下相應的 <strong>Active</strong> 選項。</p>
@@ -8307,7 +8305,7 @@
 <ol>
 <li>
 <p>從選單欄中選擇 <strong>Database Agents</strong>。這會列出所選資料庫的所有 Agent。</p>
-<p><img alt="List Agents" src="../../../assets/images/ListOfAgents.png" /></p>
+<p><img alt="List Agents" src="../../../assets/images/ListOfAgents.png" style="height:70%;width:70%" /></p>
 </li>
 <li>
 <p>選擇您想要啟用的 agent，然後點擊 <strong>Status</strong> 下相應的 <strong>Active</strong> 選項。</p>
@@ -8315,12 +8313,12 @@
 <li>對您想要啟用的所有 agent 重複上一步驟。</li>
 </ol>
 <h2 id="scope">建立 scope</h2>
-<p>Scope 配置儲存在 KeepConfig.nsf 資料庫中。這種 scope 和 schema 的分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時，您使用 scope 名稱。</p>
+<p>Scope 配置儲存在 <code>keepconfig.nsf</code> 資料庫中。這種 scope 和 schema 的分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時，您使用 scope 名稱。</p>
 <ol>
 <li>從首頁選擇 <strong>Database Management - Activation</strong> 或從側邊導航窗格選擇 <strong>Scopes</strong> 以存取 <strong>Scope Management</strong> 頁面。</li>
 <li>
 <p>在 <strong>Scope Management</strong> 頁面上，點擊 <strong>Add Scope</strong>。</p>
-<p><img alt="Create Database Scope" src="../../../assets/images/CreateDatabaseBlue.png" /></p>
+<p><img alt="Create Database Scope" src="../../../assets/images/ScopeManagement.png" /></p>
 </li>
 <li>
 <p>在 <strong>Available Schema</strong> 下，選擇您建立的 schema。</p>
@@ -8345,7 +8343,7 @@
 </ul>
 </li>
 </ol>
-<p><img alt="Configure Database" src="../../../assets/images/AddNewDatabase.png" /></p>
+<p><img alt="Configure Database" src="../../../assets/images/AddNewDatabase.png" style="height:60%;width:60%" /></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Maximum Access Level</strong> 可防止應用程式在使用者授予應用程式存取權限時繼承使用者的存取權限，從而防止未經授權更改 schema 或存取控制清單。要了解有關每個存取層級允許的內容以及存取層級分配給誰的更多資訊，請參閱<a href="https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html"> ACL 中的存取層級</a>。</p>
@@ -8362,7 +8360,7 @@
 <li>在 <strong>Application Management</strong> 頁面上，點擊 <strong>Add Application</strong>。</li>
 <li>
 <p>在 <strong>Add New Application</strong> 下，填寫表單並點擊 <strong>Add</strong>。</p>
-<p><img alt="Application Form" src="../../../assets/images/AddApplicationForm.png" /></p>
+<p><img alt="Application Form" src="../../../assets/images/AddApplicationForm.png" style="height:60%;width:60%" /></p>
 <p>新應用程式現在顯示在 <strong>Application Management</strong> 頁面上。</p>
 </li>
 </ol>
@@ -8403,7 +8401,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

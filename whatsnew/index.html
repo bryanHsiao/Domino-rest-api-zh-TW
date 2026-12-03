@@ -3543,7 +3543,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7706,6 +7706,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#domino-rest-api-v118" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domino REST API v1.1.8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domino-rest-api-v117" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domino REST API v1.1.7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#domino-rest-api-v116" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7750,10 +7772,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#domino-rest-api-v112" class="md-nav__link">
+  <a href="#domino-rest-api-v112-v11" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Domino REST API v1.1.2 及更早版本
+        Domino REST API v1.1.2 - v1.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domino-rest-api-v1014-eos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domino REST API v1.0.14 及更早版本 EOS
       
     </span>
   </a>
@@ -7834,12 +7867,53 @@
 
 <h1 id="_1">最新消息</h1>
 <p>最新消息包含有關 Domino REST API 的最新功能、改進、修復和變更的資訊,其中包括重大變更。請仔細閱讀。</p>
-<div class="admonition note">
+<div class="admonition warning">
 <p class="admonition-title">重要</p>
 <p>請務必透過檢查<a href="../references/deprecated.html">已棄用的功能</a>來了解當前和早期版本中已棄用的功能。</p>
 </div>
-<h2 id="domino-rest-api-v116">Domino REST API v1.1.6</h2>
+<h2 id="domino-rest-api-v118">Domino REST API v1.1.8</h2>
 <details class="info" open="open">
+<summary>版本摘要</summary>
+<p>發布日期: 2026 年 9 月 14 日</p>
+<div class="admonition danger">
+<p class="admonition-title">如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關<a href="v1.1.3.html#cors-is-now-using-regex">使用 Regex 的 CORS</a> 的重要資訊。</p>
+</div>
+<ul>
+<li><strong>3</strong> 項實驗性功能</li>
+<li><strong>5</strong> 項新功能</li>
+<li><strong>23</strong> 項改進</li>
+<li><strong>2</strong> 項已解決的問題
+<!-- **0** New features-->
+<!-- **0** Breaking change-->
+<!-- **X** Preview features--></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">補充說明</p>
+<p>Domino REST API v1.1.8 發布後發現一個問題:連接到架構的範圍,可能會在 <strong>Admin UI</strong> 的架構圖塊上顯示紅點而非綠點,錯誤地表示範圍與架構之間的連接無法正常運作。</p>
+<p>這是 <strong>Admin UI</strong> 中<strong>僅限視覺上的問題</strong>。底層 API 以及已連接的範圍和架構仍會正常運作。</p>
+<p>如需更多詳細資訊以及解決此問題的建議因應措施,請參閱<a href="https://support.hcl-software.com/csm?id=kb_article&amp;sysparm_article=KB0134263" rel="noopener noreferrer" target="_blank" title="Opens a new tab">技術說明</a>&nbsp;<img alt="link image" src="../assets/images/external-link.svg" style="height:15px;width:15px" />。</p>
+</div>
+<p><a href="v1.1.8.html">閱讀完整詳細資訊</a></p>
+</details>
+<h2 id="domino-rest-api-v117">Domino REST API v1.1.7</h2>
+<details class="info">
+<summary>版本摘要</summary>
+<p>發布日期: 2026 年 4 月 7 日</p>
+<div class="admonition danger">
+<p class="admonition-title">如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關<a href="v1.1.3.html#cors-is-now-using-regex">使用 Regex 的 CORS</a> 的重要資訊。</p>
+</div>
+<ul>
+<li><strong>5</strong> 項新功能</li>
+<li><strong>6</strong> 項改進</li>
+<li><strong>4</strong> 項已解決的問題
+<!-- **0** New features-->
+<!-- **0** Breaking change-->
+<!-- **X** Preview features--></li>
+</ul>
+<p><a href="v1.1.7.html">閱讀完整詳細資訊</a></p>
+</details>
+<h2 id="domino-rest-api-v116">Domino REST API v1.1.6</h2>
+<details class="info">
 <summary>版本摘要</summary>
 <p>發布日期: 2025 年 11 月 18 日</p>
 <div class="admonition danger">
@@ -7853,8 +7927,8 @@
 <!-- **0** Breaking change-->
 <!-- **X** Preview features--></li>
 </ul>
-</details>
 <p><a href="v1.1.6.html">閱讀完整詳細資訊</a></p>
+</details>
 <h2 id="domino-rest-api-v115">Domino REST API v1.1.5</h2>
 <details class="info">
 <summary>版本摘要</summary>
@@ -7870,8 +7944,8 @@
 <!-- **0** Breaking change-->
 <!-- **X** Preview features--></li>
 </ul>
-</details>
 <p><a href="v1.1.5.html">閱讀完整詳細資訊</a></p>
+</details>
 <h2 id="domino-rest-api-v114">Domino REST API v1.1.4</h2>
 <details class="info">
 <summary>版本摘要</summary>
@@ -7886,8 +7960,8 @@
 <!-- **0** New features-->
 <!-- **0** Breaking change--></li>
 </ul>
-</details>
 <p><a href="v1.1.4.html">閱讀完整詳細資訊</a></p>
+</details>
 <h2 id="domino-rest-api-v1131">Domino REST API v1.1.3.1</h2>
 <details class="info">
 <summary>版本摘要</summary>
@@ -7901,18 +7975,17 @@
 <li><strong>3</strong> 項已解決的問題</li>
 <li><strong>1</strong> 項重大變更</li>
 </ul>
-</details>
 <p><a href="v1.1.3.html">閱讀完整詳細資訊</a></p>
-<h2 id="domino-rest-api-v112">Domino REST API v1.1.2 及更早版本</h2>
-<details class="note">
-<summary>重要</summary>
-<p>標記為<span style="color:red"><strong>紅色</strong></span>的項目是可能影響您的應用程式的 API 變更,在升級前應進行審查。這些 API 變更發生在以下先前版本中:</p>
-<pre><code>- Domino REST API v1.0.10
-- Domino REST API v1.0.2
-- Domino REST API v1.0.1
-</code></pre>
 </details>
-<p><a href="whatisnew.html">閱讀完整詳細資訊</a></p>
+<h2 id="domino-rest-api-v112-v11">Domino REST API v1.1.2 - v1.1</h2>
+<p><a href="v1.1.2.html">閱讀完整版本詳細資訊</a></p>
+<hr />
+<h2 id="domino-rest-api-v1014-eos">Domino REST API v1.0.14 及更早版本 EOS</h2>
+<div class="admonition warning">
+<p class="admonition-title">End of Support (EOS)</p>
+<p>HCL Domino REST API version 1.0.14 and earlier have reached End of Support (EOS), effective November 30, 2026. Kindly upgrade to a later version to continue receiving support.</p>
+</div>
+<p><a href="whatisnew.html">閱讀完整版本詳細資訊</a></p>
 <!--
 - Released: [insert release date]
 - [insert number] New features
@@ -7941,7 +8014,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:32:32 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

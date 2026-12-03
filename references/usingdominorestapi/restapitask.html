@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -6332,6 +6332,78 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Domino REST API 任務命令">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        啟動與停止
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        檢視狀態與配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        動態重新整理與重新啟動
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建立支援套件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        控制台診斷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jfr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JFR 效能分析命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6342,6 +6414,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="notes.ini 的 Domino REST API 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notesini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        notes.ini 設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notesini_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        notes.ini 保留設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7783,6 +7883,78 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Domino REST API 任務命令">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        啟動與停止
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        檢視狀態與配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        動態重新整理與重新啟動
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建立支援套件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        控制台診斷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jfr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JFR 效能分析命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7793,6 +7965,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="notes.ini 的 Domino REST API 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notesini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        notes.ini 設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notesini_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        notes.ini 保留設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7883,21 +8083,20 @@
 
 
 <h1 id="domino-rest-api">Domino REST API 任務</h1>
-<p>在 Domino 伺服器上,可以在 Domino 伺服器控制台中使用 <code>load restapi</code> 載入 Domino REST API。</p>
-<p>要在伺服器啟動時自動啟動 Domino REST API(您希望用於生產系統的操作模式),請將 <code>restapi</code> 新增到 <code>notes.ini</code> 條目 <code>ServerTasks</code> 的值中。</p>
-<p>Domino REST API 的啟動由 <code>notes.ini</code> 金鑰 <code>KeepInstallDir</code> 控制,該金鑰由 Domino REST API 安裝程式設定。</p>
+<p>在 Domino 伺服器上,可以在 Domino 伺服器控制台中執行 <code>load restapi</code> 載入 Domino REST API。要確保 REST API 在每次伺服器啟動時自動啟動(建議生產環境採用此方式),請將 <code>restapi</code> 新增到 <code>notes.ini</code> 檔案中的 <code>ServerTasks</code> 條目。Domino REST API 的啟動由 <code>notes.ini</code> 中的 <code>KeepInstallDir</code> 設定控制,該設定由 Domino REST API 安裝程式設定。</p>
 <!-- prettier-ignore -->
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>如果您已為 Domino REST API 配置了 <code>https</code>,請將 <code>notes.ini</code> 設定 <code>KeepManagementURL</code> 修改為 <code>https</code>。預設情況下,此設定為 <code>http://localhost:8889</code>。不這樣做將阻止 restapi 任務啟動。</p>
 </div>
 <h2 id="domino-rest-api_1">Domino REST API 任務命令</h2>
-<p>一旦在 Domino 控制台中載入 restapi 任務,您可以使用以下命令進行互動:</p>
+<h3 id="_1">啟動與停止</h3>
+<p>使用這些命令從 Domino 伺服器控制台啟動和停止 Domino REST API。</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">命令</th>
-<th style="text-align: left;">效果</th>
+<th style="text-align: left;">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -7909,30 +8108,70 @@
 <td style="text-align: left;"><code>tell restapi quit</code></td>
 <td style="text-align: left;">結束 Domino REST API。</td>
 </tr>
+</tbody>
+</table>
+<h3 id="_2">檢視狀態與配置</h3>
+<p>使用這些命令顯示 Domino REST API 的狀態和配置。</p>
+<table>
+<thead>
 <tr>
-<td style="text-align: left;"><code>tell restapi reload</code></td>
-<td style="text-align: left;">使用新配置重新啟動。</td>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">用途</th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: left;"><code>tell restapi [show] info</code></td>
 <td style="text-align: left;">顯示載入的元件。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tell restapi [show] config</code></td>
-<td style="text-align: left;">顯示當前配置。</br></br>您可以將 JSON 指標參數與控制台命令一起新增,以顯示特定配置值而不是整個 JSON 配置。參數可以是 JSON 配置中的任何第一層 JSON 金鑰。</br></br>例如,執行 <code>tell restapi config oidc</code>,其中 <code>oidc</code> 是參數,僅顯示配置的 <em>oidc</em> 部分的有效配置。</td>
+<td style="text-align: left;">以 JSON 格式顯示目前生效的配置。</br></br>您可以新增 JSON 指標參數來篩選配置輸出。參數可以是 JSON 配置中的任何第一層 JSON 金鑰。</br></br>例如,執行 <code>tell restapi config oidc</code>,其中 <code>oidc</code> 是參數,僅顯示配置的 <em>oidc</em> 部分的有效配置。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tell restapi [show] status</code></td>
-<td style="text-align: left;">顯示版本資訊和狀態。</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>tell restapi refresh</code></td>
-<td style="text-align: left;">使用新配置重新整理 Domino REST API。<br/><br/> 發出此命令後,新的傳入請求將被阻止,返回 HTTP Error 503 回應。現有的請求佇列將被處理,一旦完成,新配置將生效,允許接受新請求。</td>
+<td style="text-align: left;">顯示版本資訊和執行狀態。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tell restapi idpstatus</code></td>
 <td style="text-align: left;">顯示配置的身份提供者的狀態。</td>
 </tr>
+</tbody>
+</table>
+<h3 id="_3">動態重新整理與重新啟動</h3>
+<p>使用這些命令從 Domino 伺服器控制台重新整理和重新啟動 Domino REST API。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>tell restapi refresh</code></td>
+<td style="text-align: left;">使用新配置重新整理 Domino REST API。<br/><br/>發出此命令時,新的傳入請求會被阻止,返回 HTTP Error 503 回應。現有的請求佇列會被處理,一旦完成,新配置就會生效,允許接受新請求。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tell restapi refresh cache</code></td>
+<td style="text-align: left;">將所有 schema、scope 和應用程式重新載入快取。<br/><br/>手動更新 schema、scope 或應用程式後執行此命令,讓更新立即生效並可供使用。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tell restapi reload</code></td>
+<td style="text-align: left;">使用新配置重新啟動 Domino REST API。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">建立支援套件</h3>
+<p>使用這些命令產生支援和診斷資料。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: left;"><code>tell restapi support</code></td>
 <td style="text-align: left;">建立支援套件。</td>
@@ -7949,6 +8188,19 @@
 <td style="text-align: left;"><code>tell restapi support -includensf -includedumps</code></td>
 <td style="text-align: left;">建立支援套件,包括 <code>KeepConfig.nsf</code>、Java Dump 檔案、活動 Java 堆的轉儲檔案和活動 JVM 的完整轉儲檔案。</td>
 </tr>
+</tbody>
+</table>
+<p>這些命令有助於在排除問題時收集日誌和配置。</p>
+<h3 id="_5">控制台診斷</h3>
+<p>需要更深入排除問題時,使用這些命令產生各種診斷轉儲。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: left;"><code>tell restapi javadump</code></td>
 <td style="text-align: left;">將 Java Dump 檔案寫入資料目錄。該檔案包含有關 Java 虛擬機器 (JVM) 和活動執行緒狀態的人類可讀資訊,使開發人員和管理員能夠分析和排除 JVM 行為故障。</td>
@@ -7963,74 +8215,109 @@
 </tr>
 </tbody>
 </table>
-<!--|`tell restapi refresh cache [database] [application]`|Refreshes Domino REST API's database and application cache. Leave off optional parameters for both.|-->
-
-<h2 id="notesini-domino-rest-api">notes.ini 的 Domino REST API 設定</h2>
-<p>以下是可以在 notes.ini 中設定的設定</p>
+<h3 id="jfr">JFR 效能分析命令</h3>
+<p>使用這些命令啟動和停止 Java Flight Recorder (JFR) 效能分析,以及產生診斷轉儲。</p>
+<div class="admonition warning">
+<p class="admonition-title">重要</p>
+<p>請僅在支援團隊建議時才執行這些控制台命令,因為這些命令是供診斷用途使用。</p>
+</div>
 <table>
 <thead>
 <tr>
-<th>設定</th>
-<th>要求</th>
-<th>描述</th>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>KeepInstallDir</code></td>
-<td>必需</td>
-<td>Domino REST API 的安裝位置</td>
+<td style="text-align: left;"><code>tell restapi jfr start</code></td>
+<td style="text-align: left;">開始 JFR 效能分析。</td>
 </tr>
 <tr>
-<td><code>KeepJavaHome</code></td>
-<td>可選</td>
-<td>使用與 {dominoBin}/jvm 中不同的 Java 二進位檔案</td>
+<td style="text-align: left;"><code>tell restapi jfr stop</code></td>
+<td style="text-align: left;">停止 JFR 效能分析。</td>
 </tr>
 <tr>
-<td><code>KeepManagementURL</code></td>
-<td>可選</td>
-<td>Domino REST API 管理 URL,如果與 http://localhost:8889 不同</td>
+<td style="text-align: left;"><code>tell restapi jfr dump</code></td>
+<td style="text-align: left;">寫入包含詳細 JFR 效能分析資訊的轉儲檔案。這些轉儲檔案可用於診斷、分析和排除 Java 應用程式與 JVM 的行為問題。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notesini-domino-rest-api">notes.ini 的 Domino REST API 設定</h2>
+<h3 id="notesini">notes.ini 設定</h3>
+<p>以下是可以在 <code>notes.ini</code> 中設定的設定。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">設定</th>
+<th style="text-align: left;">要求</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>KeepInstallDir</code></td>
+<td style="text-align: left;">必需</td>
+<td style="text-align: left;">Domino REST API 的安裝位置</td>
 </tr>
 <tr>
-<td><code>KeepNumAttachAttempts</code></td>
-<td>可選</td>
-<td>獲取 Domino REST API 啟動狀態的嘗試次數(預設 10)。嘗試之間有 3 秒的間隔。</td>
+<td style="text-align: left;"><code>KeepJavaHome</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">使用與 {dominoBin}/jvm 中不同的 Java 二進位檔案</td>
 </tr>
 <tr>
-<td><code>KeepLaunchWaitSecs</code></td>
-<td>可選</td>
-<td>執行 java 命令之前等待的秒數(預設 0)</td>
+<td style="text-align: left;"><code>KeepManagementURL</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">Domino REST API 管理 URL,如果與 http://localhost:8889 不同</td>
 </tr>
 <tr>
-<td><strong>保留</strong></td>
-<td></td>
-<td>僅在支援指示時使用</td>
+<td style="text-align: left;"><code>KeepNumAttachAttempts</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">獲取 Domino REST API 啟動狀態的嘗試次數(預設 10)。嘗試之間有 3 秒的間隔。</td>
 </tr>
 <tr>
-<td><code>KeepLogConfigFile</code></td>
-<td>可選</td>
-<td>替代 <a href="https://logging.apache.org/log4j/2.x/index.html">Log4j2</a> 配置檔案的路徑</td>
+<td style="text-align: left;"><code>KeepLaunchWaitSecs</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">執行 Java 命令之前等待的秒數(預設 0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notesini_1">notes.ini 保留設定</h3>
+<p>以下是保留設定,僅在支援團隊指示時使用。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">設定</th>
+<th style="text-align: left;">要求</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>KeepLogConfigFile</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">替代 <a href="https://logging.apache.org/log4j/2.x/index.html">Log4j2</a> 配置檔案的路徑</td>
 </tr>
 <tr>
-<td><code>KeepCurlLogging</code></td>
-<td>可選</td>
-<td>預設 <code>false</code>,將 curl 命令列印到控制台</td>
+<td style="text-align: left;"><code>KeepCurlLogging</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">預設 <code>false</code>,將 curl 命令列印到控制台</td>
 </tr>
 <tr>
-<td><code>KeepAddinLogging</code></td>
-<td>可選</td>
-<td>預設 <code>false</code>,為 restapi 任務列印除錯語句</td>
+<td style="text-align: left;"><code>KeepAddinLogging</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">預設 <code>false</code>,為 restapi 任務列印除錯語句</td>
 </tr>
 <tr>
-<td><code>KeepJavaHeapInMB</code></td>
-<td>可選</td>
-<td>應分配給 Domino REST API 的堆記憶體量(以 MB 為單位)。</td>
+<td style="text-align: left;"><code>KeepJavaHeapInMB</code></td>
+<td style="text-align: left;">可選</td>
+<td style="text-align: left;">應分配給 Domino REST API 的堆記憶體量(以 MB 為單位)。</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition danger">
-<p class="admonition-title">保持 KeepManagementURL 參數最新</p>
-<p>當配置 REST API 以<a href="../../howto/production/httpsprod.html">直接使用 TLS</a> 時,您需要將 <code>KeepManagementURL</code> 更新為使用 <code>https://</code> 和您的 TLS 憑證發給的網域名稱</p>
+<p class="admonition-title">保持 <code>KeepManagementURL</code> 參數最新</p>
+<p>當配置 REST API 以<a href="../../howto/production/httpsprod.html">直接使用 TLS</a> 時,您需要將 <code>KeepManagementURL</code> 更新為使用 <code>https://</code> 和您的 TLS 憑證發給的網域名稱。</p>
 </div>
 
 
@@ -8052,7 +8339,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

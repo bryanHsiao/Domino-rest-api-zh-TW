@@ -3664,7 +3664,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -7984,7 +7984,7 @@
 
 <h1 id="oauth">自訂 OAuth 同意畫面</h1>
 <div class="admonition warning">
-<p class="admonition-title">需要專家理解!</p>
+<p class="admonition-title">重要</p>
 <p>修改同意畫面的外觀和感覺是一個複雜的過程,只應在企業識別要求的情況下嘗試。請謹慎進行,並確保您精通 HTML、CSS、CSP 和 JavaScript。</p>
 </div>
 <p><img alt="Consent Screen" src="../../assets/images/consentscreen.png" style="height:60%;width:60%" /></p>
@@ -7996,34 +7996,34 @@
 </ul>
 <p>它們位於 jar 或容器內部,需要從那裡<a href="https://www.wikihow.com/Extract-a-JAR-File">提取</a>。您無法修改原始檔案。</p>
 <p>最可能的變更可能是調整 CSS 值。您必須在 CSS 檔案中執行此操作。<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">CSP</a> 不會接受內聯樣式。在 <code>keepweb.d</code> 中託管您的自訂 CSS,以便可以在同一主機上存取它。</p>
-<p>HTML 檔案使用 <a href="https://mustache.github.io/">Mustache</a> 範本系統來填入當前同意請求的值。簡而言之:Mustache 變數看起來像這樣:<strong>&#123;&#123;&nbsp;&#125;&#125;</strong>。一個很好的入門教學<a href="https://www.baeldung.com/mustache/">可以在這裡找到</a>。</p>
+<p>HTML 檔案使用 <a href="https://mustache.github.io/">Mustache</a> 範本系統來填入當前同意請求的值。簡而言之:Mustache 變數看起來像這樣:<strong>&#123;&#123;&nbsp;&#125;&#125;</strong>。一個很好的入門教學<a href="https://www.baeldung.com/mustache">可以在這裡找到</a>。</p>
 <h2 id="_1">關於此任務</h2>
 <p>變更同意畫面外觀和感覺所需採取的步驟</p>
 <h2 id="_2">先決條件</h2>
 <ul>
 <li>
-<p>您必須精通使用 HTML、CSS、CSP 和 Javascript</p>
+<p>精通 HTML、CSS、CSP 和 JavaScript</p>
 </li>
 <li>
-<p>您必須了解 <a href="https://mustache.github.io/">Mustache</a>。</p>
+<p>了解 <a href="https://mustache.github.io/">Mustache</a></p>
 </li>
-<li>您必須了解 Domino REST API 的 URL 以及檔案位置與其 URL 之間的差異</li>
+<li>了解 Domino REST API 的 URL 以及檔案位置與其 URL 之間的差異</li>
 </ul>
 <div class="admonition error">
 <p class="admonition-title">內容安全政策已就位!</p>
 <p>同意畫面使用嚴格的 <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">CSP</a>。您不能使用內聯 CSS 或 JavaScript,也不能從不同的伺服器載入 CSS 或 JavaScript。</p>
 </div>
 <h2 id="_3">程序</h2>
-<p>需要 2 個步驟:配置 REST API 以載入替代畫面並建立修改後的畫面。在最簡單的情況下,編輯 html 檔案並指向不同或額外的 CSS 檔案。最壞的情況:您嘗試處理 JavaScript,我們強烈不建議這樣做。</p>
+<p>需要兩個步驟。第一步是配置 REST API 以載入替代畫面，第二步是建立修改後的畫面。在最簡單的情況下，只需編輯 HTML 檔案，並指向不同或額外的 CSS 檔案。最壞的情況是也修改 JavaScript，這雖然可行，但強烈不建議。</p>
 <h3 id="html">指向不同的 HTML 檔案</h3>
-<p>您需要在 <code>keepconfig.d</code> 中建立或編輯具有 <code>oauth</code> 鍵的 json 檔案。這可以是具有 <code>oauth</code> 的現有檔案或新的且其他為空的檔案</p>
+<p>您需要在 <code>keepconfig.d</code> 中建立或編輯具有 <code>oauth</code> 鍵的 JSON 檔案。這可以是具有 <code>oauth</code> 的現有檔案或新的且其他為空的檔案</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"oauth"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"alternateConsentDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"some-directory-that-must-exist"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>該目錄必須包含您的自訂 <code>authorization.html</code>。它不需要透過 http(s) 存取,因為 REST 任務會取得它。您可以為此使用 <code>keepconfig.d</code>。對於 CSS 和 JS,您需要 http(s) 可存取的位置,例如 <code>keepweb.d</code>,它<a href="../../references/usingdominorestapi/keepapplications.html#hosting-static-applications">可見</a>為 <code>/keepweb</code>。</p>
+<p>該目錄必須包含您的自訂 <code>authorization.html</code>。它不需要能透過 HTTP 或 HTTPS 存取，因為 REST 任務會讀取它。您可以為此使用 <code>keepconfig.d</code>。對於 CSS 和 JavaScript 檔案，您需要可透過 HTTP 或 HTTPS 存取的位置，例如 <code>keepweb.d</code>，它<a href="../../references/usingdominorestapi/keepapplications.html#hosting-static-applications">可見</a>為 <code>/keepweb</code>。</p>
 <div class="admonition tip">
 <p class="admonition-title">使用符合目的的名稱</p>
 <p>使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 <code>keepconfig.d</code> 中的 JSON 檔案,請參閱<a href="../../references/configuration/understandingconfig.html">配置管理和覆蓋層次結構</a>。</p>
@@ -8031,10 +8031,10 @@
 <h3 id="html_1">修改 HTML 檔案</h3>
 <p>HTML 檔案僅包含 HTML 以及 CSS 和 JavaScript 的連結。它不包含內聯 CSS 或內聯 JS。HTML 主體由 4 個主要部分組成:</p>
 <ul>
-<li>error DIV:通常隱藏,在出現問題時顯示</li>
-<li><code>splashScreen</code>:在同意檢查是否有活動使用者會話或現有同意時顯示的初始畫面</li>
-<li><code>loginScreen</code>:最初隱藏,在使用者需要登入時顯示</li>
-<li><code>consentScreen</code>:最初隱藏,在使用者需要提供同意時顯示。包含 <code>{{ mustache }}</code> 變數</li>
+<li>error <code>&lt;div&gt;</code>：通常隱藏，在出現問題時顯示</li>
+<li><code>splashScreen</code>：在同意流程檢查是否有作用中的使用者工作階段或既有同意時顯示的初始畫面</li>
+<li><code>loginScreen</code>：最初隱藏，在使用者需要登入時顯示</li>
+<li><code>consentScreen</code>：最初隱藏，在使用者需要提供同意時顯示。包含 <code>{{ mustache }}</code> 變數。</li>
 </ul>
 <h3 id="mustache">Mustache 變數清單</h3>
 <table>
@@ -8047,50 +8047,49 @@
 <tbody>
 <tr>
 <td><code>{{ client_name }}</code></td>
-<td>在 Admin UI 中配置的應用程式名稱</td>
+<td>在 <strong>Admin UI</strong> 中配置的應用程式名稱。</td>
 </tr>
 <tr>
 <td><code>{{ claims }}</code></td>
-<td>為每個請求的範圍重複元素,以 <code>{{ claims }}</code> 結束</td>
+<td>為每個請求的範圍重複的元素。使用結尾的 <code>{{ claims }}</code> 標籤標示元素結束。</td>
 </tr>
 <tr>
 <td><code>{{ logoURL }}</code></td>
-<td>指向在 Admin UI 中配置的範圍圖示</td>
+<td>指向在 <strong>Admin UI</strong> 中配置的範圍圖示。</td>
 </tr>
 <tr>
 <td><code>{{ claim }}</code></td>
-<td>在 Admin UI 中配置的範圍名稱</td>
+<td>在 <strong>Admin UI</strong> 中配置的範圍名稱。</td>
 </tr>
 <tr>
 <td><code>{{ description }}</code></td>
-<td>在 Admin UI 中配置的範圍描述</td>
+<td>在 <strong>Admin UI</strong> 中配置的範圍描述。</td>
 </tr>
 <tr>
 <td><code>{{ client_id }}</code></td>
-<td>請求應用程式的唯一 ID</td>
+<td>請求應用程式的 <code>UniqueId</code>。</td>
 </tr>
 <tr>
 <td><code>{{ state }}</code></td>
-<td>應用程式狀態,OAUTH 流程所需(不要觸碰)</td>
+<td>OAuth 流程所需的應用程式狀態。請勿修改。</td>
 </tr>
 <tr>
 <td><code>{{ redirect_uri }}</code></td>
-<td>將您發送到您的應用程式,在 Admin UI 中配置(不要觸碰)</td>
+<td>在 <strong>Admin UI</strong> 中配置的重新導向 URI，用來將使用者導回應用程式。請勿修改。</td>
 </tr>
 <tr>
 <td><code>{{ scope }}</code></td>
-<td>請求的範圍,與應用程式配置匹配(不要觸碰)</td>
+<td>請求的範圍，會與應用程式配置比對。請勿修改。</td>
 </tr>
 <tr>
 <td><code>{{ response_type }}</code></td>
-<td>回應類型,OAUTH 流程所需(不要觸碰)</td>
+<td>OAuth 流程所需的回應類型。請勿修改。</td>
 </tr>
 </tbody>
 </table>
-<p>不要更改任何輸入欄位(它們無論如何都是隱藏的)或按鈕 ID。您可以修改第一個 <code>input</code> 元素之前 <code>form</code> 標籤內的任何內容。</p>
-<p>祝您變更順利。</p>
+<p>不要更改任何輸入欄位或按鈕 ID。您可以修改第一個 <code>input</code> 元素之前 <code>form</code> 標籤內的任何內容。</p>
 <div class="admonition tip">
-<p class="admonition-title">當出現問題時</p>
+<p class="admonition-title">Tip</p>
 <p>如果您在 OAuth 同意畫面遇到任何問題,可以透過在 JSON 配置檔案的 <code>oauth</code> 部分中移除 <code>alternateConsentDir</code> 來恢復到預設設定。</p>
 </div>
 
@@ -8113,7 +8112,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:41:37 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     

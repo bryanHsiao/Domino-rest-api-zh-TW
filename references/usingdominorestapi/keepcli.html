@@ -3536,7 +3536,7 @@
   <span class="md-ellipsis">
     
   
-    為 Admin UI IdP 設定外部 IdP
+    為 Admin UI 登入設定外部 IdP
   
 
     
@@ -6304,34 +6304,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="概覽">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#linux-macos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        適用於 Linux 或 macOS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#windows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        適用於 Windows
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -7811,34 +7783,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="概覽">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#linux-macos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        適用於 Linux 或 macOS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#windows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        適用於 Windows
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -7940,11 +7884,258 @@
 
 <h1 id="domino-rest-api-cli">Domino REST API CLI</h1>
 <h2 id="_1">概覽</h2>
-<p>使用 curl 命令的簡單 shell 腳本就是您與 Domino REST API 互動所需的全部。</p>
-<p>在您的 <code>~/bin</code> 目錄中建立以下 shell 腳本<!--(macOS, Linux, Windows version below)-->,並使用 <code>chmod +x Domino REST API</code> 啟用它。</p>
-<!--I like to-->
-<p>跳過 <code>.sh</code> 擴展名,使呼叫命令類似於 Windows <code>.cmd</code> 檔案。</p>
-<h3 id="linux-macos">適用於 Linux 或 macOS</h3>
+<p>使用 curl 命令的簡單 shell 腳本就是您與 Domino REST API 互動所需的全部。您可以在 <code>~/bin</code> 目錄中建立以下 shell 腳本,並使用 <code>chmod +x Domino REST API</code> 使其可執行。您可以省略 <code>.sh</code> 擴展名,這樣執行腳本的方式就類似於 Windows <code>.cmd</code> 檔案。</p>
+<details class="info">
+<summary>適用於 Linux 或 macOS 的腳本</summary>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Simple keep command line</span>
+<span class="c1">#Global variables</span>
+<span class="nv">httpcommand</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'[:lower:]'</span><span class="w"> </span><span class="s1">'[:upper:]'</span><span class="k">)</span>
+<span class="nv">keep</span><span class="o">=</span>https://frascati.projectkeep.io
+<span class="nv">user</span><span class="o">=</span><span class="s2">"Doctor Notes"</span>
+<span class="nv">apipath</span><span class="o">=</span>api
+
+<span class="c1"># Login function</span>
+execute_login<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="c1"># Login to KEEP remote</span>
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"server [</span><span class="nv">$keep</span><span class="s2">]:"</span><span class="w"> </span>server
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Username [</span><span class="nv">$user</span><span class="s2">]: "</span><span class="w"> </span>uservar
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-sp<span class="w"> </span><span class="s2">"Password: "</span><span class="w"> </span>passvar
+<span class="w">  </span><span class="nv">server</span><span class="o">=</span><span class="si">${</span><span class="nv">server</span><span class="k">:-</span><span class="nv">$keep</span><span class="si">}</span>
+<span class="w">  </span><span class="nv">uservar</span><span class="o">=</span><span class="si">${</span><span class="nv">uservar</span><span class="k">:-</span><span class="nv">$user</span><span class="si">}</span>
+<span class="w">  </span><span class="nb">echo</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span>accessing<span class="w"> </span><span class="nv">$server</span><span class="w"> </span>as<span class="w"> </span><span class="nv">$uservar</span>
+<span class="w">  </span><span class="nb">echo</span>
+<span class="w">  </span><span class="nv">dataraw</span><span class="o">=</span><span class="s2">"{\"username\" : \"</span><span class="si">${</span><span class="nv">uservar</span><span class="si">}</span><span class="s2">\", \"password\" : \"</span><span class="si">${</span><span class="nv">passvar</span><span class="si">}</span><span class="s2">\"}"</span>
+<span class="w">  </span><span class="nv">token</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">server</span><span class="si">}</span><span class="s2">/api/v1/auth"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--header<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-raw<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">dataraw</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w">  </span>jq<span class="w"> </span>-r<span class="w">  </span><span class="s1">'.bearer'</span><span class="k">)</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$token</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="nv">token</span><span class="o">=</span><span class="nv">$token</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$TMPDIR</span>/keep.login
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="nv">server</span><span class="o">=</span><span class="nv">$server</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nv">$TMPDIR</span>/keep.login
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="o">}</span>
+
+<span class="c1"># Logout, just remove the token</span>
+execute_logout<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>User<span class="w"> </span>logged<span class="w"> </span>out<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$TMPDIR</span>/keep.login
+<span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="nv">$TMPDIR</span>/keep.login
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>User<span class="w"> </span>logged<span class="w"> </span>out
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="o">}</span>
+
+<span class="c1"># Make a call to keeep</span>
+execute_http<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="nv">$TMPDIR</span>/keep.login<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"You need to login first with keep login"</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+<span class="nb">export</span><span class="w"> </span><span class="k">$(</span>cat<span class="w"> </span><span class="nv">$TMPDIR</span>/keep.login<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="k">)</span>
+<span class="nv">httpcommand</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'[:lower:]'</span><span class="w"> </span><span class="s1">'[:upper:]'</span><span class="k">)</span>
+<span class="nb">shift</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span><span class="si">${</span><span class="nv">httpcommand</span><span class="si">}</span><span class="w"> </span>--fail<span class="w"> </span>--insecure<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="si">${</span><span class="nv">token</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="si">${</span><span class="nv">server</span><span class="si">}</span>/<span class="si">${</span><span class="nv">apipath</span><span class="si">}</span>/<span class="nv">$@</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Command </span><span class="nv">$httpcommand</span><span class="s2"> failed!"</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+<span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="o">}</span>
+
+execute_help<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage keep [login|logout|help]"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"      keep [get|post|put|patch|delete] URL PAYLOAD"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">" e.g. keep login"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"      keep get v1/scopes"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"      keep get pim-v1/inbox"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Hints:"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'      "keep get" without parameters - returns list of APIs'</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"      common APIs: v1,admin-v1,pim-v1,poi-v1,setup-v1"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'      "keep get [api]/schema/[schema-json-fiel from keep get]" returns the OpenAPI spec for that API'</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">" e.g. keep get v1/schema/openapi.basis.json"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'      using "| jq" after a command returns pretty printed JSON (jq installed separately)'</span>
+<span class="o">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>execute_help<span class="p">;</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$httpcommand</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"LOGIN"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>execute_login<span class="p">;</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$httpcommand</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"LOGOUT"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>execute_logout<span class="p">;</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$httpcommand</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"HELP"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>execute_help<span class="p">;</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="k">fi</span>
+
+<span class="c1"># All other cases</span>
+execute_http<span class="w"> </span><span class="nv">$@</span>
+</code></pre></div>
+</details>
+<details class="info">
+<summary>適用於 Windows 的腳本</summary>
+<div class="highlight"><pre><span></span><code>@ECHO<span class="w"> </span>OFF
+REM<span class="w"> </span>Poor<span class="w"> </span>man<span class="s1">'s keep command line</span>
+<span class="s1">SETLOCAL EnableDelayedExpansion</span>
+
+<span class="s1">SET K_tempfile=%TEMP%\keep.login</span>
+
+<span class="s1">WHERE /Q curl</span>
+<span class="s1">IF %ERRORLEVEL% NEQ 0 GOTO needcurl</span>
+<span class="s1">WHERE /Q powershell</span>
+<span class="s1">IF %ERRORLEVEL% NEQ 0 GOTO needps</span>
+
+<span class="s1">SET "K_ps=powershell -Command "\"%1\".ToLower()""</span>
+<span class="s1">FOR /F "usebackq delims=" %%p IN (`%K_ps%`) DO SET K_httpcommand=%%p</span>
+
+<span class="s1">SET K_keep=http://localhost:8880</span>
+<span class="s1">SET K_user=KEEP Admin</span>
+<span class="s1">SET K_apipath=api</span>
+
+<span class="s1">IF "%K_httpcommand%"=="help" GOTO execute_help</span>
+<span class="s1">IF "%K_httpcommand%"=="login" GOTO execute_login</span>
+<span class="s1">IF "%K_httpcommand%"=="logout" GOTO execute_logout</span>
+<span class="s1">GOTO execute_http</span>
+
+<span class="s1">:execute_login</span>
+<span class="s1">SETLOCAL EnableDelayedExpansion</span>
+<span class="s1">IF EXIST %K_tempfile% DEL /Q %K_tempfile%</span>
+<span class="s1">SET /P K_server=server [%K_keep%]: %=%</span>
+<span class="s1">IF "%K_server%"=="" SET K_server=%K_keep%</span>
+<span class="s1">SET /P K_uservar=Username [%K_user%]: %=% </span>
+<span class="s1">IF "%K_uservar%"=="" SET K_uservar=%K_user%</span>
+<span class="s1">SET "K_ps2=powershell -Command "$pword = read-host '</span>Password<span class="s1">' -AsSecureString ; ^</span>
+<span class="s1">    $BSTR=[System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($pword); ^</span>
+<span class="s1">        [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)""</span>
+<span class="s1">FOR /F "usebackq delims=" %%p IN (`%K_ps2%`) DO SET K_passvar=%%p</span>
+<span class="s1">ECHO accessing %K_server% as %K_uservar%</span>
+<span class="s1">ECHO.</span>
+
+<span class="s1">SET K_dataraw={\"username\":\"%K_uservar%\",\"password\":\"%K_passvar%\"}</span>
+
+<span class="s1">REM ECHO Performing '</span>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span>%K_server%/api/v1/auth<span class="w"> </span>--header<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>--data-raw<span class="w"> </span><span class="s2">"%K_dataraw%"</span><span class="s1">'</span>
+<span class="s1">FOR /F "delims=" %%i in ('</span>curl<span class="w"> </span>--silent<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span>%K_server%/api/v1/auth<span class="w"> </span>--header<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>--data-raw<span class="w"> </span><span class="s2">"%K_dataraw%"</span><span class="s1">') DO SET K_curlout=%%i</span>
+
+<span class="s1">FOR /F "tokens=1,2 delims=:{}, " %%A IN ("%K_curlout%") DO (</span>
+<span class="s1">    IF "%%~A"=="bearer" SET K_token=%%~B</span>
+<span class="s1">)</span>
+<span class="s1">IF "%K_token%"=="" GOTO loginfailed</span>
+<span class="s1">ECHO %K_token%</span>
+<span class="s1">ECHO.</span>
+<span class="s1">ECHO Login successful</span>
+<span class="s1">ECHO.</span>
+<span class="s1">ECHO token=%K_token%&gt;%TEMP%\keep.login</span>
+<span class="s1">ECHO server=%K_server%&gt;&gt;%TEMP%\keep.login</span>
+<span class="s1">GOTO end</span>
+
+<span class="s1">:execute_logout</span>
+<span class="s1">ECHO User logged out &gt; %K_tempfile%</span>
+<span class="s1">IF EXIST %K_tempfile% DEL /Q %K_tempfile%</span>
+<span class="s1">ECHO.</span>
+<span class="s1">ECHO User logged out</span>
+<span class="s1">ECHO.</span>
+<span class="s1">GOTO end</span>
+
+<span class="s1">:execute_http</span>
+<span class="s1">IF NOT EXIST %K_tempfile% GOTO needtologin</span>
+<span class="s1">FOR /F "tokens=1,2 delims==" %%a IN (%K_tempfile%) DO (</span>
+<span class="s1">  IF %%a==token SET K_token=%%b</span>
+<span class="s1">  IF %%a==server SET K_server=%%b</span>
+<span class="s1">)</span>
+
+<span class="s1">SET "K_ps3=powershell -Command "\"%K_httpcommand%\".ToUpper()""</span>
+<span class="s1">FOR /F "usebackq delims=" %%p IN (`%K_ps3%`) DO SET K_httpcommand=%%p</span>
+
+<span class="s1">SET K_curloutfile=%TEMP%\keep.curlout</span>
+<span class="s1">IF EXIST %K_curloutfile% DEL /Q %K_curloutfile%</span>
+
+<span class="s1">FOR /F "tokens=1,*" %%a in ("%*") do set K_allbutfirstparm=%%b</span>
+<span class="s1">REM ECHO Performing `curl --silent -X %K_httpcommand% --fail --show-error --insecure -H "Authorization: Bearer %K_token%" -H "Content-Type: application/json" %K_server%/%K_apipath%/%K_allbutfirstparm%'</span>
+
+curl<span class="w"> </span>--silent<span class="w"> </span>-X<span class="w"> </span>%K_httpcommand%<span class="w"> </span>--fail<span class="w"> </span>--show-error<span class="w"> </span>--insecure<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer %K_token%"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>%K_server%/%K_apipath%/%K_allbutfirstparm%<span class="w"> </span>&gt;&gt;<span class="w"> </span>%K_curloutfile%
+IF<span class="w"> </span>NOT<span class="w"> </span>EXIST<span class="w"> </span>%K_curloutfile%<span class="w"> </span>goto<span class="w"> </span>error_executing
+TYPE<span class="w"> </span>%K_curloutfile%
+ECHO.
+IF<span class="w"> </span>EXIST<span class="w"> </span>%K_curloutfile%<span class="w"> </span>DEL<span class="w"> </span>/Q<span class="w"> </span>%K_curloutfile%
+GOTO<span class="w"> </span>end
+
+:execute_help
+ECHO.
+ECHO<span class="w"> </span>Usage<span class="w"> </span>keep<span class="w"> </span><span class="o">[</span>login^<span class="p">|</span>logout^<span class="p">|</span>help<span class="o">]</span>
+ECHO<span class="w">       </span>keep<span class="w"> </span><span class="o">[</span>get^<span class="p">|</span>post^<span class="p">|</span>put^<span class="p">|</span>patch^<span class="p">|</span>delete<span class="o">]</span><span class="w"> </span>URL<span class="w"> </span>PAYLOAD
+ECHO<span class="w"> </span>e.g.<span class="w">  </span>keep<span class="w"> </span>login
+ECHO<span class="w">       </span>keep<span class="w"> </span>get<span class="w"> </span>v1/scopes
+ECHO<span class="w">       </span>keep<span class="w"> </span>get<span class="w"> </span>pim-v1/inbox
+ECHO<span class="w"> </span>Hints:
+ECHO<span class="w">       </span><span class="s2">"keep get"</span><span class="w"> </span>without<span class="w"> </span>parameters<span class="w"> </span>-<span class="w"> </span>returns<span class="w"> </span>list<span class="w"> </span>of<span class="w"> </span>APIs<span class="s2">"</span>
+<span class="s2">ECHO       common APIs: v1,admin-v1,pim-v1,poi-v1,setup-v1</span>
+<span class="s2">ECHO       "</span>keep<span class="w"> </span>get<span class="w"> </span><span class="o">[</span>api<span class="o">]</span>/schema/<span class="o">[</span>schema-json-fiel<span class="w"> </span>from<span class="w"> </span>keep<span class="w"> </span>get<span class="o">]</span><span class="s2">" returns the OpenAPI spec for that API</span>
+<span class="s2">ECHO  e.g. keep get v1/schema/openapi.basis.json</span>
+<span class="s2">ECHO       to use a body in a request #1, use --data-binary "</span>@pathToYourJsonFile<span class="s2">"</span>
+<span class="s2">ECHO       to use a body in a request #2, use --data-raw and enclose your data in double quotes</span>
+<span class="s2">ECHO            for Windows, you must escape all commas (^^,) and quotes (\") in the json</span>
+<span class="s2">ECHO            example: --data-raw "</span><span class="o">{</span><span class="se">\"</span>Form<span class="se">\"</span>:<span class="se">\"</span>Customer<span class="se">\"</span>^,<span class="se">\"</span>First_Name<span class="se">\"</span>:<span class="se">\"</span>Joe<span class="se">\"</span>^,<span class="se">\"</span>last_name<span class="se">\"</span>:<span class="se">\"</span>Notesguy<span class="se">\"</span><span class="o">}</span><span class="s2">"</span>
+<span class="s2">ECHO       using "</span><span class="p">|</span><span class="w"> </span>jq<span class="s2">" after a command returns pretty printed JSON (jq installed separately)</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
+
+<span class="s2">:needcurl</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Cannot find curl on your path.  </span>
+<span class="s2">ECHO Please install curl before trying to use this tool.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
+
+<span class="s2">:needps</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Cannot find PowerShell on your path.  </span>
+<span class="s2">ECHO Please install PowerShell before trying to use this tool.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
+
+<span class="s2">:needtologin</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO You need to login first with keep login.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
+
+<span class="s2">:loginfailed</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Failed to log in.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
+
+<span class="s2">:error_executing</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Your command failed to execute</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
+
+<span class="s2">:end</span>
+<span class="s2">SET K_tempfile=</span>
+<span class="s2">SET K_ps=</span>
+<span class="s2">SET K_httpcommand=</span>
+<span class="s2">SET K_keep=</span>
+<span class="s2">SET K_user=</span>
+<span class="s2">SET K_apipath=</span>
+<span class="s2">SET K_server=</span>
+<span class="s2">SET K_uservar=</span>
+<span class="s2">SET K_ps2=</span>
+<span class="s2">SET K_passvar=</span>
+<span class="s2">SET K_dataraw=</span>
+<span class="s2">SET K_curlout=</span>
+<span class="s2">SET K_token=</span>
+<span class="s2">SET K_ps3=</span>
+</code></pre></div>
+</details>
+<!--
+### For Linux or macOS
+
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="c1"># Simple keep command line</span>
 <span class="c1">#Global variables</span>
@@ -7964,7 +8155,7 @@ execute_login<span class="o">()</span><span class="w"> </span><span class="o">{<
 <span class="w">   </span><span class="nb">echo</span>
 <span class="w">   </span><span class="nb">echo</span><span class="w"> </span>accessing<span class="w"> </span><span class="nv">$server</span><span class="w"> </span>as<span class="w"> </span><span class="nv">$uservar</span>
 <span class="w">   </span><span class="nb">echo</span>
-<span class="w">   </span><span class="nv">dataraw</span><span class="o">=</span><span class="s2">"{\\\"username\\\" : \\\"</span><span class="si">${</span><span class="nv">uservar</span><span class="si">}</span><span class="s2">\\\", \\\"password\\\" : \\\"</span><span class="si">${</span><span class="nv">passvar</span><span class="si">}</span><span class="s2">\\\"}"</span>
+<span class="w">   </span><span class="nv">dataraw</span><span class="o">=</span><span class="s2">"{\"username\" : \"</span><span class="si">${</span><span class="nv">uservar</span><span class="si">}</span><span class="s2">\", \"password\" : \"</span><span class="si">${</span><span class="nv">passvar</span><span class="si">}</span><span class="s2">\"}"</span>
 <span class="w">   </span><span class="nv">token</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">server</span><span class="si">}</span><span class="s2">/api/v1/auth"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>--header<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>--data-raw<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">dataraw</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w">  </span>jq<span class="w"> </span>-r<span class="w">  </span><span class="s1">'.bearer'</span><span class="k">)</span>
@@ -8034,19 +8225,21 @@ execute_help<span class="o">()</span><span class="w"> </span><span class="o">{</
 <span class="c1"># All other cases</span>
 execute_http<span class="w"> </span><span class="nv">$@</span>
 </code></pre></div>
-<h3 id="windows">適用於 Windows</h3>
+
+### For Windows
+
 <div class="highlight"><pre><span></span><code>@ECHO<span class="w"> </span>OFF
 REM<span class="w"> </span>Poor<span class="w"> </span>man<span class="s1">'s keep command line</span>
 <span class="s1">SETLOCAL EnableDelayedExpansion</span>
 
-<span class="s1">SET K_tempfile=%TEMP%\\keep.login</span>
+<span class="s1">SET K_tempfile=%TEMP%\keep.login</span>
 
 <span class="s1">WHERE /Q curl</span>
 <span class="s1">IF %ERRORLEVEL% NEQ 0 GOTO needcurl</span>
 <span class="s1">WHERE /Q powershell</span>
 <span class="s1">IF %ERRORLEVEL% NEQ 0 GOTO needps</span>
 
-<span class="s1">SET "K_ps=powershell -Command \"\"%1\"\".ToLower()\""</span>
+<span class="s1">SET "K_ps=powershell -Command "\"%1\".ToLower()""</span>
 <span class="s1">FOR /F "usebackq delims=" %%p IN (`%K_ps%`) DO SET K_httpcommand=%%p</span>
 
 <span class="s1">SET K_keep=http://localhost:8880</span>
@@ -8065,17 +8258,17 @@ REM<span class="w"> </span>Poor<span class="w"> </span>man<span class="s1">'s ke
 <span class="s1">IF "%K_server%"=="" SET K_server=%K_keep%</span>
 <span class="s1">SET /P K_uservar=Username [%K_user%]: %=% </span>
 <span class="s1">IF "%K_uservar%"=="" SET K_uservar=%K_user%</span>
-<span class="s1">SET "K_ps2=powershell -Command \"$pword = read-host '</span>Password<span class="s1">' -AsSecureString ; ^</span>
+<span class="s1">SET "K_ps2=powershell -Command "$pword = read-host '</span>Password<span class="s1">' -AsSecureString ; ^</span>
 <span class="s1">    $BSTR=[System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($pword); ^</span>
-<span class="s1">        [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)\""</span>
+<span class="s1">        [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)""</span>
 <span class="s1">FOR /F "usebackq delims=" %%p IN (`%K_ps2%`) DO SET K_passvar=%%p</span>
 <span class="s1">ECHO accessing %K_server% as %K_uservar%</span>
 <span class="s1">ECHO.</span>
 
-<span class="s1">SET K_dataraw={\\\"username\\\":\\\"%K_uservar%\\\",\\\"password\\\":\\\"%K_passvar%\\\"}</span>
+<span class="s1">SET K_dataraw={\"username\":\"%K_uservar%\",\"password\":\"%K_passvar%\"}</span>
 
-<span class="s1">REM ECHO Performing '</span>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span>%K_server%/api/v1/auth<span class="w"> </span>--header<span class="w"> </span><span class="se">\"</span>Content-Type:<span class="w"> </span>application/json<span class="se">\"</span><span class="w"> </span>--data-raw<span class="w"> </span><span class="se">\"</span>%K_dataraw%<span class="se">\"</span><span class="s1">'</span>
-<span class="s1">FOR /F "delims=" %%i in ('</span>curl<span class="w"> </span>--silent<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span>%K_server%/api/v1/auth<span class="w"> </span>--header<span class="w"> </span><span class="se">\"</span>Content-Type:<span class="w"> </span>application/json<span class="se">\"</span><span class="w"> </span>--data-raw<span class="w"> </span><span class="se">\"</span>%K_dataraw%<span class="se">\"</span><span class="s1">') DO SET K_curlout=%%i</span>
+<span class="s1">REM ECHO Performing '</span>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span>%K_server%/api/v1/auth<span class="w"> </span>--header<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>--data-raw<span class="w"> </span><span class="s2">"%K_dataraw%"</span><span class="s1">'</span>
+<span class="s1">FOR /F "delims=" %%i in ('</span>curl<span class="w"> </span>--silent<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span>%K_server%/api/v1/auth<span class="w"> </span>--header<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>--data-raw<span class="w"> </span><span class="s2">"%K_dataraw%"</span><span class="s1">') DO SET K_curlout=%%i</span>
 
 <span class="s1">FOR /F "tokens=1,2 delims=:{}, " %%A IN ("%K_curlout%") DO (</span>
 <span class="s1">    IF "%%~A"=="bearer" SET K_token=%%~B</span>
@@ -8085,8 +8278,8 @@ REM<span class="w"> </span>Poor<span class="w"> </span>man<span class="s1">'s ke
 <span class="s1">ECHO.</span>
 <span class="s1">ECHO Login successful</span>
 <span class="s1">ECHO.</span>
-<span class="s1">ECHO token=%K_token%&gt;%TEMP%\\keep.login</span>
-<span class="s1">ECHO server=%K_server%&gt;&gt;%TEMP%\\keep.login</span>
+<span class="s1">ECHO token=%K_token%&gt;%TEMP%\keep.login</span>
+<span class="s1">ECHO server=%K_server%&gt;&gt;%TEMP%\keep.login</span>
 <span class="s1">GOTO end</span>
 
 <span class="s1">:execute_logout</span>
@@ -8104,16 +8297,16 @@ REM<span class="w"> </span>Poor<span class="w"> </span>man<span class="s1">'s ke
 <span class="s1">  IF %%a==server SET K_server=%%b</span>
 <span class="s1">)</span>
 
-<span class="s1">SET "K_ps3=powershell -Command \"\"%K_httpcommand%\"\".ToUpper()\""</span>
+<span class="s1">SET "K_ps3=powershell -Command "\"%K_httpcommand%\".ToUpper()""</span>
 <span class="s1">FOR /F "usebackq delims=" %%p IN (`%K_ps3%`) DO SET K_httpcommand=%%p</span>
 
-<span class="s1">SET K_curloutfile=%TEMP%\\keep.curlout</span>
+<span class="s1">SET K_curloutfile=%TEMP%\keep.curlout</span>
 <span class="s1">IF EXIST %K_curloutfile% DEL /Q %K_curloutfile%</span>
 
 <span class="s1">FOR /F "tokens=1,*" %%a in ("%*") do set K_allbutfirstparm=%%b</span>
-<span class="s1">REM ECHO Performing `curl --silent -X %K_httpcommand% --fail --show-error --insecure -H \"Authorization: Bearer %K_token%\" -H \"Content-Type: application/json\" %K_server%/%K_apipath%/%K_allbutfirstparm%'</span>
+<span class="s1">REM ECHO Performing `curl --silent -X %K_httpcommand% --fail --show-error --insecure -H "Authorization: Bearer %K_token%" -H "Content-Type: application/json" %K_server%/%K_apipath%/%K_allbutfirstparm%'</span>
 
-curl<span class="w"> </span>--silent<span class="w"> </span>-X<span class="w"> </span>%K_httpcommand%<span class="w"> </span>--fail<span class="w"> </span>--show-error<span class="w"> </span>--insecure<span class="w"> </span>-H<span class="w"> </span><span class="se">\"</span>Authorization:<span class="w"> </span>Bearer<span class="w"> </span>%K_token%<span class="se">\"</span><span class="w"> </span>-H<span class="w"> </span><span class="se">\"</span>Content-Type:<span class="w"> </span>application/json<span class="se">\"</span><span class="w"> </span>%K_server%/%K_apipath%/%K_allbutfirstparm%<span class="w"> </span>&gt;&gt;<span class="w"> </span>%K_curloutfile%
+curl<span class="w"> </span>--silent<span class="w"> </span>-X<span class="w"> </span>%K_httpcommand%<span class="w"> </span>--fail<span class="w"> </span>--show-error<span class="w"> </span>--insecure<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer %K_token%"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>%K_server%/%K_apipath%/%K_allbutfirstparm%<span class="w"> </span>&gt;&gt;<span class="w"> </span>%K_curloutfile%
 IF<span class="w"> </span>NOT<span class="w"> </span>EXIST<span class="w"> </span>%K_curloutfile%<span class="w"> </span>goto<span class="w"> </span>error_executing
 TYPE<span class="w"> </span>%K_curloutfile%
 ECHO.
@@ -8128,68 +8321,88 @@ ECHO<span class="w"> </span>e.g.<span class="w">  </span>keep<span class="w"> </
 ECHO<span class="w">       </span>keep<span class="w"> </span>get<span class="w"> </span>v1/scopes
 ECHO<span class="w">       </span>keep<span class="w"> </span>get<span class="w"> </span>pim-v1/inbox
 ECHO<span class="w"> </span>Hints:
-ECHO<span class="w">       </span><span class="se">\"</span>keep<span class="w"> </span>get<span class="se">\"</span><span class="w"> </span>without<span class="w"> </span>parameters<span class="w"> </span>-<span class="w"> </span>returns<span class="w"> </span>list<span class="w"> </span>of<span class="w"> </span>APIs<span class="se">\"</span>
-ECHO<span class="w">       </span>common<span class="w"> </span>APIs:<span class="w"> </span>v1,admin-v1,pim-v1,poi-v1,setup-v1
-ECHO<span class="w">       </span><span class="se">\"</span>keep<span class="w"> </span>get<span class="w"> </span><span class="o">[</span>api<span class="o">]</span>/schema/<span class="o">[</span>schema-json-fiel<span class="w"> </span>from<span class="w"> </span>keep<span class="w"> </span>get<span class="o">]</span><span class="se">\"</span><span class="w"> </span>returns<span class="w"> </span>the<span class="w"> </span>OpenAPI<span class="w"> </span>spec<span class="w"> </span><span class="k">for</span><span class="w"> </span>that<span class="w"> </span>API
-ECHO<span class="w">  </span>e.g.<span class="w"> </span>keep<span class="w"> </span>get<span class="w"> </span>v1/schema/openapi.basis.json
-ECHO<span class="w">       </span>to<span class="w"> </span>use<span class="w"> </span>a<span class="w"> </span>body<span class="w"> </span><span class="k">in</span><span class="w"> </span>a<span class="w"> </span>request<span class="w"> </span><span class="c1">#1, use --data-binary \"@pathToYourJsonFile\"</span>
-ECHO<span class="w">       </span>to<span class="w"> </span>use<span class="w"> </span>a<span class="w"> </span>body<span class="w"> </span><span class="k">in</span><span class="w"> </span>a<span class="w"> </span>request<span class="w"> </span><span class="c1">#2, use --data-raw and enclose your data in double quotes</span>
-ECHO<span class="w">            </span><span class="k">for</span><span class="w"> </span>Windows,<span class="w"> </span>you<span class="w"> </span>must<span class="w"> </span>escape<span class="w"> </span>all<span class="w"> </span>commas<span class="w"> </span><span class="o">(</span>^^,<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>quotes<span class="w"> </span><span class="o">(</span><span class="se">\\\"</span><span class="o">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>json
-ECHO<span class="w">            </span>example:<span class="w"> </span>--data-raw<span class="w"> </span><span class="se">\"</span><span class="o">{</span><span class="se">\\\"</span>Form<span class="se">\\\"</span>:<span class="se">\\\"</span>Customer<span class="se">\\\"</span>^,<span class="se">\\\"</span>First_Name<span class="se">\\\"</span>:<span class="se">\\\"</span>Joe<span class="se">\\\"</span>^,<span class="se">\\\"</span>last_name<span class="se">\\\"</span>:<span class="se">\\\"</span>Notesguy<span class="se">\\\"</span><span class="o">}</span><span class="se">\"</span>
-ECHO<span class="w">       </span>using<span class="w"> </span><span class="se">\"</span><span class="p">|</span><span class="w"> </span>jq<span class="se">\"</span><span class="w"> </span>after<span class="w"> </span>a<span class="w"> </span><span class="nb">command</span><span class="w"> </span>returns<span class="w"> </span>pretty<span class="w"> </span>printed<span class="w"> </span>JSON<span class="w"> </span><span class="o">(</span>jq<span class="w"> </span>installed<span class="w"> </span>separately<span class="o">)</span>
-ECHO.
-GOTO<span class="w"> </span>end
+ECHO<span class="w">       </span><span class="s2">"keep get"</span><span class="w"> </span>without<span class="w"> </span>parameters<span class="w"> </span>-<span class="w"> </span>returns<span class="w"> </span>list<span class="w"> </span>of<span class="w"> </span>APIs<span class="s2">"</span>
+<span class="s2">ECHO       common APIs: v1,admin-v1,pim-v1,poi-v1,setup-v1</span>
+<span class="s2">ECHO       "</span>keep<span class="w"> </span>get<span class="w"> </span><span class="o">[</span>api<span class="o">]</span>/schema/<span class="o">[</span>schema-json-fiel<span class="w"> </span>from<span class="w"> </span>keep<span class="w"> </span>get<span class="o">]</span><span class="s2">" returns the OpenAPI spec for that API</span>
+<span class="s2">ECHO  e.g. keep get v1/schema/openapi.basis.json</span>
+<span class="s2">ECHO       to use a body in a request #1, use --data-binary "</span>@pathToYourJsonFile<span class="s2">"</span>
+<span class="s2">ECHO       to use a body in a request #2, use --data-raw and enclose your data in double quotes</span>
+<span class="s2">ECHO            for Windows, you must escape all commas (^^,) and quotes (\") in the json</span>
+<span class="s2">ECHO            example: --data-raw "</span><span class="o">{</span><span class="se">\"</span>Form<span class="se">\"</span>:<span class="se">\"</span>Customer<span class="se">\"</span>^,<span class="se">\"</span>First_Name<span class="se">\"</span>:<span class="se">\"</span>Joe<span class="se">\"</span>^,<span class="se">\"</span>last_name<span class="se">\"</span>:<span class="se">\"</span>Notesguy<span class="se">\"</span><span class="o">}</span><span class="s2">"</span>
+<span class="s2">ECHO       using "</span><span class="p">|</span><span class="w"> </span>jq<span class="s2">" after a command returns pretty printed JSON (jq installed separately)</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
 
-:needcurl
-ECHO.
-ECHO<span class="w"> </span>Cannot<span class="w"> </span>find<span class="w"> </span>curl<span class="w"> </span>on<span class="w"> </span>your<span class="w"> </span>path.<span class="w">  </span>
-ECHO<span class="w"> </span>Please<span class="w"> </span>install<span class="w"> </span>curl<span class="w"> </span>before<span class="w"> </span>trying<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>this<span class="w"> </span>tool.
-ECHO.
-GOTO<span class="w"> </span>end
+<span class="s2">:needcurl</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Cannot find curl on your path.  </span>
+<span class="s2">ECHO Please install curl before trying to use this tool.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
 
-:needps
-ECHO.
-ECHO<span class="w"> </span>Cannot<span class="w"> </span>find<span class="w"> </span>PowerShell<span class="w"> </span>on<span class="w"> </span>your<span class="w"> </span>path.<span class="w">  </span>
-ECHO<span class="w"> </span>Please<span class="w"> </span>install<span class="w"> </span>PowerShell<span class="w"> </span>before<span class="w"> </span>trying<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>this<span class="w"> </span>tool.
-ECHO.
-GOTO<span class="w"> </span>end
+<span class="s2">:needps</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Cannot find PowerShell on your path.  </span>
+<span class="s2">ECHO Please install PowerShell before trying to use this tool.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
 
-:needtologin
-ECHO.
-ECHO<span class="w"> </span>You<span class="w"> </span>need<span class="w"> </span>to<span class="w"> </span>login<span class="w"> </span>first<span class="w"> </span>with<span class="w"> </span>keep<span class="w"> </span>login.
-ECHO.
-GOTO<span class="w"> </span>end
+<span class="s2">:needtologin</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO You need to login first with keep login.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
 
-:loginfailed
-ECHO.
-ECHO<span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>log<span class="w"> </span><span class="k">in</span>.
-ECHO.
-GOTO<span class="w"> </span>end
+<span class="s2">:loginfailed</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Failed to log in.</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
 
-:error_executing
-ECHO.
-ECHO<span class="w"> </span>Your<span class="w"> </span><span class="nb">command</span><span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>execute
-ECHO.
-GOTO<span class="w"> </span>end
+<span class="s2">:error_executing</span>
+<span class="s2">ECHO.</span>
+<span class="s2">ECHO Your command failed to execute</span>
+<span class="s2">ECHO.</span>
+<span class="s2">GOTO end</span>
 
-:end
-SET<span class="w"> </span><span class="nv">K_tempfile</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_ps</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_httpcommand</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_keep</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_user</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_apipath</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_server</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_uservar</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_ps2</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_passvar</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_dataraw</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_curlout</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_token</span><span class="o">=</span>
-SET<span class="w"> </span><span class="nv">K_ps3</span><span class="o">=</span>
+<span class="s2">:end</span>
+<span class="s2">SET K_tempfile=</span>
+<span class="s2">SET K_ps=</span>
+<span class="s2">SET K_httpcommand=</span>
+<span class="s2">SET K_keep=</span>
+<span class="s2">SET K_user=</span>
+<span class="s2">SET K_apipath=</span>
+<span class="s2">SET K_server=</span>
+<span class="s2">SET K_uservar=</span>
+<span class="s2">SET K_ps2=</span>
+<span class="s2">SET K_passvar=</span>
+<span class="s2">SET K_dataraw=</span>
+<span class="s2">SET K_curlout=</span>
+<span class="s2">SET K_token=</span>
+<span class="s2">SET K_ps3=</span>
 </code></pre></div>
+-->
 <h2 id="cli">使用 CLI</h2>
-<p>您需要使用呼叫 <code>keep login</code> 登入。使用「keep HTTPKEYWORD urlpath」,例如 <code>keep get databases</code> 或 <code>keep pim get inbox</code> 來存取 API。對於 http 關鍵字 <code>POST</code>、<code>PUT</code> 和 <code>PATCH</code>,您必須提供 <code>Content-Type</code> 標頭和主體。有關詳細資訊,請參閱 <code>man curl</code>。</p>
+<p>要與 Domino REST API 互動:</p>
+<ol>
+<li>使用命令 <code>keep login</code> 登入,以驗證您的會話。</li>
+<li>
+<p>使用一般語法 <code>keep HTTPKEYWORD urlpath</code> 進行 API 呼叫。</p>
+<p>例如:</p>
+<ul>
+<li><code>keep get databases</code></li>
+<li><code>keep pim get inbox</code></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><code>HTTPKEYWORD</code> 可以是任何標準 HTTP 方法:<code>GET</code>、<code>POST</code>、<code>PUT</code>、<code>PATCH</code> 或 <code>DELETE</code>。</li>
+<li>對於 <code>POST</code>、<code>PUT</code> 和 <code>PATCH</code> 請求,您必須提供 <code>Content-Type</code> 標頭和請求主體。</li>
+<li>有關詳細資訊,請參閱 <code>man curl</code>。</li>
+</ul>
+</div>
+</li>
+</ol>
 
 
 
@@ -8210,7 +8423,7 @@ SET<span class="w"> </span><span class="nv">K_ps3</span><span class="o">=</span>
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2025年11月25日 09:33:58 UTC">2025年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 09:59:40 UTC">2026年12月3日</span>
   </span>
 
     
