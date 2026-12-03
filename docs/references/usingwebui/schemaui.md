@@ -1,6 +1,6 @@
 # 架構管理
 
-## 概覽
+## 概覽 {: #overview}
 
 **Admin UI** 中的 Schema Management 頁面可讓您定義、查看和修改架構,架構決定了哪些資料可以透過 REST API 讀取和寫入。
 
@@ -8,14 +8,14 @@
 
 有關架構的更多資訊,請參閱[架構與範圍](../schemacomponents/schemascope.md)。
 
-## 存取架構管理
+## 存取架構管理 {: #access-schema-management}
 
 1. 登入 **Admin UI**。
 2. 在首頁上,選擇 **Database Management - REST API** 以開啟 **Schema Management** 頁面。
 
     您也可以點擊側邊導航窗格中的 **Schemas** 來存取 **Schema Management** 頁面。
 
-## 查看架構
+## 查看架構 {: #view-schemas}
 
 在 **Schema Management** 頁面上,您可以以不同的版面配置查看現有架構:
 
@@ -28,7 +28,7 @@
 
 使用 **Search** 欄位和搜尋篩選器,依 **Schema Name** 或 **NSF Name** 尋找架構。
 
-## 新增架構
+## 新增架構 {: #add-a-schema}
 
 您可以透過建立自己的架構或匯入架構來新增架構。
 
@@ -71,7 +71,7 @@
 
         匯入的架構名稱必須是唯一的。如果您嘗試將架構儲存到已經具有相同名稱架構的資料庫,您將收到警告。
 
-## 編輯架構
+## 編輯架構 {: #edit-a-schema}
 
 1. 在 **Schema Management** 頁面上,選擇您要編輯的架構。
 2. 在架構詳細資訊卡中,點擊編輯圖示。
@@ -100,12 +100,12 @@
 
 4. 點擊 **Save**。
 
-## 刪除架構
+## 刪除架構 {: #delete-a-schema}
 
 1. 在 **Schema Management** 頁面上,選擇您要刪除的架構,然後點擊 **Delete Schema** 圖示。
 2. 在確認對話框中,點擊 **Yes**。
 
-## 列出資料庫表單
+## 列出資料庫表單 {: #list-database-forms}
 
 在 **Schema Management** 頁面上,選擇架構。預設會顯示 **Database Forms** 分頁,列出所選架構的所有表單。
 
@@ -113,7 +113,7 @@
 
 ![List Forms](../../assets/images/ListOfForms2.png){: style="height:80%;width:80%"}
 
-## 新增新表單架構
+## 新增新表單架構 {: #add-new-form-schema}
 
 **Add New Form Schema** 功能使您能夠建立新的自訂表單,透過該表單您可以設定架構。該功能不會在後端建立新表單,因此它不會存在於資料庫中。與新表單相關的所有內容都包含在架構中。因此,如果您刪除表單,它只會從 **Database Forms** 分頁上的表單列表中移除。
 
@@ -131,7 +131,7 @@
     - 建立的自訂表單無法停用,只能刪除。要刪除,請點擊表單狀態旁邊的選單圖示,選擇 **Delete**,然後在確認對話框中點擊 **Yes**。
     - 您可以透過表單名稱旁邊的標記和表單名稱下方的 *custom form* 文字來識別自訂表單。
 
-## 啟動表單
+## 啟動表單 {: #activate-a-form}
 
 您可以一次啟動一個表單,也可以同時啟動多個表單。
 
@@ -153,7 +153,7 @@
 
         - 點擊 **Deactivate All** 不會停用使用 [Add New Form Schema](#add-new-form-schema) 功能建立的表單。
 
-## 變更表單配置
+## 變更表單配置 {: #change-form-configuration}
 
 1. 在 **Database Forms** 分頁上,點擊對應您要編輯的已啟動表單的鉛筆圖示。
 
@@ -240,7 +240,7 @@
 
 6. 點擊 **Save**。
 
-## 新增模式
+## 新增模式 {: #add-a-mode}
 
 1. 在 **Database Forms** 分頁上,點擊對應您要新增模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 2. 點擊 **Add Mode**。
@@ -253,7 +253,7 @@
 4. 新增欄位並為每個新增的欄位設定讀取或寫入存取公式。
 5. 點擊 **Save**。
 
-## 複製模式
+## 複製模式 {: #clone-a-mode}
 
 使用 **Clone Mode** 根據同一架構中的現有模式新增新模式。
 
@@ -266,7 +266,7 @@
 
 5. 點擊 **Save**。
 
-## 比較模式
+## 比較模式 {: #compare-modes}
 
 使用此功能查看所選表單模式之間的差異。要使用此功能,您的所選表單中必須至少有兩個模式。
 
@@ -286,7 +286,7 @@
     - 點擊 **Add New Column** 以在比較中新增更多模式。
     - 點擊關閉圖示以關閉 **Mode Compare - <form name\>** 頁面。
 
-## 列出資料庫視圖
+## 列出資料庫視圖 {: #list-database-views}
 
 1. 在 **Schema Management** 頁面上,選擇架構。
 2. 從選單列中選擇 **Database Views**。這會顯示所選資料庫架構的所有視圖。
@@ -297,7 +297,7 @@
 
     ![List Views](../../assets/images/ListOfViews1.png){: style="height:80%;width:80%"}
 
-## 啟動視圖
+## 啟動視圖 {: #activate-a-view}
 
 您可以一次啟動一個視圖,也可以同時啟動多個視圖。
 
@@ -317,11 +317,11 @@
 
         點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有配置。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
 
-## 編輯視圖
+## 編輯視圖 {: #edit-a-view}
 
 有關更多資訊,請參閱[編輯架構的資料庫視圖](../../howto/database/editviewcolumn.md)。
 
-## 列出資料庫代理程式
+## 列出資料庫代理程式 {: #list-database-agents}
 
 1. 在 **Management Schema** 頁面上,選擇架構。
 2. 從選單列中選擇 **Database Agents**。這會顯示所選資料庫架構的所有代理程式。
@@ -332,7 +332,7 @@
 
     ![List Agents](../../assets/images/ListOfAgents.png){: style="height:80%;width:80%"}
 
-## 啟動代理程式
+## 啟動代理程式 {: #activate-an-agent}
 
 您可以一次啟動一個代理程式,也可以同時啟動多個代理程式。
 
@@ -352,7 +352,7 @@
     
         點擊 **Deactivate All** 會停用所有活動代理程式。在 **Reset ALL Agents** 對話框中,點擊 **Yes** 確認停用所有代理程式。
 
-## 查看來源
+## 查看來源 {: #view-source}
 
 **Source** 分頁允許您以 JSON 格式查看資料庫架構詳細資訊。
 

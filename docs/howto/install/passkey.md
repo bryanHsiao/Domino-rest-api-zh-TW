@@ -3,7 +3,7 @@
 !!!caution "重要"
     此功能僅在您的主機使用 HTTPS 時適用。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 這些程序將指導您使用 passkey 登入 **Admin UI**。程序包括:
 
@@ -13,9 +13,9 @@
 
 Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建立安全體驗。Passkey 允許使用生物識別感測器、PIN 或圖案登入網站,而無需記住和管理密碼。有關更多資訊,請參閱 [passkey.org](https://passkey.org/)。
 
-## 先決條件
+## 先決條件 {: #prerequisites}
 
-### 對於使用 Keychain 的 Mac
+### 對於使用 Keychain 的 Mac {: #for-mac-using-keychain}
 
 - 您已[設定 iCloud Keychain](https://support.apple.com/en-ph/guide/mac-help/mh43699/13.0/mac/13.0) 以建立 passkey。
 
@@ -26,18 +26,18 @@ Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建�
 
     Chrome 從 Chrome 118 開始在 macOS 13.5 或更高版本上支援 iCloud Keychain 上的 passkey。有關更多資訊,請參閱 [Chrome for Developers 部落格文章](https://developer.chrome.com/blog/passkeys-on-icloud-keychain)。
 
-### 對於 Windows
+### 對於 Windows {: #for-windows}
 
 - 您已設定 [Windows Hello](https://support.microsoft.com/en-us/windows/learn-about-windows-hello-and-set-it-up-dae28983-8242-bb2a-d3d1-87c9d265a5f0),因為 Windows 上的 Chrome 將 passkey 儲存在 Windows Hello 中。
 - 您的 Windows 機器支援 Windows Hello 選項。  
 
-### 其他 Passkey 管理器
+### 其他 Passkey 管理器 {: #other-passkey-managers}
 
 某些第三方密碼管理器,例如 [1Password](https://1password.com/product/passkeys) 也支援 Passkey。請參閱其文件以了解配置和要求的詳細資訊。
 
-## 程序
+## 程序 {: #procedures}
 
-### 使用 passkey 註冊
+### 使用 passkey 註冊 {: #to-sign-up-with-passkey}
 
 1. 在瀏覽器中開啟 **Domino REST API Admin UI** 登入頁面。
 2. 輸入您的 **Username** 和 **Password**,然後點擊 **Sign up with Passkey**。
@@ -56,7 +56,7 @@ Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建�
 
 您現在已登入 **Domino REST API Admin UI**。
 
-### 使用 passkey 登入
+### 使用 passkey 登入 {: #to-log-in-with-passkey}
 
 !!! note
 
@@ -72,7 +72,7 @@ Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建�
 
 您現在已登入 **Domino REST API Admin UI**。
 
-### 清除您的 passkey
+### 清除您的 passkey {: #to-clear-your-passkey}
 
 根據您建立 passkey 的方式,在網際網路上查看並遵循清除 passkey 的說明。以下是其中一些說明的連結:
 

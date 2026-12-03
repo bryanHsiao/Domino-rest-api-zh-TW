@@ -1,17 +1,17 @@
 # Lab 03 - Schema 探索
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 - 了解表單模式 (form mode)。
 - 了解欄位群組 (field group)。
 - 使用公式控制存取權限。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 02 - 快速配置](lab-02.md)。
 - 您的 Domino 伺服器必須正在運行。
 
-## 程序
+## 程序 {: #procedure}
 
 !!! note
 
@@ -43,14 +43,14 @@
 
 6. 儲存您的變更。
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 使用 Postman 在變更前後使用預設模式檢索文件。
 - 在建立 "raw" 模式前後嘗試使用 `/raw` 端點。
 - 在建立 dql 模式前後嘗試 dql 查詢。
 - 觀察新增欄位群組前後的差異。
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -62,7 +62,7 @@
 - 觀察勾選 "compute with form" 時的差異。
 - 修改欄位名稱，檢查輸出是否改變。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 04 - 額外的 scope 和 schema](lab-04.md)。
 

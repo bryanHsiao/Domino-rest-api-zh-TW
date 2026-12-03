@@ -2,7 +2,7 @@
 
 本主題提供功能逐步引導所需的所有必要資源材料，以及完成練習所需的檔案。
 
-## 資源材料
+## 資源材料 {: #resource-materials}
 
 - [DominoAutoConfig.json](../downloads/DominoAutoConfig.json)
 
@@ -20,7 +20,7 @@
 
 - [ApprovalCentral.zip](../downloads/ApprovalCentral.zip)
 
-## 命令列工具
+## 命令列工具 {: #command-line-utilities}
 
 將命令列工具放在您的路徑 (path) 中的某個位置。在 Linux/macOS 上，通常是 `~/bin`。在 Windows 上，您可以建立 `~\cmd` 並將其新增至路徑中。
 

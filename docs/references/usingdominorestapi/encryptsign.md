@@ -5,7 +5,7 @@
     - 此功能僅從 Domino REST API v1.1.0 版本開始提供。
     - 您必須配置 Domino 伺服器以啟用此功能。有關更多資訊,請參閱[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
 
-## 加密
+## 加密 {: #encryption}
 
 當表單模式架構中的欄位項目啟用了 **Encrypt** 選項時,端點有效負載必須包含 `@encryption` JSON 物件來配置加密行為:
 
@@ -24,10 +24,10 @@
 
 如果為任何項目設定了加密,並且有效負載中不存在 `@encryption` 物件(即使是空物件),它將失敗並顯示錯誤訊息 **E1130, This form mode requires encryption but no @encryption payload was provided**。
 
-## 解密
+## 解密 {: #decryption}
 
 解密被動發生,不需要架構配置或特殊端點請求。當文件包含加密項目時,Domino REST API 會嘗試從 Vault 載入使用者的 ID,如果可以,則嘗試解密文件。如果使用者 ID 無法存取或使用者沒有解密文件的金鑰,則警告將包含在有效負載的 `@warnings` 物件中。
 
-## 簽名
+## 簽名 {: #signing}
 
 當表單模式的架構啟用了 **Sign Document** 選項時,建立或更新文件將導致嘗試從 Vault 載入使用者的 ID 並使用使用者的 ID 簽署文件。如果無法做到這一點,操作將失敗並顯示錯誤訊息 **E1131, Unable to retrieve user ID from Vault for cryptography operations**。

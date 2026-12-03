@@ -1,18 +1,18 @@
 # Lab 04 - 額外的 scope 和 schema
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 如何使用不同的 schema 從資料庫公開不同的資訊集。
 
-## 開始之前
+## 開始之前 {: #before-your-begin}
 
 - 您已完成 [Lab 03 - Schema 探索](lab-03.md)。
 - 您的 Domino 伺服器必須正在運行。
 - Postman 可用。
 
-## 程序
+## 程序 {: #procedure}
 
-### 建立 schema
+### 建立 schema {: #create-schema}
 
 1. 在 **Admin UI** 中，選擇 **Database Management - REST API** 或從導航窗格點擊 **Schemas**。
 2. 在 **Schema Management** 頁面上，點擊 **Add Schema**。
@@ -42,7 +42,7 @@
 11. 點擊 **Save**。
 12. 前往 **Database Views**，然後啟用視圖 `(TrainingApprovals)` 和 `(PendingApprovals)`。
 
-### 建立 scope
+### 建立 scope {: #create-scope}
 
 1. 從導航窗格點擊 **Scopes**。
 2. 在 **Scope Management** 頁面上點擊 **Add Scope**。
@@ -70,14 +70,14 @@
 }
 ```
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 檢索 `ApprovalCentral.nsf` 的 schema 列表。
 - 檢索 scope 列表。
 - 檢查 **Admin UI**。
 - 登入並限制 scope 為 `trainingcorp`，然後在 Postman 中查看資料。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 05 - 建立應用程式](lab-05.md)。
 

@@ -7,9 +7,9 @@
 
     如果您已為 Domino REST API 配置了 `https`,請將 `notes.ini` 設定 `KeepManagementURL` 修改為 `https`。預設情況下,此設定為 `http://localhost:8889`。不這樣做將阻止 restapi 任務啟動。
 
-## Domino REST API 任務命令
+## Domino REST API 任務命令 {: #domino-rest-api-task-commands}
 
-### 啟動與停止
+### 啟動與停止 {: #start-and-stop}
 
 使用這些命令從 Domino 伺服器控制台啟動和停止 Domino REST API。
 
@@ -18,7 +18,7 @@
 |`load restapi`|啟動 Domino REST API。|
 |`tell restapi quit`|結束 Domino REST API。|
 
-### 檢視狀態與配置
+### 檢視狀態與配置 {: #view-status-and-configuration}
 
 使用這些命令顯示 Domino REST API 的狀態和配置。
 
@@ -29,7 +29,7 @@
 |`tell restapi [show] status`|顯示版本資訊和執行狀態。|
 |`tell restapi idpstatus`|顯示配置的身份提供者的狀態。|
 
-### 動態重新整理與重新啟動
+### 動態重新整理與重新啟動 {: #dynamic-refresh-and-restart}
 
 使用這些命令從 Domino 伺服器控制台重新整理和重新啟動 Domino REST API。
 
@@ -39,7 +39,7 @@
 |`tell restapi refresh cache`|將所有 schema、scope 和應用程式重新載入快取。<br/><br/>手動更新 schema、scope 或應用程式後執行此命令,讓更新立即生效並可供使用。|
 |`tell restapi reload`|使用新配置重新啟動 Domino REST API。|
 
-### 建立支援套件
+### 建立支援套件 {: #create-support-packages}
 
 使用這些命令產生支援和診斷資料。
 
@@ -52,7 +52,7 @@
 
 這些命令有助於在排除問題時收集日誌和配置。
 
-### 控制台診斷
+### 控制台診斷 {: #console-diagnostics}
 
 需要更深入排除問題時,使用這些命令產生各種診斷轉儲。
 
@@ -62,7 +62,7 @@
 |`tell restapi heapdump`|將活動 Java 堆的轉儲檔案寫入資料目錄。該檔案以 IBM 的 Portable Heap Dump (PHD) 格式編寫,包含有關 JVM 中所有活動物件的資訊。|
 |`tell restapi systemdump`|將活動 JVM 的完整轉儲檔案寫入資料目錄。該檔案包含有關當前 Java 狀態的廣泛資訊。|
 
-### JFR 效能分析命令
+### JFR 效能分析命令 {: #jfr-profiling-commands}
 
 使用這些命令啟動和停止 Java Flight Recorder (JFR) 效能分析,以及產生診斷轉儲。
 
@@ -76,9 +76,9 @@
 |`tell restapi jfr stop`|停止 JFR 效能分析。|
 |`tell restapi jfr dump`|寫入包含詳細 JFR 效能分析資訊的轉儲檔案。這些轉儲檔案可用於診斷、分析和排除 Java 應用程式與 JVM 的行為問題。|
 
-## notes.ini 的 Domino REST API 設定
+## notes.ini 的 Domino REST API 設定 {: #domino-rest-api-settings-for-notesini}
 
-### notes.ini 設定
+### notes.ini 設定 {: #settings-for-notesini}
 
 以下是可以在 `notes.ini` 中設定的設定。
 
@@ -90,7 +90,7 @@
 | `KeepNumAttachAttempts` | 可選 | 獲取 Domino REST API 啟動狀態的嘗試次數(預設 10)。嘗試之間有 3 秒的間隔。 |
 | `KeepLaunchWaitSecs` | 可選 | 執行 Java 命令之前等待的秒數(預設 0) |
 
-### notes.ini 保留設定
+### notes.ini 保留設定 {: #reserved-settings-for-notesini}
 
 以下是保留設定,僅在支援團隊指示時使用。
 

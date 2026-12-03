@@ -6,11 +6,11 @@
 
 Domino REST API 現在可以使用 Domino 的憑證配置在 Domino 中啟用 HTTPS 設定。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您了解 Domino REST API 如何使用 Domino 的憑證配置在 Domino 中啟用 HTTPS 設定。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 要讓 Domino REST API 使用 Domino 的憑證配置在 Domino 中啟用 HTTPS 設定,必須滿足以下條件:
 
@@ -24,7 +24,7 @@ Domino REST API 現在可以使用 Domino 的憑證配置在 Domino 中啟用 HT
 
 要了解更多關於 Domino Certificate Manager 的資訊,請參閱[使用 Certificate Manager 管理 TLS 憑證](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html?hl=certificate%2Cmanager)。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 在 `keepconfig.d` 目錄中建立或更新 JSON 檔案,包含以下配置:
 

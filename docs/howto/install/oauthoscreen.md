@@ -18,11 +18,11 @@ OAuth 同意畫面(如上面的範例圖片所示)使用 3 個檔案:
 
 HTML 檔案使用 [Mustache](https://mustache.github.io/) 範本系統來填入當前同意請求的值。簡而言之:Mustache 變數看起來像這樣:**&#123;&#123;&nbsp;&#125;&#125;**。一個很好的入門教學[可以在這裡找到](https://www.baeldung.com/mustache)。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 變更同意畫面外觀和感覺所需採取的步驟
 
-## 先決條件
+## 先決條件 {: #prerequisites}
 
 - 精通 HTML、CSS、CSP 和 JavaScript
 
@@ -33,11 +33,11 @@ HTML 檔案使用 [Mustache](https://mustache.github.io/) 範本系統來填入�
 
     同意畫面使用嚴格的 [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)。您不能使用內聯 CSS 或 JavaScript,也不能從不同的伺服器載入 CSS 或 JavaScript。
 
-## 程序
+## 程序 {: #procedure}
 
 需要兩個步驟。第一步是配置 REST API 以載入替代畫面，第二步是建立修改後的畫面。在最簡單的情況下，只需編輯 HTML 檔案，並指向不同或額外的 CSS 檔案。最壞的情況是也修改 JavaScript，這雖然可行，但強烈不建議。
 
-### 指向不同的 HTML 檔案
+### 指向不同的 HTML 檔案 {: #pointing-to-a-different-html-file}
 
 您需要在 `keepconfig.d` 中建立或編輯具有 `oauth` 鍵的 JSON 檔案。這可以是具有 `oauth` 的現有檔案或新的且其他為空的檔案
 
@@ -55,7 +55,7 @@ HTML 檔案使用 [Mustache](https://mustache.github.io/) 範本系統來填入�
 
     使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-### 修改 HTML 檔案
+### 修改 HTML 檔案 {: #modifying-the-html-files}
 
 HTML 檔案僅包含 HTML 以及 CSS 和 JavaScript 的連結。它不包含內聯 CSS 或內聯 JS。HTML 主體由 4 個主要部分組成:
 
@@ -64,7 +64,7 @@ HTML 檔案僅包含 HTML 以及 CSS 和 JavaScript 的連結。它不包含內�
 - `loginScreen`：最初隱藏，在使用者需要登入時顯示
 - `consentScreen`：最初隱藏，在使用者需要提供同意時顯示。包含 `{{ mustache }}` 變數。
 
-### Mustache 變數清單
+### Mustache 變數清單 {: #list-of-mustache-variables}
 
 | 名稱 | 用途 |
 | --- | --- |

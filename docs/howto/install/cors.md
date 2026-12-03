@@ -1,6 +1,6 @@
 # 為 Admin UI、OAuth 和您的應用程式配置 CORS
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 [CORS 協定](https://fetch.spec.whatwg.org/#http-cors-protocol)旨在防止意外的資料洩漏。客戶端(例如瀏覽器、curl、Postman、Bruno)向 Domino REST API 提供 [`origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin) 以獲得對有效回應的存取權限。當來源架構、主機名稱或**連接埠**與 Domino REST API 不同時,瀏覽器會自動執行此操作。命令列或開發者工具(如 curl 或 Bruno)不會自動發送 `origin` 標頭,因此不受 CORS 檢查的約束。這同樣適用於伺服器程式碼,如 NodeJS、Java 或 GO。
 
@@ -8,7 +8,7 @@
 
     Domino REST API 允許[託管您的靜態應用程式](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications),除了您的主機之外,不需要額外的 CORS 設定。
 
-## 程序
+## 程序 {: #procedure}
 
 假設以下設定:
 
@@ -30,7 +30,7 @@ CORS 對應使用 [Java 正規表示式](https://www.w3schools.com/java/java_reg
 
     在 JSON 中,Regex 的 `\` 會被轉義為 `\\`。
 
-### 一些指標
+### 一些指標 {: #a-few-pointers}
 
 - `^` &rarr; 字串的開頭
 - `http` &rarr; 字面字串 `http`
@@ -41,7 +41,7 @@ CORS 對應使用 [Java 正規表示式](https://www.w3schools.com/java/java_reg
 - `(?:\\:\\d+)?` &rarr; 雙重轉義的可選冒號和連接埠號
 - `$` &rarr; 字串的結尾
 
-## 預期結果
+## 預期結果 {: #expected-result}
 
 ```json
 {
@@ -66,7 +66,7 @@ CORS 對應使用 [Java 正規表示式](https://www.w3schools.com/java/java_reg
 
     要檢查 Domino REST API 設定,請參閱[檢查 Domino REST API 設定](../management/checksettings.md)。
 
-## 從基於瀏覽器的應用程式呼叫 Domino REST API
+## 從基於瀏覽器的應用程式呼叫 Domino REST API {: #calling-domino-rest-api-from-your-browser-based-application}
 
 您可以使用瀏覽器內建的 [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) 與一個簡單的函數:
 

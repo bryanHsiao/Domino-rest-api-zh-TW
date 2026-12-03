@@ -1,4 +1,4 @@
-# 範例:傳入 multipart/mixed 
+# 範例:傳入 multipart/mixed
 
 假設您想在 `richtext` 欄位中儲存以下 `multipart/mixed` MIME:
 

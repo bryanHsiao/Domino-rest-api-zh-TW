@@ -1,18 +1,18 @@
 # Lab 02 - 快速配置
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 - 如何導航 **Admin UI**。
 - 如何使用 **Admin UI** 配置 "Approval Central" 資料庫。
 - 區分 *schema* 和 *scope*。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 01 - 登入 REST API](lab-01.md)。
 - 您的 Domino 伺服器必須正在運行。
 - 您已在 Domino 伺服器上部署資料庫 `ApprovalCentral.nsf`。
 
-## 程序
+## 程序 {: #procedure}
 
 本程序將引導您使用 **Admin UI** 中的 **Quick Config** 建立 schema 和 scope。
 
@@ -28,7 +28,7 @@
 
 4. 點擊 **Add**。
 
-## 替代程序
+## 替代程序 {: #alternative-procedure}
 
 本程序將引導您使用 curl、Postman 或 KEEP CLI 建立 schema 和 scope。
 
@@ -44,7 +44,7 @@
   }
   ```
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 在 **Admin UI** 中，您將會發現 schema 和 scope 各有一個項目，如下所示：
 
@@ -58,7 +58,7 @@
 - {{HOST}}/api/setup-v1/schema?nsfPath=ApprovalCentral.nsf&configName=default
 - {{HOST}}/api/v1/scopes
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -72,7 +72,7 @@
 
     ![Schema in Designer](img/schemaInDesigner2.png){: style="height:70%;width:70%"}
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 03 - Schema 探索](lab-03.md)。
 <!--

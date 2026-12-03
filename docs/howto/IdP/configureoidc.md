@@ -1,12 +1,12 @@
 # 配置 Domino REST API 以使用 OIDC 提供者
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此程序將指導您如何配置 Domino REST API 以使用 **OpenID Connect (OIDC)** 提供者進行驗證。
 
 --8<-- "onclientids.md"
 
-## 程序
+## 程序 {: #procedure}
 
 1. 使用文字編輯器建立 JSON 檔案。
 2. 將 JSON 物件複製到 JSON 檔案中。
@@ -51,7 +51,7 @@
 
 5. 在所有伺服器上重新啟動 Domino REST API。
 
-## 沖洗並重複
+## 沖洗並重複 {: #rinse-and-repeat}
 
 - [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
 - [為 Admin UI 登入設定外部 IdP](adminuiidp.md)

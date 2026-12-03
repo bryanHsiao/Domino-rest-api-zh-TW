@@ -1,17 +1,17 @@
 # Lab 06 - 建立 NodeJS 應用程式
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 如何運行一個與 Domino REST API 互動的自訂 NodeJS 應用程式。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 05 - 建立應用程式](lab-05.md)。
 - 您的 Domino 伺服器必須正在運行。
 - 您的機器上已安裝 NodeJS。
 - 您擁有網際網路連線。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 從 [所有應用程式的原始碼](downloadindex.md#resource-materials) 下載並解壓縮 [apps-src.zip](../downloads/apps-src.zip) 檔案到一個資料夾中。
 
@@ -29,12 +29,12 @@
 6. 在您的 IDE 終端機中運行 `npm install`。
 7. 運行 `npm start`。您必須啟動瀏覽器進行檢查。
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 導航至 http://localhost:3000，應用程式的 UI 應該會顯示。
 - 檢索資料。
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -42,7 +42,7 @@
 
 - 查看原始碼。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 07 - 建立 SPA](lab-07.md)。
 

@@ -1,6 +1,6 @@
 # 建立支援套件
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 指導您如何從 **Management console** 建立支援套件。支援套件可以幫助支援團隊更好地識別、疑難排解和解決遇到的問題。支援套件是一個 zip 檔案,包括:
 
@@ -14,7 +14,7 @@
 
 還有一個選項可以在支援套件中包含 `KeepConfig.nsf`。   
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您必須有權存取 **Management console**。
 
@@ -22,7 +22,7 @@
      - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
      - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 登入 **Management console**(連接埠 8889)。
 2. 在 **Management console** 頁面上,點擊 **Support package** 部分中的 **Create**。 
@@ -36,13 +36,13 @@
 
     ![Management console after support package is created](../../assets/images/supportpack1.png)
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
-### 檔案名稱
+### 檔案名稱 {: #filename}
 
 支援套件是一個 zip 檔案,其檔案名稱格式為 `support-package-<datetime\>.zip`。`<datetime\>` 變數指示支援套件建立的時間,格式為 *YYYYMMDDTHHMMSSZ*。*YYYY* 是四位數年份,*MM* 是兩位數月份,*DD* 是兩位數日期,*T* 是時間指示符,*HH* 是兩位數小時,*MM* 是兩位數分鐘,*SS* 是兩位數秒,*Z* 是時間為 Zulu Time 或格林威治標準時間的指示符。
 
-### 控制台命令
+### 控制台命令 {: #console-command}
 
 您還可以透過在 Domino 控制台上執行控制台命令 `tell restapi support` 或 `tell restapi support -includensf` 來生成支援套件。控制台命令 `tell restapi support` 建立不包含 `KeepConfig.nsf` 的支援套件,而 `tell restapi support -includensf` 建立包含 `KeepConfig.nsf` 的支援套件。
 

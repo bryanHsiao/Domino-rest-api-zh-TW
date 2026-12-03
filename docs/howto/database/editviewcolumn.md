@@ -1,6 +1,6 @@
 # 編輯 schema 的資料庫視圖
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 !!! note
 
@@ -12,13 +12,13 @@
 - 編輯每個選定欄位的外部名稱
 - 將編輯過的視圖重設為其初始狀態
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 視圖應處於 **Active** 狀態。有關更多資訊,請參閱[啟用視圖](../../references/usingwebui/schemaui.md#activate-a-view)。
 
-## 程序
+## 程序 {: #procedures}
 
-### 編輯視圖
+### 編輯視圖 {: #to-edit-a-view}
 
 1. 登入 Domino REST API **Admin UI** 並點擊 **Database Management - REST API**。
 2. 在 **Schema Management** 頁面上選擇一個 schema。
@@ -46,7 +46,7 @@
 <!--![Updated view](../../assets/images/updateddbview.png){: style="height:80%;width:80%"}-->
 ![Updated view](../../assets/images/ListOfViews1.png){: style="height:90%;width:90%"}
 
-### 重設編輯過的視圖
+### 重設編輯過的視圖 {: #to-reset-an-edited-view}
 
 1. 登入 Domino REST API **Admin UI** 並點擊 **Database Management - REST API**。
 2. 在 **Schema Management** 頁面上,選擇一個 schema。

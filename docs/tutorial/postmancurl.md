@@ -9,11 +9,11 @@
 
     您必須在工作站上安裝 Postman 和 curl。更多資訊，請參閱 [使用者工具](../references/usertools.md)。
 
-## 準備資料庫存取
+## 準備資料庫存取 {: #prepare-database-access}
 
 - 從 [資源](../references/downloads.md) 下載 `Demo.nsf` 並將其儲存在 Notes data 目錄中。
 
-## 登入
+## 登入 {: #login}
 
 === "Postman"
 
@@ -43,7 +43,7 @@
 
     這將返回一個 bearer token，用於替換本教學中的所有 `$Bearer`。
 
-## 列出可用資料庫
+## 列出可用資料庫 {: #list-available-databases}
 
 使用以下 API 列出所有資料庫：
 
@@ -67,7 +67,7 @@
 
     如果 `Demo.nsf` 在 Notes data 目錄中，您應該能在資料庫清單中看到它。
 
-## 建立架構 (Schema)
+## 建立架構 (Schema) {: #create-a-schema}
 
 使用以下命令建立架構：
 
@@ -411,7 +411,7 @@
 
     建立的架構將包含已配置的表單和視圖。
 
-## 建立範圍 (Scope)
+## 建立範圍 (Scope) {: #create-a-scope}
 
 使用以下命令為我們建立的架構建立一個範圍：
 
@@ -435,7 +435,7 @@
     }'
     ```
 
-## 驗證 demo 資料庫的表單
+## 驗證 demo 資料庫的表單 {: #verify-the-forms-for-the-demo-database}
 
 使用以下命令檢查資料庫中的表單：
 
@@ -453,7 +453,7 @@
     --header 'Accept: application/json'
     ```
 
-## 驗證 demo 資料庫的視圖
+## 驗證 demo 資料庫的視圖 {: #verify-the-views-for-the-demo-database}
 
 使用以下命令檢查資料庫中的視圖：
 
@@ -471,7 +471,7 @@
     --header 'Accept: application/json'
     ```
 
-## 建立文件
+## 建立文件 {: #create-document}
 
 使用以下命令建立文件：
 
@@ -499,7 +499,7 @@
     }'
     ```
 
-## 檢索文件
+## 檢索文件 {: #retrieve-document}
 
 使用以下命令檢索文件：
 
@@ -516,7 +516,7 @@
     --header 'Authorization: Bearer $Bearer'
     ```
 
-## 刪除文件
+## 刪除文件 {: #delete-document}
 
 使用以下命令刪除文件：
 
@@ -535,7 +535,7 @@
 
 使用前面顯示的檢索命令再次獲取文件，以驗證文件是否已刪除。檢索應該會失敗。
 
-## 登出
+## 登出 {: #logout}
 
 使用以下命令登出：
 
@@ -556,7 +556,7 @@
     }'
     ```
 
-## 關閉
+## 關閉 {: #shutdown}
 
 使用以下命令關閉 Domino REST API 伺服器：
 

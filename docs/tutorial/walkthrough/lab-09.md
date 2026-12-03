@@ -1,15 +1,15 @@
 # Lab 9 - 解鎖額外連接埠
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 - 了解指標 (metrics)、健康檢查 (healthcheck) 和管理 (management)。
 - 如何配置功能性帳戶 (functional accounts)。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您的 Domino 伺服器必須正在運行。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 在 `keepconfig.d` 目錄中建立一個 JSON 檔案，並為其提供任何檔名，例如 `portmagic.json`。
 2. 在 JSON 檔案中新增以下內容：
@@ -51,7 +51,7 @@
 
 3. 重新啟動 Domino REST API。
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 要驗證使用功能性帳戶的存取，請導航至以下 URL。系統將提示您進行基本身份驗證 (basic authentication)。輸入 JSON 檔案中指定的鍵對應的使用者名稱和密碼 *supersecret*。
 
@@ -61,7 +61,7 @@
 
 - 管理 UI (Management UI): [http://localhost:8889/](http://localhost:8889/)
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -69,7 +69,7 @@
 
 - [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 10 - 配置 JWT](lab-10.md)。
 

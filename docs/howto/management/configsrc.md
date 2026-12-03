@@ -1,10 +1,10 @@
 # 尋找配置來源
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 您可以透過 **Management console** 中的 **Config** 標籤[檢查 Domino REST API 設定](../management/checksettings.md)。**Config** 標籤向您顯示 Domino REST API 的所有預設配置以及使用儲存在 `keepconfig.d` 目錄中的 JSON 檔案進行的所有其他配置。此程序將指導您如何透過使用 **Config src** 標籤來識別您在 **Config** 標籤中看到的所有配置參數的來源檔案。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您必須有權存取 **Management console**。
 
@@ -13,7 +13,7 @@
      - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
      - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 登入 **Management console**(連接埠 8889)。
 
@@ -25,7 +25,7 @@
 
     ![Configuration page](../../assets/images/configsrc.png)
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 使用以下範例圖片,您可以在位於 `/opt/hcl/keep/resources/config` 目錄中的 `config.json` 檔案中找到配置參數 `AllowJwtMail`。
 

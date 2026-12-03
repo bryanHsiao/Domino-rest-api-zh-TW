@@ -13,19 +13,19 @@ Domino REST API 中的 Barbican 決定給定使用者可以從文件讀取或寫
 
 Barbican 充當 Domino REST API 的架構定義。
 
-## 讀取文件
+## 讀取文件 {: #reading-documents}
 
 ![Reading documents in Barbican](../../assets/images/Barbican-read.png){: .scale-img-eighty-percent }
 
-## 更新文件
+## 更新文件 {: #updating-documents}
 
 ![Updating documents in Barbican](../../assets/images/Barbican-write.png){: .scale-img-eighty-percent }
 
-## 建立文件
+## 建立文件 {: #creating-documents}
 
 ![Creating documents in Barbican](../../assets/images/Barbican-create.png){: .scale-img-eighty-percent }
 
-## 表單模式
+## 表單模式 {: #form-modes}
 
 表單模式用於管理對文件的存取。Domino REST API 僅允許存取具有 `Form` 項目的文件。Form 項目的內容決定用於決定存取的表單定義。
 
@@ -54,7 +54,7 @@ Barbican 充當 Domino REST API 的架構定義。
 | deleteAccessFormula | @False | 用於確定具有刪除存取權限的使用者是否可以刪除當前文件的公式 |
 | validationRules | 公式/訊息對的陣列 | 資料庫層級的驗證 |
 
-## 驗證規則
+## 驗證規則 {: #validation-rules}
 
 驗證規則允許確保無論客戶端(其他應用程式、Web 應用程式、行動應用程式、curl)如何都強制執行業務規則。Domino REST API 使用 [`@Formula` 語言](https://help.hcltechsw.com/dom_designer/12.0.0/basic/H_NOTES_FORMULA_LANGUAGE.html)
 
@@ -63,7 +63,7 @@ Barbican 充當 Domino REST API 的架構定義。
 | formula | @IsMember(status;\"Submitted\":\"Approved\":\"Rejected\") </br></br>DueDate < @Today | 具有 true/false 結果的 `@Formula` |
 | message | Status must be either 'Submitted','Approved' or 'Rejected' </br></br> You can't backdate requests | 要返回的靜態訊息 |
 
-## 範例
+## 範例 {: #example}
 
 讓我們舉一個批准工作流程的簡單範例,其中請求者提交費用報告以供批准,以更好地理解這一點。
 
@@ -71,6 +71,6 @@ Barbican 充當 Domino REST API 的架構定義。
 
 這種根據使用者的角色為不同使用者分配對文件的存取權限,可以使用表單模式輕鬆完成。可以透過 Project Domino REST API Admin GUI 管理表單模式。
 
-## 進一步閱讀
+## 進一步閱讀 {: #further-readings}
 
 查看有關 [Admin UI](../../references/usingwebui/index.md) 的頁面並瀏覽[教學](../../tutorial/index.md)。

@@ -4,18 +4,18 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
 
 [^1]: Microsoft、Windows、Microsoft Office、Office 365、Microsoft Word、Microsoft PowerPoint、Microsoft Excel、Microsoft Visio、Microsoft Access、Microsoft Project、Microsoft Publisher 和 Microsoft InfoPath 是 Microsoft Corporation 在美國和/或其他國家的註冊商標或商標。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您如何在 Domino REST API 中設定和使用 Microsoft Office 往返體驗。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 確保您的電腦上安裝了 Microsoft Office 或您可以存取 Office 365。
 - Domino REST API 必須透過 HTTPS 執行。
 
-## 程序
+## 程序 {: #procedures}
 
-### 新增 MS Office 附件並建立連結
+### 新增 MS Office 附件並建立連結 {: #add-an-ms-office-attachment-and-create-a-link}
 
 1. 將 Microsoft Office 檔案作為附件新增到 Domino 文件。
 
@@ -77,7 +77,7 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
         } 
         ```
 
-### 存取和編輯 MS Office 檔案附件
+### 存取和編輯 MS Office 檔案附件 {: #access-and-edit-the-ms-office-file-attachment}
 
 ??? tip "Windows 上往返編輯的建議"
 
@@ -119,7 +119,7 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
 
 5. 儲存您的變更並關閉應用程式。您現在已經編輯了附件,而無需下載並重新附加到 Domino 文件。
 
-### 驗證檔案附件的更新
+### 驗證檔案附件的更新 {: #verify-updates-to-the-file-attachment}
 
 1. 在網頁瀏覽器中開啟建立的已編輯 MS Office 檔案附件連結。
 2. 在 Open MS Office application 對話框中,點擊 Open。
@@ -129,7 +129,7 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
 
     ![Example of edited content](../../assets/images/rtsave.png){: style="height:80%;width:80%"}
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 本節列出 Domino REST API 為 Office Forms Based Authentication 識別的副檔名。
 

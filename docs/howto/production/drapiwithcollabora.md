@@ -5,19 +5,19 @@ Domino REST API 可以作為 [WOPI](https://learn.microsoft.com/en-us/microsoft-
 [^1]: Collabora 是 Collabora Productivity Ltd 或 Collabora Ltd 在各個國家的商標或註冊商標。
 [^2]: LibreOffice 和 The Document Foundation 是其相應註冊所有者的註冊商標,或在一個或多個國家實際用作商標。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 引導您如何設定本地 Collabora 容器並使用它在網頁瀏覽器中實現即時協作文件編輯。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 下載 [Collabora.zip](../../assets/downloads/collabora.zip) 檔案以提取設定 Collabora 容器所需的檔案。
 
-## 程序
+## 程序 {: #procedures}
 
 以下程序將引導您設定本地 Collabora 容器並配置它以與 Domino REST API 一起使用。
 
-### 設定 Collabora 容器
+### 設定 Collabora 容器 {: #set-up-the-collabora-container}
 
 1. 導航到您下載 zip 檔案的目錄,然後提取下載的 zip 檔案。您應該會看到一個 `config` 資料夾、一個 `docker-compose.yml` 檔案和一個 `readme.md` 檔案。
 2. 使用文字編輯器建立 `.env` 檔案,並包含以下配置參數。
@@ -43,7 +43,7 @@ Domino REST API 可以作為 [WOPI](https://learn.microsoft.com/en-us/microsoft-
         ```
     - 有關更多資訊,請參閱 [Collabora 安裝指南](https://sdk.collaboraonline.com/docs/installation/index.html)。
 
-### 配置 Collabora 客戶端以與 Domino REST API 一起使用
+### 配置 Collabora 客戶端以與 Domino REST API 一起使用 {: #configure-collabora-client-to-work-with-domino-rest-api}
 
 1. 建立一個帶有檔案附件的文件,例如 `.pptx` 檔案或 `.docx` 檔案。確保記下您建立的文件的 **UNID** 和 **dataSource**。
 

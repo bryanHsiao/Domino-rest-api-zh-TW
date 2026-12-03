@@ -12,7 +12,7 @@
 
     避免使用 `localhost` 或任何 `*.local` 網域名稱。它們無法路由。
 
-## 基本檢查 - PING
+## 基本檢查 - PING {: #basic-check-ping}
 
 在伺服器的命令列上執行以下命令：
 
@@ -32,7 +32,7 @@ ping tango
 
 在 Linux 或 macOS 上，編輯 `/etc/hosts`。在 Windows 上，編輯 `C:\Windows\System32\drivers\etc\hosts`。
 
-## HTTP 連線
+## HTTP 連線 {: #http-connectivity}
 
 在以下範例中將使用 `http`。
 
@@ -40,7 +40,7 @@ ping tango
 
     如果您配置了 `https`（您應該這樣做），請使用它。此外，當您選擇[代理配置](../../../howto/web/httpsproxy.md)時，您可能不需要連接埠 `8880`。您可以[在此處了解有關連接埠的更多資訊](../../../topicguides/configuringPorts.md)。
 
-### 客戶端存取
+### 客戶端存取 {: #client-access}
 
 在任何想要使用 Domino REST API 的機器上，使用以下命令。它需要成功。
 
@@ -58,7 +58,7 @@ curl -v http://domino.acme.com:8886/
 
 如果您收到 HTTP 4xx 狀態，則表示該連接埠可連線，這是一個安全漏洞。關閉它並與您的防火牆管理員聯繫。
 
-### 特權存取
+### 特權存取 {: #privileged-access}
 
 透過防火牆規則或 [ssh 通道](https://www.ssh.com/academy/ssh/tunneling-example)允許存取以下連接埠：
 
@@ -74,6 +74,6 @@ curl -v http://domino.acme.com:8886/
 
     允許以 [Prometheus](https://prometheus.io/) 格式收集指標資料的連接埠。只有 Prometheus 伺服器才應具有存取權限。用於 [Grafana](https://grafana.com/) 等儀表板。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[安全連接埠](secureport.md)。

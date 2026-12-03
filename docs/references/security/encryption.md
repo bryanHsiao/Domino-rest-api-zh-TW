@@ -8,7 +8,7 @@ Domino REST API 中有三個需要加密金鑰的領域:
 
 本頁記錄了這些金鑰的建立。有關配置詳細資訊,請查看[安全性](./index.md)頁面。
 
-## Domino REST API 端口的 HTTPS 憑證
+## Domino REST API 端口的 HTTPS 憑證 {: #https-certificates-for-domino-rest-api-ports}
 
 當您的伺服器面向網際網路或您無法將自訂(根)CA(憑證授權單位)分發給您的使用者時,您應該考慮使用來自官方來源的憑證,例如 [Let's Encrypt](https://letsencrypt.org/)。本文件不描述如何執行此操作。您可以在沒有加密的情況下執行 Domino REST API;但是,在生產環境中不建議這樣做,除非您在容器服務(如 Kubernetes 或 OpenShift)上執行,其中容器處理加密。
 
@@ -25,7 +25,7 @@ Domino REST API 中有三個需要加密金鑰的領域:
 
 再次強調,**通常最好使用 [LetsEncrypt](https://letsencrypt.org/)**。
 
-## JWT 簽名的加密金鑰
+## JWT 簽名的加密金鑰 {: #encryption-key-for-jwt-signing}
 
 Domino REST API 使用 JWT 進行身份驗證。當您開始使用 Domino REST API 時,您可能會使用 Domino 使用者名稱和密碼登入。Domino REST API 開箱即用,使用臨時對稱加密金鑰來簽署請求。由於您看不到金鑰或共享它,因此此配置相當安全。當您重新啟動 Domino REST API 時,會使用新金鑰。
 
@@ -47,7 +47,7 @@ openssl ec -in privatekey.pem -pubout -out publickey.pem
 
 參數 `-name secp521r1` 定義 **ES512** 加密演算法。不要變更參數。
 
-## 簽署 ID vault 請求的加密金鑰
+## 簽署 ID vault 請求的加密金鑰 {: #encryption-key-to-sign-id-vault-requests}
 
 所需的金鑰是如上所述的 ES512 橢圓曲線。保持私鑰安全並在[安全性](./index.md)中配置它。公鑰必須匯入 ID vault。請查看那裡的文件。
 
@@ -57,7 +57,7 @@ openssl pkcs8 -topk8 -nocrypt -in privatekey_ec.pem -out privatekey.pem
 openssl ec -in privatekey.pem -pubout -out publickey.pem
 ```
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 請查看如何使用[管理控制台進行加密操作](../../howto/management/encryptionops.md)以了解更多資訊。
 

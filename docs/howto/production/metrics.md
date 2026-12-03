@@ -2,15 +2,15 @@
 
 指標在由配置設定 `METRICSPORT` 指定的專用端口上公開。如果未定義此設定,則使用的預設端口為 `8890`。Domino REST API 以 [Prometheus](https://prometheus.io/) 相容格式公開由 [MicroMeter](https://micrometer.io) 產生的指標,可以透過此指標端口進行輪詢。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您配置 Domino REST API,以在專用端口上公開指標。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 查看[指標參數](../../references/configuration/parameters.md#metrics-parameters)以了解和理解您可以在配置 Domino REST API 以公開指標時使用的參數。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 使用文字編輯器建立 JSON 檔案。
 2. 將 JSON 物件新增到 JSON 檔案中。
@@ -39,7 +39,7 @@
 
 5. 在所有伺服器上重新啟動 Domino REST API。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 開箱即用,Vert.x 自動收集與 JVM、CPU、執行緒池、HTTP 伺服器和事件匯流排相關的各種指標。除了這些標準的 Vert.x 指標外,還有特定於 Domino REST API 的指標。收集的指標和標籤請參閱下表。
 

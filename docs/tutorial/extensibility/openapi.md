@@ -2,7 +2,7 @@
 
 您可以建立一個 OpenAPI 3.0.x 規範。可以使用記事本完成，但您會想要使用[可用的工具](https://openapi.tools/#gui-editors)。您可以使用 [Swagger Editor](https://editor.swagger.io/)、Redhat 的 [Apicurio](https://www.apicur.io/) 或 [APIGit](https://apigit.com/)。
 
-## 概念
+## 概念 {: #the-idea}
 
 批准擴充功能實作了一個簡化的批准系統，該系統適用於任何相容的資料庫。當資料庫具有視圖 `pendingApprovalsByApprover` 和一組要在批准文件中指定的項目時，該資料庫即為相容。
 
@@ -13,11 +13,11 @@
     - OpenApi 的 3.0.x JSON 格式是唯一支援的格式。不支援 YAML 或 3.1.x。
     - 檔案名稱必須以 `openapi.` 開頭並以 `.json` 結尾。
 
-## 端點
+## 端點 {: #endpoints}
 
 擴充功能應允許您檢索待處理批准的清單，批准或拒絕請求，或委派決定。
 
-### 資料格式
+### 資料格式 {: #data-formats}
 
 在典型的開發週期中，您將從 URL 開始，並將資料格式保留為未指定的 JSON 物件以進行初始迭代。在稍後的迭代中，模式將被詳細指定並鎖定。
 
@@ -27,7 +27,7 @@
 
 對於本教學，將呈現最終結構。
 
-#### 待處理批准
+#### 待處理批准 {: #pending-approvals}
 
 模式如下所示。URL（見下文）將返回它們的陣列。
 
@@ -80,7 +80,7 @@
 
 ![A pending approval](../../assets/images/PendingApproval.png){: style="height:80%;width:80%"}
 
-#### 決定
+#### 決定 {: #decision}
 
 決定提交需要 `unid`、新的 `status`，如果是委派，則需要 `delegee`。批准狀態被重複使用。在生產級應用程式中，您可能會有更多欄位。
 
@@ -106,7 +106,7 @@
 
 ![Approval decision](../../assets/images/ApprovalDecision.png){: style="height:80%;width:80%"}
 
-### URL
+### URL {: #urls}
 
 對於本教學專案，單個 URL `/approvals`（使用 `GET` 獲取清單，使用 `POST` 進行決定）就足夠了。
 
@@ -176,13 +176,13 @@
 }
 ```
 
-## 安全性
+## 安全性 {: #security}
 
 您需要指定可用的驗證。它需要與 DRAPI 的安全規範相符。唯一支援的值是 `jwt`。
 
 ![JWT Security](../../assets/images/JWTSecurity.png){: style="height:80%;width:80%"}
 
-## 擴充功能
+## 擴充功能 {: #extensions}
 
 [DRAPI 中定義](../../references/openapidefinitions.md#custom-attributes)了幾個擴充功能，可用於進一步改進模式。結果如下所示：
 
@@ -190,6 +190,6 @@
 
 您可以在[此處參考完整的檔案 `openapi.eoffice.json`](openapi.eoffice.json)。
 
-## 下一步
+## 下一步 {: #next}
 
 前往[建立 config.json](configjson.md)。

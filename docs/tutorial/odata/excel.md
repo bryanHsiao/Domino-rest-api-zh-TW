@@ -3,7 +3,7 @@
 Domino REST API 允許將 Notes 資料庫中的資料匯出為 [OData](https://www.odata.org) 格式,然後可以由 Excel for Windows 和 Mac、Salesforce、SAP 和商業智慧等應用程式讀取。
 這意味著 Notes 資料庫中的資料只需點擊幾下即可顯示在像 Excel 這樣簡單的應用程式中。
 
-## Windows 版本
+## Windows 版本 {: #for-windows}
 
 1. 開啟 Microsoft Excel[^1] 並建立空白活頁簿。
 2. 選擇 **資料** &rarr; **取得資料** &rarr; **從其他來源** &rarr; **從 OData 摘要**。
@@ -22,7 +22,7 @@ Domino REST API 允許將 Notes 資料庫中的資料匯出為 [OData](https://w
 
       ![NotesDataInExcel](../../assets/images/NotesDataInExcel.png)
 
-## Mac 版本
+## Mac 版本 {: #for-mac}
 
 1. 開啟 Microsoft Excel[^1] 並建立空白活頁簿。
 2. 前往 **資料**&nbsp;&rarr;&nbsp;**取得資料 (Power Query)**&nbsp;&rarr;&nbsp;**其他**,然後選擇 **OData**。
@@ -58,7 +58,7 @@ Domino REST API 允許將 Notes 資料庫中的資料匯出為 [OData](https://w
     - Excel 工作表是即時文件。當您點擊 **重新整理** 時,可以看到 Notes 資料庫的任何更新。
     - 目前僅支援基本驗證。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 MS Excel 的 OData 摘要是唯讀的,如果您想使用 MS Excel 進行讀取和寫入,可以嘗試 [Virtual Spreadsheet](../../howto/production/virtualsheet.md)。
 

@@ -6,7 +6,7 @@
 
     不要使用 `/opt/hcl/domino/bin/` 中的 `java` 執行檔進行安裝。如果您的系統沒有安裝 Java，您可以使用 `/opt/hcl/domino/notes/latest/linux/jvm/bin/` 目錄中的 `java` 執行檔。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 執行以下命令從下載的 tar 檔案中解壓縮安裝程式 jar 檔案：
 
@@ -20,7 +20,7 @@
 
 --8<-- "jarfilename.md"
 
-## 安裝 Domino REST API
+## 安裝 Domino REST API {: #install-domino-rest-api}
 
 !!! warning "重要"
 
@@ -56,7 +56,7 @@ sudo java -jar restapiInstall-r14.jar \
 
 有關更多資訊，請參閱 [Domino REST API 任務](../../../references/usingdominorestapi/restapitask.md)。
 
-## 更新環境
+## 更新環境 {: #update-environment}
 
 - `restapi` 任務需要在啟動 Domino 之前設定 2 個環境變數。
 
@@ -80,7 +80,7 @@ sudo java -jar restapiInstall-r14.jar \
 
     `LD_LIBRARY_PATH=/opt/hcl/domino/notes/latest/linux:/opt/hcl/domino/notes/latest/linux/jvm/bin:/opt/hcl/domino/notes/latest/linux/jvm/bin/classic:$LD_LIBRARY_PATH`
 
-## 檢查檔案擁有權和存取權限
+## 檢查檔案擁有權和存取權限 {: #check-file-ownership-and-access-rights}
 
 在 Linux 上，您需要仔細檢查您的檔案和目錄擁有權以及存取權限是否設定正確。**強烈**建議的慣例是：
 {: .alert .alert-danger}
@@ -98,13 +98,13 @@ sudo java -jar restapiInstall-r14.jar \
     - 目錄必須具有執行 (x) 權限才能存取。對任何需要存取的使用者類別，請使用奇數的權限數字。
     - 避免使用 777 權限。
 
-## 檢查 Domino REST API 是否正在運行
+## 檢查 Domino REST API 是否正在運行 {: #check-that-domino-rest-api-is-running}
 
 --8<-- "iskeeprunning.md"
 
-## 額外資訊
+## 額外資訊 {: #additional-information}
 
-### 安裝說明
+### 安裝說明 {: #installation-explanation}
 
 以下詳細資訊解釋了安裝 Domino REST API 時會發生什麼。
 
@@ -137,6 +137,6 @@ sudo java -jar restapiInstall-r14.jar \
         - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
         - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-## 下一步
+## 下一步 {: #next-step}
 
 執行[安裝後任務](../configuration/index.md)。

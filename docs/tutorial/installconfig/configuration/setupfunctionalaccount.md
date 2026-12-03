@@ -6,11 +6,11 @@
 - 指標端點 (Port 8890)
 - 健康檢查 (Port 8886)
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序引導您設定功能帳戶。
 
-## 建立使用者和密碼以**初始**存取 Management console
+## 建立使用者和密碼以**初始**存取 Management console {: #create-user-and-password-to-initially-access-the-management-console}
 
 您需要存取 **Management console** 才能使用其實用功能對密碼進行加鹽和加密。
 
@@ -37,7 +37,7 @@
 
     **不要在您的系統中保留預設密碼**。完成產生新的加鹽密碼後，請安全地備份 `tempmanagement.json` 以防止未經授權的存取，然後重新啟動 Domino REST API。
 
-## 產生加鹽密碼
+## 產生加鹽密碼 {: #generate-salted-password}
 
 此程序使您能夠產生加鹽和加密的密碼，以用於您的功能帳戶。
 
@@ -48,7 +48,7 @@
 
 您在登入端點時使用密碼，而在設定功能帳戶以存取端點時使用加鹽密碼。
 
-## 建立功能帳戶
+## 建立功能帳戶 {: #create-functional-accounts}
 
 1. 在 `keepconfig.d` 目錄中建立一個具有以下 JSON 結構的 JSON 檔案：
 
@@ -101,7 +101,7 @@
 
 3. 使用此新配置在所有伺服器上重新啟動 Domino REST API。
 
-## 預期輸出
+## 預期輸出 {: #expected-output}
 
 使用提供的範例，您的 `tempmanagement.json` 檔案可能類似於以下範例 JSON 結構：
 
@@ -135,6 +135,6 @@
 
 有關更多資訊，請參閱[功能帳戶](../../../references/functionalUsers.md)。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[配置 JWT](jwtconfig.md)。

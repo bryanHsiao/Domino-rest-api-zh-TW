@@ -1,10 +1,10 @@
 # 將 nginx 配置為 HTTPS 代理 - 單一網域
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本節中的資訊將指導您將 nginx 配置為 HTTPS 代理 - 單一網域。
 
-## 將 nginx 配置為 HTTPS 代理 - 單一網域
+## 將 nginx 配置為 HTTPS 代理 - 單一網域 {: #configuring-nginx-as-an-https-proxy-single-domain}
 
 當安裝需要限制為單一網域時,需要基於路徑配置路由。
 同樣,Domino 將在連接埠 81 上執行,但此版本使用路徑設定而不是子網域。如果您更喜歡使用子網域,請改為查看[這些說明](./httpsproxy.md)。
@@ -26,7 +26,7 @@
 
 此範例使用 [nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
 
-## 初始配置
+## 初始配置 {: #initial-configuration}
 
 根據您的平台,在 nginx 的配置目錄中放置以下 `keep.conf`,通常是 `conf.d` 或 `sites-enabled`:
 
@@ -124,7 +124,7 @@ server {
 
 部署後,使用 [Certbot](https://certbot.eff.org/) 啟用 SSL。記得調整您的主機名稱。
 
-## 預期結果
+## 預期結果 {: #expected-result}
 
 結果系統佈局如下所示。Domino REST API 也可以直接與 Domino 一起安裝在伺服器(或虛擬機器)上,但圖表仍然適用。
 

@@ -1,10 +1,10 @@
 # 下載 Domino REST API
 
-## 概覽
+## 概覽 {: #overview}
 
 Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器映像檔外。您可以從 **My HCLSoftware** 入口網站下載安裝程式和 Docker 映像檔。
 
-## 安裝檔案
+## 安裝檔案 {: #installation-files}
 
 **從 Domino REST API v1.1.5 開始**，有 6 個安裝檔案可供下載。Domino 12、Domino 14 和 Domino 14.5 各有兩個檔案。
 
@@ -25,7 +25,7 @@ Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器�
 - `Domino_REST_API_V1.1.5_R12_Docker.tar.gz`
 - `Domino_REST_API_V1.1.5_R12_Installer.tar.gz`
 
-## 程序 <!--Download via My HCLSoftware portal-->
+## 程序 <!--Download via My HCLSoftware portal--> {: #procedure}
 
 1. 前往 [My HCLSoftware](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 入口網站。
 
@@ -49,7 +49,7 @@ Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器�
     !!!note
         When downloading files for the first time by clicking **Download Selected Files**, you need to install the **Download Manager Interface** once. Follow the download and installation instructions. After installing the **Download Manager Interface**, you can resume your download.
 -->
-## 下一步
+## 下一步 {: #next-step}
 
 安裝 Domino REST API 於：
 

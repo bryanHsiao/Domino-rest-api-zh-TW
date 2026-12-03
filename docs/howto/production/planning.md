@@ -2,7 +2,7 @@
 
 Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料存儲。這種靈活性要求您根據 Domino REST API 的特性進行周密規劃並考慮幾個問題。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您透過考慮以下關鍵標準來規劃您的應用程式:
 
@@ -10,7 +10,7 @@ Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料存儲。這種�
 - 身份驗證
 - 存取管理
 
-## 程序
+## 程序 {: #procedure}
 
 1. 確定您要建立的應用程式類型。
 

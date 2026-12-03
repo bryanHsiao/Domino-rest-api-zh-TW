@@ -8,7 +8,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 
 <!--!!!info "我們正在努力改進配置共享。"-->
 
-## 規劃
+## 規劃 {: #planning}
 
 您需要了解以下內容才能正確規劃:
 
@@ -17,7 +17,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 - 您是否有或計劃 DRAPI 擴充功能?
 - 您計劃將哪些 [SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA) 部署到 `keepweb.d`?
 
-## 安裝
+## 安裝 {: #installation}
 
 - 遵循[安裝步驟](../../tutorial/installconfig/index.md)在您的主伺服器上安裝 DRAPI,以下稱為中樞(hub)。
 - 使用 Domino 控制台命令 `load restapi` 在中樞上啟動 DRAPI。這將建立資料庫 `KeepConfig.nsf`。當您升級 DRAPI 時,需要從 `KeepConfig.ntf` 重新整理 `KeepConfig.nsf` 的設計。
@@ -26,7 +26,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 - 在參與的伺服器(以下稱為分支 spoke)和中樞之間建立或驗證排程或叢集複製。
 - 現在在分支上安裝 DRAPI。
 
-## 配置
+## 配置 {: #configuration}
 
 您需要配置三個區域:
 
@@ -36,7 +36,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 
 所有這些都會將其配置項目寫入 `keepconfig.d`。目前,在伺服器之間手動複製它們,直到有更方便的解決方案可用。請小心只複製您想要共享的設定。
 
-### TLS 以保護 Web 流量
+### TLS 以保護 Web 流量 {: #tls-to-secure-web-traffic}
 
 **強烈**建議的方式是使用 [Domino Certificate Manager](../production/dominohttps.md)。這是最安全的選項,也是最少的工作量。建立一個檔案 `keepconfig.d\DominoCertMgr.json`,內容如下:
 
@@ -55,7 +55,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 - 要啟用 DRAPI 的 OAuth 支援,[請遵循這些步驟](../IdP/configuredrapiIdP.md)。您可能希望將 JSON 檔案拆分為兩個,並取出唯一的伺服器特定項目 `url` - 除非所有參與的伺服器都位於提供相同 URL 的代理後面。
 - 對於通用 IdP,請遵循[這些步驟](../IdP/configuringIdentityProvider.md),對於 Microsoft Entra ID(以前稱為 Azure Active Directory),請遵循[這些步驟](../IdP/configuringAD.md)。
 
-### 共享 JWT 金鑰以登入 DRAPI
+### 共享 JWT 金鑰以登入 DRAPI {: #shared-jwt-keys-to-login-to-drapi}
 
 當使用 DRAPI 作為您的 JWT 提供者,而不是像 Keycloak 這樣的外部身分提供者時,跨伺服器共享 JWT 發行憑證可能很有用。最好的方法是將它們儲存在 Domino Certificate Manager 中。要做到這一點,建立一個檔案 `keepconfig.d\DominoCertMgr.json`,內容如下:
 
@@ -76,7 +76,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 
 或者,要在沒有憑證存儲的情況下共享憑證,請遵循[步驟](../management/jwtmultiserver.md)並跨伺服器複製 4 個檔案。
 
-## 限制管理員存取
+## 限制管理員存取 {: #limit-admin-access}
 
 您不需要在分支伺服器上存取 **Admin UI**,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 [Lab 11](../../tutorial/walkthrough/lab-11.md#disable-admin-endpoints-and-ui) 概述了停用 **Admin UI** 和管理端點的步驟。建立一個檔案 `keepconfig.d/disableadmin.json` 並將其複製到所有分支,但不要複製到中樞。
 

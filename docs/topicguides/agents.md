@@ -9,7 +9,7 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 
     For further clarification, a developer can use the `/design/agents?dataSource=` endpoint to get full information about properties of an agent. The **@validForKeep** property will confirm whether or not the agent can be used from Domino REST API. ***This does not (currently) introspect the LotusScript to check for NotesUI classes. It only uses the triggers to identify agents that cannot be called from outside the Notes Client.***
 -->
-## 執行代理程式
+## 執行代理程式 {: #running-agents}
 
 透過 Domino REST API 執行代理程式有 2 種方式：
 
@@ -118,7 +118,7 @@ Domino REST API 仍然可以在代理程式執行或排隊時停止。在這種�
 任何排隊的代理程式將在伺服器重新啟動時被拾取以進行處理。
 -->
 
-## 觸發器
+## 觸發器 {: #triggers}
 
 某些觸發器（如選定的文件或程式化集合,如 `unprocessedDocuments`）僅在 Notes 客戶端中有意義。其他觸發器（如 "Before Mail Arrives"）僅在伺服器排程的上下文中有意義。如果您嘗試從 Notes 客戶端上下文之外執行代理程式,用於與 Notes 客戶端互動的 LotusScript UI 類別將導致代理程式出錯。
 

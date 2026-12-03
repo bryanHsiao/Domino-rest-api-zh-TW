@@ -7,35 +7,35 @@ hide:
 
 這些教學課程旨在讓 Domino REST API 管理員以及 Notes 和 Web 開發人員熟悉 Domino REST API 的功能和用法。
 
-## [快速入門](quickstart.md)
+## [快速入門](quickstart.md) {: #quickstart}
 
 適用於具有 HCL Notes 和 HCL Domino 工作經驗、想要快速安裝、配置並開始使用 Domino REST API 的使用者。
 
-## [安裝與配置](installconfig/index.md)
+## [安裝與配置](installconfig/index.md) {: #installation-and-configuration}
 
 概述安裝 Domino REST API 的步驟,以及安裝後完成生產就緒部署所需的配置工作,確保您的 Domino 應用程式具備完整功能和安全的介面。
 
-## [功能逐步引導](walkthrough/index.md)
+## [功能逐步引導](walkthrough/index.md) {: #capability-walkthrough}
 
 逐步引導您使用和配置 Domino REST API,運用命令列、Postman、Domino REST API **Admin UI** 和程式碼範例。
 
-## [使用 Admin UI](adminui.md)
+## [使用 Admin UI](adminui.md) {: #using-admin-ui}
 
 提供使用 **Admin UI** 設定和管理 Domino 資料庫的簡單逐步說明。引導您準備資料庫存取、登入、建立 schema 和 scope、配置表單、視圖和代理程式,最後從 **Admin UI** 登出。
 
-## [使用 Postman 和 curl](postmancurl.md)
+## [使用 Postman 和 curl](postmancurl.md) {: #using-postman-and-curl}
 
 引導您搭配 Postman 和 curl 使用 Domino REST API。
 
-## [使用 Swagger UI](swagger.md)
+## [使用 Swagger UI](swagger.md) {: #using-swagger-ui}
 
 引導您使用 Swagger UI 視覺化 Domino REST API 端點並與之互動。
 
-## [OData 教學](odata/index.md)
+## [OData 教學](odata/index.md) {: #odata-tutorial}
 
 示範如何使用 Domino REST API 將資料從 Notes 資料庫匯出到 [OData](https://www.odata.org)。
 
-## [擴充性教學](extensibility/index.md)
+## [擴充性教學](extensibility/index.md) {: #extensibility-tutorial}
 
 引導您建立一個自訂 URL 端點,用於處理一般請求的批准和拒絕。
 
@@ -43,7 +43,7 @@ hide:
 
     您需要熟悉 Java 和 Domino 才能進行本教學。
 
-## 更多教學課程
+## 更多教學課程 {: #more-tutorials}
 
 其他教學課程可在 [HCL Domino REST API Tutorials 頁面](https://opensource.hcltechsw.com/domino-keep-tutorials/index.html)取得。如需更多資訊,請參閱以下教學課程說明:
 

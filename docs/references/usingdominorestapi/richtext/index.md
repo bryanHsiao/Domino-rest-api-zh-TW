@@ -6,7 +6,7 @@
 
     現今具有類似功能的容器格式包括 [ECMA-376 (ISO/IEC-29500)](https://www.ecma-international.org/publications-and-standards/standards/ecma-376/) (Office Open XML) 和 [ISO/IEC 26300:2006](http://www.oasis-open.org/committees/download.php/19274/OpenDocument-v1.0ed2-cs1.pdf) (Open Document Format),這兩者都基於 XML,以及廣泛用於電子郵件的 [MIME (RFC 1341)](https://datatracker.ietf.org/doc/html/rfc1341)。XML 格式常見於文書處理器,並非網頁原生格式。MIME 由於是多用途的,並不規定其內容部分,也不是網頁瀏覽器的原生格式。
 
-## 定義富文本
+## 定義富文本 {: #defining-rich-text}
 
 您想在 Domino REST API 中存取的任何欄位都必須在 [schema](../../../howto/database/enablingadb.md) 中定義。要定義富文本欄位,請使用正確的資料格式:
 
@@ -20,7 +20,7 @@
 
 這使得 API 能在其能力範圍內正確處理富文本的讀取和寫入。
 
-## 讀取富文本
+## 讀取富文本 {: #reading-rich-text}
 
 有 6 種方式可以擷取富文本:
 
@@ -46,7 +46,7 @@
 
     從 Domino REST API v1.1.5 開始,使用者可以將適用端點的 `richTextAs` 查詢參數設為 `compositedata`,以請求 HCL Notes 富文本項目的原始 composite data。使用時,回傳值會是以 BASE64 編碼的 composite data 結構位元組陣列。
 
-## 寫入富文本
+## 寫入富文本 {: #writing-rich-text}
 
 <!-- prettier-ignore -->
 !!! note
@@ -75,7 +75,7 @@
 |headers|[MIME](https://datatracker.ietf.org/doc/html/rfc1341) 標頭,例如用於確定附件名稱。</br></br>範例:</br>`"Content-Disposition: inline; filename=\"KEEPLogo.png\";",`|
 |content|Base64 編碼的內容|
 
-## 轉換富文本
+## 轉換富文本 {: #converting-rich-text}
 
 以下資訊說明傳入富文本和傳出富文本如何轉換。
 
@@ -83,7 +83,7 @@
 
     此處顯示的所有傳入和傳出轉換都是預設流程。有關擴充富文本處理的說明,請參閱[擴充 Rich Text](../../../references/richtextension.md)。
 
-### 傳入富文本
+### 傳入富文本 {: #incoming-rich-text}
 
 傳入富文本是在請求主體中作為 `richtext` 欄位值傳遞的 Rich Text JSON。
 
@@ -109,7 +109,7 @@
 
     在 Notes 用戶端中更新 `richtext` 欄位可能會改變 Domino REST API 儲存在其中的內容。例如,如果使用 Notes 用戶端更新 `richtext` 欄位,儲存的 `multipart/alternative` 會被覆寫。
 
-### 傳出富文本
+### 傳出富文本 {: #outgoing-rich-text}
 
 傳出富文本是 `richtext` 欄位的值在回應主體中的顯示方式。
 
@@ -126,7 +126,7 @@
 | MIME | markdown | text/markdown<br/><br/>備援:<br/>text/html &rarr; markdown | [範例 1](./outgoing/mime-markdown-1.md)<br/>[範例 2](./outgoing/mime-markdown-2.md)<br/>[範例 3](./outgoing/mime-markdown-3.md)<br/>[範例 4](./outgoing/mime-markdown-4.md) |
 | MIME | plain | text/plain<br/><br/>備援:<br/>- text/html &rarr; plain<br/>- text/markdown &rarr; plain | [範例 1](./outgoing/mime-plain-1.md)<br/>[範例 2](./outgoing/mime-plain-2.md)<br/>[範例 3](./outgoing/mime-plain-3.md)<br/>[範例 4](./outgoing/mime-plain-4.md)<br/>[範例 5](./outgoing/mime-plain-5.md) |
 
-## 範例
+## 範例 {: #examples}
 
 要將檔案納入您的 MIME,需要使用 `multipart/form-data`,如下所示:
 
@@ -186,7 +186,7 @@ this is the attachment text
 
 </details>
 
-### 扁平 JSON 提交 (Inception 模式)
+### 扁平 JSON 提交 (Inception 模式) {: #flat-json-submissions-inception-mode}
 
 如果您的使用端服務無法處理 Rich Text JSON 結構,您可以將該 JSON 包裝成 Base64 編碼的字串。
 
@@ -218,7 +218,7 @@ ewogICJ0eXBlIjogImltYWdlL3BuZyIsCiAgImVuY29kaW5nIjogImJhc2U2NCIsCiAgImNvbnRlbnQi
 ```
 <!--YMMV-->
 
-### 讀回透過 MIME 提交的附件
+### 讀回透過 MIME 提交的附件 {: #reading-back-attachments-submitted-through-mime}
 
 當您的表單模式包含虛擬欄位 `$FILES` (區分大小寫),並使用 `/document` 端點擷取文件時,就可以看到附件的名稱。接著您可以使用 `/attachments/{unid}/{attachmentName}` 端點以二進位格式下載附件。
 
@@ -226,7 +226,7 @@ ewogICJ0eXBlIjogImltYWdlL3BuZyIsCiAgImVuY29kaW5nIjogImJhc2U2NCIsCiAgImNvbnRlbnQi
 
     目前,在文件於 Notes 用戶端中儲存過一次之前,`@AttachmentNames` 公式不會回傳這些附件。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 要成功撰寫 MIME 酬載,請先熟悉相關規範。請參閱以下連結以取得更多資訊:
 

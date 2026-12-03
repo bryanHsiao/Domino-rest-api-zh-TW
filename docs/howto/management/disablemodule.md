@@ -1,12 +1,12 @@
 # 在生產環境中停用和啟用模組
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 指導您在 Domino REST API 配置中啟用或停用模組。
 
 <!--If your specific configuration entry or references suggest that there are variables or function in the `config.json` file, you may be able to change them.-->
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您必須有權存取 **Management console**。
 
@@ -17,7 +17,7 @@
 
 - 查看[配置參數](../../references/configuration/parameters.md)以了解更多關於可配置參數以修改設定的資訊。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 登入 **Management console**(連接埠 8889)。
 2. 點擊 **Config**。實際配置設定開啟。

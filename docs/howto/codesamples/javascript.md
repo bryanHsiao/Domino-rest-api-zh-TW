@@ -10,7 +10,7 @@
 
 我們將查看三個可以讓您快速入門的函數。
 
-## URL 集合
+## URL 集合 {: #url-collection}
 
 與其在 JS 函數中散佈 URL,不如使用全域物件將它們抽象化:
 
@@ -23,7 +23,7 @@ const urls = {
 
 您需要根據需要調整清單。
 
-## 登入函數
+## 登入函數 {: #login-function}
 
 該函數返回 bearer 或拋出錯誤。
 
@@ -49,7 +49,7 @@ const login = async (user, pwd) => {
 };
 ```
 
-## 呼叫 API
+## 呼叫 API {: #calling-an-api}
 
 在此範例中,您呼叫查詢端點並在成功時返回 JSON。
 
@@ -87,7 +87,7 @@ const loadApprovals = async (bearer, status) => {
 };
 ```
 
-## 處理清單結果
+## 處理清單結果 {: #processing-list-results}
 
 Domino REST API 對任何返回陣列的內容使用分塊返回([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1)),因此可能返回大量資料。我們不使用 `await response.json()`,而是使用 [HTTP Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)。瀏覽器在原生程式碼中實作該 API 以實現快速處理。fetch 請求返回一個[可讀流](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),可以使用 [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)(既可讀又可寫的流)進行處理,然後由[可寫流](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)使用。涉及幾個步驟:
 
@@ -95,11 +95,11 @@ Domino REST API 對任何返回陣列的內容使用分塊返回([RFC9112](https
 
 所有這些步驟都使用 `pipeThrough` 方法呼叫綁定在一起。讓我們逐步查看:
 
-### 位元組到字串
+### 位元組到字串 {: #byte-to-string}
 
 第一部分「**Byte to String**」是使用 [`TextDecoderStream`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream) 內建的。結果,我們得到一個字元流,現在我們將其切成部分。
 
-### 字串到行
+### 字串到行 {: #string-to-lines}
 
 字串到行是我們的第一個 [`TransformStream`](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)。實例需要實作兩個方法:
 
@@ -128,7 +128,7 @@ const splitStream = () => {
 };
 ```
 
-### 字串到 JSON
+### 字串到 JSON {: #string-to-json}
 
 我們切掉前導 `[` 和尾隨 `]` 並使用 `JSON.parse()`。在生產程式碼中,您可以將解析打包在 try/catch 區塊中。
 
@@ -148,7 +148,7 @@ const parseJSON = () => {
 };
 ```
 
-### JSON 到 HTML
+### JSON 到 HTML {: #json-to-html}
 
 這在很大程度上取決於您的預期輸出,表格、卡片、圖形等。對於我們的範例,我們建立表格行。您可以使用更複雜的方法,使用參數來驅動表格形狀,您的 JS 技能將有所幫助。
 
@@ -172,7 +172,7 @@ const rowMaker = () => {
 };
 ```
 
-### 更新 UI
+### 更新 UI {: #update-the-ui}
 
 我們使用 [`WritableStream`](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream) 來更新 UI。
 
@@ -186,7 +186,7 @@ const updateUI = (parent) => {
 };
 ```
 
-### 將所有內容組合在一起
+### 將所有內容組合在一起 {: #putting-it-all-together}
 
 有了物件實例,我們可以依照[這篇文章](https://wissel.net/blog/2023/07/handle-http-chunked-responses.html)將管道粘在一起以執行流程。
 
@@ -201,7 +201,7 @@ await httpResponse.body
   .pipeTo(updateUI(insertPoint));
 ```
 
-## 考慮因素
+## 考慮因素 {: #considerations}
 
 - 一旦您檢索到 bearer,您需要將其儲存在某個地方。一個簡單但不太安全的選項是將其儲存到 `window.bearer` 中。
 

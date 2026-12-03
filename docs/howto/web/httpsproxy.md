@@ -1,10 +1,10 @@
 # 將 nginx 配置為具有子網域的 HTTPS 代理
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 提供的資訊將指導您將 nginx 配置為具有子網域的 HTTPS 代理。
 
-## 將 nginx 配置為具有子網域的 HTTPS 代理
+## 將 nginx 配置為具有子網域的 HTTPS 代理 {: #configuring-nginx-as-an-https-proxy-with-subdomains}
 
 使用代理的典型部署如下所示:
 
@@ -133,7 +133,7 @@ server {
 
 部署後,使用 [Certbot](https://certbot.eff.org/) 啟用 SSL。記得調整您的主機名稱。
 
-## 預期結果
+## 預期結果 {: #expected-result}
 
 結果系統佈局如下所示。Domino REST API 也可以直接與 Domino 一起安裝在伺服器(或虛擬機器)上,但圖表是相同的。
 

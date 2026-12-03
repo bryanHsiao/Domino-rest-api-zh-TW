@@ -1,6 +1,6 @@
 # 使用 Admin UI
 
-## 概覽
+## 概覽 {: #overview}
 
 **Admin UI** 為多個 Domino REST API 提供以瀏覽器為基礎的使用者介面。它展示了使用 Domino REST API 的 [React](https://reactjs.org/) 應用程式能做到什麼，並包含以下功能：
 
@@ -18,7 +18,7 @@
 
 要在 Domino REST API 中使用 Domino 資料庫,必須將其配置為在 API 中使用。舉例來說,從[資源](../../references/downloads.md)下載範例 Domino 資料庫 `Demo.nsf`,並將其儲存在 Domino 伺服器的 Notes 資料目錄中。然後使用管理員帳號登入 **Admin UI**,並配置該 Domino 資料庫。
 
-## 登入選項
+## 登入選項 {: #log-in-options}
 
 依系統的設定方式而定，有多種選項可以登入 Domino REST API **Admin UI**。
 
@@ -26,7 +26,7 @@
 
 (圖片:德國阿沙芬堡的 [Johannisburg](https://en.wikipedia.org/wiki/Schloss_Johannisburg) 城堡)
 
-### 使用密碼登入
+### 使用密碼登入 {: #log-in-with-password}
 
 要使用此選項，請在 **Username** 和 **Password** 欄位中輸入您的 Domino 管理員憑證，然後點擊 **LOG IN**。
 
@@ -34,11 +34,11 @@
 
     如果已設定外部身分提供者（IdP）來存取 **Admin UI**，預設情況下可能看不到 **Username** 和 **Password** 欄位。要使用這個登入選項，請點擊 **LOG IN WITH PASSWORD** 來顯示這些欄位。
 
-### 使用 passkey 登入
+### 使用 passkey 登入 {: #log-in-with-passkey}
 
 這個登入選項讓您以 passkey 取代密碼登入。您的裝置會透過生物辨識、PIN 或圖案等方式驗證您的身分。要了解如何使用 passkey 登入，請參閱[使用 passkey 登入 Admin UI](../../howto/install/passkey.md)。
 
-### 使用 OIDC 登入
+### 使用 OIDC 登入 {: #log-in-with-oidc}
 
 OIDC 登入選項預設使用 Domino REST API IdP（身分提供者），並實作需要使用者同意的 OAuth 登入流程。
 

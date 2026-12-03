@@ -2,7 +2,7 @@
 
 引導您完成安裝 Domino REST API 的程序。
 
-## 安裝步驟
+## 安裝步驟 {: #installation-steps}
 
 1. 檢閱並確認符合所有[系統需求](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789)。
 
@@ -15,11 +15,11 @@
     - [macOS](mac.md) 上的 Notes Client
     - [Docker](docker.md) 上的 Domino Server
 
-## 額外參考資料
+## 額外參考資料 {: #additional-references}
 
 以下參考資料提供了安裝 Domino REST API 所需的有用資訊。
 
-### 安裝命令參數
+### 安裝命令參數 {: #installation-command-parameters}
 
 下表顯示了在 Linux、Windows 或 macOS 上安裝 Domino REST API 時使用的命令參數。您可以找到參數的簡寫和完整版本、它們的描述以及它們是否為強制性的。
 
@@ -27,7 +27,7 @@
 
     --8<-- "installparameters.md"
 
-### 使用回應檔
+### 使用回應檔 {: #use-of-response-file}
 
 除了在命令列上提供所有參數外，還可以使用[回應檔](https://picocli.info/#AtFiles)呼叫 Domino REST API 安裝程式：
 
@@ -46,7 +46,7 @@
 --accept
 ```
 
-### 安裝回傳代碼
+### 安裝回傳代碼 {: #installation-return-codes}
 
 下表顯示了安裝回傳代碼及其相應的說明。
 

@@ -1,4 +1,4 @@
-# 範例:傳出 Rich Text 內容為 MIME 
+# 範例:傳出 Rich Text 內容為 MIME
 
 假設您想以 MIME 格式擷取以下 Rich Text 內容:
 

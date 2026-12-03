@@ -1,10 +1,10 @@
 # 修改 Domino REST API 的配置
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 Domino REST API 預先配置了允許您立即開始使用的設定。此任務將指導您如何透過修改配置參數來修改設定。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您必須有權存取 **Management console** 才能查看預先配置的設定。
 
@@ -19,7 +19,7 @@ Domino REST API 預先配置了允許您立即開始使用的設定。此任務�
 
     - [配置參數](../../references/configuration/parameters.md)
 
-## 程序
+## 程序 {: #procedure}
 
 1. 登入 **Management console**(連接埠 8889)。
 
@@ -66,11 +66,11 @@ Domino REST API 預先配置了允許您立即開始使用的設定。此任務�
 
 6. 在所有伺服器上重新啟動 Domino REST API。
 
-## 預期結果
+## 預期結果 {: #expected-result}
 
 更新的配置將在您下次啟動 Domino REST API 時生效。
 
-## 其他範例
+## 其他範例 {: #additional-example}
 
 在此其他範例中,可以透過停用 `TLSv1.2` 並啟用 `TLSv1.3` 來交換協定。
 

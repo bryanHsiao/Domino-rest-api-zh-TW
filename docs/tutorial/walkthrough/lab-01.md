@@ -1,10 +1,10 @@
 # Lab 01 - 登入 REST API
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 登入 Domino REST API 的四種不同方式。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您已經：
 
@@ -12,9 +12,9 @@
 - 有一個正在運行且 REST API 已啟用的 Domino 伺服器
 - 下載 KEEP 工具：Mac/Linux 用 [`keep`](../downloads/keep) 或 Windows 用 [`keep.cmd`](../downloads/keep.cmd)。
 
-## 程序
+## 程序 {: #procedure}
 
-### 設定權限
+### 設定權限 {: #set-permissions}
 
 資料庫 `KeepConfig.nsf` 使用群組 `LocalKeepAdmins` 進行存取控制。您需要在您的 Domino 目錄中建立此群組，並將您的使用者帳戶指派給此群組。
 
@@ -22,9 +22,9 @@
 
     以下步驟使用 "KEEP Admin" 和 "passw0rd" 作為憑證。請將其替換為您 Domino 伺服器上的管理員使用者。
 
-### 登入 REST API
+### 登入 REST API {: #log-in-to-the-rest-api}
 
-#### 使用命令列登入
+#### 使用命令列登入 {: #log-in-using-the-command-line}
 
 執行以下 curl 命令進行登入。
 
@@ -44,7 +44,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
 ![Successful local login](img/localLogin.png){: style="height:70%;width:70%"}
 
-#### 使用 Swagger UI 登入
+#### 使用 Swagger UI 登入 {: #log-in-using-swagger-ui}
 
 1. 存取 Domino REST API 登陸頁面上的第二個磚塊。
 
@@ -70,7 +70,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
 5. 點擊 **Authorize**。
 
-#### 登入 Admin UI
+#### 登入 Admin UI {: #log-in-to-admin-ui}
 
 1. 存取 Domino REST API 登陸頁面上的第一個磚塊。
 
@@ -84,7 +84,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
     ![Admin UI](../../assets/images/AdminLanding.png){: style="height:70%;width:70%"}
 
-### 使用 Postman 登入
+### 使用 Postman 登入 {: #log-in-using-postman}
 
 !!! note
 
@@ -96,11 +96,11 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
     ![Postman login](img/PostmanLogin.png){: style="height:60%;width:60%"}
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 對於返回 bearer token 的方法，複製 token 並在 [JWT Token checker](https://jwt.io/) 中進行驗證。請注意，每個 token 都有不同的開始時間和結束時間。
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -111,7 +111,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 - 檢查提供無效憑證時會發生什麼。
 - 存取一個端點，例如 `/api/v1/scopes`，然後存取登出端點並重試。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 02 - 快速配置](lab-02.md)。
 <!--

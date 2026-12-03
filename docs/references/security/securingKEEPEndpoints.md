@@ -16,7 +16,7 @@ Domino REST API 配置包括 Domino REST API 二進位目錄、`keepconfig.d` �
 
 因此,您的配置變更必須位於 `keepconfig.d` 目錄中,以便在重新安裝或更新 Domino REST API 版本時保持不變。
 
-## 端點驗證
+## 端點驗證 {: #endpoint-auth}
 
 - REST API 端點 (8880) 是安全的,需要有效的 JWT 權杖才能存取。此權杖需要從 IdP 獲得。為了方便配置,Domino 可以充當此 IdP。
 - 指標端點 (8890) 使用 BASIC 身份驗證,使用者名稱設定在配置變數 `metrics/metricsUser` 中,加鹽和加密的密碼設定在配置變數 `metrics/metricsPassword` 中。請更新這些值,並僅與指標擁有者共享。指標端點是唯讀的。
@@ -25,7 +25,7 @@ Domino REST API 配置包括 Domino REST API 二進位目錄、`keepconfig.d` �
 管理端點的憑證**故意不**從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(最後的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。
 {: .alert .alert-danger}
 
-## 要評估和實作的安全領域
+## 要評估和實作的安全領域 {: #areas-of-security-to-assess-and-implement}
 
 - 要開啟和關閉哪些端口:
 

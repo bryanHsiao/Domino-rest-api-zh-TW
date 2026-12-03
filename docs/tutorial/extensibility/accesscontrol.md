@@ -2,7 +2,7 @@
 
 Domino REST API 遵循 Domino 的存取控制，沒有例外。但是，您可以進一步加強安全性，以針對個別存取需求進行非常具體的設定。
 
-## 存取註釋
+## 存取註釋 {: #access-annotations}
 
 您可以使用一系列 [Java 註釋](https://en.wikipedia.org/wiki/Java_annotation)來裝飾每個請求類別，以記錄並早期強制執行存取需求：
 
@@ -26,7 +26,7 @@ public class SubmitDecision extends AsyncDominoJNXJson {
 }
 ```
 
-## 輔助方法
+## 輔助方法 {: #helper-methods}
 
 有許多輔助方法可用於執行常見檢查。其中大多數可以在 `KeepJnxSession` 中找到，或者作為 `DocumentFunctions` 中的靜態方法。查看 JavaDoc 以獲取詳細資訊：
 
@@ -49,7 +49,7 @@ final Document note = optionalNote.orElseThrow(() -> new KeepExceptionNotFound(K
 final Document note = optionalNote.orElse(() -> db.createDocument());
 ```
 
-## 特權操作
+## 特權操作 {: #privileged-operations}
 
 Web 應用程式中的典型需求是需要操作特定的提升權限。例如，如果您希望 `ApprovalLog.nsf` 的預設存取權限為 Reader，以便沒有人可以手動建立或更改文件，但 `SubmitDecision` 中的程式碼需要能夠建立。對於這種情況，`KeepJnxSession` 允許使用伺服器權限作為伺服器執行操作。
 
@@ -77,6 +77,6 @@ Web 應用程式中的典型需求是需要操作特定的提升權限。例如�
 
     雖然這允許進行嚴格的存取控制，但如果不仔細實作，可能會適得其反。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[部署](deployment.md)。

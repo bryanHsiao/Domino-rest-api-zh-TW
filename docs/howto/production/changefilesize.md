@@ -1,10 +1,10 @@
 # 變更檔案大小限制
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您如何變更 Domino REST API 中的檔案大小限制。本程序解決了嘗試將附件 POST 到 Domino REST API 時出現的 *413 Request Entity Too Large* 錯誤。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 使用文字編輯器建立 JSON 檔案。
 2. 將 JSON 物件複製到 JSON 檔案中。

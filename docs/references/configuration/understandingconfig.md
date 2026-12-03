@@ -4,7 +4,7 @@ Domino REST API 附帶預設配置設定。管理員可以透過將包含新配�
 
 Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併多個配置來源。這會產生一個最終的有效配置,結合了基礎設定、來自 `keepconfig.d` 的 JSON 檔案以及任何適用的環境變數。
 
-## 配置來源和覆蓋過程
+## 配置來源和覆蓋過程 {: #configuration-sources-and-overlay-process}
 
 1. **基礎配置**  
 
@@ -22,7 +22,7 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 ![The call hierarchy](../../assets/images/ActualConfiguration.png){: style="height:60%;width:60%"}
 
-## 配置層次結構和合併規則
+## 配置層次結構和合併規則 {: #configuration-hierarchy-and-merge-rules}
 
 - 所有配置來源都提供 JSON 資料,這些資料會相互覆蓋。
 - 當兩個 JSON 物件包含相同的鍵時:
@@ -33,7 +33,7 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 有關更多資訊,請參閱 [vert.x 覆寫規則](https://vertx.io/docs/vertx-config/java/#_overloading_rules)。
 
-## 實際範例
+## 實際範例 {: #practical-example}
 
 假設您有以下配置和環境設定:
 
@@ -100,7 +100,7 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 }
 ```
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 - 覆蓋系統**不**允許從較低層移除鍵或物件。
 - 要停用或取消啟動設定,請使用 `"active": false` 標誌或等效指示器,而不刪除鍵。

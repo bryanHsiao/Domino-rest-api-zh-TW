@@ -6,7 +6,7 @@
 
     此處顯示的所有傳入和傳出轉換都是預設流程。有關擴充 Rich Text 處理的說明,請參閱[擴充 Rich Text](../../../references/richtextension.md)。
 
-## 傳入 Rich Text
+## 傳入 Rich Text {: #incoming-rich-text}
 
 傳入 Rich Text 是在請求主體中指定為 `richtext` 欄位值的 Rich Text JSON。
 
@@ -32,7 +32,7 @@
 
     在 Notes 客戶端中更新 `richtext` 欄位可能會改變 Domino REST API 儲存在其中的內容。例如,如果使用 Notes 客戶端更新 `richtext` 欄位,儲存的 `multipart/alternative` 會被覆寫。
 
-## 傳出 Rich Text
+## 傳出 Rich Text {: #outgoing-rich-text}
 
 傳出 Rich Text 是 `richtext` 欄位的值在回應主體中的顯示方式。
 

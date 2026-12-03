@@ -98,7 +98,7 @@ PIM 代表「個人資訊管理」,包括對郵件、日曆、聯絡人、待辦
 
 [開啟 `openapi.dxlext.json` 檔案](../assets/downloads/openapi.dxlext.json)
 
-## OpenAPI 擴展
+## OpenAPI 擴展 {: #openapi-extensions}
 
 OpenAPI 規範是可擴展的,一方面您可以定義超出[預設類型](https://spec.openapis.org/oas/v3.0.3#schema-object)的新資料類型,另一方面您可以引入以 `x-` 為前綴的新方法屬性。
 我們新增了以下資料類型:
@@ -108,7 +108,7 @@ OpenAPI 規範是可擴展的,一方面您可以定義超出[預設類型](https
 - Readers: 從/到 Domino readers 項目轉換
 - RichText
 
-### 自訂屬性
+### 自訂屬性 {: #custom-attributes}
 
 | 名稱 | 值 | 目的 |
 | :--- | :--- | :--- |

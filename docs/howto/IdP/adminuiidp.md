@@ -1,10 +1,10 @@
 # 為 Admin UI 登入設定外部 IdP
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此任務將指導您設定外部 IdP,用於登入 **Admin UI**。<!--這使用 PKCE 登入流程。-->
 
-## 客戶端 ID
+## 客戶端 ID {: #client-ids}
 
 在 HCL Domino 和 Domino REST API 中使用 OpenID Connect (OIDC) 或 OIDC-idpcat 配置外部身分提供者時,必須指定客戶端 ID。預設建議使用 Domino 作為 Domino REST API 伺服器的客戶端 ID。不過,視您組織的配置而定,您的身分提供者管理員可能會要求使用不同的值。
 
@@ -12,14 +12,14 @@
 
 <!--8<-- "onclientids.md"-->
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 如果您要使用 Microsoft Entra ID 作為外部 IdP:
 
 - 確保您已經在 Azure 入口網站中註冊了一個供 Domino REST API 伺服器使用的應用程式。有關更多資訊,請參閱[將 Microsoft Entra ID 配置為 IdP](../IdP/configuringAD.md)。
 - 確保已將範圍 `$SETUP` 新增到供 Domino REST API 伺服器使用的已註冊應用程式。
 
-## 設定外部 IdP
+## 設定外部 IdP {: #set-up-an-external-idp}
 
 配置您選擇的外部 IdP。有關更多資訊,請參閱[配置外部 IdP](../IdP/index.md)。
 
@@ -27,7 +27,7 @@
 
     配置外部 IdP 時,請確保將 `{{origin}}/admin/ui/callback` 設定為您的重新導向 URI 之一。
 
-### 將 Microsoft Entra ID 設定為 Admin UI 登入的外部 IdP
+### 將 Microsoft Entra ID 設定為 Admin UI 登入的外部 IdP {: #setup-microsoft-entra-id-as-external-idp-for-admin-ui-login}
 
 !!! note
 
@@ -146,11 +146,11 @@
     - `OAuth 2.0 authorization endpoint (v2)`
     - `OAuth 2.0 token endpoint (v2)`
 
-## 設定 Admin UI 配置
+## 設定 Admin UI 配置 {: #set-up-admin-ui-configuration}
 
 要使用已配置的外部 IdP 登入 **Admin UI**,您需要在儲存於 `keepconfig.d` 的外部 IdP 配置檔案中加入 `adminui` 屬性。有關 `adminui` 屬性的更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
 
-### 設定 Admin UI 配置以使用 Microsoft Entra ID 作為外部 IdP
+### 設定 Admin UI 配置以使用 Microsoft Entra ID 作為外部 IdP {: #set-up-admin-ui-configuration-to-use-microsoft-entra-id-as-external-idp}
 
 1. 開啟您在配置 Domino REST API 使用 Microsoft Entra ID 作為外部 IdP 時所用、儲存在 `keepconfig.d` 目錄中的 JSON 檔案。
 
@@ -198,9 +198,9 @@
 
 3. 儲存變更並重新啟動 Domino REST API。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
-### Admin UI 外部 IdP 登入
+### Admin UI 外部 IdP 登入 {: #admin-ui-external-idp-login}
 
 **Admin UI** 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 **Admin UI** 顯示所有 IdP 登入,請將 `AdminUIOIDCLogin` 參數的值設定為 `false`。要停用使用密碼按鈕登入,請將 `AdminUIKeepLogin` 參數設定為 `false`。有關如何修改配置的更多資訊,請參閱[修改配置參數](../install/configparam.md)。
 
@@ -210,7 +210,7 @@
     Admin UI 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
 -->
 
-### 使用 Keycloak 作為外部 IdP 的 Admin UI 配置範例
+### 使用 Keycloak 作為外部 IdP 的 Admin UI 配置範例 {: #example-admin-ui-configuration-to-use-keycloak-as-external-idp}
 
 以下是 Keycloak IdP 的範例配置:
 
@@ -229,7 +229,7 @@
 }
 ```
 
-### JWT 與 IdP 疑難排解
+### JWT 與 IdP 疑難排解 {: #troubleshooting-jwt-and-idp}
 
 --8<-- "jwttroubleshoot.md"
 

@@ -1,16 +1,16 @@
 # 將資料庫 schema 匯出為 JSON 檔案
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此程序將指導您從 **Schema Management** 頁面的 **Source** 標籤以 JSON 格式匯出資料庫 schema,以便您可以跨資料庫共享資料庫 schema。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您已在 **Schema Management** 頁面上選擇了一個 schema,並已從選單列選擇 **Source** 標籤。
 
-## 程序
+## 程序 {: #procedure}
 
-### 下載 JSON 檔案
+### 下載 JSON 檔案 {: #to-download-a-json-file}
 
 1. 前往 **Source** 標籤,然後點擊 **Download** 圖示。
 
@@ -20,7 +20,7 @@
 
 包含 `schema.json` 檔案名稱和包含來源文字的 JSON 檔案將下載到您的預設下載位置。 
 
-### 建立 JSON 檔案
+### 建立 JSON 檔案 {: #to-create-a-json-file}
 
 1. 前往 **Source** 標籤,然後點擊 **Copy** 圖示。 
 

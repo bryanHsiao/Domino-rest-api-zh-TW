@@ -1,10 +1,10 @@
 # 從 HCL Container Repository 取得驗證令牌
 
-## 關於此程序
+## 關於此程序 {: #about-this-procedure}
 
 Domino REST API 的容器映像<!--和 Helm charts-->可以從 HCL Container Repository 拉取。這需要您從 HCL Container Repository 取得驗證令牌。此程序將指導您如何取得驗證令牌或密碼。
 
-## 取得驗證令牌
+## 取得驗證令牌 {: #to-obtain-your-authentication-token}
 
 1. 前往 [HCL Container Repository](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 

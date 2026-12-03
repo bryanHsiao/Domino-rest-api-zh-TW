@@ -6,13 +6,13 @@ Domino REST API 允許在其 `keepweb.d` 目錄中託管 [SPA](https://en.wikipe
 
     如果您不熟悉 ReactJS,本主題可能不是最佳的起點。不妨考慮學習[開放標準](https://www.webcomponents.org)。不過,如果您仍想探索 React,可以查看這些[教學](https://www.google.com/search?q=react+tutorial+2023)。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您熟悉 [ReactJS](https://react.dev)。
 
 - 您已安裝 NodeJS 和 ReactJs CLI。
 
-## 程序
+## 程序 {: #procedure}
 
 在以下步驟中,應用程式的名稱(因此也是資料夾名稱)將是 `mydominoreact`。每個應用程式都需要自己的名稱,因此請將 `mydominoreact` 替換為您選擇的名稱。遵循網頁慣例,在名稱中使用小寫字元,不要使用任何特殊字元,特別是不要使用空格或任何方向的斜線。
 

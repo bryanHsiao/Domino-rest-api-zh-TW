@@ -9,7 +9,7 @@ Domino REST API 需要 [JWT](https://jwt.io/)([RFC 7519](https://tools.ietf.org/
 
 當現有的 IdP 解決方案都不符合您的需求時,您可以使用產生 JWT 權杖的自訂提供者。只要確保這樣的程式碼不會被濫用為未經授權的冒充。
 
-## 範例函數
+## 範例函數 {: #sample-function}
 
 此函數將給定的使用者名稱和範圍轉換為簽名的 JWT 權杖。
 
@@ -36,7 +36,7 @@ module.export = { renderJwt };
 
 為了清晰起見,省略了錯誤處理。
 
-## 範本
+## 範本 {: #the-template}
 
 ```json
 {
@@ -46,7 +46,7 @@ module.export = { renderJwt };
 }
 ```
 
-## 相依性
+## 相依性 {: #dependencies}
 
 這是 `package.json` 的相關部分。
 
@@ -56,7 +56,7 @@ module.export = { renderJwt };
   }
 ```
 
-## 您需要的金鑰
+## 您需要的金鑰 {: #keys-you-need}
 
 您需要產生公鑰/私鑰對。
 

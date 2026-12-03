@@ -126,7 +126,7 @@ hide:
 
 ---
 
-## Domino REST API v1.0.14 及更早版本 EOS
+## Domino REST API v1.0.14 及更早版本 EOS {: #domino-rest-api-v1014-and-earlier-eos}
 
 --8<-- "eos.md"
 

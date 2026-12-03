@@ -10,7 +10,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
     Domino REST API Docker 映像檔**包含**一個 Domino 伺服器。您不需要單獨安裝 Domino。該映像檔是完全獨立的。Domino REST API 是一個 Domino 服務，使用無網路 C API。因此，沒有「僅 Domino REST API」容器可以工作的情況。
 
-## 開始之前 <!--Prerequisites-->
+## 開始之前 <!--Prerequisites--> {: #before-you-begin}
 
 使用 Docker 映像檔運行 Domino REST API 需要以下內容：
 
@@ -47,7 +47,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
 - 一個有效的 **Domino server id**，當您想在現有網域中運行額外伺服器時。
 
-## 將檔案儲存在資料夾中
+## 將檔案儲存在資料夾中 {: #store-files-in-a-folder}
 
 將以下檔案儲存在資料夾中：
 
@@ -67,7 +67,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
     編輯來自[資源](../../../references/downloads.md)的 `.env` 檔案以更新您的值。有關更多資訊，請參閱[更新 .env 檔案](#update-env-file)。
 
-## 載入 Docker 映像檔
+## 載入 Docker 映像檔 {: #load-docker-image}
 
 === "對於來自 My HCLSoftware 入口網站的 docker 映像檔"
 
@@ -90,7 +90,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
     映像檔名稱範例：`hclcr.io/domino/restapi:1.0.6`
 
-## 更新 .env 檔案
+## 更新 .env 檔案 {: #update-env-file}
 
 根據您選擇的 compose 檔案，需要替換一組不同的變數。如果變數不在 compose 檔案中，您就不需要它。我們保持變數名稱與 [One-touch Domino setup](https://help.hcl-software.com/domino/14.0.0/admin/inst_onetouch.html) 同步，因此在 compose 檔案中您會發現像 `SERVERSETUP_SERVER_NAME: "${SERVERSETUP_SERVER_NAME}"` 這樣的東西。這使得變數命名保持一致。
 
@@ -121,7 +121,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
     | SERVERSETUP_SERVER_NAME | keep-server-01 |
     | SERVERSETUP_SERVER_SERVERTASKS | replica, router, update, amgr, adminp, http, keep<br/><br>**備註**：</br>請參閱 [Domino REST API 任務](../../../references/usingdominorestapi/restapitask.md)頁面。 | 
 
-## 運行 Domino REST API
+## 運行 Domino REST API {: #run-domino-rest-api}
 
 透過執行以下命令，在所有支援的平台上使用 `docker-compose` 啟動 Domino REST API：
 
@@ -149,7 +149,7 @@ docker-compose up
 - 使用 `docker-compose up -d` 在背景運行 docker。
 - **不要同時運行兩個共享相同磁碟區的 Domino REST API 容器**，交替（例如偵錯/非偵錯）或使用 2 個不同的磁碟區是可以的。
 
-## 驗證
+## 驗證 {: #validation}
 
 要驗證實例是否在容器上成功運行：
 
@@ -170,9 +170,9 @@ docker-compose up
 - Domino REST API Management 應該可以在 `http://$host:8889` 上存取。
 - Metrics 應該可以在 `http://$host:8890/metrics` 上存取。
 
-## 額外資訊
+## 額外資訊 {: #additional-information}
 
-### 持久性磁碟區
+### 持久性磁碟區 {: #persistent-volume}
 
 Domino 伺服器使用一個持久性磁碟區來儲存其資料。此磁碟區還儲存日誌檔案和伺服器的 ID 檔案。當您移除容器時，該磁碟區將保留，並在您啟動新的容器實例時重複使用。
 
@@ -183,7 +183,7 @@ Domino 伺服器使用一個持久性磁碟區來儲存其資料。此磁碟區�
 
     當您想運行多個伺服器時，請為每個伺服器建立單獨的磁碟區。**不要**在運行實例之間共享磁碟區。
 
-### 替代 Docker 配置
+### 替代 Docker 配置 {: #alternate-docker-configuration}
 
 當您在 Linux 上運行 Domino 伺服器時，您可能會使用 Domino 的 [Nashcom 啟動腳本](https://www.nashcom.de/nshweb/pages/startscript.htm)。
 在此基礎上，GitHub.com 託管的 [Domino Docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) 專案提供了管理腳本，允許使用命令 `domino_container` 輕鬆管理您的 Docker 容器。
@@ -206,6 +206,6 @@ Domino 伺服器使用一個持久性磁碟區來儲存其資料。此磁碟區�
 - 使用 `domino_container start` 啟動 Domino 和 Domino REST API。
 - 使用 `domino_container help` 了解有關腳本的更多資訊。
 
-## 下一步
+## 下一步 {: #next-step}
 
 執行[安裝後任務](../configuration/index.md)。

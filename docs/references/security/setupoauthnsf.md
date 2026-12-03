@@ -1,10 +1,10 @@
 # 設定 oauth.nsf
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此程序指導您從範本建立和設定 `oauth.nsf`。
 
-## 程序
+## 程序 {: #procedure}
 
 從範本建立 `oauth.nsf`
 
@@ -25,7 +25,7 @@
 
     設定 `oauth.nsf` 之後,您必須對其進行配置。有關配置詳細資訊,請參閱[啟用 OAuth](../../tutorial/walkthrough/lab-11.md#enable-oauth)。
 
-## 其他詳細資訊
+## 其他詳細資訊 {: #additional-details}
 
 如果您無法將 Notes 客戶端連接到您的 Domino 伺服器:
 

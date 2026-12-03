@@ -7,11 +7,11 @@
 
 --8<-- "onclientids.md"
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 提供的資訊將指導您配置自己的 IdP 和驗證流程以用於實際部署。
 
-## 身分提供者
+## 身分提供者 {: #identity-providers}
 
 Domino REST API 支援可以產生 JWT 存取令牌的身分提供者。一些範例包括:
 
@@ -29,7 +29,7 @@ Domino REST API 支援可以產生 JWT 存取令牌的身分提供者。一些�
 
     查看 [Keycloak](configuringKeycloak.md) 範例配置。
 
-## JWT 編碼範例
+## JWT 編碼範例 {: #example-for-encode-jwt}
 
 您可以使用[官方 JWT 網站](https://jwt.io/)來解碼和檢查編碼的令牌。
 
@@ -87,7 +87,7 @@ your-256-bit-secret
 ) secret base64 encoded
 ```
 
-## 新增您自己的 IdP
+## 新增您自己的 IdP {: #add-your-own-idp}
 
 要新增 IdP:
 
@@ -120,7 +120,7 @@ JSON 檔案如下所示:
 
 Domino REST API 支援多個 IdP,透過範例中的名稱 `my-idp` 來區分。您配置的身分提供者越多,存取檢查需要的時間就越長,因為 Domino REST API 會檢查每個提供者的金鑰,直到找到匹配項。
 
-## 直接從 IdP 取得公鑰
+## 直接從 IdP 取得公鑰 {: #obtaining-the-public-key-directly-from-the-idp}
 
 為了簡化配置並簡化金鑰輪換,可以直接從金鑰伺服器取得用於 JWT 驗證的公鑰。您有責任僅使用受信任的連線。
 

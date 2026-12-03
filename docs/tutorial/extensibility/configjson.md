@@ -33,7 +33,7 @@ Domino REST API 由[動態配置](../../references/configuration/understandingco
 }
 ```
 
-## 說明
+## 說明 {: #explanation}
 
 ![Extension Config](../../assets/images/ExtensionConfig.png)
 
@@ -49,12 +49,12 @@ Domino REST API 由[動態配置](../../references/configuration/understandingco
 |8|route 需要與您的 OpenAPI 檔案相符，並且是實際使用的路由。如果不匹配，互動式 Swagger 將無法運作。|
 |9|保持預設項目不變。進階用例不是本教學的主題。|
 
-## 確定業務邏輯的類別名稱
+## 確定業務邏輯的類別名稱 {: #determine-the-class-names-for-the-business-logic}
 
 ![Keep Classes](../../assets/images/RequestClassNames.png){: style="height:80%;width:80%"}
 
 類別名稱源自標籤和 OpenAPI 檔案中指定的 OperationID。標籤映射到 Java 套件名稱，而 OperationID 在第一個字母大寫後形成類別名稱。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[實作業務邏輯](businesslogic.md)。

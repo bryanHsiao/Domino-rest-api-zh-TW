@@ -2,20 +2,20 @@
 
 Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景。
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 - 如何微調 Domino REST API 配置。
 - 如何啟用或停用 API 端點。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您的 Domino 伺服器必須正在運行。
 
-## 程序
+## 程序 {: #procedure}
 
 所有配置設定都儲存在放置於 `keepconfig.d` 目錄中的 JSON 檔案中。檔案按字母順序載入，如果有衝突的設定，最後載入的檔案中的項目優先。進行任何更改後，您必須重新啟動 Domino REST API 才能使更新生效。有關更多資訊，請參閱 [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-### 更新 CORS 設定
+### 更新 CORS 設定 {: #update-cors-settings}
 
 === "從 Domino REST API v1.1.3 開始"
 
@@ -59,7 +59,7 @@ Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景�
 
     ![CORS Settings](img/CORS.png)
 
-### 停用 PIM 存取
+### 停用 PIM 存取 {: #disable-pim-access}
 
 ```json
 {
@@ -81,7 +81,7 @@ Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景�
 
 ![PIM disabled](img/DisablePIM.png)
 
-### 停用管理端點和 UI
+### 停用管理端點和 UI {: #disable-admin-endpoints-and-ui}
 
 ```json
 {
@@ -108,7 +108,7 @@ Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景�
 
 ![Disable Setup](img/DisableSetup.png)
 
-### 啟用 OAuth
+### 啟用 OAuth {: #enable-oauth}
 
 ```json
 {
@@ -125,12 +125,12 @@ Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景�
 
 ![Enable OAuth](img/EnableOAuth.png)
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 使用 Swagger UI 檢查可用的 API 端點。
 - 使用命令列工具（如 curl）測試端點回應。
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 

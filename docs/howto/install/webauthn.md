@@ -2,17 +2,17 @@
 
 WebAuthn (Passkey) 驗證預設啟用,可以透過 `keepconfig.d` 中的 JSON 檔案配置以與 Domino 14 中的 Passkey 支援整合。 
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此程序將指導您使用相同的 passkey 登入 Domino REST API 和 Domino 14。
 
-## 先決條件
+## 先決條件 {: #prerequisites}
 
 - 您必須是 Domino REST API WebUI 的管理員。
 - 您必須使用 Domino 14 或更高版本。
 - passkey 必須由 Domino 管理員建立並儲存為 `passkey.nsf`。
 
-## 程序
+## 程序 {: #procedure}
     
 1. 使用文字/程式碼應用程式(例如 VS Code、Notepad、Notepad++)建立 JSON 檔案。
 2. 將名為 `webauthn` 的 JSON 物件複製到 JSON 檔案中。

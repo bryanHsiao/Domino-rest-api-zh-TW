@@ -9,13 +9,13 @@
 
 <!--SAML is already available for you. You just need to add Domino REST API as an Identity Provider. Below is how you can do that and setup websites to use an ID Vault via SAML.-->
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 由於 SAML 已經可供您使用,此程序將指導您新增 Domino REST API 作為身分提供者並設定網站以透過 SAML 使用 ID Vault。
 
 此程序將指導您配置
 
-## 程序
+## 程序 {: #procedure}
 
 1. 開啟 Domino Administrator。前往 **Current Server Document** 並開啟 **Configuration** 標籤。確保啟用 **Load Internet configurations from Server\Internet Sites documents**。儲存並關閉。
 

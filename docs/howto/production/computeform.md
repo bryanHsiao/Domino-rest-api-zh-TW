@@ -1,14 +1,14 @@
 # 設定計算表單
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您使用 ComputeWithForm 方法在 **Admin UI** 的 **Mode Settings** 下配置 **Formula for Write Access**。有關該方法的更多資訊,請參閱 *HCL Domino Designer* 文件中的 [ComputeWithForm](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_COMPUTEWITHFORM_METHOD.html "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您了解如何在 **Admin UI** 中[變更表單配置](../../references/usingwebui/schemaui.md#change-form-configuration),因為這是本程序的起點。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 在 **Mode Settings** 下,點擊 **Formula for Write Access** 對應的鉛筆圖示。
 
@@ -34,6 +34,6 @@
 
 ![Formula for Write Access dialog](../../assets/images/writeaccess2.png){: style="height:70%;width:70%"}
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 繼續執行[變更表單配置](../../references/usingwebui/schemaui.md#change-form-configuration)中的步驟。

@@ -2,7 +2,7 @@
 
 您將安裝 Domino REST API 依賴項，配置 `pom.xml` 和 Maven 標準目錄結構。手動步驟如下所述。您的 IDE 可能有一些自動化功能可以更快地完成工作。
 
-## 先決條件
+## 先決條件 {: #prerequisites}
 
 - 您需要安裝相符的 JDK，因為 Domino 不附帶 JDK；
     - Domino 12 使用 Java 8
@@ -14,7 +14,7 @@
 
 安裝 JDK 時請小心，它可能有授權要求，例如 Oracle 版本，因此請堅持使用 OpenJDK。
 
-## 尋找並安裝 DRAPI 依賴項
+## 尋找並安裝 DRAPI 依賴項 {: #locate-and-install-drapi-dependencies}
 
 Maven 在編譯時依賴於 `~/.m2` 目錄結構中的依賴項，因此您需要手動將 DRAPI 的 jar 檔案安裝到那裡，因為它們沒有發布到 Maven central，無法自動下載。
 
@@ -40,7 +40,7 @@ mvn install:install-file -dfile=keep-extension-1.38.0.jar
 mvn install:install-file -dfile=keep-extension-1.38.0-javadoc.jar
 ```
 
-## 建立目錄結構
+## 建立目錄結構 {: #create-the-directory-structure}
 
 將所有程式碼保存在 `~/Code`（Windows 為 `%HOME%\Code`）中。不要將受版本控制的檔案放在 `Documents` 或 `Desktop` 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。
 
@@ -70,7 +70,7 @@ mkdir "extension-tutorial\src\test\resources"
 
 該結構遵循 Maven 預設值和 Domino REST API 中使用的套件命名。
 
-## 新增 `pom.xml`
+## 新增 `pom.xml` {: #add-the-pomxml}
 
 在本教學中，僅新增絕對必要的部分。根據您的企業標準，您可能會新增其他項目，列出開發人員、版本控制、檢查樣式、文件建立等。
 
@@ -197,7 +197,7 @@ mkdir "extension-tutorial\src\test\resources"
     </project>
     ```
 
-## 配置版本控制
+## 配置版本控制 {: #configure-version-control}
 
 在專案的根目錄中建立檔案 `.gitignore`。從這個[檔案](https://github.com/github/gitignore/blob/main/Maven.gitignore)或這個[檔案](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore)中獲取靈感。也**強烈**建議建立檔案 [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes)。建立後，初始化並填充儲存庫：
 
@@ -209,6 +209,6 @@ git commit -m 'initial creation'
 
 透過頻繁地提交到您的本機 Git，您可以確保在發生任何問題或錯誤時可以恢復。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[OpenAPI 規範](openapi.md)。

@@ -2,7 +2,7 @@
 
 提供 Domino REST API 的標準和常用術語參考。
 
-## 標準
+## 標準 {: #standards}
 
 盡可能實施開放標準,因為它們經過更徹底的審查,擁有更廣泛的支援,並促進更容易的互動。
 
@@ -49,7 +49,7 @@ In alphabetical order:-->
 
 - [RFC 8681](https://jmap.io/spec/rfc8621/): 郵件和其他的 JSON 實作
 
-## 詞彙表
+## 詞彙表 {: #glossary}
 
 Domino REST API 的常用術語。
 

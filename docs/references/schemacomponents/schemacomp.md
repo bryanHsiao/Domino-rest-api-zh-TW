@@ -4,11 +4,11 @@
 
 架構儲存中繼資料、表單定義、視圖定義和代理程式定義。所有這些都以 JSON 表示,盡可能基於 [OpenAPI 規範](https://swagger.io/specification/)。
 
-## 表單定義
+## 表單定義 {: #form-definitions}
 
 表單定義與*具有給定值的表單項目的文件*相關,而不是*具有給定名稱的表單設計元素*。[Admin UI](../usingwebui/index.md) 使用表單設計元素中列出的欄位,因此建立表單定義很方便。在執行時,REST API 不使用任何表單設計元素。
 
-### 有用的連結
+### 有用的連結 {: #useful-links}
 
 教學
 
@@ -21,7 +21,7 @@
 - [啟動表單](../usingwebui/schemaui.md#activate-a-form)
 - [變更表單配置](../usingwebui/schemaui.md#change-form-configuration)
 
-## 視圖定義
+## 視圖定義 {: #view-definitions}
 
 視圖定義配置視圖可見性以及視圖欄的選擇和命名。它是一個條目陣列,描述視圖設計元素的名稱或別名(如果有)以及 UNID。視圖顯示包含的所有欄。
 
@@ -41,7 +41,7 @@
 - [啟動視圖](../usingwebui/schemaui.md#activate-a-view)
 - [編輯視圖](../usingwebui/schemaui.md#edit-a-view)
 
-## 代理程式定義
+## 代理程式定義 {: #agent-definitions}
 
 可以從 Domino REST API 呼叫合適的代理程式。
 

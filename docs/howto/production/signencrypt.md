@@ -6,23 +6,23 @@
 
 Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密或解密文件欄位並簽署文件,使用本主題中描述的設定。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您對 Domino ID 保管庫配置、IdP 目錄、Domino 伺服器配置、OIDC 提供者配置和 Domino REST API 配置進行變更,以使 Domino REST API 能夠加密或解密文件欄位並簽署文件。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您擁有 Domino 14 或更高版本。
 - ID 儲存在 ID Vault 中。
 - Domino 已配置 OIDC 提供者。
 
-## 程序
+## 程序 {: #procedure}
   
 !!! note
 
     這些步驟要求您為 Domino REST API 定義 OIDC 提供者。在這種情況下,我們將使用 Keycloak 安裝作為範例。如果您尚未設定 Keycloak,請在繼續之前參閱[配置 Keycloak](../IdP/configuringKeycloak.md)。
 
-### 1. 配置 Keycloak
+### 1. 配置 Keycloak {: #1-configure-keycloak}
 
 您需要在 Keycloak 安裝中進行一些修改,以允許存取 ID Vault 中的 ID。
 
@@ -84,11 +84,11 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
         2. 在 **General** 標籤底部,點擊 `OpenID Endpoint Configuration` 連結。將顯示 JSON。
         3. 找到鍵 `"issuer"`,其值就是基礎 URL 的值。
 
-### 2. 更新 `notes.ini`
+### 2. 更新 `notes.ini` {: #2-update-notesini}
 
 - 將 `$$TEST_JWTIDVAULT=1` 新增到 Domino Administrator 客戶端的 `notes.ini` 並重新啟動 Domino Administrator。這對於公開某些功能是必要的。
 
-### 3. 配置 Domino
+### 3. 配置 Domino {: #3-configure-domino}
 
 1. 前往 **People / Policies / Settings** 並編輯保管庫的 **Security Settings** 文件。
   
@@ -133,7 +133,7 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
 
     4. 儲存並關閉。
   
-### 4. 配置 Domino REST API
+### 4. 配置 Domino REST API {: #4-configure-domino-rest-api}
 
 當您使用文件配置 Keycloak 時,它要求您在 `keepconfig.d` 目錄中設定配置設定。您將修改此相同檔案,因為它需要根據以下配置進行一些變更。如果您沒有建立此配置,請在 `keepconfig.d` 中建立一個包含以下配置的新 JSON 檔案。
 
@@ -159,6 +159,6 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
 - `providerUrl` 是您之前從 Keycloak 取得的基礎 URL。
 - `additionalClientIds` 陣列應包含您之前從 Keycloak 取得的客戶端名稱。
 
-### 5. 重新啟動 Domino
+### 5. 重新啟動 Domino {: #5-restart-domino}
 
 您需要重新啟動 Domino。

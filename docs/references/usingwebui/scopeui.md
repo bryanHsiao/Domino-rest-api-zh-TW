@@ -1,19 +1,19 @@
 # 範圍管理
 
-## 概述
+## 概述 {: #overview}
 
 **Admin UI** 中的 **Scope Management** 頁面讓您管理範圍。範圍是透過 REST API 存取 Domino 資料庫時使用的名稱或識別碼,每個範圍都指向資料庫中的特定架構。資料庫可以有許多用於不同用例的架構,架構可以被多個範圍指向。
 
 如需範圍的詳細資訊,請參閱[架構與範圍](../schemacomponents/schemascope.md)和[範圍](../schemacomponents/scopes.md)。
 
-## 存取 Scope Management
+## 存取 Scope Management {: #access-scope-management}
 
 1. 登入 **Admin UI**。
 2. 在首頁上,選擇 **Database Management - Activation** 以開啟 **Scope Management** 頁面。
 
     您也可以點擊側邊導航窗格中的 **Scopes** 來存取 **Scope Management** 頁面。
 
-## 查看範圍
+## 查看範圍 {: #view-scopes}
 
 在 **Scope Management** 頁面上,您可以用不同的版面配置查看現有的範圍:
 
@@ -26,7 +26,7 @@
 
 使用 **Search** 欄位和搜尋篩選器,依 **Scope Name** 或 **NSF Name** 尋找範圍。
 
-## 新增範圍
+## 新增範圍 {: #add-a-scope}
 
 通常是在開發人員建立對應的架構之後,由 Domino 管理員建立範圍。
 
@@ -56,7 +56,7 @@
 
 4. 點擊 **Add** 以建立範圍。
 
-## 編輯範圍
+## 編輯範圍 {: #edit-a-scope}
 
 要修改現有的範圍:
 
@@ -70,7 +70,7 @@
 
 3. 點擊 **Update** 以儲存變更。
 
-## 刪除範圍
+## 刪除範圍 {: #delete-a-scope}
 
 1. 在 **Scope Management** 頁面上,點擊您要刪除的範圍。
 2. 在 **Edit Scope** 窗格中,點擊 **Delete**。

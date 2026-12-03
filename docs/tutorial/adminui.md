@@ -1,23 +1,23 @@
 # 使用 Admin UI
 
-## 概覽
+## 概覽 {: #overview}
 
 本教學提供使用 **Admin UI** 配置和管理 Domino 資料庫的逐步說明。內容涵蓋準備資料庫存取、登入、建立架構 (schemas) 和範圍 (scopes)、配置資料庫表單、視圖和代理 (agents)，以及登出。
 
-## 準備資料庫存取
+## 準備資料庫存取 {: #prepare-database-access}
 
 您可以下載並使用範例 Domino 資料庫 `Demo.nsf` 來完成本教學。
 
 1. 從 [資源](../references/downloads.md) 下載 `Demo.nsf`。
 2. 將 `Demo.nsf` 檔案儲存在 Notes data 目錄中。
 
-## 影片教學
+## 影片教學 {: #video-tutorial}
 
 您可以觀看影片以獲得使用 **Admin UI** 的視覺化逐步引導。影片中的步驟與本主題中的說明密切相關，旨在作為視覺參考以增強您的理解。影片展示了登入 **Admin UI**、建立架構和範圍、管理資料庫表單、視圖和代理，以及配置已啟用表單的說明。
 
 <div class="iframe-container"><iframe width="600" height="400" src="../assets/video/drapivideo1.mp4" title="Using Admin UI"></iframe></div>
 
-## 登入 Admin UI
+## 登入 Admin UI {: #log-in-to-admin-ui}
 
 1. 開啟您的網頁瀏覽器並導航至 **Admin UI** URL。
 
@@ -38,7 +38,7 @@
 
     從 Domino REST API v1.1.2 版本開始，您可以點擊登陸頁面上的 **DRAPI overview**（如圖中 <span style="color:red">紅框</span> 所示），以開啟互動式的 Domino REST API 概覽圖。點擊概覽圖的各個部分將引導您至文件中的相應主題。
 
-## 建立架構 (Schema)
+## 建立架構 (Schema) {: #create-a-schema}
 
 架構定義了您可以透過 Domino REST API 存取哪些視圖、資料夾、文件和代理。
 
@@ -66,7 +66,7 @@
 
     如果開啟了 **Only show schemas configured with scopes** (僅顯示已配置範圍的架構) 切換開關，您將無法看到剛建立的架構，因為它尚未擁有範圍。
 
-## 建立範圍 (Scope)
+## 建立範圍 (Scope) {: #create-a-scope}
 
 範圍允許透過 Domino REST API 存取架構。一個 Domino 資料庫可以在多個範圍下使用，例如使用不同的安全設定。
 
@@ -98,7 +98,7 @@
 
     **Maximum Access Level** 可防止繼承了使用者存取權限的應用程式（當使用者授予應用程式存取權限時）未經授權更改架構或存取控制清單。要了解每個存取層級允許什麼以及存取層級分配給誰，請參閱 [ACL 中的存取層級](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html)。
 
-## 管理資料庫表單
+## 管理資料庫表單 {: #manage-database-forms}
 
 **啟用表單：**
 
@@ -130,7 +130,7 @@
 
 要了解更多資訊，請參閱 [更改表單配置](../references/usingwebui/schemaui.md#change-form-configuration)。
 
-## 管理資料庫視圖
+## 管理資料庫視圖 {: #manage-database-views}
 
 1. 從選單列點擊 **Database Views**。這將列出所選資料庫的所有視圖。
 2. 選擇您想要啟用的視圖，然後點擊 **Status** 下對應的 **Active** 選項。
@@ -141,7 +141,7 @@
 
     點擊對應於視圖的 **Inactive** 選項可停用該視圖。在 **Reset Views Columns** 對話框中，點擊 **Yes** 確認停用視圖。
 
-## 管理資料庫代理 (Agents)
+## 管理資料庫代理 (Agents) {: #manage-database-agents}
 
 1. 從選單列點擊 **Database Agents**。這將列出所選資料庫的所有代理。
 
@@ -153,7 +153,7 @@
 
     點擊對應於代理的 **Inactive** 選項可停用該代理。
 
-## 登出
+## 登出 {: #log-out}
 
 完成配置後，您可以從 **Admin UI** 登出。
 
@@ -162,7 +162,7 @@
 
     ![Logout](../assets/images/AdminUILogout.png){: style="height:70%;width:70%"}
 
-## 附加資訊
+## 附加資訊 {: #additional-information}
 
 - 您透過 **Admin UI** 執行的所有操作也可以使用 Postman、curl 或 Swagger UI 完成。更多資訊，請參閱以下教學：
 

@@ -7,11 +7,11 @@
     
     **此設定不支援任何生產用途**。HCL 支援不會受理相關的工單。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此程序將指導您使用現有的 HCL Notes Desktop Client 嘗試 Domino REST API 與範例示範 Notes 資料庫。
 
-## 先決條件
+## 先決條件 {: #prerequisites}
 
 - 已安裝 HCL Notes Desktop Client。
 - 使用來自 **My HCLSoftware** 入口網站的 `restapiInstall.jar` 安裝 Domino REST API。
@@ -20,7 +20,7 @@
 
 - 來自[下載](../../references/downloads.md)的 `Demo.nsf`。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 找到您的 Notes 資料目錄:
 
@@ -87,7 +87,7 @@
 
     ![OpenAPI](../../assets/images/NotesSecurityPasswordOption.png){: style="height:75%;width:75%"}
 
-## 預期結果
+## 預期結果 {: #expected-result}
 
 如果一切設定正確,您應該在終端機控制台輸出中獲得以下訊息:
 
@@ -95,7 +95,7 @@
    *** HCL Domino REST API open for business ***
 ```
 
-## 其他詳細資訊
+## 其他詳細資訊 {: #additional-details}
 
 執行時,Domino REST API 會啟動並檢查是否有任何問題。在第一次執行時,Domino REST API 會建立對其運作至關重要的資料庫 `KeepConfig.nsf` 和 `KeepAgents.nsf`。
 

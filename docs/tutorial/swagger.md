@@ -1,12 +1,12 @@
 # 使用 Swagger UI
 
-## 概覽
+## 概覽 {: #overview}
 
 本教學將引導您使用 Swagger UI 來視覺化並與 Domino REST API 端點進行互動。
 
 Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源組件，並打包成 [WebJar](https://www.webjars.org) 以渲染構成 Domino REST API 的定義集合。它使您能夠在沒有任何實際實作邏輯的情況下視覺化並與 API 進行互動。這些 API 是從 [OpenAPI 規範](https://swagger.io/specification/) 自動生成的，視覺化的文檔使得在後續階段實作後端程式碼變得更加容易。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您已經：
 
@@ -16,13 +16,13 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
 更多資訊，請參閱 [使用 Admin UI](../tutorial/adminui.md)。
 
-## 影片教學
+## 影片教學 {: #video-tutorial}
 
 您可以觀看影片以獲得使用 Swagger UI 的視覺化逐步引導。影片中的步驟與本主題中的說明密切相關，旨在作為視覺參考以增強您的理解。影片展示了建立用於授權的 JWT 權杖、建立文件、列出視圖以及使用特定 Domino REST API 資料庫的說明。
 
 <div class="iframe-container"><iframe width="600" height="400" src="../assets/video/drapivideo2.mp4" title="Using Admin UI"></iframe></div>
 
-## 使用 JWT 權杖進行授權
+## 使用 JWT 權杖進行授權 {: #authorize-with-jwt-token}
 
 您需要建立一個 JWT 權杖並使用它來獲得適當的授權以試用端點。如果沒有適當的授權，您可以嘗試執行端點，但會收到存取錯誤。
 
@@ -57,7 +57,7 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
 8. 關閉 **Available authorizations** 對話框。
 
-## 建立文件
+## 建立文件 {: #create-a-document}
 
 1. 前往並展開 **data**，然後前往並展開 **POST /document** 端點。
 
@@ -82,7 +82,7 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
 4. 觀察當您提供較少欄位時會發生什麼。
 
-## 列出視圖
+## 列出視圖 {: #list-views}
 
 1. 前往並展開 **data**，然後前往並展開 **GET /lists** 端點。
 2. 在 **dataSource** 中，輸入範圍名稱，然後點擊 **Execute**。
@@ -95,7 +95,7 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
       ![SwaggerAPIViews](../assets/images/ApiSwaggerViews1.png){: style="height:80%;width:80%"}
 
-## 探索特定的 Domino REST API 資料庫
+## 探索特定的 Domino REST API 資料庫 {: #explore-specific-domino-rest-api-databases}
 
 1. 從 **Select a definition** 下拉式選單中選擇一個特定的 Domino REST API 資料庫。
 
@@ -123,7 +123,7 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
 您可以將特定的 Domino REST API 資料庫分享給其他同樣使用該資料庫 Domino REST API 的開發人員，只需複製 URL 並將其發送給這些開發人員即可。
 
-## 附加資訊
+## 附加資訊 {: #additional-information}
 
 - Swagger UI 首頁: <https://swagger.io/tools/swagger-ui/>
 - Swagger UI GitHub 頁面: <https://github.com/swagger-api/swagger-ui>

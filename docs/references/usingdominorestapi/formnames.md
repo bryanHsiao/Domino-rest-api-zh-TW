@@ -6,7 +6,7 @@ Notes 和 Domino 使用表單項目的值來確定在顯示文件時載入哪個
 
 ![Form and aliases](../../assets/images/FormAndAlias.png)
 
-## REST API 表單處理
+## REST API 表單處理 {: #rest-api-form-handling}
 
 REST API 使用文件表單項目中的資訊,透過查看從透過範圍存取的活動架構載入的配置來確定存取。
 
@@ -18,7 +18,7 @@ REST API 使用文件表單項目中的資訊,透過查看從透過範圍存取�
 
 ![Form and Alias](../../assets/images/FormAndAlias2.png)
 
-## 理由
+## 理由 {: #the-rationale}
 
 在當代開發理解中,我們有標籤/值對。為了正規化 Notes 文件,我們遵循此模式,表單名稱為標籤,最後一項為值。
 

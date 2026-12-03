@@ -1,10 +1,10 @@
 # 將 Microsoft Entra ID 配置為 IdP
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 這些程序將指導您將 Microsoft Entra ID(以前稱為 Azure Active Directory)配置為 IdP。
 
-## 客戶端 ID
+## 客戶端 ID {: #client-ids}
 
 將 Microsoft Entra ID 配置為外部身分提供者(IdP)時,您必須指定客戶端 ID。此值必須與您在 Microsoft Entra ID 中配置的客戶端應用程式的應用程式(客戶端)ID 相符。
 
@@ -18,9 +18,9 @@
 
 <!--8<-- "onclientids.md"-->
 
-## Azure 入口網站中的配置
+## Azure 入口網站中的配置 {: #configuration-in-azure-portal}
 
-### 註冊應用程式
+### 註冊應用程式 {: #register-an-application}
 
 1. 前往 [Azure 入口網站](https://portal.azure.com "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} 並登入。
 
@@ -45,7 +45,7 @@
 
 ![Overview page](../../assets/images/entraID2.png){: style="height:70%;width:70%"}
 
-### 新增客戶端憑證
+### 新增客戶端憑證 {: #add-client-credentials}
 
 1. 在 **Manage** 下,選擇 **Certificates &amp; secrets** &rarr; **Client secrets** &rarr; **New client secret**。
 2. 為您的客戶端密鑰新增描述,並為密鑰選擇到期時間或指定自訂的有效期限。
@@ -57,7 +57,7 @@
 
       ![Azure app registration](../../assets/images/entraID5.png){: style="height:70%;width:70%"}
 
-### 新增範圍
+### 新增範圍 {: #add-a-scope}
 
 1. 在 **Manage** 下,選擇 **Expose an API**。
 2. 在頁面頂端,選擇 **Application ID URI** 旁邊的 **Add**。
@@ -88,7 +88,7 @@
 
 ![Azure app registration](../../assets/images/entraID7.png){: style="height:70%;width:70%"}
 
-### 配置 API 權限
+### 配置 API 權限 {: #configure-api-permissions}
 
 1. 在 **Manage** 下,選擇 **API permissions**。**API permissions** 頁面隨即開啟,其中已配置 `User.Read` 權限。
 
@@ -112,7 +112,7 @@
 
       ![Azure app registration](../../assets/images/entraID10.png){: style="height:70%;width:70%"}
 
-### 指派擁有者
+### 指派擁有者 {: #assign-an-owner}
 
 1. 在 **Manage** 下,選擇 **Owners**,然後選擇 **Add owners**。**Owners** 窗格隨即開啟。
 2. 搜尋並選擇您想要成為應用程式擁有者的使用者帳戶。
@@ -121,7 +121,7 @@
 
 3. 點擊 **Select**,將您選擇的使用者帳戶新增為應用程式擁有者。
 
-### 檢查驗證
+### 檢查驗證 {: #check-authentication}
 
 1. 在 **Manage** 下,選擇 **Authentication**。
 2. 在 **Redirect URI configuration** 頁籤上:
@@ -138,7 +138,7 @@
 
 5. 如果您做了任何變更,請點擊 **Save**。
 
-### 調整應用程式清單
+### 調整應用程式清單 {: #adjust-app-manifest}
 
 1. 在 **Manage** 下,選擇 **Manifest**。基於 Web 的清單編輯器開啟,允許您編輯清單。
 2. 將 `accessTokenAcceptedVersion` 的值從 `null` 變更為 `2`,然後點擊 **Save**。
@@ -151,7 +151,7 @@
 
       ![Azure app registration](../../assets/images/configuringAD-17.png){: style="height:50%;width:50%"}
 
-### 檢查應用程式端點
+### 檢查應用程式端點 {: #check-application-endpoints}
 
 1. 在 **Manage** 下,選擇 **Overview**。
 2. 選擇頂端選單中的 **Endpoints** 以開啟 **Endpoints** 頁面,其中顯示應用程式的驗證端點。記下以下端點:
@@ -289,7 +289,7 @@
 
 -->
 
-## Domino REST API 中的配置
+## Domino REST API 中的配置 {: #configuration-in-domino-rest-api}
 
 1. 在 `keepconfig.d` 目錄中建立 [JSON](https://www.json.org/json-en.html) 檔案。
 
@@ -330,7 +330,7 @@
 
     根據您的配置,您需要調整配置檔案中的 `aud` 和 `iss` 值。要確定正確的值,請使用下面的測試應用程式來檢查 Azure 存取令牌實際發送的值。對於 `aud`,您可能會獲得應用程式 ID 和 `iss` 的不同內容。此外,演算法可能包含在某處。使用下面的測試應用程式!
 
-## 測試應用程式
+## 測試應用程式 {: #test-the-application}
 
 1. 前往[下載](../../references/downloads.md#microsoft-entra-id-formerly-azure-active-directory),然後下載 `AzureTester.zip` 檔案。
 
@@ -370,7 +370,7 @@ Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,�
 
 ![Azure app registration](../../assets/images/configuringAD-22.png){: style="height:70%;width:70%"}
 
-## JWT 和 IdP 疑難排解
+## JWT 和 IdP 疑難排解 {: #troubleshooting-jwt-and-idp}
 
 --8<-- "jwttroubleshoot.md"
 
@@ -383,7 +383,7 @@ Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,�
 - 將 JWT 令牌中的 `aud` 值與配置檔案的 `aud` 值進行比較。如果不同,請調整配置檔案。
 - 檢查 `scp`,這是 Microsoft 對 `scope` 的「替代方案」,並確保它具有與 Admin UI 中應用程式配置中的設定相符的預期值。調整 DRAPI 應用程式(Admin UI)或您的 AzureAD IdP 設定中的範圍。
 -->
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 Microsoft Entra ID 遵循 OAuth 2.0 和 OpenID Connect 標準,但對 JWT 聲明使用了一些 Microsoft 特有的慣例:
 
@@ -396,7 +396,7 @@ Microsoft Entra ID 對 JWT 相容性有自己的想法:
 - `aud` 屬性固定為應用程式的 ID,而不是像通常那樣固定為目標系統的 URL。
 - 沒有 `scope` 屬性,而是使用 `scp` 來描述請求的範圍。
 -->
-## 沖洗並重複
+## 沖洗並重複 {: #rinse-and-repeat}
 
 - [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
 

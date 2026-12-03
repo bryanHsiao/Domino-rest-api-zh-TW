@@ -8,16 +8,16 @@
 
 虛擬試算表最適合用於使用 Microsoft Excel 檢視列表視圖並執行批量更新。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您如何設定和使用虛擬試算表功能。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 確保您的電腦已安裝 Microsoft Excel。
 - 您必須透過 HTTPS 執行 Domino REST API。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 選擇您要開啟的活動視圖。
 
@@ -75,6 +75,6 @@
 
     這也包括嘗試儲存在沒有 `vsheet` 模式的情況下所做的變更,Microsoft Excel 會顯示已儲存,但實際上並未儲存。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 MS Excel 的虛擬試算表是讀寫的。如果您希望使用 MS Excel 將其設定為唯讀,您可以嘗試 [MS Excel 的 OData Feed](../../tutorial/odata/excel.md)。

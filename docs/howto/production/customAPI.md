@@ -1,10 +1,10 @@
 # 自訂可用的 API 架構和端點
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 引導您如何自訂哪些 API 架構和端點可用或可見,以滿足您的特定需求或使用案例。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 !!! note
 
@@ -29,9 +29,9 @@
 
 4. 記下您不希望可用的每個端點的 `operationId`。
 
-## 程序
+## 程序 {: #procedure}
 
-### 自訂可用的 API 架構
+### 自訂可用的 API 架構 {: #customize-available-api-schemas}
 
 此程序使您能夠自訂哪些 API 架構對最終使用者不可用。
 
@@ -99,7 +99,7 @@
 
 ![API schemas after admin is unavailable](../../assets/images/apischema1.png)
 
-### 自訂特定 API 架構中的可用端點
+### 自訂特定 API 架構中的可用端點 {: #customize-available-endpoints-in-a-specific-api-schema}
 
 此程序使您能夠透過使用端點的 `operationId` 來自訂特定 API 架構中哪些端點對最終使用者不可用。
 
@@ -158,7 +158,7 @@
 
     ![API schemas before admin is unavailable](../../assets/images/apischema5.png)
 
-### 根據 API 版本自訂可存取的端點
+### 根據 API 版本自訂可存取的端點 {: #customize-accessible-endpoints-according-to-the-api-version}
 
 此程序使您能夠根據 `keepVersion` 參數使 API 架構中的端點對最終使用者可用。API 架構中的每個端點都有一個 `x-keep-version` 屬性,其值對應於由 `keepVersion` 參數定義的受支援 API 版本。透過修改 `keepVersion` 參數的值,您可以使實驗性端點或正在開發中可能在未來版本中受支援的端點可用,以滿足您的特定使用案例。
 

@@ -1,6 +1,6 @@
 # 從 Domino 伺服器或 Notes Client 移除 Domino REST API
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請遵循以下程序。
 
@@ -8,9 +8,9 @@ Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請
 !!! caution
     以下程序將永久移除 *Domino REST API*,包括所有配置和自訂設定。在繼續之前請進行完整備份。
 
-## Domino 伺服器
+## Domino 伺服器 {: #domino-server}
 
-### 開始之前
+### 開始之前 {: #before-you-begin}
 
 您必須具有此程序的正確權限,Windows 通常為 `Administrator`,Linux 為 `root`。
 
@@ -32,7 +32,7 @@ Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請
             - **Linux** - `/local/notesdata`
     - 透過記下 `notes.ini` 中 `KeepInstallDir=` 設定的值來記下 *Domino REST API* 的安裝位置。
 
-### 程序
+### 程序 {: #procedure}
 
 1. 關閉您的 Domino 伺服器。
 2. 對您的系統進行完整備份。
@@ -84,7 +84,7 @@ Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請
 
      - **mac** - `/Users/[your user name]/Library/Application Support/HCL Notes Data`
 
-### 程序
+### 程序 {: #procedure_1}
 
 1. 從您的 Notes 資料目錄中移除資料庫:
 

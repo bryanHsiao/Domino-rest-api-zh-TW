@@ -12,11 +12,11 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 
     參數區分大小寫。
 
-## 環境
+## 環境 {: #environment}
 
 --8<-- "environmentparam.md"
 
-## JSON 檔案中的參數
+## JSON 檔案中的參數 {: #parameters-in-json-files}
 
 配置可以具有以下頂層屬性。這些屬性區分大小寫。
 
@@ -52,7 +52,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 |WebdavLockSeconds|int|Webdav 鎖定持續時間(秒)。應小於或等於 `WebdavSessionSeconds`。預設為 `300`(5 分鐘)。|
 |metrics|[metricsParameters](#metrics-parameters)|vert.x 指標的參數。|
 
-## 背壓處理參數
+## 背壓處理參數 {: #backpressure-handling-parameters}
 
 這些參數控制對 Domino 的請求流,以塑造可接受的負載
 
@@ -62,7 +62,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 |concurrentRequestDelay|int|重試操作的毫秒數(預設 = `42`)|
 |concurrentRequestRetries|int|拒絕請求之前的重試次數(預設 = `100`)|
 
-## Prometheus 參數
+## Prometheus 參數 {: #prometheus-parameters}
 
 | 屬性             | 類型    | 描述                        |
 | :--------------- | :------ | :--------------------------------- |
@@ -70,7 +70,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 | enabled          | Boolean | true 以啟用指標收集。 |
 | publishQuantiles | Boolean | true 以發布分位數。         |
 
-## 版本參數
+## 版本參數 {: #version-parameters}
 
 版本具有帶有兩個參數的命名條目列表:
 
@@ -82,7 +82,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 
 條目的名稱必須與 [RestAPI verticle](#restapi-verticle) 的版本中使用的名稱相符。
 
-## Vert.x 參數
+## Vert.x 參數 {: #vertx-parameters}
 
 !!! warning "重要"
 
@@ -93,7 +93,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 |maxEventLoopExecuteTime|int|Vert.x 將事件循環標記為阻塞之前的最長時間(毫秒)。</br></br>預設:30000|
 |workerPoolSize|int|用於阻塞操作的工作執行緒數量上限。</br></br>如果因工作執行緒池耗盡而導致阻塞請求逾時或無法完成,請增加此值。將值設得過高會增加資源消耗,而且在系統資源不足時可能降低伺服器效能。</br></br>預設:20|
 
-## 指標參數
+## 指標參數 {: #metrics-parameters}
 
 |屬性|類型|描述|
 |:---|:---|:---|
@@ -104,7 +104,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 |labelMatches|Array of Match|標籤匹配規則列表。|
 |registryName|String|指標註冊表的名稱,以便建立新註冊表並與此名稱關聯。留空表示預設。|
 
-## Verticle 參數
+## Verticle 參數 {: #verticle-parameters}
 
 Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,請參閱[下文](#restapi-verticle)。其餘的具有一組標準參數:
 
@@ -146,14 +146,14 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | jsonBodyLimit   | int    | Maximum size of the request body as JSON.|
 -->
 
-## BodyHandler 參數
+## BodyHandler 參數 {: #bodyhandler-parameters}
 
 | 屬性 | 類型 | 描述 |
 | :---- | :----- | :---- |
 | uploadsDirectory | String | 設定要使用的上傳目錄。預設值為 `keep-file-uploads.d` |
 | bodyLimit | int | 設定最大主體大小(位元組)。將值設定為 `-1` 表示無限制。 |
 
-## JWT 參數
+## JWT 參數 {: #jwt-parameters}
 
 | 屬性 | 類型 | 描述 |
 | :--- | :-- | :--- |
@@ -167,7 +167,7 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | adminui | [JWT Admin UI parameters](#jwt-admin-ui-parameters) | 用於啟用此外部 IdP 用於 **Admin UI** 登入的參數。 |
 | ofba | [JWT OFBA parameters](#jwt-ofba-parameters) | 用於啟用此外部 IdP 用於 OFBA 的參數。 |
 
-## JWT Admin UI 參數
+## JWT Admin UI 參數 {: #jwt-admin-ui-parameters}
 
 | 屬性 | 類型 | 描述 |
 | :--- | :--- | :--- |
@@ -175,7 +175,7 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | client_id | String | 用於 **Admin UI** 登入的外部 IdP 客戶端 ID。 |
 | application_id_uri | String | 可選屬性。當外部 IdP 是 **Microsoft Entra ID(以前稱為 Azure Active Directory)** 時需要。以 `/` 結尾。 |
 
-## JWT OFBA 參數
+## JWT OFBA 參數 {: #jwt-ofba-parameters}
 
 | 屬性 | 類型 | 描述 |
 | :--- | :--- | :--- |
@@ -183,13 +183,13 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | client_id | String | 用於 OFBA 的外部 IdP 客戶端 ID。 |
 | application_id_uri | String | 可選屬性。當外部 IdP 是 **Microsoft Entra ID(以前稱為 Azure Active Directory)** 時需要。以 `/` 結尾。 |
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
-### 命名元素與陣列
+### 命名元素與陣列 {: #named-elements-vs-arrays}
 
 所有配置條目都是**命名**條目而不是陣列,因為命名條目可以在配置中合併,而陣列只能被覆寫。
 
-### 停用條目
+### 停用條目 {: #deactivation-of-entries}
 
 Jar 中的 `config.json` 具有 `setup` API 的條目,如下所示:
 
@@ -225,10 +225,10 @@ Domino REST API 可用的結果配置為:
 
 總之,`setup` API 未載入。這是在不必更新 Jar 的情況下停用預設元件的機制。
 
-### 覆寫值
+### 覆寫值 {: #overwriting-the-values}
 
 所有值都可以透過位於 Notes/Domino 資料目錄中的 `keepconfig.d` 中的條目[覆寫](https://vertx.io/docs/vertx-config/java/#_overloading_rules)。如果此目錄不存在,請建立它。結構需要與預設檔案中的相同,但只需要您要變更的條目。
 
-### 使排除的資料庫檔案和目錄可用
+### 使排除的資料庫檔案和目錄可用 {: #making-excluded-database-files-and-directories-available}
 
 要了解更多資訊,請參閱[啟用排除的資料庫檔案和目錄](../../howto/database/excludeddb.md)。

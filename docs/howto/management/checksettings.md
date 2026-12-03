@@ -2,11 +2,11 @@
 
 --8<-- "future.md"
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此程序將指導您如何檢查 Domino REST API 設定。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您必須有權存取 **Management console**。
 
@@ -15,7 +15,7 @@
     - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
     - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-## 程序
+## 程序 {: #procedure}
 
 !!! note
 

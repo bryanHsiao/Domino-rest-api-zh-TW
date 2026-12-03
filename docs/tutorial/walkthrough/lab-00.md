@@ -1,11 +1,11 @@
 # Lab 0 - 概覽
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 - 如何驗證您的筆記型電腦設置以進行研討會。
 - 獲得 Domino REST API 的初步概覽。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您必須：
 
@@ -13,7 +13,7 @@
 - 擁有網際網路連線以下載必要的檔案和工具
 - 已滿足所有 [先決條件](index.md#prerequisites)，例如在伺服器上安裝了 Domino REST API
 
-## 程序
+## 程序 {: #procedure}
 
 1. 驗證 Domino 伺服器。
 
@@ -33,7 +33,7 @@
 
 5. 將下載的集合和環境匯入 Postman。
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 以下命令應在您的筆記型電腦上成功執行：
 
@@ -54,7 +54,7 @@
 
     ![Landing page](img/landingPage.png){: style="height:75%;width:75%"}
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -62,6 +62,6 @@
 
 - 開啟 **OpenAPI v3** 磚塊。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 01 - 登入 REST API](lab-01.md)。

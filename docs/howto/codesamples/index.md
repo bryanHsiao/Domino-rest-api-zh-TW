@@ -6,7 +6,7 @@ Domino REST API 可以由任何語言的任何 HTTP 函式庫呼叫,只需遵循
 
 2. 從 [OpenAPI 規範](../../references/openapidefinitions.md)中選擇您想要完成的操作,並在 `Authorization` 標頭中提供 bearer 作為 `Bearer [insert bearer here]`。您可以預先檢查 bearer 是否仍然有效。
 
-## 範例應用程式
+## 範例應用程式 {: #sample-applications}
 
 查看已實作的原始碼以查看有效的實作
 
@@ -19,7 +19,7 @@ Domino REST API 可以由任何語言的任何 HTTP 函式庫呼叫,只需遵循
 
 <!--Read more details in the sub-pages (menu on the left).-->
 
-## 關於 Postman 使用
+## 關於 Postman 使用 {: #on-postman-usage}
 
 Postman 提供為使用者處理驗證,這「只是」一個閃亮的 UI,涵蓋了 `Authorization` 標頭中的內容。對於我們的範例集合,我們採取了不同的方法,遵循上述 2 個步驟。我們使用 [Postman 環境](https://learning.postman.com/docs/sending-requests/managing-environments/)在測試中捕獲 bearer:
 
@@ -41,7 +41,7 @@ Postman 提供為使用者處理驗證,這「只是」一個閃亮的 UI,涵蓋�
 
       ![Postman use bearer](../../assets/images/code/pm-login03.png)
 
-### Postman 提供程式碼
+### Postman 提供程式碼 {: #postman-provides-code}
 
 啟用程式碼面板 **&#60;/&#62;** 提供超過 30 種不同程式語言的變體,包括 shell 腳本(curl / PowerShell),如何編寫給定的呼叫。
 

@@ -1,12 +1,12 @@
 # Domino REST API 應用程式
 
-## 將您的應用程式連接到 Domino REST API
+## 將您的應用程式連接到 Domino REST API {: #connecting-your-application-to-domino-rest-api}
 
 任何程式語言都能夠連接到 REST API。根據您的方法,有一些特殊性需要注意。
 
 我們區分基於客戶端和基於伺服器的應用程式。**基於客戶端的應用程式**可以存取已標記為 **Open Access** 的資料庫,而**基於伺服器的應用程式**可以提供應用程式 ID 和應用程式密鑰以獲得不同層級的存取權限。
 
-### 基於瀏覽器的應用程式
+### 基於瀏覽器的應用程式 {: #browser-based-applications}
 
 基於瀏覽器的應用程式(ReactJS、Angular、Vue、VanillaJS)可以託管在與 Domino REST API 的 URL 不同的伺服器上。要啟用對 Domino REST API 的存取(除了使用者的憑證之外),需要配置 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) 以允許從提供靜態檔案的伺服器存取 Domino REST API。這在 `security.json` 的 `CORS` 部分中配置。您需要新增您的網域並將其設定為 `true`。為了簡化企業部署,我們僅檢查網域結尾。這意味著 `acme.com` 涵蓋 `www.acme.com`、`hr.acme.com` 甚至 `one.two.three.acme.com`。
 
@@ -81,7 +81,7 @@
     }
     ```
 
-### 託管靜態應用程式
+### 託管靜態應用程式 {: #hosting-static-applications}
 
 Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、ReactJS 或 Svelte)建立 Web 使用者介面。這些框架通常會產生包含一組靜態檔案的 `build` 目錄。
 
@@ -89,7 +89,7 @@ Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、Re
 
 此功能類似於 Domino 從其 `domino/html` 目錄提供靜態檔案的方式。
 
-### 基於伺服器的應用程式
+### 基於伺服器的應用程式 {: #server-based-applications}
 
 在 **Admin UI** 或 [Admin API](../../references/usingwebui/index.md) 中,您可以定義一個「應用程式」,其中包括:
 
@@ -117,7 +117,7 @@ Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、Re
 
 Domino REST API 提供 OAuth/OIDC 控制的存取。
 
-### 桌面應用程式
+### 桌面應用程式 {: #desktop-applications}
 
 這些是使用 Java 或 .NET、Electron 或帶有 curl 的 shell 腳本設計的應用程式。
 

@@ -6,7 +6,7 @@
     - Domino 伺服器不支援 macOS，因此您只能將 Domino REST API 與 Notes 客戶端一起使用。
     - Notes 客戶端支援是實驗性的，不支援任何生產用途。提供它是為了方便評估 Domino REST API 和進行實驗，而無需配置 Domino 伺服器。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 執行以下命令從下載的 tar 檔案中解壓縮安裝程式 jar 檔案：
 
@@ -20,7 +20,7 @@
 
 --8<-- "jarfilename.md"
 
-## 安裝 Domino REST API
+## 安裝 Domino REST API {: #install-domino-rest-api}
 
 要進行安裝，請執行以下命令：
 
@@ -54,15 +54,15 @@ java -jar restapiInstall-r14.jar \
 
     如果您的 Notes 客戶端在執行 `runrestapi.sh` 時遇到問題，請下載並安裝 `openJ9` SDK，並修改 `runrestapi.sh` 中的 `JAVA_HOME` 變數以指向您的 `openJ9` 目錄。
 
-## 客戶端使用的限制
+## 客戶端使用的限制 {: #limitations-to-client-use}
 
 --8<-- "limitclientuse.md"
 
 有關更多資訊，請參閱[將 HCL Domino REST API 部署到 HCL Notes Client](../../../howto/install/notesclient.md) 以了解使用 Notes 客戶端所需的額外步驟。
 
-## 額外資訊
+## 額外資訊 {: #additional-information}
 
-### 安裝說明
+### 安裝說明 {: #installation-explanation}
 
 以下詳細資訊解釋了安裝 Domino REST API 時會發生什麼。
 
@@ -93,6 +93,6 @@ java -jar restapiInstall-r14.jar \
         - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
         - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-## 下一步
+## 下一步 {: #next-step}
 
 執行[安裝後任務](../configuration/index.md)。

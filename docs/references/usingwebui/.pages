@@ -4,4 +4,4 @@ nav:
     - scopeui.md
     - quickconfigui.md
     - appui.md
-    - oauthconsentui.md
+    - OAuth 同意: oauthconsentui.md

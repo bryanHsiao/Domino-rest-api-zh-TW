@@ -1,6 +1,6 @@
 # Domino REST API 介紹
 
-## Domino REST API 能為您做什麼？
+## Domino REST API 能為您做什麼？ {: #what-can-the-domino-rest-api-do-for-you}
 
 HCL Domino REST API 提供了一個安全的 REST API，可用於存取 HCL Domino 伺服器和資料庫。
 
@@ -51,7 +51,7 @@ Domino REST API 既服務於 Domino 郵件，也服務於 Domino 應用程式，
 
 ![MailVsApplication](../assets/images/svg/MailVsApps.svg)
 
-## Domino REST API 支援哪些應用程式？
+## Domino REST API 支援哪些應用程式？ {: #what-applications-does-domino-rest-api-support}
 
 Domino REST API 旨在與以下應用程式配合使用：
 
@@ -67,26 +67,26 @@ Domino REST API 旨在與以下應用程式配合使用：
 
 - 低程式碼環境，如 [HCL Volt MX](https://www.hcltechsw.com/volt-mx)、[NodeRED](https://nodered.org/)
 
-### Domino REST API 是安全的
+### Domino REST API 是安全的 {: #domino-rest-api-is-secure}
 
 Domino REST API 預設是安全的，因為它繼承了 Notes 和 Domino 的所有 [安全功能](../references/security/index.md)。所有對資料庫的存取都使用 [JSON Web Token (JWT)](https://jwt.io/) 和 [Scopes (範圍)](../references/security/authentication.md) 進行驗證。身份識別可以使用 Domino 憑證和/或您的企業 IdP（身份提供者），如 Keycloak 或 Active Directory。可以存取的資料庫或表單和視圖都明確列出。安全性擴展到由 [Barbican](../references/extensibility/barbican.md) 控制的欄位級讀/寫控制。
 
-### 現代 Java API (Java 8++)
+### 現代 Java API (Java 8++) {: #modern-java-api-java-8}
 
 Project Domino REST API 使用重新設計的名為 Domino JNX (Domino Java Next) 的 Java API，該 API 遵循行業標準和最佳實踐。
 
-### 基於 OpenAPI 3.0 的公共 API
+### 基於 OpenAPI 3.0 的公共 API {: #public-api-based-on-openapi-30}
 
 我們遵循 [API 優先](https://swagger.io/resources/articles/adopting-an-api-first-approach/) 的設計，並提供完整的互動式文檔。我們的公共 API 遵循 OpenAPI 3.0 設定的標準。您在伺服器上的 Swagger/Redoc 中看到的 OpenAPI 規範被 Domino REST API 動態用於驗證請求，因此您知道它們是最新的。
 
-### 可擴展架構
+### 可擴展架構 {: #extensible-architecture}
 
 Domino REST API 具有可擴展的架構，允許它從一個 Domino 伺服器提供多個 API 版本。我們目前支援 admin、core、CI/CD 和 PIM API，但 Domino REST API 可以擴展以添加更多 API。
 
-### 用於 Schema、Scope 和 App 管理的 Web GUI
+### 用於 Schema、Scope 和 App 管理的 Web GUI {: #web-gui-for-schema-scope-and-app-management}
 
 我們提供了一個 [Web UI](../references/usingwebui/index.md)，方便管理 Schema（架構）、Scope（範圍）和應用程式。
 
-### 設計、管理和資料
+### 設計、管理和資料 {: #design-admin-and-data}
 
 除了應用程式設計和管理功能外，Domino REST API 還支援對文件進行 CRUD 操作、檢索集合（視圖和資料夾）、執行查詢，以及提交存取控制、設計和程式碼元素，同時維護和擴展 Domino 的安全模型。

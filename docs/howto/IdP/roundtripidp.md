@@ -1,10 +1,10 @@
 # 為 Office Round Trip Experience 設定外部 IdP
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本任務說明如何配置外部身分提供者(IdP),用於登入 Office Round Trip Experience。
 
-## 客戶端 ID
+## 客戶端 ID {: #cliend-ids}
 
 透過 OpenID Connect(OIDC)或 OIDC-idpcat 為 HCL Domino 與 Domino REST API 配置外部身分提供者時,您必須指定客戶端 ID。預設建議使用 Domino 作為 Domino REST API 伺服器的客戶端 ID。不過,視您組織的配置而定,您的身分提供者管理員可能會要求使用不同的值。
 
@@ -12,11 +12,11 @@
 
 <!--8<-- "onclientids.md"-->
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 如果您打算使用 Microsoft Entra ID 作為外部身分提供者(IdP),請確保您已在 Azure 入口網站中註冊供 Domino REST API 伺服器使用的應用程式。相關說明請參閱[將 Microsoft Entra ID 配置為 IdP](../IdP/configuringAD.md)。
 
-## 設定外部 IdP
+## 設定外部 IdP {: #set-up-an-external-idp}
 
 配置您選擇的外部 IdP。有關更多資訊,請參閱[配置外部 IdP](../IdP/index.md)。
 
@@ -24,7 +24,7 @@
 
     配置外部 IdP 時,請確保將 `{{origin}}/api/webdav-v1/login/callback` 設定為您的重新導向 URI 之一。
 
-### 將 Microsoft Entra ID 設定為 Office Forms Based Authentication 的外部 IdP
+### 將 Microsoft Entra ID 設定為 Office Forms Based Authentication 的外部 IdP {: #setup-microsoft-entra-id-as-external-idp-for-office-forms-based-authentication}
 
 !!! note
 
@@ -146,11 +146,11 @@
         - `OAuth 2.0 authorization endpoint (v2)`
         - `OAuth 2.0 token endpoint (v2)`
 
-## 在 Domino REST API 中設定 OFBA 配置
+## 在 Domino REST API 中設定 OFBA 配置 {: #set-up-ofba-configuration-in-domino-rest-api}
 
 要使用已配置的外部 IdP 進行 Office Round Trip Experience 登入,您需要在儲存於 `keepconfig.d` 的外部 IdP 配置檔案中加入 `ofba` 屬性。有關 `ofba` 屬性的更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
 
-### 設定 OFBA 配置以使用 Microsoft Entra ID 作為外部 IdP
+### 設定 OFBA 配置以使用 Microsoft Entra ID 作為外部 IdP {: #set-up-ofba-configuration-to-use-microsoft-entra-id-as-external-idp}
 
 1. 開啟您在配置 Domino REST API 使用 Microsoft Entra ID 作為外部 IdP 時所用、儲存在 `keepconfig.d` 目錄中的 JSON 檔案。
 
@@ -198,9 +198,9 @@
 
 3. 儲存變更並重新啟動 Domino REST API。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
-### OFBA 登入
+### OFBA 登入 {: #ofba-log-in}
 
 配置完成後,OFBA 的登入 UI 應如以下範例圖片所示。在範例圖片中,使用 _Keycloak_ 作為外部 IdP。
 
@@ -214,7 +214,7 @@
     Office Round Trip Experience 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
 -->
 
-### 使用 Keycloak 作為外部 IdP 的 OFBA 配置範例
+### 使用 Keycloak 作為外部 IdP 的 OFBA 配置範例 {: #example-ofba-configuration-to-use-keycloak-as-external-idp}
 
 以下是 Keycloak IdP 的範例配置:
 
@@ -233,7 +233,7 @@
 }
 ```
 
-### JWT 與 IdP 疑難排解
+### JWT 與 IdP 疑難排解 {: #troubleshooting-jwt-and-idp}
 
 --8<-- "jwttroubleshoot.md"
 

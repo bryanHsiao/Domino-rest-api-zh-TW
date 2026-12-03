@@ -1,10 +1,10 @@
 # 配置 Domino Rest API IdP
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 Domino REST API 實作了 OAuth2 提供者。以下是設定和配置 Domino REST API 的 OAuth2 提供者的指南。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 `oauth.nsf` 資料庫存在於您的 Domino 資料目錄中。Domino IdP 使用 `oauth.nsf` 來儲存內容和重新整理資訊。
 
@@ -15,7 +15,7 @@ Domino REST API 實作了 OAuth2 提供者。以下是設定和配置 Domino RES
 
 --8<-- "onclientids.md"
 
-## 程序
+## 程序 {: #procedure}
 
 1. 配置 Domino REST API 以存取 `oauth.nsf`。
 

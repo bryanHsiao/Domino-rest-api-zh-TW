@@ -1,6 +1,6 @@
 # 提供您自己的日誌配置
 
-## 日誌概覽
+## 日誌概覽 {: #logging-overview}
 
 Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) 日誌框架。預設情況下,日誌儲存在 Notes/Domino 資料目錄的 `IBM_TECHNICAL_SUPPORT` 子目錄中的 `domino-keep.log` 檔案中。
 
@@ -10,15 +10,15 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
 
 可以有多個配置檔案,但在任何給定時間只有一個是活動的。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 引導您如何建立自己的日誌配置以滿足您的需求,例如臨時調整日誌級別(如 `DEBUG` 和 `TRACE`)或整合工具(如 [LogStash](https://www.elastic.co/guide/en/logstash/current/logging.html#log4j2))。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 強烈建議熟悉 [Apache log4j2](https://logging.apache.org/log4j/2.x/)。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 為 `Notes/Domino` 指定配置檔案的位置。您可以選擇任何您喜歡的名稱,而不是 `log4j2.properties`。
 
@@ -35,7 +35,7 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
 
     您可以在 `keep-core jar` 檔案中找到預設的 `log4j2.properties` 檔案。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 - "`jar`" 元件包含在您的 Java 安裝中。如果您的路徑沒有指向那裡,請指向您的 `java\bin` 資料夾。
 - 如果您想提取預設的 `log4j2.properties` 檔案,請指定您的 `keep-core jar` 檔案的版本

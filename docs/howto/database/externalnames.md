@@ -4,18 +4,18 @@
 
 例如,如果表單或文件上的欄位名稱是 `date`,您可以將其 `ExternalName` 設定為 `orderDate` 以更具體。如果您取得該文件,JSON 中的結果欄位將是 `orderDate`。如果您透過指定 `orderDate = "2023/12/6"` 來更新該欄位,即使您根據其外部名稱指定欄位,它也會將日期寫回文件作為 `date`。  
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 這些程序將指導您在 schema 定義中使用外部名稱以及在 Postman 中測試外部名稱結果。
 
-## 使用外部名稱
+## 使用外部名稱 {: #use-external-name}
 
-### 開始之前
+### 開始之前 {: #before-you-begin}
 
 - 您必須具有使用服務使用者介面的憑證。
 - 您需要已配置的 schema 和範圍。
 
-### 程序
+### 程序 {: #procedure}
 
 1. 登入 HCL Domino REST API。
 2. 點擊 **Database Management - REST API** 選項。
@@ -31,7 +31,7 @@
 
 10. 點擊 **Save**。 
 
-### 預期結果
+### 預期結果 {: #expected-result}
 
 以下圖片顯示了選擇欄位 `email` 並具有欄位名稱 `email` 的 **default** 模式。 
 
@@ -43,13 +43,13 @@
 
 服務 UI 將返回您在新 test 模式中放入的欄位名稱。
 
-## 在 Postman 中測試外部名稱結果
+## 在 Postman 中測試外部名稱結果 {: #test-external-names-result-in-postman}
 
-### 開始之前
+### 開始之前 {: #before-you-begin_1}
 
 您需要已配置的 Postman。
 
-### 程序
+### 程序 {: #procedure_1}
 
 - 透過使用 `GET` 命令根據您在服務 URL 中定義的模式修改 schema 模式。
 
@@ -67,7 +67,7 @@
 
 它檢索相同的資料結果,但欄位名稱翻譯不同。如果您想要編輯資料,也會發生同樣的情況。它會傳遞到不同 schema 模式的欄位名稱。
 
-### 預期結果
+### 預期結果 {: #expected-result_1}
 
 `default` 模式
 

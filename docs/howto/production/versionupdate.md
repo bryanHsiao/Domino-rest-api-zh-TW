@@ -1,10 +1,10 @@
 # 更新 Domino REST API 到最新發行版本
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您如何將已安裝的 Domino REST API 更新到最新發行版本。建議始終更新到最新發行版本,以利用 Domino REST API 的新功能和改進。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 在 Linux、Mac 或 Windows 上更新已安裝的 Domino REST API 時,[下載最新發行版本的 Domino REST API 多平台安裝程式](../../tutorial/installconfig/install/downloaddrapi.md)。
 
@@ -14,7 +14,7 @@
 
     - 您還可以從 [What's New](../../whatsnew/index.md) 中的 Harbor 記下用於 docker compose `.env` 檔案的最新 Docker 映像版本。
 
-## 程序
+## 程序 {: #procedure}
 
 根據您安裝現有版本 Domino REST API 時使用的安裝選項遵循程序。
 

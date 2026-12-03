@@ -2,17 +2,17 @@
 
 預設情況下，Domino REST API 使用隨機的對稱 JWT 簽署金鑰，該金鑰在每次 API 服務重新啟動時都會變更。這種方法對於測試和單一伺服器使用來說運作良好。但是，它不適合多伺服器操作或 IdP 使用。
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 - 了解 Domino REST API 配置如何運作。
 - 了解 8880 埠以外的額外端點。
 - 如何使用管理控制台 (Management console)。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 您的 Domino 伺服器必須正在運行。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 存取 [http://localhost:8889](http://localhost:8889)。
 
@@ -26,7 +26,7 @@
 
 3. 重新啟動 Domino REST API。
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 檢查 `keepconfig.d` 目錄。您應該會看到與輸入的憑證名稱相符的新檔案。
 
@@ -45,7 +45,7 @@
 
 ![OpenID config](img/Openidconfig.png){: style="height:70%;width:70%"}
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -53,7 +53,7 @@
 
 - 將生成的檔案複製到另一台伺服器並嘗試跨伺服器登入。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 11 - Domino REST API 配置](lab-11.md)。
 

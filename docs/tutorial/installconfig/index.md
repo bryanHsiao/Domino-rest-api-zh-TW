@@ -2,15 +2,15 @@
 
 本指南概述安裝 Domino REST API 的步驟，以及安裝後完成生產就緒部署所需的配置工作，確保您的 Domino 應用程式具備完整功能和安全的介面。
 
-## [安裝](install/index.md)
+## [安裝](install/index.md) {: #installation}
 
 詳細說明安裝 Domino REST API 的必要步驟：先確認您的系統符合所需規格，接著下載安裝程式，最後在相容的平台上安裝 Domino REST API。
 
-## [安裝後工作](configuration/index.md)
+## [安裝後工作](configuration/index.md) {: #post-installation-tasks}
 
 詳細說明完成 Domino REST API 生產就緒部署所需的配置工作。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 完成安裝與安裝後工作之後：
 

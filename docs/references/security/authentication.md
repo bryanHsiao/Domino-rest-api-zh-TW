@@ -1,6 +1,6 @@
 # Auth\*
 
-## 概觀
+## 概觀 {: #overview}
 
 在 Domino REST API 中配置外部 IdP 的方式有很多種。詳細資訊請參閱下表,更多資訊請參閱[比較](#compare-idp-options)。
 
@@ -12,7 +12,7 @@
 |[OIDC](#oidc)|與 `jwt` 類似的做法,但多了一道檢查。DRAPI 會登入 IdP 以確保連到正確的 IdP,並在登入成功後擷取金鑰。登入可確保連到的是預期的 IdP。|**僅限 DRAPI** <br/>當您有 `clientId` 和 `clientSecret`,並且希望藉由登入多一層正確性保證時使用。|
 |[JWT 授權](#jwt-authorization)|使用 `.well-known/openid-configuration` 取得含有 IdP 公鑰的 `jwks_uri`。這些金鑰用於驗證 JSON Web Token(JWT)。|**僅限 DRAPI** <br/> 當您可以信任 `.well-known` URL 不會遭到入侵,或您還沒有 `clientId` 和 `clientSecret` 時使用。|
 
-## 使用 idpcat 身份驗證的 OIDC
+## 使用 idpcat 身份驗證的 OIDC {: #oidc-with-idpcat-authentication}
 
 !!! tip "強烈建議的選項"
 
@@ -28,7 +28,7 @@
 - **步驟 4.** 客戶端應用程式向 Domino REST API 發送請求,透過請求標頭提供取得的權杖。
 - **步驟 5.** Domino REST API 不直接與外部 IdP 通訊,而是將權杖驗證(JWT Validation)在本機委派給 Domino Core。Domino Core 使用集中的 `idpcat.nsf` 配置和快取的公鑰,代表 Domino REST API 驗證 JWT 簽章。
 
-### 使用 idpcat 的 OIDC 配置
+### 使用 idpcat 的 OIDC 配置 {: #oidc-with-idpcat-configuration}
 
 Domino REST API 中的配置如下:
 
@@ -70,7 +70,7 @@ Domino REST API 中的配置如下:
         - 希望 Domino REST API 和核心 Domino 使用相同的提供者。
         - 在 Domino 14 或更高版本上,則「oidc-idpcat」發揮作用。如果您使用「jwt」或「oidc」而不配置 Domino,或者即使它們碰巧指向同一位置,也沒有害處。
 
-### Domino 作為 OIDC 提供者
+### Domino 作為 OIDC 提供者 {: #domino-as-an-oidc-provider}
 
 !!! note "此功能自 Domino REST API v1.1.4 版本起提供,僅適用於 HCL Domino v14.5 或更高版本。"
 
@@ -118,7 +118,7 @@ OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Ent
 - **步驟 3.** 客戶端應用程式與 IdP 進行自己的 OIDC 交握,以驗證最終使用者並取得已簽署的 JWT。
 - **步驟 4.** 客戶端應用程式向 Domino REST API 發送請求,並在標頭中包含 JWT。Domino REST API 使用步驟 1 和 2 中建立的 IdP 金鑰驗證傳入的權杖,以授權存取。
 
-### OIDC 配置
+### OIDC 配置 {: #oidc-configuration}
 
 配置如下所示:
 
@@ -147,7 +147,7 @@ OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Ent
 | `clientSecret` | 這是來自 OIDC 提供者的產生客戶端密鑰,通常是隨機產生的十六進位字串。 |
 | `userIdentifier` and `userIdentifierInLdapFormat` | **可選** |
 
-### `oidc` 和 `oidc-idpcat` 之間的差異
+### `oidc` 和 `oidc-idpcat` 之間的差異 {: #differences-between-oidc-and-oidc-idpcat}
 
 一般來說,`oidc` 和 `oidc-idpcat` 實現相同的目標,即使用完整的 OIDC 提供者。使用「oidc-idpcat」變體的優點如下:
 
@@ -160,7 +160,7 @@ OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Ent
 
 查看[配置 Domino REST API 以使用 OIDC 提供者](../../howto/IdP/configureoidc.md)。
 
-## JWT 授權
+## JWT 授權 {: #jwt-authorization}
 
 Domino REST API 中的所有操作都使用 JWT 保護。對於初學者,Domino 提供登入端點,該端點發出有效的 JWT 權杖以存取 Domino REST API,以交換 Domino 憑證(使用者名稱和 HTTP 密碼)。
 
@@ -189,11 +189,11 @@ Domino 產生的 JWT:
 
     這些金鑰可以在 Domino 伺服器之間共享,例如允許重新導向到不同的郵件伺服器。
 
-### 外部 JWT/OIDC 提供者
+### 外部 JWT/OIDC 提供者 {: #external-jwtoidc-providers}
 
 這是建議用於面向外部的 Domino 伺服器的配置。Domino REST API 可以接受來自多個外部提供者的 JWT 權杖。
 
-#### 處理流程
+#### 處理流程 {: #process-flow}
 
 ![OIDC](../../assets/images/DRAPIAuth4.png){: style="height:70%;width:70%"}
 
@@ -201,7 +201,7 @@ Domino 產生的 JWT:
 - **步驟 2.** 客戶端應用程式與 IdP 執行標準 OIDC 流程,以驗證使用者並取得身份/存取 JWT。
 - **步驟 3.** 應用程式向 Domino REST API 發送請求,並以 JWT 作為 bearer 權杖。接著 Domino REST API 使用步驟 1 中擷取的金鑰,直接驗證權杖的簽章和聲明。
 
-#### 配置
+#### 配置 {: #configuration}
 
 要啟用外部提供者,Domino REST API 需要存取提供者的公鑰,可以透過兩種方式配置。
 
@@ -258,7 +258,7 @@ Domino 產生的 JWT:
 
     管理員必須將金鑰檔案儲存在安全位置。最佳做法是[使用 certstore.nsf](../../howto/install/multiserver.md#shared-jwt-keys-to-login-to-drapi)。
 
-### JWT 有效負載
+### JWT 有效負載 {: #jwt-payload}
 
 JWT 需要以下格式(額外條目將被忽略):
 
@@ -280,7 +280,7 @@ JWT 需要以下格式(額外條目將被忽略):
 <!-- - $DECRYPT (WIP) Allow to decrypt documents secured with encryption. Without that parameter no access to an ID in the ID vault is attempted. -->
 - `KeepDBAliasName` 允許請求嘗試存取在該別名名稱下配置的資料庫。存取受 Domino 的 ACL 限制。
 
-### 專有名稱
+### 專有名稱 {: #distinguished-names}
 
 預設情況下,Domino REST API 將期望傳入權杖在權杖有效負載的 `CN` 或 `sub` 聲明中包含 Domino 格式的專有名稱,例如 `CN=John Doe/O=SomeOrg`。這可以在 Domino REST API 的 JWT 配置中配置為使用替代屬性並接受 LDAP 格式,例如 `cn=John Doe,o=SomeOrg` 名稱:
 
@@ -297,7 +297,7 @@ JWT 需要以下格式(額外條目將被忽略):
 }
 ```
 
-### 名稱解析
+### 名稱解析 {: #name-resolution}
 
 Domino REST API 探測 JWT 權杖中各種聲明的存在以確定使用者名稱。聲明按以下順序探測。在第一個可用的聲明上,探測停止。
 
@@ -308,7 +308,7 @@ Domino REST API 探測 JWT 權杖中各種聲明的存在以確定使用者名�
 5. email
 6. sub
 
-## 比較 IdP 選項
+## 比較 IdP 選項 {: #compare-idp-options}
 
 您可以參考下表比較各配置選項:
 
@@ -327,7 +327,7 @@ Domino REST API 探測 JWT 權杖中各種聲明的存在以確定使用者名�
 
 --8<-- "onclientids.md"
 
-## Domino REST API 和 OAuth
+## Domino REST API 和 OAuth {: #domino-rest-api-and-oauth}
 
 Domino REST API 旨在使用存取權杖。此權杖可以是 OAuth 舞蹈的結果,或僅僅是交換 Domino 憑證的結果。Domino REST API 提供執行 OAuth 舞蹈的 IdP。
 

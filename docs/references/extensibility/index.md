@@ -2,7 +2,7 @@
 
 Domino REST API 從一開始就被設計為可擴展的。雖然已經花費了努力來簡化可擴展性,但仍需要對架構、工具和擴展點有一些基本的了解。本頁將作為介紹。
 
-## 涉及的元件
+## 涉及的元件 {: #components-involved}
 
 DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 JVM 是](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0037886) Domino 安裝的一部分:Domino 12 使用 Java8,Domino 14 使用 Java17,Domino 14.5 使用 Java 21。
 
@@ -22,7 +22,7 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 
 ![Keep block layout](../../assets/images/KEEPLayout.png)
 
-## 您需要的技能和工具
+## 您需要的技能和工具 {: #skills-and-tools-you-need}
 
 - Java 技能,良好的技能
 - 了解 OpenAPI(我喜歡 [APIGit](https://apigit.com/) 作為工具)
@@ -30,7 +30,7 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 - IDE,例如 VSCode、IntelliJ 或 Eclipse
 - 可選,但強烈建議:容器技能
 
-## 規劃您的擴展
+## 規劃您的擴展 {: #planning-your-extension}
 
 有三個起點可以編寫擴展(複雜性遞增):
 
@@ -38,11 +38,11 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 - 建立您自己的 API 端點,例如用於批准的端點:`/api/v1-workflow/approve`。
 - 使用可以執行任何操作的自訂 [Verticle](https://vertx.io/docs/vertx-core/java/#_verticles),例如定期呼叫 Web 服務。
 
-### RichText 處理器
+### RichText 處理器 {: #richtext-processors}
 
 建立您自己的 RichText 處理器在[此參考條目](../../references/richtextension.md)中介紹。簡而言之:您建立一個 `jar` 檔案放入 DRAPI 的 `libs/` 目錄,實作介面 `IncomingRichtextProcessor` 和 `OutgoingRichtextProcessor`,並在 `resources/META-INF/services` 中宣告它們
 
-### API 端點
+### API 端點 {: #api-endpoints}
 
 建立您自己的 API 端點需要更多規劃和更多步驟:
 
@@ -52,7 +52,7 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 4. 實作執行您的業務邏輯的類別。只要您的 API 只發送和接收 JSON,您只需要實作一個擴展抽象類別 `AsyncDominoJNXJson` 的類別,並在該類別中實作單個方法 `process`,該方法使您可以存取會話、資料庫和傳入請求。您可以使用 `@Annotations` 來定義存取要求。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
 5. 部署就像將您的 jar 放入 `libs/` 目錄一樣簡單。對於容器化部署,您可以使用利用 [jib](https://github.com/GoogleContainerTools/jib) 的自訂 Domino 容器。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
 
-### 自訂 Verticle
+### 自訂 Verticle {: #custom-verticles}
 
 [vert.x](https://vertx.io/) 執行時允許部署您自己的 [verticle](https://vertx.io/docs/vertx-core/java/#_verticles) 作為計算單元。您可以實作甚至與核心 REST 功能無關的功能。一些範例:
 
@@ -61,6 +61,6 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 - 呼叫 Web 服務 (REST / SOAP)
 - 基於 Websocket 的功能
 
-## 教學
+## 教學 {: #tutorial}
 
 [教學](../../tutorial/extensibility/index.md)引導您完成基礎批准服務的範例,該服務可以在多個資料相容的資料庫上工作。

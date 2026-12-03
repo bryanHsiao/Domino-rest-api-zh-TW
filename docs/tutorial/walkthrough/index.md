@@ -1,6 +1,6 @@
 # Domino REST API 逐步引導
 
-## 概覽
+## 概覽 {: #overview}
 
 本逐步引導將帶領您一步步使用和配置 Domino REST API，使用工具包括：
 
@@ -9,17 +9,17 @@
 - Domino REST API **Admin UI**
 - 程式碼範例
 
-## 目標
+## 目標 {: #objective}
 
 - 了解如何透過不同的介面使用 Domino REST API。
 - 學習 Domino REST API 的配置。
 - 透過程式碼練習獲得實作經驗。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 在開始之前，請確保您符合列出的先決條件和技能要求。
 
-### 先決條件
+### 先決條件 {: #prerequisites}
 
 請確保您已完成以下設置：
 
@@ -40,7 +40,7 @@
 
     **請勿** 使用生產環境伺服器進行此逐步引導，因為將會進行配置更改。建議使用臨時的本地伺服器。
 
-### 所需技能
+### 所需技能 {: #skills-required}
 
 - 對 Domino 有基本了解。
 - 熟悉容器 (Containers)（可選）。
@@ -48,7 +48,7 @@
 - 能夠使用命令列，最好是使用 curl。
 - 對於程式碼練習，需具備 Java 程式設計、JavaScript 和 Node.js 的知識。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 0 - 概覽](lab-00.md)。
 

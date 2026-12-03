@@ -10,7 +10,7 @@ Domino 產生的 JWT：
 
 Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 此任務引導您配置 Domino REST API 以：
 
@@ -20,9 +20,9 @@ Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
 - 接受並使用來自多個外部提供者的 JWT token
 
-## 程序
+## 程序 {: #procedures}
 
-### 使用永久 JWT 金鑰
+### 使用永久 JWT 金鑰 {: #use-a-permanent-jwt-key}
 
 此程序使您能夠使用公開/私有金鑰對，並將其新增到 Domino REST API 配置中以使用永久 JWT 金鑰。
 
@@ -42,7 +42,7 @@ Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
 4. 重新啟動 Domino REST API。
 
-### 使用來自外部提供者的 JWT token
+### 使用來自外部提供者的 JWT token {: #use-jwt-tokens-from-external-providers}
 
 !!! note
 
@@ -113,17 +113,17 @@ Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
     管理員有責任將金鑰檔案儲存在安全位置。
 
-## 額外資訊
+## 額外資訊 {: #additional-information}
 
-### 在伺服器之間共享 JWT
+### 在伺服器之間共享 JWT {: #sharing-jwt-between-servers}
 
 如果您使用了[永久 JWT 金鑰](#use-a-permanent-jwt-key)，您可以將 4 個產生的檔案複製到其他 Domino 伺服器的 `keepconfig.d` 目錄中，以在多個 Domino 伺服器上設定 Domino REST API 使用相同的 JWT 金鑰，並實現單一登入和解密功能。
 
-### 相關資訊
+### 相關資訊 {: #related-information}
 
 - 要了解有關 *JWT payload*、*distinguished names* 和 *name resolution* 的更多資訊，請參閱 [Auth*](../../../references/security/authentication.md)。
 - 要了解有關 Domino REST API 中需要加密金鑰的區域以及如何產生這些金鑰的更多資訊，請參閱[加密金鑰](../../../references/security/encryption.md)。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[管理資料庫](admingroup.md)。

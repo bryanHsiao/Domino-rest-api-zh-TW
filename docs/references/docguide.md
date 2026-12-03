@@ -1,10 +1,10 @@
 # 文件指南
 
-## 關於本指南
+## 關於本指南 {: #about-this-guide}
 
 本指南提供有關使用 Domino REST API 文件的資訊。
 
-## 文件章節
+## 文件章節 {: #documentation-sections}
 
 Domino REST API 文件基於 [Diátaxis 框架](https://diataxis.fr/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"},該框架將文件組織為以下主要章節:
 
@@ -23,7 +23,7 @@ Domino REST API 文件基於 [Diátaxis 框架](https://diataxis.fr/ "Opens a ne
 
 **參考資料**提供準確和最新的產品描述以及如何使用產品。它透過提供事實資訊使使用者能夠自信地完成工作。
 
-## 瀏覽文件
+## 瀏覽文件 {: #navigating-through-the-documentation}
 
 Domino REST API 文件有一個頂部選單列,包括主要文件章節。您可以從頂部選單列中選擇任何章節以開啟該章節的索引頁面並顯示所有主要主題。您也可以透過從右側邊欄中選擇來開啟主題。
 
@@ -31,13 +31,13 @@ Domino REST API 文件有一個頂部選單列,包括主要文件章節。您可
 
 主題頁面可能包括指向文件內其他主題的連結以及指向外部參考的連結。連結可透過不同的字體顏色區分。開啟新分頁的連結可透過&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 圖示區分。
 
-## 搜尋資訊
+## 搜尋資訊 {: #searching-for-information}
 
 Domino REST API 文件包含一個搜尋功能,允許您在搜尋框中輸入搜尋關鍵字。在輸入關鍵字時,搜尋會顯示最後一個單字最可能的完成。
 
 搜尋結果顯示包含與所有或任何輸入關鍵字相符內容的文件數量,以及包含關鍵字的文件或文件章節的標題。您需要瀏覽搜尋結果以查看所有具有相符內容的文件。您可以選擇文件標題或文件章節標題以開啟文件頁面。
 
-## 支援和社群
+## 支援和社群 {: #support-and-community}
 
 要開啟支援票證,請前往[客戶支援](https://support.hcltechsw.com/csm "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 入口網站。
 

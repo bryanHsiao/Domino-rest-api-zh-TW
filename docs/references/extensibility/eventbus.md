@@ -11,7 +11,7 @@
 - 標頭確定它是資料、錯誤還是完成。(見下文。)
 - 一旦發送了所有資料,DbHandler 就會將「資料結束」通知發送回 EventBus。
 
-## 流程圖
+## 流程圖 {: #flowchart}
 
 ![FlowChart of eventbus](../../assets/images/EventBus.png)
 
@@ -56,14 +56,14 @@ WebHandler->HttpListener: notify end
 HttpListener->HttpClient: response end
 ```
 
-### EventBus 訊息的結構
+### EventBus 訊息的結構 {: #anatomy-of-the-eventbus-message}
 
 EventBus 使用標頭值來傳輸中繼資料。
 主體(通常是 JSON)具有包含請求資料的「payload」屬性。
 
 ![FlowChart of Eventbus](../../assets/images/HTTPtoEventBus.png)
 
-## 初始請求標頭
+## 初始請求標頭 {: #initial-request-header}
 
 以下是使用 [`EventBus.request()`](https://vertx.io/docs/apidocs/io/vertx/core/eventbus/EventBus.html#request-java.lang.String-java.lang.Object-io.vertx.core.eventbus.DeliveryOptions-io.vertx.core.Handler-) 透過 EventBus 發送的初始請求中的值
 
@@ -74,7 +74,7 @@ EventBus 使用標頭值來傳輸中繼資料。
 - operationId: OpenApiSpec 中定義的 `operationId`
 - replyAddress: 處理器將監聽回覆的位址
 
-## 初始回覆
+## 初始回覆 {: #initial-reply}
 
 - status: 可以是「failure」或「success」
 - cause: 解釋潛在失敗的字串
@@ -83,7 +83,7 @@ EventBus 使用標頭值來傳輸中繼資料。
 
 另請參閱 `DeliveryOpts` 類別
 
-## 資料回覆
+## 資料回覆 {: #data-replies}
 
 資料回覆類似於初始回覆,但 `status` 中有更多選項:
 
@@ -91,7 +91,7 @@ EventBus 使用標頭值來傳輸中繼資料。
 - `complete`: 不再期待更多資料,主體中沒有資料
 - `failure` : 如上所述,說明出了什麼問題
 
-## 反應式包裝器
+## 反應式包裝器 {: #reactive-wrapper}
 
 為了簡化處理器和請求者的建立,建立了輔助類別。
 它們封裝了 EventBus 上來回的過程,遵循 [Reactive](http://reactivex.io/) 模式。這允許靈活地對透過 EventBus 發送的資料進行前/後處理。

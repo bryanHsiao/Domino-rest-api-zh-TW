@@ -1,6 +1,6 @@
 # 編輯資料庫 schema JSON
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 這些程序將指導您在 **Schema Management** 下 **Source** 標籤的 **Tree View**、**Text View** 和 **Diff View** 模式中編輯資料庫 schema JSON,以便您可以:
 
@@ -10,14 +10,14 @@
 - 從資料庫 schema 中刪除 JSON 物件
 - 複製 JSON 物件
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 在 **Schema Management** 頁面上選擇一個 schema,然後從選單列中選擇 **Source** 標籤。
 - 從下拉式清單中選擇適當的模式,以執行下方對應的程序。  
 
-## Tree View 程序
+## Tree View 程序 {: #tree-view-procedures}
 
-### 將 JSON 物件新增到資料庫 schema
+### 將 JSON 物件新增到資料庫 schema {: #to-add-a-json-object-to-the-database-schema}
 
 1. 將滑鼠懸停在任何 JSON 物件上,然後點擊向下箭頭圖示以開啟內容選單。
 
@@ -45,7 +45,7 @@
 
     ![Save icon in the Source tab](../../assets/images/SrcSaveIcn.png)
 
-### 將 JSON 物件新增到現有的 JSON 物件
+### 將 JSON 物件新增到現有的 JSON 物件 {: #to-add-a-json-object-to-an-existing-json-object}
 
 !!!note
 
@@ -66,7 +66,7 @@
 
 5. 點擊 **Save** 圖示以儲存變更。
 
-### 更新 JSON 物件
+### 更新 JSON 物件 {: #to-update-a-json-object}
 
 !!!note
     您只能更新資料類型不是 *Object* 或 *Array* 的 JSON 物件。
@@ -85,7 +85,7 @@
 
 5. 點擊 **Save** 圖示以儲存變更。
 
-### 從資料庫 schema 中刪除 JSON 物件
+### 從資料庫 schema 中刪除 JSON 物件 {: #to-delete-a-json-object-from-the-database-schema}
 
 1. 將滑鼠懸停在您想要刪除的 JSON 物件上,然後點擊向下箭頭圖示以開啟內容選單。   
 
@@ -93,7 +93,7 @@
 
 3. 點擊 **Save** 圖示以儲存變更。
 
-### 複製 JSON 物件
+### 複製 JSON 物件 {: #to-duplicate-a-json-object}
 
 !!!note
 
@@ -105,7 +105,7 @@
 
 3. 點擊 **Save** 圖示以儲存變更。
 
-## Text View 程序
+## Text View 程序 {: #text-view-procedure}
 
 透過在 **Source** 標籤的 **Text View** 模式中實作 Monaco Editor,您現在可以像使用普通文字編輯器一樣編輯資料庫 schema JSON。
 
@@ -142,7 +142,7 @@
     - 確保點擊 **Save** 圖示,然後在 **Save changes** 對話框中選擇 **Yes** 以儲存您的變更。
     - 確保在新增資料時遵循正確的語法。
 
-## Diff View 程序
+## Diff View 程序 {: #diff-view-procedure}
 
 **Diff View** 模式讓您可以像使用文字編輯器一樣編輯資料庫 schema JSON,同時以並排方式比較目前已儲存的資料庫 schema 與您正在進行的變更。
 

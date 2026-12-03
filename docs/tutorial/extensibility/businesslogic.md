@@ -21,7 +21,7 @@
 
 有兩個 OperationID 需要處理：`getApprovals` 和 `submitDecision`。它們都作用於 `dataSource` 查詢參數中指定的資料庫，並接受/返回 JSON 資料。<!--There is some overlap in utility methods needed, we shall entertain a utility class for that.-->鑑於所需的實用方法有所重疊，可考慮為此使用一個實用類別。兩者都繼承抽象類別 `AsyncDominoJNXJson`，該類別只需要實作 `process` 方法。
 
-## DbRequestParameters<?> 入門
+## DbRequestParameters<?> 入門 {: #primer-on-dbrequestparameters}
 
 該類別提供了對實作自訂功能所需的一切的便捷存取：
 
@@ -38,7 +38,7 @@
 
 簡而言之，`process` 方法需要至少呼叫 `emit()` 一次或拋出錯誤。當返回類型是陣列時，它可以多次呼叫 `emit()`。
 
-### 要拋出的錯誤
+### 要拋出的錯誤 {: #errors-to-throw}
 
 雖然您可以拋出任何 [Exception](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) 來終止失敗的操作，但 DRAPI 有一組 Exception 類別，用於確定異常如何映射到 HTTP 狀態碼。
 
@@ -196,11 +196,11 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
   }
 ```
 
-## 測試
+## 測試 {: #testing}
 
 編譯 Jar 並將其放入 Domino REST API 的 `libs` 資料夾中。重新啟動 Domino REST API，它應該會出現，然後使用 curl 或 Bruno 進行測試。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[存取控制](accesscontrol.md)。
 

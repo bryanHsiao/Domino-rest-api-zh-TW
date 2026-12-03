@@ -1,17 +1,17 @@
 # 應用程式管理
 
-## 概觀
+## 概觀 {: #overview}
 
 **Admin UI** 中的 **Application Management** 頁面可讓您建立*應用程式*,也就是使用 Domino 內建身份提供者(IdP)功能時所需的配置。
 
-## 存取 Application Management
+## 存取 Application Management {: #access-application-management}
 
 1. 登入 **Admin UI**。
 2. 在首頁上,選擇 **Application Management - OAUTH** 以開啟 **Application Management** 頁面。
 
     您也可以點擊側邊導航窗格中的 **Applications** 來存取 **Application Management** 頁面。
 
-## 查看應用程式
+## 查看應用程式 {: #view-applications}
 
 在 **Application Management** 頁面上,您可以看到所有可用的應用程式。
 
@@ -25,7 +25,7 @@
 - 使用 **Search App Name** 欄位按應用程式名稱搜尋。
 - 調整每頁顯示的列數,並使用分頁箭頭瀏覽頁面。
 
-## 新增應用程式
+## 新增應用程式 {: #add-an-application}
 
 1. 在 **Application Management** 頁面上,點擊 **Add Application**。
 2. 在開啟的 **Add New Application** 側邊抽屜中:
@@ -51,7 +51,7 @@
     - **當您的應用程式存取在 `/setup-v1/` URL 路徑中執行寫入操作的端點時,請確保除了 `$DATA` 範圍外還新增 `$SETUP` 範圍**,以增強與應用程式在使用者授予應用程式存取權限時繼承使用者存取權限相關的存取控制。
     - 如果您想使用 PKCE 或 Proof Key for Code Exchange,請選擇 **use PKCE** 核取方塊,這是授權碼流程的擴展,用於防止跨站請求偽造和授權碼注入攻擊。有關 PKCE 如何工作以及如何實作 PKCE 的更多資訊,請參閱[使用 Proof Key for Code Exchange (PKCE) 的授權碼流程](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## 產生或重新產生應用程式密鑰
+## 產生或重新產生應用程式密鑰 {: #generate-or-regenerate-an-app-secret}
 
 !!! note
 
@@ -60,7 +60,7 @@
 - 如果您要為尚未配置應用程式密鑰的應用程式產生應用程式密鑰,請點擊 **Click to Generate Secret** 文字。
 - 如果您要重新產生應用程式的應用程式密鑰,請點擊圖示&nbsp;![app secret icon](../../assets/images/appsecreticon.png){: style="height:2%;width:2%"},然後在確認對話框中點擊 **Yes**。
 
-## 篩選應用程式
+## 篩選應用程式 {: #filter-applications}
 
 使用 Filter(漏斗圖示)依下列主要屬性縮小顯示的應用程式清單:
 
@@ -71,7 +71,7 @@
 
 點擊 **Reset** 以清除所有篩選器。
 
-## 存取 OAuth 同意
+## 存取 OAuth 同意 {: #access-oauth-consents}
 
 在 **Application Management** 頁面上,點擊 **OAuth Consents**。**OAuth Consents** 對話框開啟。
 

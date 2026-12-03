@@ -6,7 +6,7 @@
 
 從 [My HCLSoftware](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 入口網站下載。
 
-## 簡報
+## 簡報 {: #presentations}
 
 [Engage 2022 簡報](../assets/downloads/De22%20Project%20KEEP.pdf){: download="Engage 2022 Presentation"}
 
@@ -39,7 +39,7 @@
 
 這是 Postman 集合和環境的轉換,在仍然適用的地方。它期望 [Demo.nsf](../assets/downloads/Demo.nsf) 安裝在 Domino 資料目錄的根目錄中。
 
-## 腳本
+## 腳本 {: #scripts}
 
 **以下腳本僅供參考**。它們已被安裝程式提供的腳本取代,因此除了滿足好奇心之外,無需下載它們。
 
@@ -63,7 +63,7 @@
 - dataDir 替換為 Notes Data 所在的目錄
 - keepDir 替換為 Domino REST API 所在的目錄
 
-## Microsoft Entra ID(以前稱為 Azure Active Directory)
+## Microsoft Entra ID(以前稱為 Azure Active Directory) {: #microsoft-entra-id-formerly-azure-active-directory}
 
 [AzureTester.zip](../assets/downloads/AzureTester.zip) 是一個簡單的測試應用程式,您可以在本地 HTTP 伺服器上執行,以檢查 Microsoft Entra ID(以前稱為 Azure Active Directory)中註冊的應用程式是否可以用作 Domino REST API 的 JWT 提供者。
 

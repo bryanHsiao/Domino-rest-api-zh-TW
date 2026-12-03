@@ -2,15 +2,15 @@
 
 Domino REST API 使用具有不同用途的端口。每個端口都有預設的端口號。例如,主 API 端口的預設端口號為 8880,Prometheus 指標端口的預設端口號為 8890。
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序將引導您如何建立新的配置設定來變更端口的預設端口號。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 查看[配置參數](../../references/configuration/parameters.md)以了解在新配置設定中使用的參數和允許的端口號。
 
-## 程序
+## 程序 {: #procedure}
 
 1. 使用文字編輯器建立 JSON 檔案。
 2. 將 JSON 物件新增到 JSON 檔案中。JSON 物件包含對應於要配置的端口的參數和新端口號。

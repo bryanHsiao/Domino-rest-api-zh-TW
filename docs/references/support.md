@@ -1,12 +1,12 @@
 # 聯絡支援
 
-## 概覽
+## 概覽 {: #overview}
 
 本主題幫助您了解應提供哪些資訊以確保有效解決您的支援需求。這是[建立支援案例](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0010164 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}時所需標準詳細資訊的補充。
 
-## 要提供的詳細資訊
+## 要提供的詳細資訊 {: #details-to-provide}
 
-### 問題摘要
+### 問題摘要 {: #issue-summary}
 
 提供清晰簡潔的描述,捕捉您遇到的問題的要點。這使客戶支援團隊能夠更好地了解問題的性質。
 
@@ -16,7 +16,7 @@
 
 從 Domino REST API v1.1.2 升級到 Domino REST API v1.1.3 後,使用者無法登入 **Admin UI**。
 
-### 詳細描述
+### 詳細描述 {: #detailed-description}
 
 提供問題的詳細說明,包括:
 
@@ -46,17 +46,17 @@
 
     如果適用,**使用瀏覽器的開發人員工具**檢查和除錯您遇到的錯誤,然後分享您發現的錯誤和日誌訊息。有關使用瀏覽器開發人員工具的更多資訊,請參閱[其他資訊](#additional-information)。
 
-### 期望的結果
+### 期望的結果 {: #desired-outcome}
 
 在提交支援票證時提供清晰、具體和可操作的期望結果描述至關重要。這種清晰度幫助客戶支援團隊準確了解您期望的解決方案或結果,最終加快解決過程。
 
 在陳述您的需求時,指定您想要實現或修復的內容,包括要考慮的任何特定要求或條件,並描述您希望軟體在問題解決後如何運作。此外,指出客戶支援請求是否對您的營運緊急或關鍵。
 
-### 支援套件
+### 支援套件 {: #support-package}
 
 在請求協助解決遇到的問題時,向客戶支援團隊提供**支援套件**至關重要。支援套件可以幫助客戶支援團隊更好地識別、疑難排解和解決遇到的問題。有關支援套件中包含的內容以及如何建立它的更多資訊,請參閱[建立支援套件](../howto/management/supportpackage.md)。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 您可以使用瀏覽器的開發人員工具檢查和除錯您遇到的錯誤,然後您可以將錯誤和日誌訊息分享給客戶支援團隊。
 
@@ -78,6 +78,6 @@
 
     如果您懷疑錯誤可能與網路請求有關,存取開發人員工具中的 **Network** 分頁可能會有所幫助。這使您能夠按狀態過濾顯示的請求,從而更容易識別任何問題。透過點擊失敗請求的名稱,您可以查看有關錯誤的其他詳細資訊,包括回應的具體內容。
 
-## 客戶支援入口網站
+## 客戶支援入口網站 {: #customer-support-portal}
 
 要開啟支援票證,請前往[客戶支援](https://support.hcl-software.com/csm "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 入口網站。

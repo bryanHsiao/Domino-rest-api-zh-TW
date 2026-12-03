@@ -1,10 +1,10 @@
 # Quick Config
 
-## 概覽
+## 概覽 {: #overview}
 
 **Admin UI** 中的 **Quick Config** 頁面讓您一次操作就能建立架構及其關聯的範圍。
 
-## 使用 Quick Config
+## 使用 Quick Config {: #use-quick-config}
 
 1. 開啟 **Admin UI**。
 2. 從側邊導航窗格中選擇 **Quick Config**。**Quick Config** 側邊抽屜隨即開啟。

@@ -4,11 +4,11 @@
 
 ![From DB to schema to scope](../../../assets/images/KeepAPISteps.png){: style="height:70%;width:70%"}
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序引導您建立將 Domino 資料庫公開的元件，以使外部應用程式能夠安全地存取 Domino 應用程式、其資料和設計元素。
 
-## 登入 Admin UI
+## 登入 Admin UI {: #log-in-to-admin-ui}
 
 **Admin UI** 提供了一個易於使用的介面，用於建立和管理 schema、scope 和 OAuth 應用程式，以便透過 Domino REST API 存取 Domino 應用程式。
 
@@ -22,7 +22,7 @@
 
     有關登入 **Admin UI** 的更多資訊，請參閱[其他登入選項](../../../references/usingwebui/index.md#log-in-options)。
 
-## 建立 schema
+## 建立 schema {: #create-a-schema}
 
 Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫可以有多個 schema，以提供不同的資料集或不同層級的資料存取權限。
 
@@ -30,7 +30,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
     Schema 是由對要公開的 Domino 資料庫具有 Designer 存取層級的開發人員建立的。
 
-### 新增 schema
+### 新增 schema {: #add-schema}
 
 1. 從首頁選擇 **Database Management - REST API** 或從側邊導航窗格選擇 **Schemas** 以存取 **Schema Management** 頁面。
 2. 在 **Schema Management** 頁面上，點擊 **Add Schema**。
@@ -57,7 +57,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
     您也可以選擇匯入 schema。有關更多資訊，請參閱[新增 schema](../../../references/usingwebui/schemaui.md#add-a-schema)。
 
-### 啟用 form
+### 啟用 form {: #activate-a-form}
 
 1. 在 **Schema Management** 頁面上，點擊您剛建立的 schema。
 2. 在 Database Forms 頁籤上，選擇您想要啟用的 form，點擊 form 狀態旁邊的相應選單圖示，然後選擇 **Activate**。
@@ -69,7 +69,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
     點擊 **Activate All** 以使用預設設定啟用所有 form。
 
-### 配置 form
+### 配置 form {: #configure-a-form}
 
 1. 在 **Database Forms** 頁籤上，點擊您想要配置的已啟用 form 對應的鉛筆圖示。
 
@@ -134,7 +134,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
     - Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。**Admin UI** 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。
     - 有關配置 form 的更多資訊，請參閱[更改 form 配置](../../../references/usingwebui/schemaui.md#change-form-configuration)。
 
-### 啟用 view
+### 啟用 view {: #activate-a-view}
 
 1. 從麵包屑導航選單中點擊您的 schema 名稱以返回 Schema Management 頁面。
 2. 從選單欄中選擇 **Database Views**。這會列出所選 schema 的所有 view。
@@ -144,7 +144,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 3. 選擇您想要啟用的 view，然後點擊 **Status** 下相應的 **Active** 選項。
 4. 對您想要啟用的所有 view 重複上一步驟。
 
-### 啟用 agent
+### 啟用 agent {: #activate-an-agent}
 
 1. 從選單欄中選擇 **Database Agents**。這會列出所選資料庫的所有 Agent。
 
@@ -153,7 +153,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 2. 選擇您想要啟用的 agent，然後點擊 **Status** 下相應的 **Active** 選項。
 3. 對您想要啟用的所有 agent 重複上一步驟。
 
-## 建立 scope
+## 建立 scope {: #create-a-scope}
 
 Scope 配置儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema 的分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時，您使用 scope 名稱。
 
@@ -180,7 +180,7 @@ Scope 配置儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema �
 
     **Maximum Access Level** 可防止應用程式在使用者授予應用程式存取權限時繼承使用者的存取權限，從而防止未經授權更改 schema 或存取控制清單。要了解有關每個存取層級允許的內容以及存取層級分配給誰的更多資訊，請參閱[ ACL 中的存取層級](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html)。
 
-## 建立 OAuth 應用程式
+## 建立 OAuth 應用程式 {: #create-an-oauth-application}
 
 !!! note
 
@@ -188,7 +188,7 @@ Scope 配置儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema �
 
 您可以建立一個或多個 OAuth 應用程式，這些應用程式可以存取一個或多個已定義的 scope。
 
-### 新增應用程式
+### 新增應用程式 {: #add-application}
 
 1. 從首頁選擇 **Application Management - OAUTH** 或從側邊導航窗格選擇 **Applications** 以存取 **Application Management** 頁面。
 2. 在 **Application Management** 頁面上，點擊 **Add Application**。
@@ -205,7 +205,7 @@ Scope 配置儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema �
     - **當您的應用程式存取在 `/setup-v1/` URL 路徑中執行寫入操作的端點時，請確保除了 `$DATA` scope 之外還新增 `$SETUP` scope**，以增強與應用程式在使用者授予應用程式存取權限時繼承使用者存取權限相關的存取控制。
     - 如果您想使用 PKCE 或 Proof Key for Code Exchange（授權碼流程的擴充功能，用於防止跨站請求偽造和授權碼注入攻擊），請選取 **use PKCE** 核取方塊。有關 PKCE 如何運作以及如何實作 PKCE 的更多資訊，請參閱[使用 Proof Key for Code Exchange (PKCE) 的授權碼流程](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-### 產生應用程式密鑰
+### 產生應用程式密鑰 {: #generate-an-app-secret}
 
 !!! note
 

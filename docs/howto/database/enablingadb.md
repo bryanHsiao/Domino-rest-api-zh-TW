@@ -18,7 +18,7 @@ Domino REST API 預設不會將任何資料庫公開給 HTTP(S)。為 REST 存�
 
 3. 可選 **建立 OAuth 應用程式** 當您使用 Domino REST API 作為您的 IdP 時,您可以建立一個或多個可以存取一個或多個已定義 scope 的 OAuth 應用程式。
 
-## Domino REST API Schema
+## Domino REST API Schema {: #the-domino-rest-api-schema}
 
 schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、文件和代理程式。對文件的存取是透過存取其 `Form` 項目並使用該值來查找存取定義來控制的,在 Domino REST API 的術語中稱為 `Mode`,它定義了可讀取或可寫入的項目名稱和屬性。
 
@@ -28,7 +28,7 @@ schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、�
 
 雖然 **Admin UI** 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。
 
-## Schema 元件
+## Schema 元件 {: #schema-components}
 
 <!-- prettier-ignore -->
 !!! tip 
@@ -68,7 +68,7 @@ schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、�
 
 可以從 REST 端點呼叫的代理程式名稱陣列。API 不會檢查代理程式是否適合單獨呼叫,確保這一點是開發人員的責任。
 
-### Forms 和 Mode
+### Forms 和 Mode {: #forms-and-mode}
 
 form 陣列具有包含 2 個元素的 Form 項目:
 
@@ -89,7 +89,7 @@ form 陣列具有包含 2 個元素的 Form 項目:
 | deleteAccessFormula | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於刪除存取 |
 | required | 在建立或更新時必須提供的欄位名稱陣列。這裡遵循 JSON schema 規範 |
 
-## 存取公式
+## 存取公式 {: #access-formulas}
 
 存取公式的可用性遵循典型的 Notes 開發模式,其中操作根據公式條件(又稱 `HideWhen` 公式)呈現。通常,這些公式包括對使用者名稱、角色或群組成員資格以及項目值(如 `Status` 或 `Approver`)的引用
 
@@ -160,11 +160,11 @@ form 陣列具有包含 2 個元素的 Form 項目:
 
 form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。**Admin UI** 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束
 
-### 範例 Schema
+### 範例 Schema {: #sample-schema}
 
 [![Domino REST API Fields](../../assets/images/SchemaComplete.png)](../../assets/images/SchemaComplete.png)
 
-## 透過 Schema 和 Scope 啟用資料庫
+## 透過 Schema 和 Scope 啟用資料庫 {: #enabling-a-database-via-schema-and-scope}
 
 按照教學中的說明了解如何使用 [**Admin UI**](../../tutorial/adminui.md) 或 [Postman 或 curl](../../tutorial/postmancurl.md) 執行此操作。
 
@@ -177,7 +177,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
 !!! note
     以下範例需要 `bearer` 令牌,該令牌在 `/api/v1/auth` api 的回應中返回。將以下範例中的 `$Bearer` 替換為該 `bearer` 令牌。
 
-### 新增資料庫 schema
+### 新增資料庫 schema {: #add-a-database-schema}
 
 要新增資料庫 schema,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。為 `POST` 請求提供主體。
 
@@ -515,7 +515,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     '
     ```
 
-### 新增資料庫 scope
+### 新增資料庫 scope {: #add-a-database-scope}
 
 要新增資料庫 scope,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。為 `POST` 請求提供主體。
 
@@ -535,7 +535,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     '
     ```
 
-### 列出可用視圖
+### 列出可用視圖 {: #list-available-views}
 
 要列出透過此 scope 可用的視圖,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
@@ -549,7 +549,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     --header 'Accept: application/json'
     ```
 
-### 從 Customers 視圖檢索文件
+### 從 Customers 視圖檢索文件 {: #retrieve-documents-from-the-customers-view}
 
 從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
@@ -563,7 +563,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     --data-raw ''
     ```
 
-### 列出可用代理程式
+### 列出可用代理程式 {: #list-available-agents}
 
 要列出代理程式,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
@@ -575,7 +575,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     --header 'Authorization: Bearer $Bearer '
     ```
 
-### 列出可用表單
+### 列出可用表單 {: #list-available-forms}
 
 要列出透過此 scope 可用的表單,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
@@ -587,7 +587,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     --header 'Authorization: Bearer $Bearer '
     ```
 
-### 建立文件
+### 建立文件 {: #creating-a-document}
 
 從 OpenAPI 規範文件中找到適用的請求 URL。在 Postman 中,為 `POST` 請求包含 JSON 格式的請求主體。
 
@@ -608,7 +608,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     }'
     ```
 
-### 檢索文件
+### 檢索文件 {: #retrieving-a-document}
 
 從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
@@ -631,7 +631,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     --data-raw ''
     ```
 
-### 列出可用應用程式
+### 列出可用應用程式 {: #list-available-applications}
 
 要列出可用的應用程式,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。執行。對於 `GET` 請求,不需要主體。
 
@@ -651,7 +651,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
     }'
     ```
 
-### 新增應用程式
+### 新增應用程式 {: #add-an-application}
 
 要新增應用程式,請執行以下命令。從 OpenAPI 規範文件中找到適用的請求 URL。為 Post 請求提供主體。
 

@@ -6,11 +6,11 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
 --8<-- "onclientids.md"
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本節描述關鍵概念並提供成功為 Domino REST API 配置 Keycloak 所需的步驟。
 
-## Keycloak 概念
+## Keycloak 概念 {: #keycloak-concepts}
 
 僅列出與 Domino REST API 相關的概念:
 
@@ -22,7 +22,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 - **Mapper**: 配置項目,用於確定客戶端和/或客戶端範圍中可用的資訊。每個客戶端都有一個獨立於分配的客戶端範圍的映射器預設項目
 - **Users**: 分配給使用者的標準屬性,例如使用者名稱、名字、姓氏、電子郵件、憑證以及任何自訂屬性。例如,Domino REST API 使用 `CN` 作為 Domino 樣式名稱。
 
-## 程序
+## 程序 {: #procedure}
 
 在此範例中,學習如何在 Keycloak 應用程式中建立領域、使用者、客戶端範圍、客戶端和客戶端範圍映射器。
 
@@ -236,7 +236,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
          ![Generate access token screen](../../assets/images/keyevaluate.png)
 
-## SPA 應用程式
+## SPA 應用程式 {: #spa-applications}
 
 SPA(單頁應用程式)或行動客戶端無法保留客戶端密鑰。對於這些,建議使用 Proof Key for Code Exchange (PKCE)(在 [RFC 7636](https://tools.ietf.org/html/rfc7636) 中定義)(閱讀[此介紹](https://auth0.com/docs/flows/authorization-code-flow-with-proof-key-for-code-exchange-pkce)以了解詳細資訊)。Keycloak 中唯一的區別是將 **Client Authentication** 切換為 `off`。
 
@@ -246,7 +246,7 @@ SPA(單頁應用程式)或行動客戶端無法保留客戶端密鑰。對於這
 
     這是**安全性**,所以請了解 [Keycloak](https://www.keycloak.org/guides#getting-started/)!
 
-## 配置 Domino REST API
+## 配置 Domino REST API {: #configure-the-domino-rest-api}
 
 如需完整的說明,請參閱[配置身分提供者](./configuringIdentityProvider.md)。簡短版本:
 
@@ -275,13 +275,13 @@ SPA(單頁應用程式)或行動客戶端無法保留客戶端密鑰。對於這
 
     Keycloak 的 `providerUrl` 與一般 IdP 使用 `/.well-known/openid-configuration` 的做法不同,主要是因為 Keycloak 可以處理多個領域,well-known 方法無法處理。因此您需要使用 `/auth/realms/[RealmName]`
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
-### JWT 與 IdP 疑難排解
+### JWT 與 IdP 疑難排解 {: #troubleshooting-jwt-and-idp}
 
 --8<-- "jwttroubleshoot.md"
 
-### 在 Postman 中測試應用程式特定範圍結果
+### 在 Postman 中測試應用程式特定範圍結果 {: #test-application-specific-scopes-result-in-postman}
 
 要執行以下程序,您必須已配置 Postman 和 Keycloak。
 

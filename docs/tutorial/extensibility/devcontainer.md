@@ -8,7 +8,7 @@
 
 您可以逐步執行所需的步驟，以獲得一致的 DRAPI 開發體驗。這包括用於測試的本機 Domino 實例。
 
-## 先決條件
+## 先決條件 {: #prerequisites}
 
 - 容器執行環境：
 
@@ -24,11 +24,11 @@
 - HCL [Domino Container](https://opensource.hcltechsw.com/domino-container/) 儲存庫
 - 用於獲取 Domino 安裝程式的 HCL 憑證
 
-## 初始映像檔
+## 初始映像檔 {: #initial-image}
 
 我們從 Java 開發映像檔開始，並新增 Domino 和工具。
 
-## .devcontainer 和腳本
+## .devcontainer 和腳本 {: #devcontainer-and-scripts}
 
 ## Side cars anyone?
 

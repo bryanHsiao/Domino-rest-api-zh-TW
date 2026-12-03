@@ -4,18 +4,18 @@
 
     *Application* (應用程式) 是當您想要使用 Domino 內建的 Identity Provider (IdP) 功能時所需的配置。IdP 是基於 **OAuth** 的 Identity 標準的一部分。
 
-## 您將學到什麼
+## 您將學到什麼 {: #what-youll-learn}
 
 如何為應用程式配置憑證，以便它能以有限的權限 *代表您* 登入。
 
-## 開始之前
+## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 04 - 額外的 scope 和 schema](lab-04.md)。
 - 您的 Domino 伺服器必須正在運行。
 
-## 程序
+## 程序 {: #procedure}
 
-### 建立應用程式
+### 建立應用程式 {: #create-an-app}
 
 1. 在 **Admin UI** 中，選擇 **Application Management - OAUTH** 或從導航窗格點擊 **Applications**。
 2. 在 **Application Management** 頁面上，點擊 **Add Application**。
@@ -45,7 +45,7 @@
 }
 ```
 
-### 生成應用程式密鑰 (App Secret)
+### 生成應用程式密鑰 (App Secret) {: #generate-app-secret}
 
 - 點擊 **Click to Generate Secret**。
 
@@ -74,12 +74,12 @@
 
     一旦您離開顯示 App Secret 的應用程式畫面，生成的密鑰將無法再存取，因為它是使用加鹽雜湊 (salted hashing) 安全儲存的，無法還原為原始形式。
 
-## 如何驗證
+## 如何驗證 {: #how-to-verify}
 
 - 應用程式出現在 **Admin UI** 中。
 - 應用程式出現在 Domino REST API 登陸畫面上。
 
-## 探索事項
+## 探索事項 {: #things-to-explore}
 
 - [Domino REST API 文件](https://opensource.hcltechsw.com/Domino-rest-api/index.html)
 
@@ -89,7 +89,7 @@
 - 重置密鑰。
 - 在 Postman 中執行 OAuth dance。
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往 [Lab 06 - 建立 NodeJS 應用程式](lab-06.md)。
 

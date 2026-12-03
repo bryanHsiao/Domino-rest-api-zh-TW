@@ -2,7 +2,7 @@
 
 本參考旨在指導您解決安裝和執行 Domino REST API 服務時的常見錯誤。以下描述了常見錯誤及其相應的解決方案:
 
-## 位址已在使用中錯誤
+## 位址已在使用中錯誤 {: #address-already-in-use-error}
 
 當您使用範例 Notes 資料庫執行[範例腳本](../references/downloads.md)時,您會收到此錯誤:
 
@@ -19,7 +19,7 @@ ps -eaf | grep launch.class
 kill -9 [pid number]
 ```
 
-## 身份驗證變慢
+## 身份驗證變慢 {: #authentication-has-gotten-slower}
 
 Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後未被移除,導致身份驗證處理緩慢並最終登入逾時。
 
@@ -27,7 +27,7 @@ Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後�
 
 導航到 Domino 的臨時資料夾,尋找檔案名稱以 `keyutil_` 開頭的檔案,然後移除這些檔案。
 
-## 資料庫未完全初始化錯誤
+## 資料庫未完全初始化錯誤 {: #database-is-not-fully-initialized-error}
 
 當您前往 Notes 客戶端並執行以下操作時,您會收到此錯誤:
 
@@ -46,11 +46,11 @@ Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後�
 
     在 Mac 上,資料目錄路徑是 `/Users/[userid]/Library/Application Support/HCL Notes Data/`。
 
-## Domino 未執行(首次設定)
+## Domino 未執行(首次設定) {: #domino-not-running-first-time-setup}
 
 如果 Domino 未啟動並執行,請參閱[疑難排解一鍵式 Domino 設定](https://help.hcltechsw.com/domino/14.0.0/admin/inst_onetouch_troubleshooting.html)。
 
-## Domino REST API 無回應
+## Domino REST API 無回應 {: #domino-rest-api-not-responding}
 
 當您嘗試存取 `http://yourserver:8880` 時收到逾時錯誤,其中 `yourserver` 是您的 Domino 伺服器的 DNS 名稱。
 
@@ -63,7 +63,7 @@ Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後�
 3. 如果已列出,請在嘗試 `load restapi` 之前使用 `tell restapi quit` 關閉它。
 4. 記下任何訊息,以防您需要更多支援。
 
-## Domino REST API 啟動後停止工作
+## Domino REST API 啟動後停止工作 {: #domino-rest-api-starts-then-stops-working}
 
 此問題可能是由衝突的函式庫引起的。
 
@@ -115,7 +115,7 @@ Domino REST API 應該啟動並正常運作。
 2. 重新啟動 Domino REST API。
 3. 收集日誌,例如 `console.log`、`domino-keep.log` 等,並聯絡[支援](support.md)以獲得進一步協助。
 
-## Domino REST API 停止工作或崩潰
+## Domino REST API 停止工作或崩潰 {: #domino-rest-api-stops-working-or-crashes}
 
 如果 Domino REST API 停止工作或崩潰,可能是由於 Java 堆積記憶體不足。
 
@@ -138,7 +138,7 @@ Domino REST API 應該啟動並正常運作。
 
 3. 儲存變更並重新啟動 Domino REST API。
 
-## 登入 Admin UI 或執行 API 時收到 CORS 錯誤
+## 登入 Admin UI 或執行 API 時收到 CORS 錯誤 {: #getting-a-cors-error-logging-into-admin-ui-or-when-executing-apis}
 
 登入 **Admin UI** 或執行 API 時收到 CORS 錯誤。
 
@@ -161,7 +161,7 @@ Domino REST API 應該啟動並正常運作。
 
 您需要配置 CORS。有關更多資訊,請參閱[為 Admin UI、OAuth 和您的應用程式配置 CORS](../howto/install/cors.md)。
 
-## 伺服器升級後執行 API 請求方法時收到空回應
+## 伺服器升級後執行 API 請求方法時收到空回應 {: #getting-an-empty-response-when-executing-an-api-request-method-after-a-server-upgrade}
 
 檢查架構和範圍是否仍然存在。架構儲存在架構所屬的資料庫中,而範圍儲存在 `KeepConfig.nsf` 中。架構可能遺失。一個可能的原因是伺服器升級替換了資料庫的設計,而不僅僅是重新整理設計。替換設計會移除資料庫中的所有設計元素(包括架構),並使用範本中的最新設計進行更新。這可能發生在系統和非系統資料庫中。
 
@@ -170,7 +170,7 @@ Domino REST API 應該啟動並正常運作。
 - 您可以建立新的架構和範圍並重複 API 請求方法。
 - 然後您可以保護資料庫的個別設計元素,包括您建立的新架構。有關更多資訊,請參閱 *Domino Designer* 文件中的[相關主題](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_TO_COPY_AN_INDIVIDUAL_DESIGN_ELEMENT_STEPS_MIDTOPIC_182746832029234956.html)。
 
-## 將配置更新為使用 https 後無法啟動 Domino REST API Domino 任務
+## 將配置更新為使用 https 後無法啟動 Domino REST API Domino 任務 {: #unable-to-start-the-domino-rest-api-domino-task-after-updating-configuration-to-use-https}
 
 `notes.ini` 中的 `KeepManagementURL` 設定是 Domino REST API Domino 任務與 Domino REST API 的 Java 端通訊所需的 URL。預設情況下,這設定為 `http`。
 
@@ -178,7 +178,7 @@ Domino REST API 應該啟動並正常運作。
 
 將 URL 更新為 `https` 後,執行 `load restapi`。有關更多資訊,請參閱 [Domino REST API 任務](../references/usingdominorestapi/restapitask.md)。
 
-## 使用 Notes 進行 Domino REST API 測試時重複請求使用者 ID 和密碼
+## 使用 Notes 進行 Domino REST API 測試時重複請求使用者 ID 和密碼 {: #user-id-and-password-being-requested-repeatedly-when-using-notes-for-domino-rest-api-testing}
 
 有時在初始啟動 Domino REST API 或建立 `KeepConfig` 和 `KeepAgents` 資料庫,或執行諸如在郵件資料庫中建立資料夾等操作時,您會被重複提示輸入使用者 ID 和密碼。如果未選擇 **User Security** 下的 **Don't prompt for a password** 核取方塊,或者根據組織的政策重設了該核取方塊,則會發生這種情況。
 

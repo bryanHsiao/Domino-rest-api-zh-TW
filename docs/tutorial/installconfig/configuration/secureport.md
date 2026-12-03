@@ -9,14 +9,14 @@ Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並�
 |Management port (8889)|提供對 Domino REST API 執行環境行為的存取，例如目前的配置、執行環境資訊或 Domino REST API 關閉和重新啟動。建議封鎖該連接埠並僅從 localhost 存取。它有自己的功能帳戶，不提供對其他連接埠的存取權限。|
 |Prometheus metrics	port (8890)|提供 Prometheus 格式的指標。它有自己的功能帳戶，不提供對其他連接埠的存取權限。|
 
-## 關於此任務
+## 關於此任務 {: #about-this-task}
 
 本程序引導您保護連接埠，以加密生產環境中任何客戶端與 Domino REST API 伺服器之間的通訊。您可以透過執行以下任何程序來完成此操作：
 
 - [為 TLS 配置連接埠](#configure-the-ports-for-tls)
 - [使用 Domino Certificate Manager 啟用 HTTPS](#enable-https-using-domino-certificate-manager)
 
-## 為 TLS 配置連接埠
+## 為 TLS 配置連接埠 {: #configure-the-ports-for-tls}
 
 1. 獲取憑證。
 
@@ -74,11 +74,11 @@ Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並�
 
 5. 在 Domino 控制台上，發出 `tell restapi reload` 以使用新配置重新啟動 Domino REST API。
 
-## 使用 Domino Certificate Manager 啟用 HTTPS
+## 使用 Domino Certificate Manager 啟用 HTTPS {: #enable-https-using-domino-certificate-manager}
 
 如果您使用的是 Domino 14 或更高版本，並且您的憑證儲存在 Domino Certificate Manager 中，您也許能夠自動啟用 HTTPS。有關更多資訊，請參閱[使用 Domino Certificate Manager 啟用 HTTPS](../../../howto/production/dominohttps.md)。
 
-## 額外資訊
+## 額外資訊 {: #additional-information}
 
 要使所有連接埠都可以在 Port 443 上存取，您可以使用 HTTPS 代理伺服器（Kubernetes 上的 Ingress）。查看連結以獲取更多資訊：
 
@@ -86,6 +86,6 @@ Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並�
 
 - [使用 URL 路徑存取的代理](../../../howto/web/httpsproxy2.md)
 
-## 下一步
+## 下一步 {: #next-step}
 
 前往[設定功能帳戶](setupfunctionalaccount.md)。

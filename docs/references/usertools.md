@@ -1,51 +1,51 @@
 # 使用者工具
 
-## 概覽
+## 概覽 {: #overview}
 
 本主題介紹您可以用於與 HCL Domino REST API 互動和測試的工具。這些工具包括命令列客戶端、API 測試平台、資料產生器和版本控制系統。它們支援各種工作流程,增強您的開發和整合體驗。
 
-## 工具列表
+## 工具列表 {: #tool-list}
 
 這些工具建議供個別開發人員使用,不會安裝在 Domino REST API 伺服器上。選擇最適合您的工作流程和偏好的工具。
 
-### 命令列工具
+### 命令列工具 {: #command-line-tools}
 
 | 工具名稱 | 描述 |
 |:---|:---|
 |[curl](https://curl.haxx.se/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個多功能的命令列工具,用於使用 URL 傳輸資料。非常適合從終端機編寫 REST API 呼叫腳本和快速測試。</br></br>有關更多資訊,請參閱[其他資訊](#curl)。|
 |[jq](https://stedolan.github.io/jq/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個命令列 JSON 處理器,與 curl 配合使用效果很好,用於過濾、解析和操作 JSON 資料。|
 
-### API 客戶端
+### API 客戶端 {: #api-clients}
 
 | 工具名稱 | 描述 |
 |:---|:---|
 |[Postman](https://www.postman.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|跨平台圖形化 API 客戶端,用於互動式探索和測試 API。</br></br>提供範例 Domino REST API 集合。有關更多資訊,請參閱[其他資訊](#postman)。|
 |[Bruno](https://www.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個開源、Git 整合、完全離線的 API 客戶端,支援 REST 互動。適用於 macOS、Windows 和 Linux。<br/><br/>要了解更多關於 Bruno 的資訊,請查看 [Bruno 文件](https://docs.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。<br/><br/>Bruno 可作為 macOS、Windows 和 Linux 的原生桌面應用程式使用。有關更多資訊,請參閱[下載 Bruno 的桌面應用程式](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。|
 
-### 除錯和代理工具
+### 除錯和代理工具 {: #debugging-and-proxy-tools}
 
 | 工具名稱 | 描述 |
 |:---|:---|
 |[Charles Proxy](https://www.charlesproxy.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|用於除錯 API 流量的 HTTP(S) 代理,特別適用於客戶端應用程式不是瀏覽器的情況。|
 
-### 資料產生和安全性
+### 資料產生和安全性 {: #data-generation-and-security}
 
 | 工具名稱 | 描述 |
 |:---|:---|
 |[Mockaroo](https://www.mockaroo.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|用於產生範例 JSON 或 CSV 資料以進行 API 測試的線上工具。|
 |[Let's Encrypt](https://letsencrypt.org/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|提供免費的 SSL 憑證以保護您的 API 端點。|
 
-### 版本控制
+### 版本控制 {: #version-control}
 
 | 工具名稱 | 描述 |
 |:---|:---|
 |[SourceTree for GIT](https://www.sourcetreeapp.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|圖形化 Git 版本控制客戶端,用於管理程式碼儲存庫。|
 
-### 文件和支援工具
+### 文件和支援工具 {: #documentation-and-supporting-tools}
 
 Domino REST API 文件使用 [Markdown](https://en.wikipedia.org/wiki/Markdown "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 在 [GitHub Pages](https://pages.github.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 上呈現,使用 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 設計樣式,並由多個外掛程式增強。圖片使用各種視覺化工具建立,例如 [OmniGraffle](https://www.omnigroup.com/omnigraffle/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}、[SmartDraw](https://www.smartdraw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}、[PlantUML](https://plantuml.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}、[Balsamiq](https://balsamiq.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"} 和 [GIMP](https://www.gimp.org/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## 其他資訊
+## 其他資訊 {: #additional-information}
 
 ### curl
 

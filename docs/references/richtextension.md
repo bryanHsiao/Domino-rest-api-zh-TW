@@ -1,10 +1,10 @@
 # 富文本擴展
 
-## 概述
+## 概述 {: #overview}
 
 富文本擴展讓您能夠實作自訂的富文本處理器,以便依特定需求進行客製化,並改善富文本的呈現方式。**從 Domino REST API 版本 1.0.12 開始**,您可以為 Domino REST API 新增富文本處理器。
 
-### 傳出富文本處理器
+### 傳出富文本處理器 {: #outgoing-rich-text-processor}
 
 傳出富文本處理器負責處理 `richtext` 欄位中儲存的資料在作為 `GET` 請求的回應返回時如何顯示。系統會依據 `richTextAs` 查詢參數的值來決定要使用哪個傳出富文本處理器。Domino REST API 包含以下內建的傳出富文本處理器:
 
@@ -13,7 +13,7 @@
 - markdown
 - plain
 
-### 傳入富文本處理器
+### 傳入富文本處理器 {: #incoming-rich-text-processor}
 
 傳入富文本處理器負責處理傳入的富文本 JSON 如何儲存在 `richtext` 欄位中。系統會依據富文本 JSON 中 `type` 屬性的值來決定要使用哪個傳入富文本處理器。Domino REST API 包含以下內建的傳入富文本處理器:
 
@@ -24,9 +24,9 @@
 
 [^1]:如果富文本 JSON 中 `type` 屬性的值不等於任何現有的富文本處理器,則預設使用。
 
-## 建立富文本擴展
+## 建立富文本擴展 {: #create-a-rich-text-extension}
 
-### 安裝 KEEP core 和 extension JAR
+### 安裝 KEEP core 和 extension JAR {: #install-keep-core-and-extension-jars}
 
 建立富文本擴展之前,請先將 **KEEP Core** 和 extension JAR 安裝到您的本地 Maven 儲存庫。
 
@@ -45,7 +45,7 @@
 
 這會將 **KEEP Core** 和擴展模組新增到您的本地 Maven M2 儲存庫。
 
-### 建立富文本擴展專案
+### 建立富文本擴展專案 {: #create-a-rich-text-extension-project}
 
 為您的富文本擴展建立 Maven 專案。
 
@@ -82,7 +82,7 @@
 
 3. 儲存變更。
 
-### 建立您的富文本處理器
+### 建立您的富文本處理器 {: #create-your-rich-text-processor}
 
 您可以實作 `IncomingRichtextProcessor` 和 `OutgoingRichtextProcessor` 兩個介面來建立自己的富文本處理器。
 
@@ -104,7 +104,7 @@
 
     - `getPriority` 預設返回 0。當多個處理器名稱相同時,您可以覆寫此方法來設定要使用哪個傳出富文本處理器。設定的值越高,優先順序越高。
 
-#### 建立傳入富文本處理器
+#### 建立傳入富文本處理器 {: #create-incoming-rich-text-processor}
 
 1. 建立一個實作 `IncomingRichtextProcessor` 的類別。
 
@@ -161,7 +161,7 @@
 
         此檔案中宣告的所有類別都必須存在並實作 `IncomingRichtextProcessor` 介面。否則,Domino REST API 將無法載入這些類別,並導致錯誤。
 
-#### 建立傳出富文本處理器
+#### 建立傳出富文本處理器 {: #create-outgoing-rich-text-processor}
 
 1. 建立一個實作 `OutgoingRichtextProcessor` 的類別。
 
@@ -211,7 +211,7 @@
 
         此檔案中宣告的所有類別都必須存在並實作 `OutgoingRichtextProcessor` 介面。否則,Domino REST API 將無法載入這些類別,並導致錯誤。
 
-## 套用富文本擴展
+## 套用富文本擴展 {: #apply-the-rich-text-extension}
 
 建立富文本擴展後,接下來需要建置並部署它。
 
@@ -225,11 +225,11 @@
 
 2. 將產生的 JAR 檔案複製到您的 Domino REST API 安裝目錄,也就是 KEEP JAR 所在的位置。
   
-## 測試您的富文本擴展
+## 測試您的富文本擴展 {: #test-your-rich-text-extension}
 
 建置並部署富文本擴展後,就可以進行測試了。
 
-### 測試您的傳入富文本處理器
+### 測試您的傳入富文本處理器 {: #test-your-incoming-rich-text-processor}
 
 建立一個具有 `richtext` 欄位的表單,並確保 type 屬性的值與您的傳入富文本處理器名稱相符。如以下範例所示,`richtext` 欄位為 `rtfield`,`type` 屬性的值設定為 `alwayshi`,也就是範例傳入富文本處理器的 `getProcessorName()` 方法所返回的值。
 
@@ -256,7 +256,7 @@
 }
 ```
 
-### 測試您的傳出富文本處理器
+### 測試您的傳出富文本處理器 {: #test-your-outgoing-rich-text-processor}
 
 要測試您的傳出富文本處理器,您可以呼叫任何具有 `richTextAs` 查詢參數的 API。您只需確保 `richTextAs` 查詢參數的值設定為您的處理器名稱即可。
 
