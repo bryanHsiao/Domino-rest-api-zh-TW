@@ -65,13 +65,13 @@
 
 ![Bruno get app API](../../assets/images/bruno11.png)
 
-### 重設用戶端金鑰 {: #reset-client-secret}
+### 重設用戶端密碼 {: #reset-client-secret}
 
-使用以下 API 重設用戶端金鑰。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Params** 標籤中新增參數,在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
+使用以下 API 重設用戶端密碼。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Params** 標籤中新增參數,在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 !!! warning "重要!"
 
-    重設用戶端金鑰時要格外小心。您必須在使用它的任何地方更新它。否則,您將無法建立與應用程式的連線。此外,請務必記下您將使用的用戶端金鑰。
+    重設用戶端密碼時要格外小心。您必須在使用它的任何地方更新它。否則,您將無法建立與應用程式的連線。此外,請務必記下您將使用的用戶端密碼。
 
 ![Bruno reset client secret API](../../assets/images/bruno12.png)
 

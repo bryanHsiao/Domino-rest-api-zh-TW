@@ -103,5 +103,5 @@ Domino REST API 的設定遵循**覆蓋檔案系統**方法,透過分層合併�
 ## 其他資訊 {: #additional-information}
 
 - 覆蓋系統**不**允許從較低層移除鍵或物件。
-- 要停用或取消啟動設定,請使用 `"active": false` 標誌或等效指示器,而不刪除鍵。
+- 要停用設定,請使用 `"active": false` 標誌或等效指示器,而不刪除鍵。
 - 可以在管理連接埠上檢索當前設定(敏感資訊已遮罩),例如 `https://keep.yourserver.io:8889/config`。

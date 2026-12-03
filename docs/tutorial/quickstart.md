@@ -52,7 +52,7 @@
 
 - **Domino 開發人員 (Domino Developer):** 建立 API schema，定義 NSF 資料庫中可存取的資料。
 
-- **Domino 管理員 (Domino Administrator):** 建立並啟用 scope，設定具有 client ID 和 secret 的 OAuth 相容應用程式。
+- **Domino 管理員 (Domino Administrator):** 建立並啟用 scope，設定具有 client ID 和密碼 的 OAuth 相容應用程式。
 
 - **Volt MX 管理員 (Volt MX Administrator):** 設定與 Volt Foundry 的中介軟體整合。
 

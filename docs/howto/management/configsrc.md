@@ -21,7 +21,7 @@
 
 2. 點擊 **Config src**。**Configuration** 頁面開啟。
 
-    **Configuration** 頁面包含 **Key** 欄位,顯示設定參數或鍵;**Value** 欄位,顯示各個設定參數或鍵的值;以及 **Source** 欄位,顯示您可以在哪些設定檔中找到設定參數/鍵及其值。
+    **Configuration** 頁面包含 **Key** 欄,顯示設定參數或鍵;**Value** 欄,顯示各個設定參數或鍵的值;以及 **Source** 欄,顯示您可以在哪些設定檔中找到設定參數/鍵及其值。
 
     ![Configuration page](../../assets/images/configsrc.png)
 
@@ -29,7 +29,7 @@
 
 使用以下範例圖片,您可以在位於 `/opt/hcl/keep/resources/config` 目錄中的 `config.json` 檔案中找到設定參數 `AllowJwtMail`。
 
-使用相同的範例圖片,您可以看到設定參數 `AllowLocalMailFile` 在 **Source** 欄位下沒有對應的項目。當您看到這樣的實例時,這意味著您可以在 **Source** 欄位中的前一個檔案項目中找到設定參數。基於此範例,您也可以在位於 `/opt/hcl/keep/resources/config` 目錄中的 `config.json` 檔案中找到設定參數 `AllowLocalMailFile`。
+使用相同的範例圖片,您可以看到設定參數 `AllowLocalMailFile` 在 **Source** 欄下沒有對應的項目。當您看到這樣的實例時,這意味著您可以在 **Source** 欄中的前一個檔案項目中找到設定參數。基於此範例,您也可以在位於 `/opt/hcl/keep/resources/config` 目錄中的 `config.json` 檔案中找到設定參數 `AllowLocalMailFile`。
 
 ![Configuration page](../../assets/images/configsrc.png)
  

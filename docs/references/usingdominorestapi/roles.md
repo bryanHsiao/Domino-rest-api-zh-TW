@@ -10,7 +10,7 @@
 
 ## Domino/Domino REST API 管理員 {: #dominodomino-rest-api-administrator}
 
-此角色建立並啟動 **scope**,定義如何存取資料。還建立(可選)具有 `client_id` 和 `client_secret` 屬性的 OAuth 相容應用程式。這些活動可以使用 Domino REST API 或 Domino REST API GUI 完成。管理員需要對 `KeepConfig.nsf` 資料庫具有 `Editor`(或至少具有 `[KeepAdmin]` 角色的 `Author`)權限。
+此角色建立並啟用 **scope**,定義如何存取資料。還建立(可選)具有 `client_id` 和 `client_secret` 屬性的 OAuth 相容應用程式。這些活動可以使用 Domino REST API 或 Domino REST API GUI 完成。管理員需要對 `KeepConfig.nsf` 資料庫具有 `Editor`(或至少具有 `[KeepAdmin]` 角色的 `Author`)權限。
 
 ## Volt MX 管理員 {: #volt-mx-administrator}
 

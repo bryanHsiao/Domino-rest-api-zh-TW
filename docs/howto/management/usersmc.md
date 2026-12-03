@@ -22,9 +22,9 @@
 
     ![Known users with valid JWT Token page](../../assets/images/mcuser1.png)
 
-    **Known users with valid JWT Token** 頁面包含以下欄位:
+    **Known users with valid JWT Token** 頁面包含以下欄:
     
-    |欄位名稱     |描述|
+    |欄名稱     |描述|
     |:---|:---|
     |User|它以規範格式顯示擁有或曾經擁有有效 JWT 權杖的已知使用者的使用者名稱。|
     |First seen|它顯示已知使用者首次登入 Domino REST API 的日期和時間。</br></br>後續行指示自已知使用者首次登入 Domino REST API 以來經過了多長時間,基於開啟或重新整理 **Users** 標籤後的伺服器時間。|

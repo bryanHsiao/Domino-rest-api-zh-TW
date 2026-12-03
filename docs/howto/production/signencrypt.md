@@ -72,11 +72,11 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
         1. 在左側導航器中點擊 **Clients**。
         2. 找到您先前建立的用戶端的名稱。
 
-    - 取得用戶端金鑰。
+    - 取得用戶端密碼。
 
         1. 點擊 **Clients**,然後選擇您的用戶端。
         2. 點擊 **Credentials** 標籤。
-        3. 在 **Client Secret** 欄位中,點擊 **Copy to clipboard** 圖示將用戶端金鑰複製到剪貼簿。
+        3. 在 **Client Secret** 欄位中,點擊 **Copy to clipboard** 圖示將用戶端密碼複製到剪貼簿。
 
     - 取得基礎 URL。
 
@@ -119,7 +119,7 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
     3. Provider name 可以是任何名稱。例如,您可以稱之為 `keycloak`。
     4. Base URL 是您之前從 Keycloak 取得的 URL,通常格式為 `https://keycloakserver/realms/yourrealm`。
     5. `Client ID` 是您之前從 Keycloak 取得的用戶端名稱。
-    6. `Client secret` 是您之前從 Keycloak 取得的用戶端金鑰。
+    6. `Client secret` 是您之前從 Keycloak 取得的用戶端密碼。
     7. 將 `Client authentication type` 設定為 `Private key JWT`。
     8. 儲存並關閉。
 

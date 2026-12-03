@@ -205,11 +205,11 @@ Scope 設定儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema �
     - **當您的應用程式存取在 `/setup-v1/` URL 路徑中執行寫入操作的端點時，請確保除了 `$DATA` scope 之外還新增 `$SETUP` scope**，以增強與應用程式在使用者授予應用程式存取權限時繼承使用者存取權限相關的存取控制。
     - 如果您想使用 PKCE 或 Proof Key for Code Exchange（授權碼流程的擴充功能，用於防止跨站請求偽造和授權碼注入攻擊），請選取 **use PKCE** 核取方塊。有關 PKCE 如何運作以及如何實作 PKCE 的更多資訊，請參閱[使用 Proof Key for Code Exchange (PKCE) 的授權碼流程](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-### 產生應用程式金鑰 {: #generate-an-app-secret}
+### 產生應用程式密碼 {: #generate-an-app-secret}
 
 !!! note
 
-    這僅適用於使用應用程式金鑰作為驗證方法的應用程式。如果您使用 PKCE 作為驗證方法，則不需要此操作。有關更多資訊，請參閱[應用程式管理](../../../references/usingwebui/appui.md)。
+    這僅適用於使用應用程式密碼作為驗證方法的應用程式。如果您使用 PKCE 作為驗證方法，則不需要此操作。有關更多資訊，請參閱[應用程式管理](../../../references/usingwebui/appui.md)。
 
 點擊新 OAuth 應用程式對應的 **Click to Generate Secret** 文字以產生 **App Secret**。
 

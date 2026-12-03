@@ -17,7 +17,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取權杖。Keycloak 具有�
 ![Keycloak concepts](../../assets/images/KeycloakConcepts.png){: style="height:80%;width:80%"}
 
 - **Realm**: Keycloak 身分管理的起點,包含所有其他元素。
-- **Client**: 每個存取應用程式、用戶端應用程式、單頁應用程式或伺服器應用程式都將有一個用戶端項目。用戶端項目包含應用程式 ID,如果需要,還包含應用程式金鑰。此外,它還分配了映射器和用戶端 scope。
+- **Client**: 每個存取應用程式、用戶端應用程式、單頁應用程式或伺服器應用程式都將有一個用戶端項目。用戶端項目包含應用程式 ID,如果需要,還包含應用程式密碼。此外,它還分配了映射器和用戶端 scope。
 - **Client Scopes**: Domino REST API 中的每個 scope 都將在 Keycloak 中有一個用戶端 scope,因此 Keycloak 管理員可以將它們分配給用戶端。
 - **Mapper**: 設定項目,用於確定用戶端和/或用戶端 scope 中可用的資訊。每個用戶端都有一個獨立於分配的用戶端 scope 的映射器預設項目
 - **Users**: 分配給使用者的標準屬性,例如使用者名稱、名字、姓氏、電子郵件、憑證以及任何自訂屬性。例如,Domino REST API 使用 `CN` 作為 Domino 樣式名稱。
@@ -163,7 +163,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取權杖。Keycloak 具有�
 
          ![general settings screen](../../assets/images/keyclientid.png)
 
-      3. 在 **Capability config** 部分,將 **Client Authentication** 切換為 `off`,然後點擊 **Next**。當它為 ON 時,OIDC 類型設定為機密存取類型。當它為 OFF 時,它設定為公共存取類型。機密用於應用程式伺服器使用 client_id 和 client_secret 存取 Domino REST API,而公共存取用於您無法擁有用戶端金鑰的情況,例如單頁應用程式或行動應用程式直接存取 API,
+      3. 在 **Capability config** 部分,將 **Client Authentication** 切換為 `off`,然後點擊 **Next**。當它為 ON 時,OIDC 類型設定為機密存取類型。當它為 OFF 時,它設定為公共存取類型。機密用於應用程式伺服器使用 client_id 和 client_secret 存取 Domino REST API,而公共存取用於您無法擁有用戶端密碼的情況,例如單頁應用程式或行動應用程式直接存取 API,
 
          ![Capability config screen](../../assets/images/keyconfig.png)
 
@@ -238,7 +238,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取權杖。Keycloak 具有�
 
 ## SPA 應用程式 {: #spa-applications}
 
-SPA(單頁應用程式)或行動用戶端無法保留用戶端金鑰。對於這些,建議使用 Proof Key for Code Exchange (PKCE)(在 [RFC 7636](https://tools.ietf.org/html/rfc7636) 中定義)(閱讀[此介紹](https://auth0.com/docs/flows/authorization-code-flow-with-proof-key-for-code-exchange-pkce)以了解詳細資訊)。Keycloak 中唯一的區別是將 **Client Authentication** 切換為 `off`。
+SPA(單頁應用程式)或行動用戶端無法保留用戶端密碼。對於這些,建議使用 Proof Key for Code Exchange (PKCE)(在 [RFC 7636](https://tools.ietf.org/html/rfc7636) 中定義)(閱讀[此介紹](https://auth0.com/docs/flows/authorization-code-flow-with-proof-key-for-code-exchange-pkce)以了解詳細資訊)。Keycloak 中唯一的區別是將 **Client Authentication** 切換為 `off`。
 
 ![Spa app screen](../../assets/images/keypkce.png)
 

@@ -111,7 +111,7 @@
 
     **改進**
 
-    - 使用 `v1/lists` 端點並將 **columns** 參數設為 *true* 時，會提供欄位是否隱藏的中繼資料。
+    - 使用 `v1/lists` 端點並將 **columns** 參數設為 *true* 時，會提供欄是否隱藏的中繼資料。
     - 從 `setup-v1/design/forms/{formName}` 端點擷取欄位清單時，會額外提供欄位中繼資料，說明 **datetime** 表單欄位顯示的是日期、時間或兩者。
     - 在 **Admin UI** 中將 **datetime** 欄位加入 Form schema 時，會依該欄位在表單上的定義正確設定欄位類型。欄位類型設定如下：
     

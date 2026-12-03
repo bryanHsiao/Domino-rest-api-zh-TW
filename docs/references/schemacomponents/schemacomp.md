@@ -18,7 +18,7 @@ schema 儲存中繼資料、表單定義、視圖定義和代理程式定義。�
 
 - [列出可用的資料庫表單](../usingwebui/schemaui.md#list-database-forms)
 - [新增新表單 schema](../usingwebui/schemaui.md#add-new-form-schema)
-- [啟動表單](../usingwebui/schemaui.md#activate-a-form)
+- [啟用表單](../usingwebui/schemaui.md#activate-a-form)
 - [變更表單設定](../usingwebui/schemaui.md#change-form-configuration)
 
 ## 視圖定義 {: #view-definitions}
@@ -38,7 +38,7 @@ schema 儲存中繼資料、表單定義、視圖定義和代理程式定義。�
 參考資料
 
 - [列出可用的資料庫視圖](../usingwebui/schemaui.md#list-database-views)
-- [啟動視圖](../usingwebui/schemaui.md#activate-a-view)
+- [啟用視圖](../usingwebui/schemaui.md#activate-a-view)
 - [編輯視圖](../usingwebui/schemaui.md#edit-a-view)
 
 ## 代理程式定義 {: #agent-definitions}
@@ -56,7 +56,7 @@ schema 儲存中繼資料、表單定義、視圖定義和代理程式定義。�
 操作指南
 
 - [在 Admin UI 中列出可用的代理程式](../usingwebui/schemaui.md#list-database-agents)
-- [在 Admin UI 中啟動代理程式](../usingwebui/schemaui.md#activate-an-agent)
+- [在 Admin UI 中啟用代理程式](../usingwebui/schemaui.md#activate-an-agent)
 
 參考資料
 

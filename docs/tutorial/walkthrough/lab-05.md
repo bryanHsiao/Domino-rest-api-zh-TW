@@ -45,13 +45,13 @@
 }
 ```
 
-### 生成應用程式金鑰 (App Secret) {: #generate-app-secret}
+### 生成應用程式密碼 (App Secret) {: #generate-app-secret}
 
 - 點擊 **Click to Generate Secret**。
 
     ![Create a secret](img/Secret01.png)
 
-    生成的金鑰將顯示在應用程式上。
+    生成的密碼將顯示在應用程式上。
 
     ![See secret](img/Secret02.png)
 
@@ -72,7 +72,7 @@
 
     **無法再次檢索 App Secrets**。
 
-    一旦您離開顯示 App Secret 的應用程式畫面，生成的金鑰將無法再存取，因為它是使用加鹽雜湊 (salted hashing) 安全儲存的，無法還原為原始形式。
+    一旦您離開顯示 App Secret 的應用程式畫面，生成的密碼將無法再存取，因為它是使用加鹽雜湊 (salted hashing) 安全儲存的，無法還原為原始形式。
 
 ## 如何驗證 {: #how-to-verify}
 
@@ -86,7 +86,7 @@
 - [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
 - 在 Postman 中探索建立/檢索應用程式。
-- 重置金鑰。
+- 重置密碼。
 - 在 Postman 中執行 OAuth dance。
 
 ## 下一步 {: #next-step}

@@ -58,12 +58,12 @@
 2. 新增用戶端憑證。
 
     1. 在 **Manage** 下,選擇 **Certificates &amp; secrets** &rarr; **Client secrets** &rarr; **New client secret**。
-    2. 為您的用戶端金鑰新增描述,並選擇金鑰的到期時間或指定自訂的有效期限。
+    2. 為您的用戶端密碼新增描述,並選擇密碼的到期時間或指定自訂的有效期限。
 
         ![Azure app registration](../../assets/images/entraID22.png){: style="height:70%;width:70%"}
 
     3. 點擊 **Add**。
-    4. 記下用戶端金鑰的 **Value**。離開此頁面後,此金鑰值將不再顯示。
+    4. 記下用戶端密碼的 **Value**。離開此頁面後,此密碼值將不再顯示。
 
         ![Azure app registration](../../assets/images/entraID23.png){: style="height:70%;width:70%"}
 

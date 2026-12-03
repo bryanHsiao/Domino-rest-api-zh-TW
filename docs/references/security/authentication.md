@@ -107,7 +107,7 @@ Domino REST API 中的設定如下:
 
 ## OIDC
 
-OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Entra ID(以前稱為 Azure Active Directory)](../../howto/IdP/configuringAD.md) 或 [Keycloak](../../howto/IdP/configuringKeycloak.md)。它類似於使用 `providerUrl` 時的[外部 JWT/OIDC 提供者設定](#external-jwtoidc-providers),但在內部更遵循 OIDC 語義 - 即,它需要用戶端 ID 和用戶端金鑰。
+OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Entra ID(以前稱為 Azure Active Directory)](../../howto/IdP/configuringAD.md) 或 [Keycloak](../../howto/IdP/configuringKeycloak.md)。它類似於使用 `providerUrl` 時的[外部 JWT/OIDC 提供者設定](#external-jwtoidc-providers),但在內部更遵循 OIDC 語義 - 即,它需要用戶端 ID 和用戶端密碼。
 
 ![OIDC](../../assets/images/DRAPIAuth5.png){: style="height:70%;width:70%"}
 
@@ -144,14 +144,14 @@ OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Ent
 | `active` | **可選** 可設定為 `false` 以暫時停用某些內容而不完全刪除設定。 |
 | `providerURL` | 這是 OIDC 提供者特定的 URL。範例是 Keycloak 常見的形式,Azure 和其他提供者的形式則不同。 |
 | `clientId` | 這是來自 OIDC 提供者的設定用戶端 ID。強烈建議使用 `Domino` 作為用戶端名稱。 |
-| `clientSecret` | 這是來自 OIDC 提供者的產生用戶端金鑰,通常是隨機產生的十六進位字串。 |
+| `clientSecret` | 這是來自 OIDC 提供者的產生用戶端密碼,通常是隨機產生的十六進位字串。 |
 | `userIdentifier` and `userIdentifierInLdapFormat` | **可選** |
 
 ### `oidc` 和 `oidc-idpcat` 之間的差異 {: #differences-between-oidc-and-oidc-idpcat}
 
 一般來說,`oidc` 和 `oidc-idpcat` 實現相同的目標,即使用完整的 OIDC 提供者。使用「oidc-idpcat」變體的優點如下:
 
-- 如果您以前為標準 Domino 設定了 OIDC,您可以重複使用設定的部分,例如將用戶端 ID 和用戶端金鑰放在單個位置。
+- 如果您以前為標準 Domino 設定了 OIDC,您可以重複使用設定的部分,例如將用戶端 ID 和用戶端密碼放在單個位置。
 - 由於 Domino 處理聯繫 OIDC 提供者和快取金鑰,您將受益於該共享快取以及共享診斷(例如,使用 notes.ini 選項在控制台上進行額外記錄)。
 
 !!! note

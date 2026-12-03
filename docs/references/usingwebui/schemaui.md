@@ -109,7 +109,7 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
 
 在 **Schema Management** 頁面上,選擇 schema。預設會顯示 **Database Forms** 分頁,列出所選 schema 的所有表單。
 
-您可以將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動表單。
+您可以將 **Show Active** 切換按鈕切換到開啟位置以僅顯示已啟用表單。
 
 ![List Forms](../../assets/images/ListOfForms2.png){: style="height:80%;width:80%"}
 
@@ -131,36 +131,36 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
     - 建立的自訂表單無法停用,只能刪除。要刪除,請點擊表單狀態旁邊的選單圖示,選擇 **Delete**,然後在確認對話框中點擊 **Yes**。
     - 您可以透過表單名稱旁邊的標記和表單名稱下方的 *custom form* 文字來識別自訂表單。
 
-## 啟動表單 {: #activate-a-form}
+## 啟用表單 {: #activate-a-form}
 
-您可以一次啟動一個表單,也可以同時啟動多個表單。
+您可以一次啟用一個表單,也可以同時啟用多個表單。
 
-=== "啟動特定表單"
+=== "啟用特定表單"
 
-    選擇您要啟動的表單,點擊表單狀態旁邊對應的選單圖示,然後選擇 **Activate**。啟動的表單現在具有 **Active** 狀態。
+    選擇您要已啟用的表單,點擊表單狀態旁邊對應的選單圖示,然後選擇 **Activate**。已啟用的表單現在具有 **Active** 狀態。
 
     !!! tip
 
         要停用表單,請點擊選單圖示並選擇 **Deactivate**。在確認對話框中,點擊 **Yes**。表單現在具有 **Inactive** 狀態。
 
-=== "啟動所有表單"
+=== "啟用所有表單"
 
-    點擊 **Activate All**。所有表單現在都以預設設定啟動,並具有 **Active** 狀態。
+    點擊 **Activate All**。所有表單現在都以預設設定啟用,並具有 **Active** 狀態。
 
     !!! tip
 
-        - 點擊 **Deactivate All** 會停用所有活動表單,並移除您對每個表單所做的所有設定。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
+        - 點擊 **Deactivate All** 會停用所有已啟用表單,並移除您對每個表單所做的所有設定。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
 
         - 點擊 **Deactivate All** 不會停用使用 [Add New Form Schema](#add-new-form-schema) 功能建立的表單。
 
 ## 變更表單設定 {: #change-form-configuration}
 
-1. 在 **Database Forms** 分頁上,點擊對應您要編輯的已啟動表單的鉛筆圖示。
+1. 在 **Database Forms** 分頁上,點擊對應您要編輯的已啟用表單的鉛筆圖示。
 
     ![Database forms](../../assets/images/dbforms.png)
 
     !!!note
-        點擊對應非活動表單的鉛筆圖示會顯示 **Activate Form** 對話框,要求您確認啟動表單。如果您點擊 **OK**,表單將被啟動,您將被導向到表單 **Access Mode** 頁面。
+        點擊對應未啟用表單的鉛筆圖示會顯示 **Activate Form** 對話框,要求您確認啟用表單。如果您點擊 **OK**,表單將被啟用,您將被導向到表單 **Access Mode** 頁面。
 
     **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 
@@ -242,7 +242,7 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
 
 ## 新增模式 {: #add-a-mode}
 
-1. 在 **Database Forms** 分頁上,點擊對應您要新增模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
+1. 在 **Database Forms** 分頁上,點擊對應您要新增模式的已啟用表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 2. 點擊 **Add Mode**。
 3. 在 **Add New Mode** 對話框中,輸入新模式的名稱並點擊 **Save**。新模式已新增到 `Mode` 列表中。
 
@@ -257,7 +257,7 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
 
 使用 **Clone Mode** 根據同一 schema 中的現有模式新增新模式。
 
-1. 在 **Database Forms** 分頁上,點擊對應您要複製模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
+1. 在 **Database Forms** 分頁上,點擊對應您要複製模式的已啟用表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 2. 從 **Mode** 下拉列表中,選擇您要複製的模式,例如 `default` 模式。
 3. 點擊 **Clone Mode**。
 4. 在 **Clone <mode name\>** 對話框中,輸入模式的名稱並點擊 **Save**。
@@ -270,7 +270,7 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
 
 使用此功能查看所選表單模式之間的差異。要使用此功能,您的所選表單中必須至少有兩個模式。
 
-1. 在 **Database Forms** 分頁上,點擊對應您要比較模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
+1. 在 **Database Forms** 分頁上,點擊對應您要比較模式的已啟用表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 2. 點擊 **Open Mode Compare**。**Mode Compare - <form name\>** 頁面開啟。
 3. 從比較欄中的下拉列表中選擇要比較的模式。顯示比較結果。
 
@@ -293,29 +293,29 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
 
     !!! tip
 
-        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動視圖。
+        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示已啟用視圖。
 
     ![List Views](../../assets/images/ListOfViews1.png){: style="height:80%;width:80%"}
 
-## 啟動視圖 {: #activate-a-view}
+## 啟用視圖 {: #activate-a-view}
 
-您可以一次啟動一個視圖,也可以同時啟動多個視圖。
+您可以一次啟用一個視圖,也可以同時啟用多個視圖。
 
-=== "啟動特定視圖"
+=== "啟用特定視圖"
 
-    選擇您要啟動的視圖,然後點擊 **Status** 下對應的 **Active** 選項。
+    選擇您要啟用的視圖,然後點擊 **Status** 下對應的 **Active** 選項。
 
     !!! tip
 
         點擊對應視圖的 **Inactive** 選項會停用該視圖。在 **Reset Views Columns** 對話框中,點擊 **Yes** 確認停用視圖。
 
-=== "啟動所有視圖"
+=== "啟用所有視圖"
 
     點擊 **Activate All**。
 
     !!! tip
 
-        點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有設定。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
+        點擊 **Deactivate All** 會停用所有已啟用視圖,並移除您對每個視圖所做的所有設定。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
 
 ## 編輯視圖 {: #edit-a-view}
 
@@ -328,29 +328,29 @@ Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔�
 
     !!! tip
 
-        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動代理程式。
+        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示已啟用代理程式。
 
     ![List Agents](../../assets/images/ListOfAgents.png){: style="height:80%;width:80%"}
 
-## 啟動代理程式 {: #activate-an-agent}
+## 啟用代理程式 {: #activate-an-agent}
 
-您可以一次啟動一個代理程式,也可以同時啟動多個代理程式。
+您可以一次啟用一個代理程式,也可以同時啟用多個代理程式。
 
-=== "啟動代理程式"
+=== "啟用代理程式"
 
-    選擇您要啟動的代理程式,然後點擊 **Status** 下對應的 **Active** 選項。
+    選擇您要啟用的代理程式,然後點擊 **Status** 下對應的 **Active** 選項。
 
     !!! tip
 
         點擊對應代理程式的 **Inactive** 選項會停用該代理程式。
 
-=== "啟動所有代理程式"
+=== "啟用所有代理程式"
 
     點擊 **Activate All**。
 
     !!! tip
     
-        點擊 **Deactivate All** 會停用所有活動代理程式。在 **Reset ALL Agents** 對話框中,點擊 **Yes** 確認停用所有代理程式。
+        點擊 **Deactivate All** 會停用所有已啟用代理程式。在 **Reset ALL Agents** 對話框中,點擊 **Yes** 確認停用所有代理程式。
 
 ## 查看來源 {: #view-source}
 

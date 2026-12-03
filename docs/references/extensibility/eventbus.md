@@ -70,7 +70,7 @@ EventBus 使用標頭值來傳輸中繼資料。
 - db: 請求資料庫的 Domino REST API 別名名稱(Quattro 為 `MAIL`)
 - jwtclaim: 使用者進行身分驗證的 JWT 字串
 - appId: (可選) 呼叫伺服器應用程式的 ID
-- appSecret: (可選) 呼叫伺服器應用程式的金鑰
+- appSecret: (可選) 呼叫伺服器應用程式的密碼
 - operationId: OpenApiSpec 中定義的 `operationId`
 - replyAddress: 處理器將監聽回覆的位址
 
