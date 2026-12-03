@@ -14,7 +14,7 @@ Domino REST API 預設不會將任何資料庫公開給 HTTP(S)。為 REST 存�
 
     勇敢的開發人員可以使用 Domino designer 來建立或更新 schema。如果您手動修改 schema,請確保重新整理 schema 快取,詳細資訊請參閱 [**Domino REST API task**](../../references/usingdominorestapi/restapitask.md#domino-rest-api-task-commands)。
 
-2. **將 schema 連結到 scope** scope 配置儲存在 `KeepConfig.nsf` 資料庫中。`scope` 和 `schema` 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 `dataSource` 的值。您可以使用 API 或 Admin UI 建立 scope。
+2. **將 schema 連結到 scope** scope 配置儲存在 `KeepConfig.nsf` 資料庫中。`scope` 和 `schema` 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 `dataSource` 的值。您可以使用 API 或 **Admin UI** 建立 scope。
 
 3. 可選 **建立 OAuth 應用程式** 當您使用 Domino REST API 作為您的 IdP 時,您可以建立一個或多個可以存取一個或多個已定義 scope 的 OAuth 應用程式。
 
@@ -26,41 +26,41 @@ schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、�
 
 ![From DB to schema to scope](../../assets/images/KeepSchemaToApp.png)
 
-雖然 Admin UI 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。
+雖然 **Admin UI** 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。
 
 ## Schema 元件
 
 <!-- prettier-ignore -->
 !!! tip 
+
     參考在您的伺服器上執行的 OpenAPI 規範。它是您部署的 Domino REST API 版本可用的 API 的完整參考指南。
 
 高層級項目包含一些屬性以及可用的表單、視圖和代理程式的集合:
 
 ![High Level schema components](../../assets/images/SchemaTopLevel.png)
 
-| 項目                       | 描述                                                                              |
-| --------------------------- | ---------------------------------------------------------------------------------------- |
-| **schemaName**              | 內部名稱,與 Domino 設計中的 JSON 檔案名稱相符                               |
-| **description**             | 在 Admin UI 中可見                                                                       |
-| **nsfPath**                 | 相對於資料目錄的 nsf 路徑                                                   |
-| **iconName**                | UI 中使用的圖示名稱(固定集)。替代 `icon` 可以包含 Base64 svg |
-| **isActive**                | API 現在可以使用嗎                                                                  |
-| **requireRevisionToUpdate** | 防止覆蓋衝突的措施                                                   |
-| **allowDecryption**         | 當使用者也有權限時,解密文件                                |
-| **formulaEngine**           | domino(目前唯一選項)                                                             |
-| **openAccess**              | true - 當使用者具有 $DATA scope 時允許存取,false: 需要確切的 scope                |
-| **allowCode**               | 執行提供的外部程式碼                                                               |
-| **dqlAccess**               | 允許 DQL 查詢                                                                        |
-| **dqlFormula**              | 具有 @True/@False 結果的 Domino 公式,用於限制 DQL 查詢存取的使用              |
-| **views**                   | 可用視圖的集合                                                            |
-| **agents**                  | 可用代理程式的集合                                                           |
-| **forms**                   | 可用表單的集合                                                            |
-| **formAliases**             | 定義的別名以避免重複定義                                           |
+| 項目 | 描述 |
+| --- | ---- |
+| **schemaName** | 內部名稱,與 Domino 設計中的 JSON 檔案名稱相符 |
+| **description** | 在 **Admin UI** 中可見 |
+| **nsfPath** | 相對於資料目錄的 NSF 路徑 |
+| **iconName** | UI 中使用的圖示名稱(固定集)。替代 `icon` 可以包含 Base64 SVG |
+| **isActive** | API 現在可以使用嗎 |
+| **requireRevisionToUpdate** | 防止覆蓋衝突的措施 |
+| **allowDecryption** | 當使用者也有權限時,解密文件 |
+| **formulaEngine** | domino |
+| **openAccess** | true - 當使用者具有 $DATA scope 時允許存取,false: 需要確切的 scope |
+| **allowCode** | 執行提供的外部程式碼 |
+| **dqlAccess** | 允許 DQL 查詢 |
+| **dqlFormula** | 具有 @True/@False 結果的 Domino 公式,用於限制 DQL 查詢存取的使用 |
+| **views** | 可用視圖的集合 |
+| **agents** | 可用代理程式的集合 |
+| **forms** | 可用表單的集合 |
+| **formAliases** | 定義的別名以避免重複定義 |
 
 ### Views
 
-描述名稱、別名(如果有)和視圖設計元素的 UNID 的項目陣列。
-視圖將顯示包含的所有欄位。
+描述名稱、別名(如果有)和視圖設計元素的 UNID 的項目陣列。視圖將顯示包含的所有欄位。
 
 ![Schema component View](../../assets/images/SchemaView.png)
 
@@ -72,26 +72,26 @@ schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、�
 
 form 陣列具有包含 2 個元素的 Form 項目:
 
-- **formName**: 理想情況下是儲存在「`Form`」項目中的值。由 `formAliases` 元素提供的別名解析
-- **formModes**: 表單的命名 schema,定義欄位和存取條件。表單需要至少一個 FormMode 才能在 Domino REST API 上使用文件。有三個具有特殊含義的模式名稱:
-  - **default** : Domino REST API schema 中的第一個(也是最後一個)formMode
-  - **odata** : 存取 Domino REST API 的 OData 端點時使用的模式
-  - **dql** : 執行 DQL 查詢時使用的模式
+- **formName** 是儲存在「`Form`」項目中的值。由 `formAliases` 元素提供的別名解析
+- **formModes** 是表單的命名 schema,定義欄位和存取條件。表單需要至少一個 FormMode 才能在 Domino REST API 上使用文件。有三個具有特殊含義的模式名稱:
+  - **default** 是 Domino REST API schema 中的第一個(也是最後一個)formMode。
+  - **odata** 是存取 Domino REST API 的 OData 端點時使用的模式。
+  - **dql** 是執行 DQL 查詢時使用的模式。
 
 ![Schema component View](../../assets/images/SchemaFormMode.png)
 
-| 項目               | 描述                                                                                                    |
-| ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| modeName            | 小寫字母,用於 URL 定址                                                                      |
-| fields              | 定義欄位屬性的 KeepFields 陣列(見下文)                                                      |
-| readAccessFormula   | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於讀取存取    |
-| writeAccessFormula  | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於寫入存取   |
-| deleteAccessFormula | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於刪除存取  |
-| required            | 在建立或更新時必須提供的欄位名稱陣列。這裡遵循 JSON schema 規範 |
+| 項目 | 描述 |
+| :--- | :--- |
+| modeName | 小寫字母,用於 URL 定址 |
+| fields | 定義欄位屬性的 KeepFields 陣列(見下文) |
+| readAccessFormula | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於讀取存取 |
+| writeAccessFormula | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於寫入存取 |
+| deleteAccessFormula | 需要計算為 @True/@False 的 Domino 公式,以確定此模式是否可用於刪除存取 |
+| required | 在建立或更新時必須提供的欄位名稱陣列。這裡遵循 JSON schema 規範 |
 
 ## 存取公式
 
-存取公式的可用性遵循典型的 Notes 開發模式,其中操作根據公式條件(又稱 HideWhen 公式)呈現。通常,這些公式包括對使用者名稱、角色或群組成員資格以及項目值(如 `Status` 或 `Approver`)的引用
+存取公式的可用性遵循典型的 Notes 開發模式,其中操作根據公式條件(又稱 `HideWhen` 公式)呈現。通常,這些公式包括對使用者名稱、角色或群組成員資格以及項目值(如 `Status` 或 `Approver`)的引用
 
 ## Domino REST API Fields
 
@@ -99,17 +99,17 @@ form 陣列具有包含 2 個元素的 Form 項目:
 
 ![Domino REST API Fields](../../assets/images/SchemaKeepFields.png)
 
-| 項目       | 描述                                                        |
-| ----------- | ------------------------------------------------------------------ |
-| name        | 映射到項目名稱的欄位名稱                                    |
-| type        | [JSON](https://www.json.org/json-en.html) 允許的類型     |
-| items       | 當 type = `array` 時,包含陣列項目的 type/format 的項目      |
-| format      | [JSON schema](https://json-schema.org) 中指定的資料格式 |
-|             | 加上 Notes 特定的 `names`、`authors`、`readers`  |
-| readyOnly\* | 欄位值可以讀取,但不能寫入                           |
-| writeOnly\* | 欄位值可以寫入,但不能讀取                           |
-|             | \* 一次只能將一個設定為 true                              |
-| fieldGroup  | 允許將一組多值分組為記錄                 |
+| 項目 | 描述 |
+| --- | ---- |
+| name | 映射到項目名稱的欄位名稱 |
+| type | [JSON](https://www.json.org/json-en.html) 允許的類型 |
+| items | 當 type = `array` 時,包含陣列項目的 type/format 的項目 |
+| format | [JSON schema](https://json-schema.org) 中指定的資料格式,加上 Notes 特定的 `names`、`authors`、`readers` |
+| readyOnly[^1] | 欄位值可以讀取,但不能寫入 |
+| writeOnly[^1] | 欄位值可以寫入,但不能讀取 |
+| fieldGroup | 允許將一組多值分組為記錄 |
+
+[^1]: 一次只能將一個設定為 true。
 
 ## FieldGroups
 
@@ -158,7 +158,7 @@ form 陣列具有包含 2 個元素的 Form 項目:
 
 ### Form aliases
 
-form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。Admin UI 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束
+form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。**Admin UI** 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束
 
 ### 範例 Schema
 
@@ -166,9 +166,9 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
 
 ## 透過 Schema 和 Scope 啟用資料庫
 
-按照教學中的說明了解如何使用 [Admin UI](../../tutorial/adminui.md) 或 [Postman 或 curl](../../tutorial/postmancurl.md) 執行此操作。
+按照教學中的說明了解如何使用 [**Admin UI**](../../tutorial/adminui.md) 或 [Postman 或 curl](../../tutorial/postmancurl.md) 執行此操作。
 
-值得注意的是,您可以使用 Admin UI 執行的所有操作也可以使用 Postman、curl 或任何類似工具來完成。
+值得注意的是,您可以使用 **Admin UI** 執行的所有操作也可以使用 Postman、curl 或任何類似工具來完成。
 以下是執行資料庫和應用程式管理的其他操作的一些範例,例如新增資料庫、列出視圖、代理程式和表單,以及列出和新增應用程式。
 
 一組 API 請求稱為集合。每個集合可能有子資料夾和多個請求。請求 URL 或端點用於識別 API 將與之通訊的連結。
@@ -541,8 +541,8 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
 
 ![ListViews](../../assets/images/listviews.png)
 
+??? note "cURL 程式碼片段"
 
-???note "cURL 程式碼片段"
     ```bash
     curl --location --request GET 'localhost:8880/api/v1/lists?dataSource=demo' \
     --header 'Authorization: Bearer $Bearer' \
@@ -679,4 +679,3 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
       "status": "isActive"
     }'
     ```
-

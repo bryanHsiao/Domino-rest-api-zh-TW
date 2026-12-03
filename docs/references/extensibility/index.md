@@ -27,16 +27,16 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 - Java 技能,良好的技能
 - 了解 OpenAPI(我喜歡 [APIGit](https://apigit.com/) 作為工具)
 - 熟悉 Domino
-- IDE。我們的團隊使用 VSCode、IntelliJ 或 Eclipse
-- 可選,但強烈建議:容器(又名 Docker)技能
+- IDE,例如 VSCode、IntelliJ 或 Eclipse
+- 可選,但強烈建議:容器技能
 
 ## 規劃您的擴展
 
 有三個起點可以編寫擴展(複雜性遞增):
 
-- 建立自訂 [RichText 處理器](../../references/richtextension.md)(每個人對 RichText 都有自己的看法,所以我們建立了一個擴展點)
-- 建立您自己的 API 端點。例如,您想要一個用於批准的端點 `/api/v1-workflow/approve`。
-- 建立可以執行任何操作的自訂 [Verticle](https://vertx.io/docs/vertx-core/java/#_verticles),例如定期呼叫 Web 服務。
+- 建立自訂 [RichText 處理器](../../references/richtextension.md)
+- 建立您自己的 API 端點,例如用於批准的端點:`/api/v1-workflow/approve`。
+- 使用可以執行任何操作的自訂 [Verticle](https://vertx.io/docs/vertx-core/java/#_verticles),例如定期呼叫 Web 服務。
 
 ### RichText 處理器
 
@@ -64,7 +64,3 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 ## 教學
 
 [教學](../../tutorial/extensibility/index.md)引導您完成基礎批准服務的範例,該服務可以在多個資料相容的資料庫上工作。
-
-<!--## Let's connect
-
-"feedback.md"-->

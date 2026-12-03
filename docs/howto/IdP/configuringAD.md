@@ -2,18 +2,172 @@
 
 ## 關於此任務
 
-這些程序將指導您將 Microsoft Entra ID(以前稱為 Azure Active Directory)配置為 IdP。Microsoft Entra ID 對 JWT 相容性有自己的想法:
+這些程序將指導您將 Microsoft Entra ID(以前稱為 Azure Active Directory)配置為 IdP。
 
-- `aud` 屬性固定為應用程式的 ID,而不是像通常那樣固定為目標系統的 URL。
-- 沒有 `scope` 屬性,而是使用 `scp` 來描述請求的範圍。
+## 客戶端 ID
 
---8<-- "onclientids.md"
+將 Microsoft Entra ID 配置為外部身分提供者(IdP)時,您必須指定客戶端 ID。此值必須與您在 Microsoft Entra ID 中配置的客戶端應用程式的應用程式(客戶端)ID 相符。
 
+此處所述的客戶端 ID 僅適用於 Domino REST API 伺服器。要支援 **Admin UI** 和 Office Forms Based Authentication (OFBA),需要另外的客戶端 ID(應用程式註冊)。
+
+要進一步了解如何為 **Admin UI** 或 Office Forms Based Authentication (OFBA) 配置 Microsoft Entra ID,請參閱相關主題:
+
+- [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
+
+- [為 Admin UI 登入設定外部 IdP](adminuiidp.md)
+
+<!--8<-- "onclientids.md"-->
+
+## Azure 入口網站中的配置
+
+### 註冊應用程式
+
+1. 前往 [Azure 入口網站](https://portal.azure.com "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} 並登入。
+
+    !!! tip
+
+        確認您位於正確的目錄。選擇 Azure 入口網站右上角的個人資料圖示,然後選擇 **Switch directory**。請使用位於您打算註冊應用程式之目錄中的帳戶。
+
+2. 在 **Microsoft Entra ID** 中,選擇 **App registrations**,然後選擇 **New registration**。
+3. 在 **App registrations** 頁面上,輸入下表所述的應用程式註冊詳細資訊。
+
+      |表單輸入名稱|描述|
+      |:---|:---|
+      |Name|輸入應用程式的描述性名稱。|
+      |Supported account types|選擇可以登入的對象。|
+      |Redirect URI|指定驗證回應應傳送到的位置。<br/><br/>選擇 **Web** 作為平台,並使用 `{{origin}}/redirect/` 作為 Redirect URI。<br/>其中:`{{origin}}` 是範本預留位置,代表託管 Domino REST API 伺服器的基礎 URL。<br/><br/>如果您不確定要使用什麼值,請使用 `http://localhost:8080/redirect/`。您可以稍後在 **Authentication** 頁面上變更。|
+
+      ![Azure app registration](../../assets/images/entraID1.png){: style="height:70%;width:70%"}
+
+4. 點擊 **Register**。
+
+註冊完成後,您會看到 **Overview** 頁面。請記下顯示的值,配置應用程式時可能會用到。
+
+![Overview page](../../assets/images/entraID2.png){: style="height:70%;width:70%"}
+
+### 新增客戶端憑證
+
+1. 在 **Manage** 下,選擇 **Certificates &amp; secrets** &rarr; **Client secrets** &rarr; **New client secret**。
+2. 為您的客戶端密鑰新增描述,並為密鑰選擇到期時間或指定自訂的有效期限。
+
+      ![Azure app registration](../../assets/images/entraID4.png){: style="height:70%;width:70%"}
+
+3. 點擊 **Add**。
+4. 記錄客戶端密鑰的 Value。離開此頁面後,此密鑰值將不再顯示。
+
+      ![Azure app registration](../../assets/images/entraID5.png){: style="height:70%;width:70%"}
+
+### 新增範圍
+
+1. 在 **Manage** 下,選擇 **Expose an API**。
+2. 在頁面頂端,選擇 **Application ID URI** 旁邊的 **Add**。
+
+      預設值為 `api://<application-client-id>`。App ID URI 會作為您在 API 程式碼中參照之範圍的前置詞,而且必須是全域唯一的。
+
+      ![Azure app registration](../../assets/images/entraID3.png){: style="height:70%;width:70%"}
+
+3. 點擊 **Save**。
+
+    !!! note
+
+        如果您的應用程式已有 **Application ID URI**,而您想要新增範圍,請略過前一個步驟,點擊 **Add a scope** 開啟 **Add a scope** 窗格。
+
+4. 點擊 **Add a scope**,在 **Add a scope** 窗格中指定範圍的屬性,然後點擊 **Add scope**。
+
+      確保管理員和使用者可以同意,並且範圍設定為 **Enabled**。有關 Domino REST API 中範圍的更多資訊,請參閱[範圍參考](../../references/schemacomponents/scopes.md)和[範圍主題指南](../../topicguides/understanding.md#databases-schemas-and-scopes)。
+
+      ![Azure app registration](../../assets/images/entraID6.png){: style="height:70%;width:70%"}
+
+5. 重複上述步驟以新增所需的範圍。
+
+    !!! tip
+
+        如果您打算使用 Microsoft Entra ID 作為登入 **Admin UI** 的 IdP,則必須新增 `$SETUP` 範圍。
+
+下面的範例圖片顯示新增範圍後的樣子。
+
+![Azure app registration](../../assets/images/entraID7.png){: style="height:70%;width:70%"}
+
+### 配置 API 權限
+
+1. 在 **Manage** 下,選擇 **API permissions**。**API permissions** 頁面隨即開啟,其中已配置 `User.Read` 權限。
+
+      ![Azure app registration](../../assets/images/entraID20.png){: style="height:70%;width:70%"}
+
+2. 點擊 **Add a permission**。**Request API permissions** 窗格隨即開啟。
+3. 選擇 **APIs my organization uses** 頁籤,然後從清單中選擇應用程式。
+
+      ![Azure app registration](../../assets/images/entraID8.png){: style="height:70%;width:70%"}
+
+4. 在 **Select permissions** 下,選擇所需的範圍,然後點擊 **Add permissions**。
+
+      ![Azure app registration](../../assets/images/entraID9.png){: style="height:70%;width:70%"}
+
+      新增權限後,您應該會在 **API permissions** 頁面的 **Configured permissions** 下看到所選權限。
+
+5. 點擊 **Grant admin consent for {your tenant}**,為應用程式配置的權限授予管理員同意。
+6. 在 **Grant admin consent confirmation** 對話方塊中,點擊 **Yes**。
+
+      授予同意後,需要管理員同意的權限會顯示為已授予同意。
+
+      ![Azure app registration](../../assets/images/entraID10.png){: style="height:70%;width:70%"}
+
+### 指派擁有者
+
+1. 在 **Manage** 下,選擇 **Owners**,然後選擇 **Add owners**。**Owners** 窗格隨即開啟。
+2. 搜尋並選擇您想要成為應用程式擁有者的使用者帳戶。
+
+      ![Azure app registration](../../assets/images/entraID11.png){: style="height:70%;width:70%"}
+
+3. 點擊 **Select**,將您選擇的使用者帳戶新增為應用程式擁有者。
+
+### 檢查驗證
+
+1. 在 **Manage** 下,選擇 **Authentication**。
+2. 在 **Redirect URI configuration** 頁籤上:
+
+      - 確保您為本地開發指定了 localhost,並為您的測試、預備和/或生產系統指定了基於 https 的 URL。
+      - 使用 `{{origin}}/redirect/` 作為 Redirect URI。`{{origin}}` 是範本預留位置,代表託管 Domino REST API 伺服器的基礎 URL。
+
+      ![Azure app registration](../../assets/images/entraID12.png){: style="height:70%;width:70%"}
+
+3. 在 **Supported accounts** 頁籤上,確認已選擇正確的支援帳戶類型。
+4. 在 **Settings** 頁籤上,確認已選擇 **Access token**。
+
+      ![Azure app registration](../../assets/images/entraID13.png){: style="height:70%;width:70%"}
+
+5. 如果您做了任何變更,請點擊 **Save**。
+
+### 調整應用程式清單
+
+1. 在 **Manage** 下,選擇 **Manifest**。基於 Web 的清單編輯器開啟,允許您編輯清單。
+2. 將 `accessTokenAcceptedVersion` 的值從 `null` 變更為 `2`,然後點擊 **Save**。
+
+=== "變更前"
+
+      ![Azure app registration](../../assets/images/configuringAD-16.png){: style="height:50%;width:50%"}
+
+=== "變更後"
+
+      ![Azure app registration](../../assets/images/configuringAD-17.png){: style="height:50%;width:50%"}
+
+### 檢查應用程式端點
+
+1. 在 **Manage** 下,選擇 **Overview**。
+2. 選擇頂端選單中的 **Endpoints** 以開啟 **Endpoints** 頁面,其中顯示應用程式的驗證端點。記下以下端點:
+
+      - `OpenID Connect metadata document`
+      - `OAuth 2.0 authorization endpoint (v2)`
+      - `OAuth 2.0 token endpoint (v2)`
+
+![Azure app registration](../../assets/images/entraID14.png){: style="height:70%;width:70%"}
+
+<!--
 ## Azure 中的配置
 
 ### 註冊應用程式
 
-1. 導航到 [Azure Portal](https://portal.azure.com){: target="_blank"} 進行登入,然後選擇 **App registrations**。
+1. 導航到 [Microsoft Azure Portal](https://portal.azure.com){: target="_blank"} 進行登入,然後選擇 **App registrations**。
 
       ![Azure landing page](../../assets/images/configuringAD-01.png)
 
@@ -27,7 +181,7 @@
 
 !!! tip
 
-    如果您不確定重新導向 URL,請使用 `http://localhost:8080/redirect`。您可以稍後在應用程式頁面的 **Authentication** 中變更此設定。
+    如果您不確定重新導向 URL,請使用 `http://localhost:8080/redirect/`。您可以稍後在 **Authentication** 頁面上變更此設定。
 
 ### 新增憑證
 
@@ -133,22 +287,24 @@
 - OAuth 2.0 authorization endpoint (v2)
 - OAuth 2.0 token endpoint (v2)
 
+-->
+
 ## Domino REST API 中的配置
 
-1. 在目錄 `[notesdata]/keepconfig.d` 中建立 [json](https://www.json.org/json-en.html) 檔案。
+1. 在 `keepconfig.d` 目錄中建立 [JSON](https://www.json.org/json-en.html) 檔案。
 
-      您可以選擇檔案名稱,只要您將自己限制在數字和 ASCII 字母(`[0-9a-zA-Z]+`)。我們建議使用 `AzureAD01.json`,與您在下面的 json 資料中使用的值相同。
+      JSON 檔案請使用能顯示其用途的檔案名稱。確保檔案名稱只包含數字和 ASCII 字母(`[0-9a-zA-Z]+`)。
 
-2. 將以下內容新增到 json 檔案中。
+2. 將以下內容新增到 JSON 檔案中。
 
       ```json
       {
             "jwt": {
                   "AzureIdP": {
                         "active": true,
-                        "providerUrl": "https://login.microsoftonline.com/[your-tennantid-here]/v2.0/.well-known/openid-configuration",
-                        "aud": "[your-client-id-here]",
-                        "iss": "https://sts.windows.net/[your-tennantid-here]/",
+                        "providerUrl": "[value of the OpenID Connect metadata document endpoint]",
+                        "aud": "[value of the Application (client) ID]",
+                        "iss": "[iss value]",
                         "algorithm": "RS256"
                   }
             }
@@ -157,12 +313,18 @@
 
       備註:
 
-      - `AzureAD01` 不是固定值。選擇任何能讓您清楚的值。也使用該值作為檔案名稱。
-      - `aud` 參數是[新增憑證](#新增憑證)中的應用程式 ID。
-      - `iss` 參數可能與 `openid-configuration` 報告的不同。比較這些值。已注意到 URL 從 `https://login.microsoftonline.com/[your-tennantid-here]/v2.0` 變更為 `https://sts.windows.net/[your-tennantid-here]/`,如果是這樣,您需要在此處指定它。
+      - `AzureIdP` 不是固定值。選擇任何能讓您清楚的值。您也可以將它用作檔案名稱。
+      - `providerUrl` 參數應為 `OpenID Connect metadata document` 端點的值。
+      - `aud` 參數應為 **Application (client) ID** 的值,可在 Azure 入口網站中該應用程式的 **Overview** 頁面上查看。
+      - `iss` 參數應為去掉 `/.well-known/openid-configuration` 後綴的 `OpenID Connect metadata document` 端點值。
+
+           您也可以將 `OpenID Connect metadata document` 端點值貼到瀏覽器中並查看 `issuer` 鍵,來確認 `iss` 參數的值。issuer 鍵的值就是 `iss` 參數要使用的值。
+
+           ![Azure app registration](../../assets/images/entraID15.png){: style="height:70%;width:70%"}
+
       - 目前,Azure AD 不會在 `jwks_uri` 中返回 `alg` 聲明。您必須在此處指定它。
 
-3. 重新啟動 Domino REST API。
+3. 儲存變更並重新啟動 Domino REST API。
 
 !!! danger "Azure AD / Entra ID 是一個移動目標"
 
@@ -177,7 +339,7 @@
 2. 解壓縮 zip 檔案。
 3. 導航到目錄並使用以下命令執行 Web 伺服器:
 
-    !!! note "需要 NodeJS"
+    !!! note
 
         您需要安裝當前的 [NodeJS](https://nodejs.org/en) 版本。
 
@@ -186,7 +348,7 @@
     node server.js
     ```
 
-    !!! warning "不要在生產環境中使用此程式碼"
+    !!! warning
 
         **不要**在生產環境中使用此程式碼。
 
@@ -194,10 +356,11 @@
 
     ![Azure app registration](../../assets/images/configuringAD-20.png){: style="height:70%;width:70%"}
 
-!!! note "包含應用程式 ID URI"
+!!! note
 
-    當您指定範圍時,您需要在測試表單中包含「包含應用程式 ID URI」。URI 將從生成的 JWT 令牌中剝離。
-    因此,要在 JWT 中獲得 `scp : "$DATA MAIL demo"`,您必須指定 `api://dominorest/$DATA api://dominorest/MAIL api://dominorest/demo`,其中 `api://dominorest` 是您指定為 **Application ID URI** 的任何內容。
+    指定範圍時,請在測試表單中包含 **Include the Application ID URI**。URI 會從產生的 JWT 權杖中移除。
+
+    因此,要在 JWT 中獲得 `scp : "$DATA MAIL demo"`,請指定 `api://dominorest/$DATA api://dominorest/MAIL api://dominorest/demo`,其中 `api://dominorest` 是您指定為 **Application ID URI** 的任何內容。
 
 Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,但您想要欣賞授權碼。當您點擊 **Exchange token** 時,ExpressJS 伺服器會將程式碼交換為 JWT 並返回配置的端點清單作為範例。您無法僅使用瀏覽器執行此操作,[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) 會阻止它。
 
@@ -207,9 +370,11 @@ Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,�
 
 ![Azure app registration](../../assets/images/configuringAD-22.png){: style="height:70%;width:70%"}
 
-## 疑難排解
+## JWT 和 IdP 疑難排解
 
-當目標柱已移動時,疑難排解設定的一些提示:
+--8<-- "jwttroubleshoot.md"
+
+<!--當目標柱已移動時,疑難排解設定的一些提示:
 
 - 抓取 JWT 令牌並將其貼到 [JWT.io](https://jwt.io) 網站以解碼 JSON 有效負載。
 
@@ -217,7 +382,20 @@ Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,�
 - 將 JWT 令牌中的 `iss` 值與 `openid-configuration` 端點中的 `issuer` 值進行比較。如果它們不匹配,您需要將 `iss` 新增到您在 `keepconfig.d` 中建立或編輯的 JSON 配置檔案中。
 - 將 JWT 令牌中的 `aud` 值與配置檔案的 `aud` 值進行比較。如果不同,請調整配置檔案。
 - 檢查 `scp`,這是 Microsoft 對 `scope` 的「替代方案」,並確保它具有與 Admin UI 中應用程式配置中的設定相符的預期值。調整 DRAPI 應用程式(Admin UI)或您的 AzureAD IdP 設定中的範圍。
+-->
+## 其他資訊
 
+Microsoft Entra ID 遵循 OAuth 2.0 和 OpenID Connect 標準,但對 JWT 聲明使用了一些 Microsoft 特有的慣例:
+
+- `aud` 聲明用來識別目標 API,通常設定為應用程式 ID、App ID URI(例如 `api://<client-id>`)或資源 URL。
+- 存取權杖不使用 `scope` 聲明,而是使用 `scp` 聲明來表示委派的權限。
+
+<!--
+Microsoft Entra ID 對 JWT 相容性有自己的想法:
+
+- `aud` 屬性固定為應用程式的 ID,而不是像通常那樣固定為目標系統的 URL。
+- 沒有 `scope` 屬性,而是使用 `scp` 來描述請求的範圍。
+-->
 ## 沖洗並重複
 
 - [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)

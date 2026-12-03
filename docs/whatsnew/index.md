@@ -7,13 +7,56 @@ hide:
 
 最新消息包含有關 Domino REST API 的最新功能、改進、修復和變更的資訊,其中包括重大變更。請仔細閱讀。
 
-!!! note "重要"
+!!! warning "重要"
 
     請務必透過檢查[已棄用的功能](../references/deprecated.md)來了解當前和早期版本中已棄用的功能。
 
-## Domino REST API v1.1.6
+## Domino REST API v1.1.8
 
 ???+ info "版本摘要"
+
+    發布日期: 2026 年 9 月 14 日
+
+    !!! danger "如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關[使用 Regex 的 CORS](v1.1.3.md#cors-is-now-using-regex) 的重要資訊。"
+
+    - **3** 項實驗性功能
+    - **5** 項新功能
+    - **23** 項改進
+    - **2** 項已解決的問題
+    <!-- **0** New features-->
+    <!-- **0** Breaking change-->
+    <!-- **X** Preview features-->
+
+    !!! warning "補充說明"
+
+        Domino REST API v1.1.8 發布後發現一個問題:連接到架構的範圍,可能會在 **Admin UI** 的架構圖塊上顯示紅點而非綠點,錯誤地表示範圍與架構之間的連接無法正常運作。
+
+        這是 **Admin UI** 中**僅限視覺上的問題**。底層 API 以及已連接的範圍和架構仍會正常運作。
+
+        如需更多詳細資訊以及解決此問題的建議因應措施,請參閱[技術說明](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0134263 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。
+
+    [閱讀完整詳細資訊](v1.1.8.md)
+
+## Domino REST API v1.1.7
+
+??? info "版本摘要"
+
+    發布日期: 2026 年 4 月 7 日
+
+    !!! danger "如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關[使用 Regex 的 CORS](v1.1.3.md#cors-is-now-using-regex) 的重要資訊。"
+
+    - **5** 項新功能
+    - **6** 項改進
+    - **4** 項已解決的問題
+    <!-- **0** New features-->
+    <!-- **0** Breaking change-->
+    <!-- **X** Preview features-->
+
+    [閱讀完整詳細資訊](v1.1.7.md)
+
+## Domino REST API v1.1.6
+
+??? info "版本摘要"
 
     發布日期: 2025 年 11 月 18 日
 
@@ -26,7 +69,7 @@ hide:
     <!-- **0** Breaking change-->
     <!-- **X** Preview features-->
 
-[閱讀完整詳細資訊](v1.1.6.md)
+    [閱讀完整詳細資訊](v1.1.6.md)
 
 ## Domino REST API v1.1.5
 
@@ -43,7 +86,7 @@ hide:
     <!-- **0** Breaking change-->
     <!-- **X** Preview features-->
 
-[閱讀完整詳細資訊](v1.1.5.md)
+    [閱讀完整詳細資訊](v1.1.5.md)
 
 ## Domino REST API v1.1.4
 
@@ -60,7 +103,7 @@ hide:
     <!-- **0** New features-->
     <!-- **0** Breaking change-->
 
-[閱讀完整詳細資訊](v1.1.4.md)
+    [閱讀完整詳細資訊](v1.1.4.md)
 
 ## Domino REST API v1.1.3.1
 
@@ -75,19 +118,19 @@ hide:
     - **3** 項已解決的問題
     - **1** 項重大變更
 
-[閱讀完整詳細資訊](v1.1.3.md)
+    [閱讀完整詳細資訊](v1.1.3.md)
 
-## Domino REST API v1.1.2 及更早版本
+## Domino REST API v1.1.2 - v1.1
 
-??? note "重要"
+[閱讀完整版本詳細資訊](v1.1.2.md)
 
-    標記為<span style="color:red">**紅色**</span>的項目是可能影響您的應用程式的 API 變更,在升級前應進行審查。這些 API 變更發生在以下先前版本中:
+---
 
-        - Domino REST API v1.0.10
-        - Domino REST API v1.0.2
-        - Domino REST API v1.0.1
+## Domino REST API v1.0.14 及更早版本 EOS
 
-[閱讀完整詳細資訊](whatisnew.md)
+--8<-- "eos.md"
+
+[閱讀完整版本詳細資訊](whatisnew.md)
 
 <!--
 - Released: [insert release date]

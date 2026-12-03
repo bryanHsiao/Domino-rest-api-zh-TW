@@ -43,55 +43,10 @@ Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料存儲。這種�
     - 執行 DQL 查詢。可以使用 `@Formula` 進一步微調存取權限。
     - 發布程式碼片段(JS 或 Groovy)以供執行。
     - 如果使用者擁有合適的金鑰,則解密加密項目。
-    - 指定要在 API 上公開的視圖。
-    - 指定要在 API 上公開的代理程式。
+    - 指定要在 API 上公開的表單、視圖和代理程式。
 
-    - 指定要在 API 上公開的表單。在這裡,[Barbican 的功能](../../references/extensibility/barbican.md)用於根據文件資料和當前使用者調整欄位存取,允許基於 API 的資料完整性。
+    !!! tip
+
+        如需更多資訊,請查看 [Barbican 的功能](../../references/extensibility/barbican.md),它會根據文件資料和當前使用者調整欄位存取,以確保基於 API 的資料完整性。
 
     ![Domino REST API 屬性](../../assets/images/access/KEEPproperties.png)
-
-<!--
-# Planning your application
-
-Domino REST API allows a very flexible approach to utilize Domino as your NoSQL data store. This flexibility requires that you plan well and consider a number of questions, based on Domino REST API's properties.
-
-## Application type
-
-Determine what type of application you want to build.
-
-If the planned application is mobile, desktop (including Excel), or just uses a command line with curl, it would use direct access.
-
-![Local applications](../../assets/images/access/LocalApp.png)
-
-If the planned application is a web application, build using ReactJS, Angular, etc, you can host the static application files in `keepweb.d` directory or your Domino server of choice.
-
-![Domino REST API Properties](../assets/images/access/WebApp-local.png)
-
-![Domino REST API Properties](../assets/images/access/WebApp-nginx.png)
-
-Finally, if the planned application is application-server-based, like NodeJS, Ruby, SpringBoot, PHP RUST or Go, it can sit between Domino REST API and the application. This type of application doesn't support open access and requires additional credentials.
-
-![Application server](../assets/images/access/AppServer-App.png)
-
-## Authentication
-
-Domino REST API provides an endpoint to exchange a Domino user name and password for a JWT Access Token. This is a great way to get started.
-
-For more robust and flexible authentication, the use of an external identity provider (IdP) that generates the JWT access token as result of an OAuth flow is recommended.
-
-![Domino REST API Properties](../assets/images/OAuthDance.png)
-
-## Detailed access management
-
-The Domino REST API configuration allows you to fine tune access permissions. Domino REST API allows you to:
-
-- Execute DQL queries. Further access can be fine tuned using an `@Formula`.
-- Post code snippets (JS or Groovy) for execution.
-- Decrypt encrypted items, if the user has a suitable key.
-- Specify which views to expose on the API.
-- Specify which agents to expose on the API.
-
-- Specify which forms to expose on the API. Here, [the Barbican's capabilities](../references/extensibility/barbican.md) is used to tailor field access based on document data and current user, allowing for API-based data integrity.
-
-![Domino REST API Properties](../assets/images/access/KEEPproperties.png)
--->

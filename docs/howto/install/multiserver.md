@@ -1,13 +1,12 @@
 # 將 DRAPI 部署到多個伺服器
 
-Domino REST API 設計為能夠在多個伺服器之間共享配置。要成功做到這一點,您需要仔細規劃並遵循此處概述的步驟。
-配置共享不僅適用於緊密耦合的系統,還適用於僅在同一組織中甚至跨網域邊界的伺服器(只要信任和複製設定正確且正常運作)。
+Domino REST API 設計為支援在多個伺服器之間共享配置。要有效做到這一點,請仔細規劃部署,並遵循此處概述的步驟。配置共享不僅適用於緊密耦合的系統,也適用於同一組織內甚至跨網域邊界的伺服器,前提是信任關係和複製已正確設定且正常運作。
 
-!!! warning "並非所有內容都共享"
+!!! warning "重要"
 
     `KeepConfig.nsf` 中的設定(主要是範圍和 oauth 應用程式)會複製。`keepconfig.d` 和 `keepweb.d` 中的配置設定是針對每個伺服器的。當您想要共享這些設定時,需要手動複製它們。
 
-!!!info "我們正在努力改進配置共享。"
+<!--!!!info "我們正在努力改進配置共享。"-->
 
 ## 規劃
 
@@ -20,11 +19,11 @@ Domino REST API 設計為能夠在多個伺服器之間共享配置。要成功�
 
 ## 安裝
 
-- 遵循[此處概述的步驟](../../tutorial/installconfig/index.md)在您的主伺服器上安裝 DRAPI。我們將其稱為中樞(hub)。
+- 遵循[安裝步驟](../../tutorial/installconfig/index.md)在您的主伺服器上安裝 DRAPI,以下稱為中樞(hub)。
 - 使用 Domino 控制台命令 `load restapi` 在中樞上啟動 DRAPI。這將建立資料庫 `KeepConfig.nsf`。當您升級 DRAPI 時,需要從 `KeepConfig.ntf` 重新整理 `KeepConfig.nsf` 的設計。
-- 使用 Domino 管理員在所有參與的伺服器上建立 `KeepConfig.nsf` 的副本。您必須保留名稱和位置。
-- 如果其中一個參與的伺服器已經有一個具有不同複製 ID 的 `KeepConfig.nsf`,您必須移除它。如果它沒有配置項目,只需刪除它。當有配置項目或您不確定時,請重新命名它並稍後處理。
-- 在參與的伺服器(以下稱為分支 spoke)和中樞之間建立和/或驗證排程(或叢集)複製。
+- 使用 Domino Administrator 在所有參與的伺服器上建立 `KeepConfig.nsf` 的副本。您必須保留名稱和位置。
+- 如果其中一個參與的伺服器已經有一個具有不同 `replicaId` 的 `KeepConfig.nsf`,您必須移除它。如果它沒有配置項目,只需刪除它。當有配置項目或您不確定時,請重新命名它並稍後處理。
+- 在參與的伺服器(以下稱為分支 spoke)和中樞之間建立或驗證排程或叢集複製。
 - 現在在分支上安裝 DRAPI。
 
 ## 配置
@@ -69,17 +68,17 @@ Domino REST API 設計為能夠在多個伺服器之間共享配置。要成功�
 
 `MyCertForKeep` 需要與 certstore.nsf 中現有的憑證鏈匹配。
 
-您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來[生成 JWT 的金鑰](../../references/security/encryption.md#using-the-management-console-for-encryption-operations)。截至 2025 年,您應該偏好 [EC](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) 憑證。這將使用 Domino 伺服器的通用名稱在憑證存儲中建立憑證,並配置本地伺服器使用它。
+您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來[生成 JWT 的金鑰](../management/encryptionops.md)。截至 2025 年,您應該偏好 [EC](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) 憑證。這將使用 Domino 伺服器的通用名稱在憑證存儲中建立憑證,並配置本地伺服器使用它。
 
 要啟用其他伺服器對此憑證的存取,請開啟[憑證存儲資料庫](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html)並找到新建立的憑證文件。在該文件中,修改 **Servers with access\*\*** 欄位以包含將存取它的其他 Domino 伺服器,然後點擊 **Submit Request**。這會導致 Certificate Manager 以與每個命名伺服器相容的方式加密憑證。
 
 然後,在每個伺服器上將 `KeepCertStoreNameJWT` notes.ini 參數設定為第一個伺服器的通用名稱,例如 `MyServer`。
 
-或者,要在沒有憑證存儲的情況下共享憑證,請遵循[範例](../../references/security/encryption.md#example-of-how-to-create-and-set-up-domino-rest-api-on-multiple-domino-servers-to-use-the-same-jwt-keys)並跨伺服器複製 4 個檔案。
+或者,要在沒有憑證存儲的情況下共享憑證,請遵循[步驟](../management/jwtmultiserver.md)並跨伺服器複製 4 個檔案。
 
 ## 限制管理員存取
 
-您不需要在分支伺服器上存取 Admin UI,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 [Lab 11](../../tutorial/walkthrough/lab-11.md#disable-admin-endpoints-and-ui) 概述了停用 Admin UI 和 Admin 端點的步驟。建立一個檔案 `keepconfig.d/disableadmin.json` 並將其複製到所有分支,但不要複製到中樞。
+您不需要在分支伺服器上存取 **Admin UI**,這只會增加心不在焉的管理員造成複製衝突的可能性。功能演練 [Lab 11](../../tutorial/walkthrough/lab-11.md#disable-admin-endpoints-and-ui) 概述了停用 **Admin UI** 和管理端點的步驟。建立一個檔案 `keepconfig.d/disableadmin.json` 並將其複製到所有分支,但不要複製到中樞。
 
 ```json
 {
@@ -113,11 +112,6 @@ Domino REST API 設計為能夠在多個伺服器之間共享配置。要成功�
 }
 ```
 
-!!! warning "Swagger UI"
+!!! warning
 
     這也會停用 Swagger UI。因此請使用像 [Bruno](https://www.usebruno.com/) 這樣的工具。
-
-<!--## Let's connect
-
-"feedback.md"
--->

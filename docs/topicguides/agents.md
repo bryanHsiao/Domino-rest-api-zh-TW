@@ -1,11 +1,8 @@
----
-title: 代理程式處理
----
+# 代理程式處理
 
 <!--## Agents - One of Domino's Differentiators
 
 One of the differentiators for Domino compared to some other NoSQL databases is the ability for agents to store business logic, workflow processing logic or ad hoc data processing. Moreover, this can be stored in Domino's Formula Language, LotusScript (Lotus's VB-like generic scripting language, only surviving in HCL Notes) or Java. A context document can be passed into the agent, a selection formula can be set via simple settings, or the agent itself can define the document set to run on.
-
 
 !!! note "About triggers"
     Certain triggers like selected documents or programmatic collections like `unprocessedDocuments` only make sense in Notes Client. Other triggers like "Before Mail Arrives" only make sense in the context of server scheduling. LotusScript UI classes for interacting with the Notes Client will cause an agent to error if you attempt to run it from outside the context of the Notes Client.
@@ -14,11 +11,47 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 -->
 ## 執行代理程式
 
-透過 Domino REST API 執行代理程式有三種方式：
+透過 Domino REST API 執行代理程式有 2 種方式：
 
 ### **POST: /run/agent**
 
-這用於即時執行代理程式。有效負載至少需要 `agentName` 來定義要觸發的代理程式。**注意：**呼叫的 HTTP 執行緒將被佔用,直到代理程式完成,因此這應該僅用於短時間執行的代理程式。這旨在模擬使用 "?OpenAgent" URL 端點執行代理程式。來自 LotusScript `print` 語句的任何內容都將作為 HTTP 回應返回,或者如果未使用 print 語句,則返回 `{"agentResponse":"done"}`。此外,`NotesSession.documentContext` 將獲得一個記憶體中的文件,具有以下屬性：
+此端點用於即時執行代理程式。
+
+!!! note
+
+    呼叫的 HTTP 執行緒將被佔用,直到代理程式完成,因此這應該僅用於短時間執行的代理程式。這旨在模擬使用 "?OpenAgent" URL 端點執行代理程式。
+
+要在請求主體中設定代理程式名稱,請參考以下範例：
+
+範例：`{ "agentName" : "myAgent" }`
+
+代理程式完成時,回應會是 `{"agentResponse":"done"}`。
+
+要傳回不同的回應：
+
+- 在 LotusScript 中使用 Print 指令。
+
+    範例：`Print "LotusScript agent was successful."`
+
+- 在 Java 中輸出到附加於代理程式輸出的 PrintWriter。
+
+    範例：
+
+    ```java
+    PrintWriter pw = getAgentOutput();
+    pw.println("Java agent was successful.");
+    ```
+
+列印輸出會以 JSON 值的形式儲存在回應的 `agentResponse` 鍵中,因此您必須為 JSON 正確跳脫列印陳述式。
+
+範例：
+
+- LotusScript：`Print "{""jsonkey"" : ""Some json value""}"`
+- Java：`pw.println("{\"jsonkey\" : \"Some json value\"}");`
+
+如果您沒有正確跳脫輸出,回應會是 `{"agentResponse":"done"}`。
+
+此外,`NotesSession.documentContext` 會獲得一個記憶體中的文件,具有以下屬性：
 
 - **REQUEST_METHOD** 設定為 "KEEP"。這可用於識別代理程式的觸發方式,以進行上下文處理。
 - **CONTENT_TYPE** 設定為 "application/json"。
@@ -30,21 +63,20 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 
 ### **POST: /run/agentWithContext**
 
-<!-- prettier ignore -->
-
 !!! warning "注意"
+
     當前版本可能不支援。
 
 這用於即時執行代理程式,傳遞要用作上下文的文件的 `unid` 和用於生成代理程式回應的 `returnMode`。如果未指定 `returnMode` 或不存在,則返回預設的 `{"agentResponse":"done"}` 回應。
 
-<!-- prettier-ignore -->
 !!! note
+
     呼叫的 HTTP 執行緒將被佔用,直到代理程式完成,因此這應該僅用於短時間執行的代理程式。
 
-### **POST:/run/agentAsync**
+<!--### **POST:/run/agentAsync**
 
-<!-- prettier-ignore -->
 !!! warning "注意"
+
     當前版本可能不支援。
 
 這用於透過 Domino REST API 非同步執行代理程式。成功的回應包含 "processing" 狀態和請求的 uuid。uuid 可用於檢查代理程式的狀態（GET **/run/agentAsync/{uuid}**）或取消代理程式（DELETE **/run/agentAsync/{uuid}**）。有效負載的格式為：
@@ -74,8 +106,9 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 | `method`           | 用於 callbackUrl 和 callbackUrlError 的 HTTP 方法。                                                                               |
 | `payload`          | 要傳遞給代理程式的 JSON 物件。這可以包含代理程式需要使用的任何其他資訊。                                 |
 
-此流程在 **KeepAgents.nsf** 中建立一個文件來追蹤代理程式的處理。您可以在 Notes 客戶端中使用 UUID 檢查,或使用 API 查詢。
+此流程在 **KeepAgents.nsf** 中建立一個文件來追蹤代理程式的處理。您可以在 Notes 客戶端中使用 UUID 檢查,或使用 API 查詢。-->
 
+<!--
 ## 非同步代理程式排程器
 
 非同步代理程式排程器會拾取並處理非同步代理程式。config.json 中的 **threads** 屬性定義了可以非同步執行多少個代理程式,預設為 **10**。同一資料庫中的多個代理程式,甚至同一代理程式的多個實例都可以同時執行。任何其他代理程式都會排隊等待處理,一旦執行緒可用。
@@ -83,6 +116,7 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 Domino REST API 仍然可以在代理程式執行或排隊時停止。在這種情況下,正在執行的代理程式將被取消並設定為 "CANCELLED" 狀態。因為我們無法知道重新啟動代理程式是否會導致問題,所以您需要手動檢查,並在必要時再次啟動代理程式或完成任何補救資料修復。
 
 任何排隊的代理程式將在伺服器重新啟動時被拾取以進行處理。
+-->
 
 ## 觸發器
 

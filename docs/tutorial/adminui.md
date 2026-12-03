@@ -2,7 +2,7 @@
 
 ## 概覽
 
-本教學提供使用 Admin UI 配置和管理 Domino 資料庫的逐步說明。內容涵蓋準備資料庫存取、登入、建立架構 (schemas) 和範圍 (scopes)、配置資料庫表單、視圖和代理 (agents)，以及登出。
+本教學提供使用 **Admin UI** 配置和管理 Domino 資料庫的逐步說明。內容涵蓋準備資料庫存取、登入、建立架構 (schemas) 和範圍 (scopes)、配置資料庫表單、視圖和代理 (agents)，以及登出。
 
 ## 準備資料庫存取
 
@@ -13,13 +13,13 @@
 
 ## 影片教學
 
-您可以觀看影片以獲得使用 Admin UI 的視覺化逐步引導。影片中的步驟與本主題中的說明密切相關，旨在作為視覺參考以增強您的理解。影片展示了登入 Admin UI、建立架構和範圍、管理資料庫表單、視圖和代理，以及配置已啟用表單的說明。
+您可以觀看影片以獲得使用 **Admin UI** 的視覺化逐步引導。影片中的步驟與本主題中的說明密切相關，旨在作為視覺參考以增強您的理解。影片展示了登入 **Admin UI**、建立架構和範圍、管理資料庫表單、視圖和代理，以及配置已啟用表單的說明。
 
 <div class="iframe-container"><iframe width="600" height="400" src="../assets/video/drapivideo1.mp4" title="Using Admin UI"></iframe></div>
 
 ## 登入 Admin UI
 
-1. 開啟您的網頁瀏覽器並導航至 Admin UI URL。
+1. 開啟您的網頁瀏覽器並導航至 **Admin UI** URL。
 
     例如：`http://<your-host>:8880/admin/ui`
 
@@ -36,7 +36,7 @@
 
 !!! tip
 
-    從 Domino REST API v1.1.2 版本開始，您可以點擊登陸頁面上的 **Overview**（如圖中 <span style="color:red">紅色箭頭</span> 所示），以開啟 Domino REST API 功能圖。點擊功能圖的各個部分將引導您至文件中的相應主題。
+    從 Domino REST API v1.1.2 版本開始，您可以點擊登陸頁面上的 **DRAPI overview**（如圖中 <span style="color:red">紅框</span> 所示），以開啟互動式的 Domino REST API 概覽圖。點擊概覽圖的各個部分將引導您至文件中的相應主題。
 
 ## 建立架構 (Schema)
 
@@ -72,10 +72,7 @@
 
 **建立範圍：**
 
-1. 在側邊選單中，點擊 **Scopes**。
-
-    ![Overview](../assets/images/overview.png){: style="height:70%;width:70%"}
-
+1. 在側邊導覽窗格中，點擊 **Scopes**。
 2. 在 **Scope Management** 頁面上，點擊 **Add Scope**。
 
     ![Scope Management Page](../assets/images/ScopeManagement.png){: style="height:70%;width:70%"}
@@ -97,8 +94,6 @@
 
     對於 **Maximum Access Level** (最大存取層級)，預設值為 **Editor**。您可以將其設定為其他值，以設定使用該範圍的任何人所擁有的最大存取權限。
 
-![Configure New Scope](../assets/images/ConfigureNewScope.png){: style="height:70%;width:70%"}
-
 !!! note
 
     **Maximum Access Level** 可防止繼承了使用者存取權限的應用程式（當使用者授予應用程式存取權限時）未經授權更改架構或存取控制清單。要了解每個存取層級允許什麼以及存取層級分配給誰，請參閱 [ACL 中的存取層級](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html)。
@@ -107,7 +102,7 @@
 
 **啟用表單：**
 
-1. 在側邊選單中，點擊 **Schemas** 前往 **Schema Management** 頁面。
+1. 在側邊導覽窗格中，點擊 **Schemas** 前往 **Schema Management** 頁面。
 2. 點擊您稍早建立的架構。這將帶您進入如下所示的頁面：
 
     ![Manage Demo Schema](../assets/images/ManageDemoSchema.png){: style="height:70%;width:70%"}
@@ -162,182 +157,16 @@
 
 完成配置後，您可以從 **Admin UI** 登出。
 
-1. 在側邊選單中，點擊個人資料圖示。
+1. 在側邊導覽窗格中，點擊個人資料圖示。
 2. 選擇 **Sign Out** 以安全地登出 **Admin UI**。
 
     ![Logout](../assets/images/AdminUILogout.png){: style="height:70%;width:70%"}
 
 ## 附加資訊
 
-- 您透過 Admin UI 執行的所有操作也可以使用 Postman、curl 或 Swagger UI 完成。更多資訊，請參閱以下教學：
+- 您透過 **Admin UI** 執行的所有操作也可以使用 Postman、curl 或 Swagger UI 完成。更多資訊，請參閱以下教學：
 
     - [使用 Postman 和 curl](./postmancurl.md)
     - [Swagger UI](./swagger.md)
 
 - UI 中的截圖可能會因您使用的 Domino REST API 版本而異。
-
-
-<!--
-This tutorial shows how to use the Admin UI to configure and use a database for Domino REST API. Download the database `Demo.nsf` from [Resources](../references/downloads.md) and follow along. Anything you can do with the Admin UI you can also do using Postman, curl, Swagger UI, or similar tools. See how to do each of the tasks in this tutorial using [Postman and Curl](./postmancurl.md) and using [Swagger UI](./swagger.md).
-
-!!! note
-    The screenshots may vary. The screenshots are based on latest Domino REST API snapshots. Make sure you're up-to-date.
-
-[![Login Page](../assets/images/AdminLogin.png)](../assets/video/drapivideo1.mp4){: target="_blank" rel="noopener noreferrer"}
-
-
-<div><iframe width="600" height="400" src="../assets/video/drapivideo1.mp4" allowfullscreen="true" title="Using Admin UI"></iframe></div>
-
-## Prepare database access
-
-Download `Demo.nsf` from [Resources](../references/downloads.md) and save it in the Notes data directory.
-
-## Login
-
-Go to the Domino REST API Admin UI.<br>
-
-> _For example `http://restapi.myhost.com:8880/admin/ui`, replacing the host with your Domino REST API's host._
-
-On the login page, enter the administrator username and password, and then click **LOG IN WITH PASSWORD**.
-
-![Login Page](../assets/images/AdminLogin.png)
-
-See other [log in options](../references/usingwebui/index.md) to learn more.
-
-## Landing
-
-A successful login would lead to this landing page:
-
-![Landing Page](../assets/images/AdminLanding.png)
-
-!!!tip
-    Starting with the Domino REST API v1.1.2 release, you can click **Overview** on the landing page, indicated by the <span style="color:red">red arrow</span> in the image, to open the Domino REST API functional diagram. Clicking parts of the functional diagram directs you to corresponding topics in the documentation.
-
-## List available schemas
-
-Click **Database Management - Rest API** in the landing page. This opens the **Schema Management** page.
-
-![Schema Management Page](../assets/images/AllSchemas.png)
-
-## Add a schema
-
-1. In the **Schema Management** page, click **Add Schema**.
-
-    ![Add schema](../assets/images/addSchema.png)
-
-2. In the **Add New Schema** dialog, click **Create Schema**.
-
-    ![Create Database Configuration](../assets/images/createSchema.png){: style="height:70%;width:70%"}
-
-3. In the **Create Schema** dialog:
-
-    1. Select `Demo.nsf` from the **Database** drop-down list.
-    2. Select an **Icon**.
-    3. Enter a **Schema Name** and a **Schema Description**.
-    4. Click **Save Schema**.
-
-This creates a schema that defines what views, folders, document, and agents you can access through the Domino REST API.
-
-
-!!! note
-    If the **Only show schemas configured with scopes** toggle is turned on, you can't see the created schema because it doesn't have a scope yet.
-
-## Create a scope
-
-1. Go back to the landing page by clicking **Overview**.
-
-    ![Overview](../assets/images/overview.png)
-
-2. Click **Database Management - Activation**. This opens the **Scope Management** page.
-
-    ![Scope Management Page](../assets/images/ScopeManagement.png)
-
-3. Click **Add Scope**. This opens a pane as shown below:
-
-    ![Add scope Menu](../assets/images/AddNewScope.png)
-
-4. Under **Available Schema**, click `Demo.nsf`. This shows a list of schemas that uses `Demo.nsf` as a database.
-5. Select the schema you created earlier.
-6. Under **Add New Scope**, fill in the form and click **Add**.
-
-    For the **Server** field, enter the name of the server the scope is available on, or leave it blank for the current server. The value of the entered name must be either the server's hierarchical name or in canonical format. See the following examples for reference:
-
-    - MyServer/MyOrg
-    - CN=MyServer/O=MyOrg
-
-    --8<-- "scopenote.md"
-
-    For the **Maximum Access Level**, the default is **Editor**. You can set it to another value to set the scope's maximum access anyone using the scope has.
-
-![Configure New Scope](../assets/images/ConfigureNewScope.png)
-
-!!!note
-    The **Maximum Access Level** prevents an app that has inherited a user's access rights when the user grants the app access from unauthorized altering of schemas or access control lists.  To know more about what each access level allows and to whom the access level is assigned, see [Access levels in the ACL](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html).
-
-You can use the scope to access a schema via the Domino REST API. One NSF can be made available under more than one scope, such as with different security settings.
-
-## Manage created schema
-
-Go back to the **Schema Management** page, and click the schema you created earlier. This takes you to the page shown below:
-
-![Manage Demo Schema](../assets/images/ManageDemoSchema.png)
-
-This page allows you to set various configurations to your schema.
-
-## Manage database forms
-
-1. Click **Database Forms** from the menu bar. This lists all the forms available for the schema.
-2. Select the form that you want to activate, click the corresponding menu icon beside the form's status, and then select **Activate**.
-
-    ![List Forms](../assets/images/ListOfForms2.png)
-
-
-!!!tip
-    Clicking the menu icon and selecting **Deactivate** corresponding to a form deactivates the form. In the **Reset Form** dialog, click **Yes** to confirm.
-
-**To make changes to the configured form:**
-
-1. On the **Database Forms** tab, click the pencil icon corresponding to the configured form that you want to edit to load the form **Access Mode** page showing the `default` access mode.
-2. Under **Show fields from**, hover over a field item and click the **+** icon to add the field in the form. Repeat this for all the fields you want to add.
-
-    [![Access Mode](../assets/images/AccessMode1.png)](../assets/images/AccessMode1.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
-
-3. Set the Read or Write access formula for each of the fields in the form.
-4. Click **Save**.
-
-To learn more, see [Schema Management](../references/usingwebui/schemaui.md#change-form-configuration).
-
-## Manage database views
-
-1. Click **Database Views** from the menu bar. This lists all the views for the selected database.
-2. Select the view that you want to activate, and then click the corresponding **Active** option under **Status**.
-
-    ![List Views](../assets/images/ListOfViews1.png)
-
-
-!!!tip
-    Clicking the **Inactive** option corresponding to a view deactivates the view. On the **Reset Views Columns** dialog, click **Yes** to confirm deactivation of the view.
-
-## Manage database agents
-
-1. Click **Database Agents** from the menu bar. This lists all the agents for the selected database.
-
-    ![List Agents](../assets/images/ListOfAgents.png)
-
-2. Select the agent you want to activate, and then click the corresponding **Active** option under **Status**.
-
-
-!!! tip
-    Clicking the **Inactive** option corresponding to an agent deactivates the agent.
-
-## Logout
-
-To log out, click the profile icon and then select **Sign Out**.
-
-![Logout](../assets/images/AdminUILogout.png)
-
-## Additional information
-
-Refer to the [Swagger UI tutorial](./swagger.md) for a UI-driven tutorial for creating a document and more.
-
--->

@@ -1,101 +1,117 @@
 # 架構管理
 
-從首頁選擇 **Database Management - REST API** 或從側邊導航窗格選擇 **Schemas** 以存取 **Schema Management** 頁面。
+## 概覽
 
-## 查看可用的資料庫架構
+**Admin UI** 中的 Schema Management 頁面可讓您定義、查看和修改架構,架構決定了哪些資料可以透過 REST API 讀取和寫入。
 
-**Schema Management** 頁面顯示可用的架構。
+架構是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔案。它由具有 Domino 資料庫 *Designer* 存取權限的開發人員建立。這會建立架構的別名。這與範圍一起,透過 Domino REST API 提供對資料庫的存取。一個 Domino 資料庫可以有多個架構,這對於提供不同的資料集或不同層級的資料存取很有用。
+
+有關架構的更多資訊,請參閱[架構與範圍](../schemacomponents/schemascope.md)。
+
+## 存取架構管理
+
+1. 登入 **Admin UI**。
+2. 在首頁上,選擇 **Database Management - REST API** 以開啟 **Schema Management** 頁面。
+
+    您也可以點擊側邊導航窗格中的 **Schemas** 來存取 **Schema Management** 頁面。
+
+## 查看架構
+
+在 **Schema Management** 頁面上,您可以以不同的版面配置查看現有架構:
+
+- Stack View
+- Card View
+- Alphabetical View
+- NSF View
 
 ![List Database](../../assets/images/ListSchemas.PNG)
 
-您可以以 **Stack View**、**Card View**、**Alphabetical View** 或 **NSF View** 排列架構。還提供透過 **Schema Name** 或 **NSF Name** 搜尋列表的功能。
+使用 **Search** 欄位和搜尋篩選器,依 **Schema Name** 或 **NSF Name** 尋找架構。
 
 ## 新增架構
 
-可用資料的形狀稱為架構。架構是資料庫設計資源中的 JSON 檔案。它由具有 NSF Designer 存取權限的開發人員建立。
+您可以透過建立自己的架構或匯入架構來新增架構。
 
-這會建立架構的別名。這與範圍一起,透過 Domino REST API 提供對資料庫的存取。一個 NSF 可以有多個架構,這對於提供不同的資料集或不同層級的資料存取很有用。
+=== "建立架構"
 
-您可以透過[建立自己的架構](#create-a-schema)或[匯入架構](#import-a-schema)來新增架構。
+    1. 在 **Schema Management** 頁面上,點擊 **Add Schema**。
 
-### 建立架構
+        <!--![Add schema](../../assets/images/addSchema.png)-->
 
-1. 在 **Schema Management** 頁面上,點擊 **Add Schema**。
+    2. 在 **Add New Schema** 對話框中,點擊 **Create Schema**。
 
-      ![Add schema](../../assets/images/addSchema.png)
+        ![Create a schema ](../../assets/images/createSchema.png){: style="height:80%;width:80%"}
 
-2. 在 **Add New Schema** 對話框中,點擊 **Create Schema**。
+    3. 在 **Create Schema** 對話框中:
 
-      ![Create a schema ](../../assets/images/createSchema.png){: style="height:80%;width:80%"}
+        1. 從 **Database** 下拉列表中選擇資料庫。
 
-3. 在 **Create Schema** 對話框中:
+            您也可以在 **Database** 欄位中輸入資料庫名稱以篩選可用資料庫列表。
 
-      1. 從 **Database** 下拉列表中選擇資料庫。
+        2. 選擇 **Icon**。
+        3. 輸入 **Schema Name** 和 **Schema Description**。
+        4. 點擊 **Save Schema**。
 
-         您也可以在 **Database** 欄位中輸入資料庫名稱以篩選可用資料庫列表。
+=== "匯入架構"
 
-      2. 選擇 **Icon**。
-      3. 輸入 **Schema Name** 和 **Schema Description**。
-      4. 點擊 **Save Schema**。
+    如果您想從透過[將資料庫架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)產生的 JSON 檔案匯入新架構,請使用此選項。
 
-### 匯入架構
+    1. 在 **Schema Management** 頁面上,點擊 **Add Schema**。
+    2. 在 **Add New Schema** 對話框中,點擊 **Import Schema**。
+    3. 選擇 JSON 資料庫檔案並點擊 **Open**。JSON 資料庫檔案是從另一個資料庫或伺服器內匯出的檔案。
 
-如果您想從透過[將資料庫架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)產生的 JSON 檔案匯入新架構,請使用此選項。
+    4. 在 **Import Schema** 對話框中:
+        1. 從 **Import Into Database** 下拉列表中選擇 `.nsf` 資料庫檔案。預設 `.nsf` 來自匯入的資料庫 JSON 檔案。
+        2. 根據需要更新 **Icon**、**Schema Name**、**Schema Description** 和 **Formula Engine**。
+        3. 點擊 **Save Schema**。
 
-1. 在 **Schema management page** 上,點擊 **Add Schema**。
-2. 在 **Add New Schema** 對話框中,點擊 **Import Schema**。
-3. 選擇 JSON 資料庫檔案並點擊 **Open**。JSON 資料庫檔案是從另一個資料庫或伺服器內匯出的檔案。
+    `nsf` 資料庫檔案和架構已新增到架構列表中。
 
-4. 在 **Import Schema** 對話框中:
-      1. 從 **Import Into Database** 下拉列表中選擇 `.nsf` 資料庫。預設 `.nsf` 來自匯入的資料庫 JSON 檔案。
-      2. 根據需要更新 **Icon**、**Schema Name**、**Schema Description** 和 **Formula Engine**。
-      3. 點擊 **Save Schema**。
+    !!! note
 
-`nsf` 資料庫檔案和架構已新增到架構列表中。
-
-!!! note
-
-    匯入的架構名稱必須是唯一的。如果您嘗試將架構儲存到已經具有相同名稱架構的資料庫,您將收到警告。
+        匯入的架構名稱必須是唯一的。如果您嘗試將架構儲存到已經具有相同名稱架構的資料庫,您將收到警告。
 
 ## 編輯架構
 
 1. 在 **Schema Management** 頁面上,選擇您要編輯的架構。
 2. 在架構詳細資訊卡中,點擊編輯圖示。
 
-      ![Edit icon](../../assets/images/editschema.png){: style="height:50%;width:50%"}
+      ![Edit icon](../../assets/images/editschema.png){: style="height:40%;width:40%"}
 
-3. 在 **Edit Schema** 對話框中:
+3. 在 **Edit Schema** 對話框中,您可以:
 
-      - 您可以從下拉圖示列表中選擇新圖示。
-      - 您可以在 **Description** 中更新架構的描述。
-      - 您可以透過點擊切換按鈕來啟用或停用配置設定來更新配置。有關更多資訊,請參閱下表:
+      - 從下拉圖示列表中選擇新圖示。
+      - 更新 **Description** 欄位。
+      - 在 **DQL Formula** 中輸入有效的 Notes 公式以限制 DQL 使用。
+
+        公式必須評估為 `@True` 才能允許 DQL。預設為 `@True`,這意味著沒有限制。
+
+      - 更新 **Configuration** 設定。
 
       |配置設定|描述|
-      |----|---|
-      |DQL Access|啟用此設定以允許 DQL 查詢針對架構的元素執行。必須在每個表單上建立名為 `dql` 的模式,指定該表單允許的欄位。|
-      |In $DATA Scope|啟用此設定以使架構在系統 `$DATA` 範圍中可用。停用此設定以將對架構的存取限制為具有特定範圍的使用者。|
+      |----|----|
+      |DQL Access|允許 DQL 查詢針對架構的元素執行。必須在每個表單上建立名為 `dql` 的模式,指定該表單允許的欄位。|
+      |In $DATA Scope|使架構在系統 `$DATA` 範圍中可用。停用此設定以將對架構的存取限制為具有特定範圍的使用者。|
       |Enable Code|*功能開發中*|
-      |Require Revision|啟用此設定以要求提供正確的文件修訂版本,以透過更新端點更新文件。|
-      |Prevent Design Refresh|啟用此設定以標記寫入資料庫的架構,以便 Domino 設計任務不會替換或刪除架構。|
+      |Require Revision|要求提供正確的文件修訂版本,以透過更新端點更新文件。|
+      |Prevent Design Refresh|標記寫入資料庫的架構,以便 Domino 設計任務不會替換或刪除架構。|
 
-      <!--|Allow Decryption|*feature under development*|-->
-
-      - 您可以在 **DQL Formula** 中輸入有效的 Notes 公式以限制 DQL 使用。公式必須評估為 `@True` 才能允許 DQL。預設為 `@True`,這意味著沒有限制。
-
-        ![Edit schema dialog](../../assets/images/editschema1.png){: style="height:80%;width:80%"}
+    <!--![Edit schema dialog](../../assets/images/editschema1.png){: style="height:80%;width:80%"}-->
 
 4. 點擊 **Save**。
 
-## 列出可用的資料庫表單
+## 刪除架構
 
-1. 從架構列表中選擇架構以載入詳細資訊。
-2. 從選單列中選擇 **Database Forms** 以顯示所選資料庫架構的所有表單列表。
+1. 在 **Schema Management** 頁面上,選擇您要刪除的架構,然後點擊 **Delete Schema** 圖示。
+2. 在確認對話框中,點擊 **Yes**。
 
-    !!! tip
+## 列出資料庫表單
 
-        將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動表單。
+在 **Schema Management** 頁面上,選擇架構。預設會顯示 **Database Forms** 分頁,列出所選架構的所有表單。
 
-      ![List Forms](../../assets/images/ListOfForms2.png){: style="height:70%;width:70%"}
+您可以將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動表單。
+
+![List Forms](../../assets/images/ListOfForms2.png){: style="height:80%;width:80%"}
 
 ## 新增新表單架構
 
@@ -110,49 +126,49 @@
 
 新表單現在已新增到表單列表中,並具有 **Active** 狀態。
 
-!!!note
-     - 使用此功能建立的表單無法停用,只能刪除。要刪除表單,請點擊表單狀態旁邊的選單圖示並選擇 **Delete**。在 **WARNING: Deleting Custom Form** 對話框中,點擊 **Yes** 確認。
-     - 您可以透過表單名稱旁邊的標記和表單名稱下方的 *custom form* 文字來識別自訂表單。
+!!! note
+
+    - 建立的自訂表單無法停用,只能刪除。要刪除,請點擊表單狀態旁邊的選單圖示,選擇 **Delete**,然後在確認對話框中點擊 **Yes**。
+    - 您可以透過表單名稱旁邊的標記和表單名稱下方的 *custom form* 文字來識別自訂表單。
 
 ## 啟動表單
 
-**啟動特定表單或多個表單**
+您可以一次啟動一個表單,也可以同時啟動多個表單。
 
-- 選擇您要啟動的表單,點擊表單狀態旁邊對應的選單圖示,然後選擇 **Activate**。
+=== "啟動特定表單"
 
-啟動的表單現在具有 **Active** 狀態。
+    選擇您要啟動的表單,點擊表單狀態旁邊對應的選單圖示,然後選擇 **Activate**。啟動的表單現在具有 **Active** 狀態。
 
-!!! tip
-    點擊選單圖示並選擇對應表單的 **Deactivate** 會停用該表單。在 **Reset Form** 對話框中,點擊 **Yes** 確認。表單現在具有 **Inactive** 狀態。
+    !!! tip
 
-**啟動所有表單**
+        要停用表單,請點擊選單圖示並選擇 **Deactivate**。在確認對話框中,點擊 **Yes**。表單現在具有 **Inactive** 狀態。
 
-- 點擊 **Activate All**。
+=== "啟動所有表單"
 
-所有表單現在都以預設設定啟動,並具有 **Active** 狀態。
+    點擊 **Activate All**。所有表單現在都以預設設定啟動,並具有 **Active** 狀態。
 
-!!! tip
+    !!! tip
 
-    - 點擊 **Deactivate All** 會停用所有活動表單,並移除您對每個表單所做的所有配置。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
+        - 點擊 **Deactivate All** 會停用所有活動表單,並移除您對每個表單所做的所有配置。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
 
-    - 點擊 **Deactivate All** 不會停用使用 [Add New Form Schema](#add-new-form-schema) 功能建立的表單。
+        - 點擊 **Deactivate All** 不會停用使用 [Add New Form Schema](#add-new-form-schema) 功能建立的表單。
 
 ## 變更表單配置
 
 1. 在 **Database Forms** 分頁上,點擊對應您要編輯的已啟動表單的鉛筆圖示。
 
-    [![dbforms](../../assets/images/dbforms.png)](../../assets/images/dbforms.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+    ![Database forms](../../assets/images/dbforms.png)
 
     !!!note
         點擊對應非活動表單的鉛筆圖示會顯示 **Activate Form** 對話框,要求您確認啟動表單。如果您點擊 **OK**,表單將被啟動,您將被導向到表單 **Access Mode** 頁面。
 
     **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 
-    [![Access mode](../../assets/images/AccessMode.png)](../../assets/images/AccessMode.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+    ![Access mode](../../assets/images/AccessMode.png)
 
 2. 在 **Show fields from** 下,將滑鼠懸停在欄位項目上並點擊 **+** 圖示。這會在表單中新增欄位。對所有要新增的欄位重複此操作。
 
-    [![Add field](../../assets/images/addfield.png){: style="height:50%;width:50%"}](../../assets/images/addfield.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+    ![Add field](../../assets/images/addfield.png){: style="height:60%;width:60%"}
 
     !!! tip
 
@@ -169,6 +185,7 @@
 
         - 將 **Multi-Value** 切換按鈕切換到開啟位置以指定 **Field Group**。如果您指定了欄位群組,則 **Multi-Value** 切換按鈕無法切換到關閉位置。
         - 將 **Required** 切換按鈕切換到開啟位置以指定該欄位是必填欄位。設定為開啟位置時,*Required* 一詞會新增到新增欄位列表中欄位名稱下方。
+        - 將 *datetime* 欄位新增到表單架構時,請確保選擇適當的欄位類型。有關更多資訊,請參閱[為 datetime 欄位設定正確的欄位類型](../../howto/production/datetime.md)。
 
     !!!note "加密功能"
 
@@ -180,10 +197,7 @@
 
       1. 點擊對應模式公式的鉛筆圖示。對話框開啟。
 
-          以下圖片顯示開啟的 **Formula for Delete Access** 對話框。
-
-          [![Formula Settings](../../assets/images/modeformula1.png)](../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
-          <!--[![Formula Settings](../../assets/images/modeformula.png)](../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}-->
+          ![Formula Settings](../../assets/images/modeformula.png)
 
       2. 在對話框的文字欄位中,編輯 `@True` 或 `@False` 條目並點擊 **Save** 以關閉對話框。
 
@@ -216,11 +230,11 @@
         - 要刪除驗證規則,請選擇驗證規則,然後點擊 **Delete Rule**。在確認對話框中,點擊 **Delete**。
         - 您可以前往 [OpenAPI](../../tutorial/swagger.md) 檢查新增的驗證規則是否有效。例如,當建立 `first_name` 欄位值為 *George* 的文件時會發生錯誤,顯示提供的錯誤訊息,因為它不等於公式設定的值 *Adam*。
 
-            圖片顯示正在建立的文件,first_name 欄位的值不正確。點擊圖片以獲得更好的檢視。
+            圖片顯示正在建立的文件,first_name 欄位的值不正確。點擊圖片可將其放大。
 
             [![validation rule](../../assets/images/validationrule1.png){: style="height:75%;width:75%"}](../../assets/images/validationrule1.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
-            圖片顯示錯誤訊息。點擊圖片以獲得更好的檢視
+            圖片顯示錯誤訊息。點擊圖片可將其放大。
 
             [![validation rule](../../assets/images/validationrule2.png){: style="height:75%;width:75%"}](../../assets/images/validationrule2.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
@@ -234,7 +248,7 @@
 
       以下圖片顯示新增模式的範例,即 `dql`。
 
-      [![mode list](../../assets/images/modeList.png)](../../assets/images/modeList.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+      ![Mode list](../../assets/images/modeList.png)
 
 4. 新增欄位並為每個新增的欄位設定讀取或寫入存取公式。
 5. 點擊 **Save**。
@@ -262,89 +276,94 @@
 
 ![Compare Mode](../../assets/images/compareMode.png)
 
-!!! note
+!!! info
 
     - 僅在一個模式中可用的欄位會被突出顯示,然後在另一個模式中指示為 **Field not existing**。
+    - 點擊 **Show only fields and formulas with differences** 切換按鈕以僅顯示有差異的欄位和公式。
     - 有差異的欄位會被突出顯示。
-
-!!! tip
-    - 點擊 **Show only fields with differences** 切換按鈕以僅顯示有差異的欄位。
+    - 有差異的公式會被突出顯示,並以 <span style="color:red">紅點</span> 標示。
     - 如果欄位太多,並且您想查找特定欄位,可以在 **Search Field** 中輸入欄位名稱,以僅顯示特定欄位(如果可用)。
     - 點擊 **Add New Column** 以在比較中新增更多模式。
     - 點擊關閉圖示以關閉 **Mode Compare - <form name\>** 頁面。
 
-## 列出可用的資料庫視圖
+## 列出資料庫視圖
 
-1. 從架構列表中選擇架構以載入詳細資訊。
-2. 從選單列中選擇 **Database Views**。這會列出所選架構的所有視圖。
+1. 在 **Schema Management** 頁面上,選擇架構。
+2. 從選單列中選擇 **Database Views**。這會顯示所選資料庫架構的所有視圖。
 
     !!! tip
 
         將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動視圖。
 
-      ![List Views](../../assets/images/ListOfViews1.png){: style="height:70%;width:70%"}
+    ![List Views](../../assets/images/ListOfViews1.png){: style="height:80%;width:80%"}
 
 ## 啟動視圖
 
-**啟動特定視圖或多個視圖**:
+您可以一次啟動一個視圖,也可以同時啟動多個視圖。
 
-- 選擇您要啟動的視圖,然後點擊 **Status** 下對應的 **Active** 選項。
+=== "啟動特定視圖"
 
-!!! tip
+    選擇您要啟動的視圖,然後點擊 **Status** 下對應的 **Active** 選項。
 
-    點擊對應視圖的 **Inactive** 選項會停用該視圖。在 **Reset Views Columns** 對話框中,點擊 **Yes** 確認停用視圖。
+    !!! tip
 
-**啟動所有視圖**:
+        點擊對應視圖的 **Inactive** 選項會停用該視圖。在 **Reset Views Columns** 對話框中,點擊 **Yes** 確認停用視圖。
 
-- 點擊 **Activate All**。
+=== "啟動所有視圖"
 
-!!! tip
+    點擊 **Activate All**。
 
-    點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有配置。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
+    !!! tip
+
+        點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有配置。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
 
 ## 編輯視圖
 
 有關更多資訊,請參閱[編輯架構的資料庫視圖](../../howto/database/editviewcolumn.md)。
 
-## 列出可用的資料庫代理程式
+## 列出資料庫代理程式
 
-1. 從架構列表中選擇架構以載入詳細資訊。
-2. 從選單列中選擇 **Database Agents**。這會列出所選資料庫的所有代理程式。
+1. 在 **Management Schema** 頁面上,選擇架構。
+2. 從選單列中選擇 **Database Agents**。這會顯示所選資料庫架構的所有代理程式。
 
     !!! tip
 
         將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動代理程式。
 
-      ![List Agents](../../assets/images/ListOfAgents.png){: style="height:70%;width:70%"}
+    ![List Agents](../../assets/images/ListOfAgents.png){: style="height:80%;width:80%"}
 
 ## 啟動代理程式
 
-**啟動特定代理程式或多個代理程式**
+您可以一次啟動一個代理程式,也可以同時啟動多個代理程式。
 
-- 選擇您要啟動的代理程式,然後點擊 **Status** 下對應的 **Active** 選項。
+=== "啟動代理程式"
 
-!!! tip
+    選擇您要啟動的代理程式,然後點擊 **Status** 下對應的 **Active** 選項。
 
-      點擊對應代理程式的 **Inactive** 選項會停用該代理程式。
+    !!! tip
 
-**啟動所有代理程式**
+        點擊對應代理程式的 **Inactive** 選項會停用該代理程式。
 
-- 點擊 **Activate All**。
+=== "啟動所有代理程式"
 
-!!! tip
-      點擊 **Deactivate All** 會停用所有活動代理程式。在 **Reset ALL Agents** 對話框中,點擊 **Yes** 確認停用所有代理程式。
+    點擊 **Activate All**。
+
+    !!! tip
+    
+        點擊 **Deactivate All** 會停用所有活動代理程式。在 **Reset ALL Agents** 對話框中,點擊 **Yes** 確認停用所有代理程式。
 
 ## 查看來源
 
 **Source** 分頁允許您以 JSON 格式查看資料庫架構詳細資訊。
 
-1. 從架構列表中選擇架構以載入架構詳細資訊。
+1. 在 **Schema Management** 頁面上,從架構列表中選擇架構以載入架構詳細資訊。
 2. 從選單列中選擇 **Source** 以在以下檢視模式中顯示所選架構的詳細資訊:
 
       - **Text View** - 以 JSON 格式顯示所選架構詳細資訊的文字檢視
       - **Tree View** - 以 JSON 格式顯示所選架構詳細資訊的可摺疊檢視
 
-!!!note
-      - 要編輯資料庫架構 JSON 詳細資訊,請參閱[編輯資料庫架構 JSON](../../howto/database/editsourcejson.md)。
+!!! note
 
-      - 要將架構匯出為 JSON 檔案,請參閱[將架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)。
+    - 要編輯資料庫架構 JSON 詳細資訊,請參閱[編輯資料庫架構 JSON](../../howto/database/editsourcejson.md)。
+
+    - 要將架構匯出為 JSON 檔案,請參閱[將架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)。

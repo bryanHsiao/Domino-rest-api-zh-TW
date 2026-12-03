@@ -1,5 +1,4 @@
 # 使用 Swagger UI
-<!--OpenAPI UI (a.k.a. Swagger)-->
 
 ## 概覽
 
@@ -7,32 +6,13 @@
 
 Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源組件，並打包成 [WebJar](https://www.webjars.org) 以渲染構成 Domino REST API 的定義集合。它使您能夠在沒有任何實際實作邏輯的情況下視覺化並與 API 進行互動。這些 API 是從 [OpenAPI 規範](https://swagger.io/specification/) 自動生成的，視覺化的文檔使得在後續階段實作後端程式碼變得更加容易。
 
-<!--
-You can access the Swagger UI for Domino REST API at `http://localhost:8880`.
-
-!!! note
-
-    The URLs in this tutorial point to a local instance of the Domino REST API. When you want to follow it on your own remote server, you need to replace `http://localhost` with your server address.
-
-This tutorial shows how to use the Swagger UI to:
-
-- [create a JWT token for authorization](#create-a-jwt-token-for-authorization)
-- [create a document](#create-a-document-with-swagger-ui)
-- [list views](#list-views-with-swagger-ui)
-- [view Domino REST API databases](#view-specific-domino-rest-api-database)
-
-The [Swagger UI](https://github.com/swagger-api/swagger-ui) is an OpenSource component supported and maintained by [SmartBear](https://swagger.io) and packaged into a [WebJar](https://www.webjars.org) to render the collection of definitions that constitute the Domino REST API. For an introduction, see [Swagger UI](../references/usertools/swagger.md).
-
-
-!!! note "URLs in this tutorial"
-
-    The URLs in this tutorial point to a local instance of the Domino REST API. When you want to follow it on your own remote server, you need to replace `http://localhost` with your server address.
--->
 ## 開始之前
 
-- 您已經使用 `Demo.nsf` 資料庫建立了一個架構 (schema)。
-- 您已經啟用了所建立架構的資料庫表單和視圖。
-- 您已經建立了一個範圍 (scope)。
+您已經：
+
+- 使用 `Demo.nsf` 資料庫建立了一個架構 (schema)。
+- 啟用了所建立架構的資料庫表單和視圖。
+- 建立了一個範圍 (scope)。
 
 更多資訊，請參閱 [使用 Admin UI](../tutorial/adminui.md)。
 
@@ -141,12 +121,7 @@ The [Swagger UI](https://github.com/swagger-api/swagger-ui) is an OpenSource com
 
       ![SwaggerAPIDatabase](../assets/images/drapidb2.png){: style="height:80%;width:80%"}
 
-
 您可以將特定的 Domino REST API 資料庫分享給其他同樣使用該資料庫 Domino REST API 的開發人員，只需複製 URL 並將其發送給這些開發人員即可。
-
-<!--If you URL encode `/api/v1/openapi?dataSource=demo`, you can create a URL to share with developers who consume the Domino REST API for that database. The URL encoded value should be appended as the "url" querystring parameter. The resulting URL will look like `http://localhost:8880/openapi/index.html?url=/api/v1/openapi%3FdataSource%3Ddemo`, where the Domino REST API database name is after the `%3D` (url encoded "=").
-
-1. In the Explore field in the banner, enter `/api/v1/openapi?dataSource=demo`. This will display the KEEP OpenAPI specification specifically for the demo database.-->
 
 ## 附加資訊
 

@@ -20,7 +20,7 @@
 
 !!! tip
 
-    有關登入 Admin UI 的更多資訊，請參閱[其他登入選項](../../../references/usingwebui/index.md#log-in-options)。
+    有關登入 **Admin UI** 的更多資訊，請參閱[其他登入選項](../../../references/usingwebui/index.md#log-in-options)。
 
 ## 建立 schema
 
@@ -35,11 +35,11 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 1. 從首頁選擇 **Database Management - REST API** 或從側邊導航窗格選擇 **Schemas** 以存取 **Schema Management** 頁面。
 2. 在 **Schema Management** 頁面上，點擊 **Add Schema**。
 
-      ![Add schema](../../../assets/images/addSchema.png)
+      ![Add schema](../../../assets/images/addSchema.png){: style="height:80%;width:80%"}
 
 3. 在 **Add New Schema** 對話框中，點擊 **Create Schema**。
 
-      ![Create a schema ](../../../assets/images/createSchema.png){: style="height:80%;width:80%"}
+      ![Create a schema ](../../../assets/images/createSchema.png){: style="height:70%;width:70%"}
 
 4. 在 **Create Schema** 對話框中：
 
@@ -55,7 +55,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
 !!! tip
 
-    - 您也可以選擇匯入 schema。有關更多資訊，請參閱[匯入 schema](../../../references/usingwebui/schemaui.md#import-a-schema)。
+    您也可以選擇匯入 schema。有關更多資訊，請參閱[新增 schema](../../../references/usingwebui/schemaui.md#add-a-schema)。
 
 ### 啟用 form
 
@@ -99,7 +99,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
         - 將 **Multi-Value** 切換開關切換到開啟位置以指定 **Field Group**。如果您指定了欄位群組，則 **Multi-Value** 切換開關無法點擊切換到關閉位置。
         - 將 **Required** 切換開關切換到開啟位置以指定該欄位為必填欄位。當設定為開啟位置時，*Required* 一詞會新增到已新增欄位清單中欄位名稱的下方。
 
-    !!!note "加密功能"
+    !!! note "加密功能"
 
         加密功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽署步驟之前，請確保[設定 Domino REST API 進行加密、解密和簽署](../../../howto/production/signencrypt.md)。
 
@@ -109,9 +109,9 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
       1. 點擊模式公式對應的鉛筆圖示。一個對話框會開啟。
 
-           下圖顯示了開啟的 **Formula for Delete Access** 對話框。
+          下圖顯示了開啟的 **Formula for Delete Access** 對話框。
 
-           [![Formula Settings](../../../assets/images/modeformula.png)](../../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+          [![Formula Settings](../../../assets/images/modeformula.png)](../../../assets/images/modeformula.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
 
       2. 在對話框中的文字欄位中，編輯 `@True` 或 `@False` 項目，然後點擊 **Save** 以關閉對話框。
 
@@ -131,7 +131,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
 !!! note
 
-    - Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。Admin UI 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。
+    - Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。**Admin UI** 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。
     - 有關配置 form 的更多資訊，請參閱[更改 form 配置](../../../references/usingwebui/schemaui.md#change-form-configuration)。
 
 ### 啟用 view
@@ -139,7 +139,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 1. 從麵包屑導航選單中點擊您的 schema 名稱以返回 Schema Management 頁面。
 2. 從選單欄中選擇 **Database Views**。這會列出所選 schema 的所有 view。
 
-      ![List Views](../../../assets/images/ListOfViews1.png)
+      ![List Views](../../../assets/images/ListOfViews1.png){: style="height:70%;width:70%"}
 
 3. 選擇您想要啟用的 view，然後點擊 **Status** 下相應的 **Active** 選項。
 4. 對您想要啟用的所有 view 重複上一步驟。
@@ -148,19 +148,19 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
 1. 從選單欄中選擇 **Database Agents**。這會列出所選資料庫的所有 Agent。
 
-      ![List Agents](../../../assets/images/ListOfAgents.png)
+      ![List Agents](../../../assets/images/ListOfAgents.png){: style="height:70%;width:70%"}
 
 2. 選擇您想要啟用的 agent，然後點擊 **Status** 下相應的 **Active** 選項。
 3. 對您想要啟用的所有 agent 重複上一步驟。
 
 ## 建立 scope
 
-Scope 配置儲存在 KeepConfig.nsf 資料庫中。這種 scope 和 schema 的分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時，您使用 scope 名稱。
+Scope 配置儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema 的分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時，您使用 scope 名稱。
 
 1. 從首頁選擇 **Database Management - Activation** 或從側邊導航窗格選擇 **Scopes** 以存取 **Scope Management** 頁面。
 2. 在 **Scope Management** 頁面上，點擊 **Add Scope**。
 
-      ![Create Database Scope](../../../assets/images/CreateDatabaseBlue.png)
+      ![Create Database Scope](../../../assets/images/ScopeManagement.png)
 
 3. 在 **Available Schema** 下，選擇您建立的 schema。
 4. 在 **Add New Scope** 下，填寫表單並點擊 **Add**。
@@ -174,7 +174,7 @@ Scope 配置儲存在 KeepConfig.nsf 資料庫中。這種 scope 和 schema 的�
 
     - 對於 **Maximum Access Level**，預設值為 **Editor**。您可以將其設定為其他值，以設定使用該 scope 的任何人所擁有的 scope 最大存取權限。
 
-![Configure Database](../../../assets/images/AddNewDatabase.png)
+![Configure Database](../../../assets/images/AddNewDatabase.png){: style="height:60%;width:60%"}
 
 !!! note
 
@@ -194,7 +194,7 @@ Scope 配置儲存在 KeepConfig.nsf 資料庫中。這種 scope 和 schema 的�
 2. 在 **Application Management** 頁面上，點擊 **Add Application**。
 3. 在 **Add New Application** 下，填寫表單並點擊 **Add**。
 
-      ![Application Form](../../../assets/images/AddApplicationForm.png)
+      ![Application Form](../../../assets/images/AddApplicationForm.png){: style="height:60%;width:60%"}
 
       新應用程式現在顯示在 **Application Management** 頁面上。
 

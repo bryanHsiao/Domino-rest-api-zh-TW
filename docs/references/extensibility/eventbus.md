@@ -13,7 +13,7 @@
 
 ## 流程圖
 
-![FlowChart of our Eventbus](../../assets/images/EventBus.png)
+![FlowChart of eventbus](../../assets/images/EventBus.png)
 
 ```bash
 title EventBus use in KEEP
@@ -61,7 +61,7 @@ HttpListener->HttpClient: response end
 EventBus 使用標頭值來傳輸中繼資料。
 主體(通常是 JSON)具有包含請求資料的「payload」屬性。
 
-![FlowChart of our Eventbus](../../assets/images/HTTPtoEventBus.png)
+![FlowChart of Eventbus](../../assets/images/HTTPtoEventBus.png)
 
 ## 初始請求標頭
 
@@ -71,7 +71,7 @@ EventBus 使用標頭值來傳輸中繼資料。
 - jwtclaim: 使用者進行身份驗證的 JWT 字串
 - appId: (可選) 呼叫伺服器應用程式的 ID
 - appSecret: (可選) 呼叫伺服器應用程式的密鑰
-- operationId: OpenApiSpec 中定義的 operationId
+- operationId: OpenApiSpec 中定義的 `operationId`
 - replyAddress: 處理器將監聽回覆的位址
 
 ## 初始回覆
@@ -96,6 +96,6 @@ EventBus 使用標頭值來傳輸中繼資料。
 為了簡化處理器和請求者的建立,建立了輔助類別。
 它們封裝了 EventBus 上來回的過程,遵循 [Reactive](http://reactivex.io/) 模式。這允許靈活地對透過 EventBus 發送的資料進行前/後處理。
 
-## TODO: 更多關於包裝器的資訊
+!!! note
 
-包裝器類別可以在套件 `com.hcl.domino.keep.eventbus` 中找到
+    包裝器類別可以在套件 `com.hcl.domino.keep.eventbus` 中找到。

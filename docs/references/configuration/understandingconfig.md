@@ -26,8 +26,8 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 - 所有配置來源都提供 JSON 資料,這些資料會相互覆蓋。
 - 當兩個 JSON 物件包含相同的鍵時:
-  - 覆蓋來源的鍵值**替換**較低層的值。
-  - 陣列被**完全替換**,不會合併或附加。
+    - 覆蓋來源的鍵值**替換**較低層的值。
+    - 陣列被**完全替換**,不會合併或附加。
 - `keepconfig.d` 目錄中的 JSON 檔案按**字母順序**應用,這意味著最後載入的檔案可以覆寫先前的檔案。
 - 此順序支援諸如透過將覆寫值放在以 `z-` 開頭的檔案中來臨時停用設定的用例,以確保它最後處理。
 
@@ -37,52 +37,50 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 假設您有以下配置和環境設定:
 
+- config.json
 
-**config.json**
+    這是初始配置的範例。
 
-這是初始配置的範例。
-
-```json
-{
-  "PORT": 8880,
-  "AllowJwtMail": true,
-  "versions": {
-    "basis": {
-      "path": "/schema/openapi.basis.json",
-      "active": true
+    ```json
+    {
+      "PORT": 8880,
+      "AllowJwtMail": true,
+      "versions": {
+        "basis": {
+          "path": "/schema/openapi.basis.json",
+          "active": true
+        }
+      }
     }
-  }
-}
-```
+    ```
 
-**a.json**
+- a.json
 
-這是您儲存在 `keepconfig.d` 目錄中以覆蓋和更新初始配置的 JSON 檔案範例。
+    這是您儲存在 `keepconfig.d` 目錄中以覆蓋和更新初始配置的 JSON 檔案範例。
 
-```json
-{
-  "dance": "tango",
-  "PORT": 1234,
-  "versions": {
-    "basis": {
-      "active": false
-    },
-    "special": {
-      "path": "/schema/openapi.special.json",
-      "active": true
+    ```json
+    {
+      "dance": "tango",
+      "PORT": 1234,
+      "versions": {
+        "basis": {
+          "active": false
+        },
+        "special": {
+          "path": "/schema/openapi.special.json",
+          "active": true
+        }
+      }
     }
-  }
-}
-```
+    ```
 
-**環境變數**
+- 環境變數
 
-這是環境變數的範例。
+    這是環境變數的範例。
 
-`PORT=8564`
+    `PORT=8564`
 
 當範例 JSON 檔案合併並應用環境變數時,產生的合併配置如下所示:
-
 
 ```json
 {
@@ -107,89 +105,3 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 - 覆蓋系統**不**允許從較低層移除鍵或物件。
 - 要停用或取消啟動設定,請使用 `"active": false` 標誌或等效指示器,而不刪除鍵。
 - 可以在管理端口上檢索當前配置(敏感資訊已遮罩),例如 `https://keep.yourserver.io:8889/config`。
-
-<!--
-# Understanding configuration
-
-The configuration follows the concept of an [Overlay File System](https://en.wikipedia.org/wiki/OverlayFS). The base configuration is retrieved from the installation directory or `jar` files.
-
-When jar files contain a resource `/config/config.json`, that configuration file is added to total configuration.
-
-Then, it's overlaid with any JSON files in the `keepconfig.d` directory within the Notes data directory and then finally, with any environment parameters.
-
-## Hierarchy
-
-![The call hierarchy](../assets/images/ActualConfiguration.png)
-
-All files contribute JSON, which are overlaid on top of each other. JSON elements with same names get overwritten. Arrays are replaced and not overwritten.
-
-The JSON files in `keepconfig.d` are processed in alphabetical order. Last entry wins. This processing order allows you, for example, to disable elements temporarily through settings in a `z-final-words.json` file without impacting the permanent configuration.
-
-For more information, see [vert.x overloading rules](https://vertx.io/docs/vertx-config/java/#_overloading_rules).
-
-## Example
-
-Given the files `config.json`, `a.json` and the environment variable `PORT=8564`, you get the result `result.json` as shown below:
-
-### config.json
-
-```json
-{
-  "PORT": 8880,
-  "AllowJwtMail": true,
-  "versions": {
-    "basis": {
-      "path": "/schema/openapi.basis.json",
-      "active": true
-    }
-  }
-}
-```
-
-### a.json
-
-```json
-{
-  "dance": "tango",
-  "PORT": 1234,
-  "versions": {
-    "basis": {
-      "active": false
-    },
-    "special": {
-      "path": "/schema/openapi.special.json",
-      "active": true
-    }
-  }
-}
-```
-
-Merge these 2 files and apply the environment variables.
-
-### result.json
-
-```json
-{
-  "PORT": 8564,
-  "AllowJwtMail": true,
-  "dance": "tango",
-  "versions": {
-    "basis": {
-      "path": "/schema/openapi.basis.json",
-      "active": false
-    },
-    "special": {
-      "path": "/schema/openapi.special.json",
-      "active": true
-    }
-  }
-}
-```
-
-The actual result can be inspected on the Domino REST API management API, like [on a local install](http://localhost:8889/config).
-
-## Important notes
-
-> JSON overlay doesn't allow you to **remove** JSON elements. So, most settings have an `active` parameter that
-> can be set to false in an overlay.
--->

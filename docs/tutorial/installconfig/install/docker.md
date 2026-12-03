@@ -29,7 +29,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
 - **Domino REST API Docker 映像檔**。
 
-    從 [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 下載映像檔作為封存檔案。有關更多資訊，請參閱 [下載 Domino REST API](downloaddrapi.md)。
+    從 [My HCLSoftware](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 入口網站下載映像檔作為封存檔案。有關更多資訊，請參閱 [下載 Domino REST API](downloaddrapi.md)。
 
     !!! warning "重要"
 
@@ -69,28 +69,26 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
 ## 載入 Docker 映像檔
 
-**對於來自 My HCLSoftware Portal 的 docker 映像檔**
+=== "對於來自 My HCLSoftware 入口網站的 docker 映像檔"
 
-載入您從[開始之前](#before-you-begin)下載的 docker 映像檔。確保您先[解壓縮 tar.gz 檔案](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
+    載入您從[開始之前](#before-you-begin)下載的 docker 映像檔。確保您先[解壓縮 tar.gz 檔案](https://linuxize.com/post/how-to-extract-unzip-tar-gz-file/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-```bash
-docker load -i [name_of_tar_file].tar
-```
+    ```bash
+    docker load -i [name_of_tar_file].tar
+    ```
 
-載入映像檔後，記下輸出的映像檔名稱。您需要映像檔名稱來更新 `.env` 檔案中的 `CONTAINER_IMAGE` 變數。
+    載入映像檔後，記下輸出的映像檔名稱。您需要映像檔名稱來更新 `.env` 檔案中的 `CONTAINER_IMAGE` 變數。
 
-載入的映像檔名稱範例：
+    載入的映像檔名稱範例：
 
-- 來自早期版本：`docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
-- 從 v1.0.7 版本開始：`domino-rest-api:1.0.7`
+    - 來自早期版本：`docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0`
+    - 從 v1.0.7 版本開始：`domino-rest-api:1.0.7`
 
-**對於來自 HCL Container Repository (Harbor) 的 docker 映像檔**
+=== "對於來自 HCL Container Repository (Harbor) 的 docker 映像檔"
 
-記下發行版本的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 docker 映像檔版本的映像檔名稱，用於 docker compose .env 檔案。您需要映像檔名稱來更新 `.env` 檔案中的 `CONTAINER_IMAGE` 變數。
+    記下發行版本的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 docker 映像檔版本的映像檔名稱，用於 docker compose .env 檔案。您需要映像檔名稱來更新 `.env` 檔案中的 `CONTAINER_IMAGE` 變數。
 
-映像檔名稱範例：
-
-`hclcr.io/domino/restapi:1.0.6`
+    映像檔名稱範例：`hclcr.io/domino/restapi:1.0.6`
 
 ## 更新 .env 檔案
 

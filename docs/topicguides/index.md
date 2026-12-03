@@ -17,7 +17,7 @@ hide:
 
 重點介紹 Domino REST API 的一些使用案例。
 
-## [了解 Domino REST API](understanding.md)
+## [了解 HCL Domino REST API](understanding.md)
 
 解釋 Domino REST API 如何作為中介軟體運作,將 Notes 和 Domino 連接到現代 REST API,主要消費和生產 JSON 資料。它還涵蓋了基本概念,為了解如何透過 REST API 安全地公開和管理 Domino 資料提供基礎。
 
@@ -36,37 +36,3 @@ Domino REST API 如何支援 schema 備份的說明圖。
 ## [輔助服務](auxiliary/index.md)
 
 提供 Domino REST API 輔助服務的詳細資訊。
-
-<!--
-- [Introducing Domino REST API](introducingrestapi.md)
-
-- [Use cases](usecases.md)
-
-- [Understanding Domino REST API](understanding.md)
-
-- [Schema backup](schemabackup.md)
-
-- [Agent processing](agents.md)
-
-- [Ports](configuringPorts.md)
-
-- [Auxiliary services](auxiliary/index.md)
-
-
-<!--
-- [Schema and scopes](schemascope.md)
-- [How HCL Domino REST API works](howkeepworks.md)
-- [Form modes](formmodes.md)
-- [Domino REST API is different](keepdifference.md)
-- [HCL Domino REST API flows](keepFlows.md)
-- [Factories and caches](KeepFactory-and-caches.md)
-- [Architectural decisions](architecture.md)
-- [Planning your application](planning.md)
-- [Barbican](barbican.md)
-- [EventBus](eventbus.md)
-- [HTTP handler](httpHandler.md)
-- [DominoJNX](dominojnx.md)
-- [Domino REST API and Proxy](keepasproxy.md)
-- [Reserved Form mode names](../references/usingdominorestapi/modenames.md)
-- [Web world - a primer](notesprimer.md)-->
-

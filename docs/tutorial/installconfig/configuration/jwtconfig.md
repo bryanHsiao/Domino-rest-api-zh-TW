@@ -50,7 +50,7 @@ Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
 要使用來自外部提供者的 JWT token，Domino REST API 需要存取提供者的公開金鑰。這可以透過兩種方式完成：
 
-- 一種方式是在配置中提供 [`/.well-known/openid-configuration` 端點](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"} 的基本 URI 或完整 URI，如果您的外部提供者支援 [`/.well-known/openid-configuration` 端點](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration){: target="_blank"}。
+- 一種方式是在配置中提供 [`/.well-known/openid-configuration` 端點](https://ldapwiki.com/wiki/Wiki.jsp?page=Openid-configuration "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 的基本 URI 或完整 URI，如果您的外部提供者支援 `/.well-known/openid-configuration` 端點。
 
     1. 使用文字編輯器建立一個 JSON 檔案。
     2. 將 JSON 物件複製到 JSON 檔案中，並使用正確的值更新它，以提供端點的基本 URI 或完整 URI。
@@ -71,7 +71,7 @@ Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 
     在初始化期間，Domino REST API 將查詢此端點以獲取發行者和金鑰資訊，以信任來自該服務的公開金鑰。
 
-    某些 IdP，例如 [Microsoft Entra ID（前身為 Azure Active Directory）](../../../howto/IdP/configuringAD.md)，不提供完整資訊，缺少演算法或準確的發行者資訊。對於它們，可以指定額外的參數 `aud`、`iss` 和 `algoritm`，如下所示：
+    某些 IdP，例如 [Microsoft Entra ID（前身為 Azure Active Directory）](../../../howto/IdP/configuringAD.md)，不提供完整資訊，缺少演算法或準確的發行者資訊。對於它們，可以指定額外的參數 `aud`、`iss` 和 `algorithm`，如下所示：
 
     ```json
     {
@@ -127,57 +127,3 @@ Domino REST API 也可以接受來自多個外部提供者的 JWT token。
 ## 下一步
 
 前往[管理資料庫](admingroup.md)。
-<!--
-### JWT Payload
-
-The JWT requires the following format. Additional entries get ignored.
-
-```json
-{
-  "iss": "Issuer Name",
-  "sub": "CN=Common Name/O=Org",
-  "scopes": "MAIL $DATA",
-  "iat": 1618506339,
-  "exp": 1618509939,
-  "aud": "Domino"
-}
-```
-
-All elements need to be present. *Audience* must be set to “Domino” and “scope” must be a space-separated list of database aliases, `MAIL`, and/or `$DATA`.
-
-- `MAIL` allows a request to attempt to access the mail file of a given user. Access is limited by Domino’s ACL entries.
-- `$DATA` allows a request to attempt to access any database configured for Domino REST API access. Access is limited by Domino’s ACL entries. Users can only access databases that grant them access in the ACL.
-- [KeepDBAliasName] allows a request to attempt to access a database configured under that alias name. Access is limited by Domino’s ACL.
-
-### Distinguished Names
-
-By default, Domino REST API will expect that incoming tokens contain a Domino-format distinguished name, for example `CN=John Doe/O=SomeOrg`, in either the `CN` or `sub` claims of the token payload. This can be configured in Domino REST API's JWT configuration to use an alternative property and to accept LDAP-format, for example `cn=John Doe,o=SomeOrg` names:
-
-```json
-{
-  "jwt": {
-    "some-name": {
-      "active": true,
-      "providerUrl": "https://auth.example.com/auth/realms/master",
-      "userIdentifier": "dn",
-      "userIdentifierInLdapFormat": true
-    }
-  }
-}
-```
-
-### Name resolution
-
-The Domino REST API probes for the existence of various claims in the JWT token to determine the username. The claims are probed in the following sequence. On the first available claim, the probing stops.
-
-1. keep.user.attr.dominoDn
-2. CN
-3. upn
-4. preferred_username
-5. email
-6. sub
-
-### References
-
-To learn more, see [JWT Authorization](../../../references/security/authentication.md#jwt-authorization) and [Encryption Keys](../../../references/security/encryption.md).
--->

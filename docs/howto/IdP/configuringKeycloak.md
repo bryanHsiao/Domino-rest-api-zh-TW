@@ -18,13 +18,13 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
 - **Realm**: Keycloak 身分管理的起點,包含所有其他元素。
 - **Client**: 每個存取應用程式、客戶端應用程式、單頁應用程式或伺服器應用程式都將有一個客戶端項目。客戶端項目包含應用程式 ID,如果需要,還包含應用程式密鑰。此外,它還分配了映射器和客戶端範圍。
-- **Client Scopes**: Domino REST API 中的每個範圍都將在 Keycloak 中有一個客戶端範圍,因此 Keycloak 管理員可以將它們分配給客戶端
+- **Client Scopes**: Domino REST API 中的每個範圍都將在 Keycloak 中有一個客戶端範圍,因此 Keycloak 管理員可以將它們分配給客戶端。
 - **Mapper**: 配置項目,用於確定客戶端和/或客戶端範圍中可用的資訊。每個客戶端都有一個獨立於分配的客戶端範圍的映射器預設項目
 - **Users**: 分配給使用者的標準屬性,例如使用者名稱、名字、姓氏、電子郵件、憑證以及任何自訂屬性。例如,Domino REST API 使用 `CN` 作為 Domino 樣式名稱。
 
 ## 程序
 
-在此範例中,您將學習並在 Keycloak 應用程式中建立領域、使用者、客戶端範圍、客戶端和客戶端範圍映射器。
+在此範例中,學習如何在 Keycloak 應用程式中建立領域、使用者、客戶端範圍、客戶端和客戶端範圍映射器。
 
 !!! note
 
@@ -85,7 +85,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
          ![Create users screen](../../assets/images/keyusers.png)
 
-      3. 填寫必填欄位作為儲存的最低要求。您可以在這裡看到您在 **Realm Settings** 上建立的使用者設定檔 **attribute**。例如,_Domino common name_。對於直接存取授權,您必須有名字、姓氏和電子郵件,即使它們未標記為必填。
+      3. 填寫必填欄位作為儲存的最低要求。您可以在這裡看到您在 **Realm Settings** 上建立的使用者設定檔 **attribute**。例如,_Domino common name_。對於直接存取授權,您必須提供名字、姓氏和電子郵件,即使它們未標記為必填。
 
          填寫以下內容:
 
@@ -169,7 +169,7 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
       4. 在 **Login Settings** 部分,點擊 **Save**。
 
-         ![login settings and save screen](../../assets/images/keyURI.png)
+         ![Login settings and save screen](../../assets/images/keyURI.png)
 
 7. 在儲存的客戶端 ID 上,例如 **thespian**,點擊 **Clients scopes** 標籤。
 
@@ -179,9 +179,9 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
    2. 點擊 **Configure new mapper**,或者如果有現有映射器,點擊 **Add mappers** &rarr; **by Configuration**。您需要在專用客戶端範圍內新增幾個映射器。
 
-      在此範例中,您需要在 **thespian-dedicated** 客戶端範圍內有 2 個 **Audience** 映射器和 1 個 **User Atrribute**。
+      在此範例中,您需要在 **thespian-dedicated** 客戶端範圍內有 2 個 **Audience** 映射器和 1 個 **User Attribute**。
 
-      ![add a new new mapper screen](../../assets/images/keynewmapper.png)
+      ![Add a new mapper screen](../../assets/images/keynewmapper.png)
 
       Mapper-1 作為 **Audience** 映射器
 
@@ -206,12 +206,13 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
       Mapper-3 作為 **User Attribute** 映射器
 
       1. 點擊清單中的 **User Attribute** 映射。
-      2. 填寫映射器名稱,例如 `DominoNameAttr`。
-      3. 填寫 **User Attribute** 為 `CN`。
-      4. 填寫 **Token Claim Name** 為 `CN`。
-      5. 從 **Claim JSON Type** 的下拉選單中選擇 `String`。
-      6. 將 **Add to access token** 切換按鈕設定為 `On` 位置。
-      7. 點擊 **Save**。
+      2. 填寫:
+         - 映射器名稱,例如 `DominoNameAttr`。
+         - **User Attribute** 為 `CN`。
+         - **Token Claim Name** 為 `CN`。
+      3. 從 **Claim JSON Type** 的下拉選單中選擇 `String`。
+      4. 將 **Add to access token** 切換按鈕設定為 `On` 位置。
+      5. 點擊 **Save**。
 
          ![Mapper-3](../../assets/images/keymapper3.png)
 
@@ -223,17 +224,17 @@ Keycloak 可用於為 Domino REST API 產生 JWT 存取令牌。Keycloak 具有�
 
       2. 點擊 **Add client scope**。
 
-         ![add client scope screen](../../assets/images/keyaddscopes.png)
+         ![Add client scope screen](../../assets/images/keyaddscopes.png)
 
       3. 勾選您想要新增到 **thespian** 客戶端範圍的客戶端範圍名稱,例如 `demo` 和 `$DATA`,然後點擊 **Add** 並選擇 **Default** 選項。
 
-         ![add client scopes to client ](../../assets/images/keycommon.png)
+         ![Add client scopes to client ](../../assets/images/keycommon.png)
 
       4. 點擊 **Client Scope** &rarr; **Evaluate** 標籤。
       5. 填寫或選擇適用的 **Users**。
       6. 點擊 **Generated access token**。
 
-         ![generate access token screen](../../assets/images/keyevaluate.png)
+         ![Generate access token screen](../../assets/images/keyevaluate.png)
 
 ## SPA 應用程式
 
@@ -247,7 +248,7 @@ SPA(單頁應用程式)或行動客戶端無法保留客戶端密鑰。對於這
 
 ## 配置 Domino REST API
 
-您可以在[這裡](./configuringIdentityProvider.md)找到完整的說明。簡短版本:
+如需完整的說明,請參閱[配置身分提供者](./configuringIdentityProvider.md)。簡短版本:
 
 - 在 `keepconfig.d` 中建立 JSON 檔案以包含 Keycloak 相關資訊。
 - 重新啟動 Domino REST API。
@@ -264,31 +265,30 @@ SPA(單頁應用程式)或行動客戶端無法保留客戶端密鑰。對於這
 
 其中:
 
-| 鍵         | 說明                                                                                                                   |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| jwt         | 指示配置屬於 JWT                                                                                      |
-| Ameca       | 範例 Keycloak 領域名稱。它在 jwt 鍵中必須是唯一的。用您選擇的領域替換它                           |
-| providerUrl | 指向 Keycloak 的端點與公鑰。請注意,最後一段是領域名稱。字串區分大小寫 |
+| 鍵 | 說明 |
+| --- | --- |
+| jwt | 指示配置屬於 JWT |
+| Ameca | 範例 Keycloak 領域名稱。它在 JWT 鍵中必須是唯一的。用您選擇的領域替換它。 |
+| providerUrl | 指向 Keycloak 的端點與公鑰。請注意,最後一段是領域名稱。字串區分大小寫。 |
 
 !!! note
 
     Keycloak 的 `providerUrl` 與一般 IdP 使用 `/.well-known/openid-configuration` 的做法不同,主要是因為 Keycloak 可以處理多個領域,well-known 方法無法處理。因此您需要使用 `/auth/realms/[RealmName]`
 
-## 預期結果
+## 其他資訊
+
+### JWT 與 IdP 疑難排解
+
+--8<-- "jwttroubleshoot.md"
 
 ### 在 Postman 中測試應用程式特定範圍結果
 
-#### 開始之前
-
-- 配置的 Postman
-- 配置的 Keycloak
-
-#### 程序
+要執行以下程序,您必須已配置 Postman 和 Keycloak。
 
 1. 透過 POST 修改令牌端點,使用 `{{server}}/realms/{{realm}}/protocol/openid-connect/token`
 
-   - server: 您的 Keycloak 伺服器。
-   - realm: 您的領域名稱,例如 Ameca。
+   - server: 您的 Keycloak 伺服器
+   - realm: 您的領域名稱,例如 Ameca
 
 2. 在 `Body` 中,提供來自您的 Keycloak 的 `client_id`、`client_secret`、`grant_type`、`user_name` 和 `password`。
 3. 點擊 **Send**。

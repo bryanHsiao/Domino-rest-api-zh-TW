@@ -1,5 +1,3 @@
-<!--# Windows-->
-
 # 在 Windows 上安裝
 
 <!-- prettier-ignore -->
@@ -59,32 +57,6 @@ java -jar restapiInstall-r14.jar ^
 !!! note "Domino REST API 和 Domino 14"
 
     從 v1.0.9 開始，Domino REST API 安裝程式針對 Windows 上 Domino REST API 和 Domino 14.0 之間的問題提供了解決方法。有關更多資訊或如果在安裝過程中收到錯誤，請參閱[為 Domino 14 和 Domino Rest API 建立符號連結](../../../howto/install/symlink.md)。
-
-<!--
-### Verify the installation
- 
- On a new Domino REST API installation, the following actions are performed:
- 
- - create the Domino REST API directory (if necessary)
- - copy all binary files needed by Domino REST API to that directory
- - copy `restapi` into the Domino directory
- - update the `ServerTasks` variable in `notes.ini` with `restapi`
- - add a variable `KeepInstallDir` to the `notes.ini` pointing to the Domino REST API directory
- 
- If an existing installation is found at the location you specified as the restapi directory, the following additional actions are performed:
- 
- - The installer checks for a file in your Domino REST API directory named `installerFiles.txt`.
-   - If this file exists, the installer uses this list as the list of files to remove before proceeding.
-     - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-     - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed.
-   - If this file doesn't exist (which it didn't with `Domino REST API V1`), the installer checks if this is V1 by checking for the existence of the `keep-core-1.9.5.jar` file in the Domino REST API directory.
-     - If this is V1, the installer will use the list of known V1 files before proceeding.
-         - If you specified `-u` on the command line, removal of the old files and installation of the new are performed.
-         - If you didn't specify `-u`, you will be asked if you want to upgrade. Answering `A <enter>` continues removal of the old files and installation of the new is performed. Pressing any other key aborts.
-     - If this isn't V1, you will be notified that an unknown version has been found and if you want to proceed you will need to force an upgrade to continue. Forcing an upgrade removes ALL files from the Domino REST API directory and it's subdirectories, so take care that any files you may have put there will be removed. Domino REST API doesn't store any configuration or user files in the Domino REST API directory, only it's runtime and libraries.
-         - If you specified `-f` on the command line, all files in the Domino REST API directory structure are removed and installation of the new version is performed.
-         - If you didn't specify `-f`, you will be asked if you want to force an upgrade. Answering `A <enter>` continues, all files in the REST API directory structure are removed and installation of the new is performed. Pressing any other key aborts.
- -->
 
 ## 在 Windows Notes 客戶端上安裝
 
@@ -160,7 +132,7 @@ java -jar restapiInstall-r14.jar ^
         - 如果您在命令列上指定了 `-u`，則會移除舊檔案並執行新版本的安裝。
         - 如果您沒有指定 `-u`，系統會詢問您是否要升級。回答 `A <enter>` 繼續移除舊檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案，因此請注意，您放在那裡的任何檔案都將被移除。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。
+    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案。放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的任何內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。
 
         - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
         - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。

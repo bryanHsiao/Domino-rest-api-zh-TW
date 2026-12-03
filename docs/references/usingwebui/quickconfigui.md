@@ -1,17 +1,28 @@
 # Quick Config
-   
-**Quick Config** 使您能夠同時建立架構和範圍。
 
-**快速配置架構和範圍**:
+## 概覽
 
-1. 從側邊導航窗格中點擊 **Quick Config**。**Quick Config** 窗格開啟。
+**Admin UI** 中的 **Quick Config** 頁面讓您一次操作就能建立架構及其關聯的範圍。
 
-    ![Quick Config](../../assets/images/quickconfig1.png)
+## 使用 Quick Config
 
-2. 從 **Available Databases** 列表中搜尋並選擇資料庫。
-3. 輸入 **Schema Name**、**Scope Name** 和 **Description**。
-4. 選擇 **Schema Icon**。
-5. 根據需要選擇 **Additional Modes**。
-5. 點擊 **Add**。
+1. 開啟 **Admin UI**。
+2. 從側邊導航窗格中選擇 **Quick Config**。**Quick Config** 側邊抽屜隨即開啟。
 
-完成步驟後,您現在可以在 **Schema Management** 頁面上看到建立的架構,在 **Scope Management** 頁面上看到建立的範圍。
+    ![Quick Config](../../assets/images/quickconfig1.png){: style="height:70%;width:70%"}
+
+3. 在 **Available Databases** 中，搜尋並選擇您要啟用 REST 存取的目標資料庫。
+4. 提供基本資訊：
+
+    - **Schema Name**：架構的描述性名稱。
+    - **Scope Name**：此架構之範圍的唯一識別碼。
+    - **Description**：加上此配置用途的說明。
+
+5. 選擇 **Schema Icon**，以便在視覺上辨識此架構。
+6. 根據需要選擇 **Additional Modes**。
+7. 點擊 **Add**。
+
+完成這些步驟後：
+
+- 建立的架構會顯示在 **Schema Management** 頁面上。
+- 建立的範圍會顯示在 **Scope Management** 頁面上。

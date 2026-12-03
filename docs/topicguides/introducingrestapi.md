@@ -8,14 +8,11 @@ Domino REST API 運行在 Windows/Linux/Mac 上的 Domino 和/或您的 Notes �
 
 Domino REST API 基於行業標準，允許從其他平台存取 Notes 和 Domino，遵循標準 API，具有可擴展性，並使用 Notes 和 Domino 的安全模型。Domino REST API 還將權力交還給開發人員，讓他們可以使用自己喜歡的程式語言進行開發。
 
-<!--![Domino REST API](../assets/images/svg/DominoKeepAPI.svg)-->
-
 *您可以點擊圖片中的主題以了解更多資訊。*
 
 <object type="image/svg+xml" data="../assets/images/svg/keepblockdiagram.svg" width="100%">
 打開 <a href="../assets/images/svg/keepblockdiagram.svg">概覽</a>
 </object>
-
 
 Domino REST API 旨在重建 Domino 作為世界級、現代化、符合標準、雲原生和企業級協作平台的地位。它為 Notes 和 Domino 添加了現代的 [REST API](https://www.redhat.com/en/topics/api/what-is-a-rest-api)，讓您可以使用自己選擇的工具獲得現代化的程式設計體驗。
 
@@ -23,6 +20,7 @@ Domino REST API 旨在重建 Domino 作為世界級、現代化、符合標準�
 
 <!-- prettier-ignore -->
 !!! tip "哪裡有 **真正的** API 文檔？"
+
     我們使用基於 [OpenAPI](https://www.openapis.org) 的 API 規範。啟動 Domino REST API 並打開其 URL（取決於您的 Domino 伺服器 URL）後，即可查看其文檔。這樣，您可以確保始終查看運行在您伺服器上的、最新且準確的規範。
 
 Domino REST API 將存取控制從程式碼中移出，轉入配置中。但這意味著控制權保留在需要支援資料的人手中，而不是使用資料的人手中。Domino REST API 根據文件資料的內容和查看者，授予細粒度的存取權限（如讀取或寫入）。這種方法確保正確的人員可以對文件及其資料執行正確的操作。最重要的是，這意味著對資料品質的控制權保留在需要支援資料的人手中，而不是提供和使用資料的人手中。
@@ -33,7 +31,7 @@ Domino REST API 將存取控制從程式碼中移出，轉入配置中。但這�
 
 這種透過配置管理的細粒度存取控制是 Domino REST API 獨一無二的地方。
 
-此外，在 Domino REST API 中，我們構建了現代 REST API，旨在將 Notes 和 Domino 帶入當前市場。Domino REST API 為 Domino 添加了 OpenAPI 指定的 REST API，並允許後者透過 http、https 或 http/2 與任何伺服器或客戶端通訊。使用 Domino REST API，任何使用 https 通訊的應用程式都可以存取 Domino 資料庫中的資料，從而將這些資料的可用性擴展到 Notes 客戶端之外。
+此外，在 Domino REST API 中，我們構建了現代 REST API，旨在將 Notes 和 Domino 帶入當前市場。Domino REST API 為 Domino 添加了 OpenAPI 指定的 REST API，並允許後者透過 HTTP、HTTPS 或 HTTP/2 與任何伺服器或客戶端通訊。使用 Domino REST API，任何使用 HTTPS 通訊的應用程式都可以存取 Domino 資料庫中的資料，從而將這些資料的可用性擴展到 Notes 客戶端之外。
 
 ![Basic KEEP Diagram](../assets/images/svg/Basic_KEEP_Diagram.svg)
 
@@ -43,6 +41,7 @@ Domino REST API 安全且符合標準，使其成為您的 Notes 和 Domino 生�
 
 <!-- prettier-ignore -->
 !!! info
+
     就像加固城堡的建築防禦工事一樣，Project Domino REST API 增強了 Notes 和 Domino 提供的現有功能。
 
 <!-- prettier-ignore -->
@@ -56,17 +55,17 @@ Domino REST API 既服務於 Domino 郵件，也服務於 Domino 應用程式，
 
 Domino REST API 旨在與以下應用程式配合使用：
 
-- 直接存取 Domino 伺服器的桌面應用程式，可以用任何語言編寫，例如 Java、C#、Rust、[Electron](https://www.electronjs.org/)、[Jupyter](https://jupyter.org/)、[Python](https://www.python.org/) 等。
+- 直接存取 Domino 伺服器的桌面應用程式，可以用任何語言編寫，例如 Java、C#、Rust、[Electron](https://www.electronjs.org/)、[Jupyter](https://jupyter.org/)、[Python](https://www.python.org/)
 
-- 託管在 Domino REST API 或其他地方的基於瀏覽器的應用程式，使用 HTML 和 JavaScript 編寫，例如 [ReactJS](https://reactjs.org/)、[VueJS](https://vuejs.org/)、[Svelte](https://svelte.dev/)、[Angular](https://angular.io/)、[VanillaJS](http://vanilla-js.com/) 等。
+- 託管在 Domino REST API 或其他地方的基於瀏覽器的應用程式，使用 HTML 和 JavaScript 編寫，例如 [ReactJS](https://reactjs.org/)、[VueJS](https://vuejs.org/)、[Svelte](https://svelte.dev/)、[Angular](https://angular.io/)、[VanillaJS](http://vanilla-js.com/)
 
-- 基於應用程式伺服器的應用程式，例如 [NodeJS](https://nodejs.org/en/)、[HCL DX](https://www.hcltechsw.com/dx)、[Spring](https://spring.io/projects/spring-framework)、[SpringBoot](https://spring.io/projects/spring-boot)、[Vaadin](https://vaadin.com)、[Vert.x](https://vertx.io)、[Quarkus](https://quarkus.io)、[PHP](https://www.php.net/)、[Wordpress](https://wordpress.com/)。
+- 基於應用程式伺服器的應用程式，例如 [NodeJS](https://nodejs.org/en/)、[HCL DX](https://www.hcltechsw.com/dx)、[Spring](https://spring.io/projects/spring-framework)、[SpringBoot](https://spring.io/projects/spring-boot)、[Vaadin](https://vaadin.com)、[Vert.x](https://vertx.io)、[Quarkus](https://quarkus.io)、[PHP](https://www.php.net/)、[WordPress](https://wordpress.com/)
 
-- 命令列介面 (CLI)，包括但不限於 [curl](../references/usertools.md)。
+- 命令列介面 (CLI)，包括但不限於 [curl](../references/usertools.md)
 
-- [OData](https://www.odata.org) 感知應用程式（例如 SAP、Salesforce、Microsoft Excel、[Tableau](https://help.tableau.com/current/pro/desktop/en-us/examples_odata.htm) 等）。
+- [OData](https://www.odata.org) 感知應用程式，例如 SAP、Salesforce、Microsoft Excel、[Tableau](https://help.tableau.com/current/pro/desktop/en-us/examples_odata.htm)
 
-- 低程式碼環境，如 [HCL Volt MX](https://www.hcltechsw.com/volt-mx)、[NodeRED](https://nodered.org/) 或其他。
+- 低程式碼環境，如 [HCL Volt MX](https://www.hcltechsw.com/volt-mx)、[NodeRED](https://nodered.org/)
 
 ### Domino REST API 是安全的
 
@@ -90,4 +89,4 @@ Domino REST API 具有可擴展的架構，允許它從一個 Domino 伺服器�
 
 ### 設計、管理和資料
 
-除了應用程式設計和管理功能外，Domino REST API 還允許對文件進行 CRUD 操作、檢索集合（即視圖和資料夾）、執行查詢以及提交存取控制、設計和程式碼，同時維護和擴展 Domino 的安全模型。
+除了應用程式設計和管理功能外，Domino REST API 還支援對文件進行 CRUD 操作、檢索集合（視圖和資料夾）、執行查詢，以及提交存取控制、設計和程式碼元素，同時維護和擴展 Domino 的安全模型。

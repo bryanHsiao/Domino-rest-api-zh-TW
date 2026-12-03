@@ -1,69 +1,64 @@
 # OAuth 同意
 
-從側邊導航窗格選擇 **Consents** 以存取 **OAuth Consents** 頁面,該頁面允許當前使用者查看和撤銷可用的 OAuth 同意。
+## 概覽
 
-## 查看 OAuth 同意
+**Admin UI** 中的 **OAuth Consents** 頁面讓使用者能夠查看、篩選、檢視和撤銷授予與 Domino REST API 整合之應用程式的 OAuth 授權。這對於有效管理使用者同意和應用程式權限至關重要。
 
-**OAuth Consents** 頁面顯示可用的 OAuth 同意。
+在 Domino REST API 的脈絡中，*OAuth 同意*是一筆紀錄，表示特定使用者已透過標準 OAuth/OIDC 授權流程，授權某個應用程式存取特定的 Domino 資源。
+
+## 存取 OAuth Consents 頁面
+
+1. 登入 **Admin UI**。
+2. 在首頁上選擇 **Consents Management - OAUTH** 以開啟 **OAuth Consents** 頁面。您也可以點擊側邊導航窗格中的 **Consents** 來存取 **OAuth Consents** 頁面。
+
+    **OAuth Consents** 頁面會顯示目前所有可見的 OAuth 同意清單。
 
 !!! note
 
-    登入 Admin UI 且屬於 `LocalKeepAdmins` 群組或在 `oauth.nsf` ACL 中是管理員的使用者將看到所有使用者同意,並且也可以撤銷它們。
+    屬於 `LocalKeepAdmins` 群組或在 `oauth.nsf` ACL 中具有 *Manager* 存取層級的使用者，可以查看並撤銷所有同意。
 
-[![OAuth Consent page](../../assets/images/oauthConsent.png)](../../assets/images/oauthConsent.png "Click to open in a new tab"){: target="_blank" rel="noopener noreferrer"}
+## 查看 OAuth 同意
 
-!!! tip
+**OAuth Consents** 頁面會顯示現有的 OAuth 同意以及相關詳細資訊，例如使用者身分、應用程式名稱和到期資訊。
 
-    - 使用 **Search User** 或 **Search App Name** 搜尋欄位搜尋特定的 OAuth 同意。
-    - 使用 **User** 和 **App Name** 排序箭頭圖示按使用者或應用程式名稱以字母順序或反向字母順序對 OAuth 同意進行排序。
-    - 透過從 **Rows per page** 中選擇一個值來設定頁面上顯示的 OAuth 同意數量。
-    - 使用分頁箭頭在頁面之間前後移動。
-    <!-- Click the **Go to Applications** icon on the upper right side of the **OAuth Consents** page to return to the **Application Management** page.--> 
+![OAuth Consent page](../../assets/images/oauthConsent.png)
 
-## 查看 OAuth 同意詳細資訊
+您可以：
 
-**顯示特定 OAuth 同意的詳細資訊**
-
-- 點擊列表中對應使用者的展開箭頭圖示以顯示 OAuth 同意詳細資訊,例如範圍和 URL。
-
-!!! tip
-
-    點擊列表中顯示 OAuth 同意詳細資訊的使用者對應的摺疊箭頭圖示會隱藏顯示的詳細資訊。
-
-**顯示所有 OAuth 同意的詳細資訊**
-
-- 點擊 **Expand all** 以顯示所有 OAuth 同意的詳細資訊。
-
-!!! tip
-
-    點擊 **Collapse all** 會隱藏所有 OAuth 同意的詳細資訊。
+- 使用 **Search User** 依使用者名稱尋找同意。
+- 使用 **Search App Name** 依應用程式名稱尋找同意。
+- 使用排序箭頭圖示，依使用者或應用程式名稱以字母順序或反向字母順序排序。
+- 調整每頁顯示的列數。
+- 使用分頁箭頭瀏覽頁面。
+- 點擊 OAuth 同意旁的展開箭頭圖示，以顯示其範圍和回呼 URL。
+- 點擊 **Expand all** 以顯示所有現有 OAuth 同意的範圍和回呼 URL，點擊 **Collapse all** 則可隱藏。
 
 ## 篩選 OAuth 同意
 
-您可以使用篩選功能來篩選要顯示的 OAuth 同意。
+**Filter** 窗格讓您可以根據下列主要屬性，篩選要顯示的 OAuth 同意：
 
-**使用篩選器**
-
-1. 點擊 **All filters**。這會開啟 **Filter** 窗格。
-2. 根據需要使用任何或所有篩選器,然後點擊 **Show Results**。
-
-有關篩選器的更多資訊,請參閱下表:
-
-|篩選器|描述
+|篩選器|控制內容|
 |:----|:----|
-|Status| 選擇 **All** 以顯示活動和過期的 OAuth 同意。<br/><br/>選擇 **Active** 僅顯示活動的 OAuth 同意。|
-|App name|點擊切換以僅顯示具有應用程式的同意。|
-|Expiration|選擇 **All** 以顯示所有 OAuth 同意,無論到期時間如何。<br/><br/>選擇 **None** 以顯示沒有到期時間的 OAuth 同意。<br/><br/>選擇 **Custom** 然後從日期選擇器中選擇特定的到期日期,以僅顯示到期時間與所選到期日期相符的 OAuth 同意。|
-|Token Expiration|選擇 All 以顯示所有 OAuth 同意,無論權杖到期時間如何。<br/><br/>選擇 **None** 以顯示沒有權杖到期時間的 OAuth 同意。<br/><br/>選擇 **Custom** 然後從日期選擇器中選擇特定的權杖到期日期,以僅顯示權杖到期時間與所選權杖到期日期相符的 OAuth 同意。|
-|Scopes|選擇範圍以僅顯示範圍與所選範圍相符的 OAuth 同意。|
+|Status|顯示所有同意或僅顯示有效的同意。|
+|App name|僅顯示具有應用程式的同意。|
+|Expiration|顯示不論到期時間的同意、有到期時間的同意，或與特定到期日期相符的同意。|
+|Token Expiration|顯示不論權杖到期時間的同意、有權杖到期時間的同意，或與特定權杖到期日期相符的同意。|
+|Scopes|顯示與所選範圍相符的同意。|
 
-!!! tip
+使用篩選器：
 
-    點擊 **Reset** 以清除所有篩選器。
+1. 點擊 **All filters** 以開啟 **Filter** 窗格。
+2. 設定所需的條件。
+3. 點擊 **Show Results**。
 
-## 撤銷授權使用者
+若要清除所有篩選器，請點擊 **Reset**。
 
-1. 點擊列表中您要撤銷授權的授權使用者對應的 **Revoke**。
-2. 在 **Revoke Consent** 對話框中,點擊 **Yes**。
+## 撤銷授權使用者的同意
 
-使用者現在已從授權使用者列表中移除。
+當應用程式不應再存取使用者的資源時：
+
+1. 在清單中找到對應的 OAuth 同意。
+2. 針對該使用者／應用程式組合點擊 **Revoke**。
+3. 在 **Revoke Consent** 對話框中點擊 **Yes** 以確認。
+
+該同意會立即被移除，應用程式將不再擁有持續的委派存取權。
