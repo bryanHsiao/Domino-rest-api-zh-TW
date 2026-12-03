@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3116,7 +3116,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3351,7 +3351,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3951,7 +3951,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -4091,7 +4091,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -4343,7 +4343,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -5137,7 +5137,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7574,7 +7574,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7602,7 +7602,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -8609,31 +8609,31 @@ node<span class="w"> </span>server.js
 <p>檢查結果:</p>
 <p><img alt="Azure app registration" src="../../assets/images/configuringAD-22.png" style="height:70%;width:70%" /></p>
 <h2 id="troubleshooting-jwt-and-idp">JWT 和 IdP 疑難排解</h2>
-<p>A few tips to troubleshoot setup issues when changing configuration endpoints:</p>
+<p>變更設定端點時，以下幾個提示可協助您排解設定問題：</p>
 <ul>
 <li>
-<p>Decode the JWT payload.</p>
+<p>解碼 JWT 的 payload。</p>
 <ul>
-<li>Option 1: Paste your JWT token into <a href="https://jwt.io">JWT.io</a> to inspect the payload.</li>
+<li>選項 1：將您的 JWT 權杖貼到 <a href="https://jwt.io">JWT.io</a> 檢查 payload。</li>
 <li>
-<p>Option 2: If your company policy restricts using external websites, extract the string between the two dots (<code>.</code>) in your JWT token and run:</p>
+<p>選項 2：如果公司政策限制使用外部網站，請擷取 JWT 權杖中兩個點（<code>.</code>）之間的字串，然後執行：</p>
 <div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="o">[</span>the<span class="w"> </span>string<span class="o">]</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code>| jq</code> is optional and used only for formatted JSON output. </p>
+<p><code>| jq</code> 為選用，僅用於輸出格式化的 JSON。</p>
 </div>
 </li>
 </ul>
 </li>
 <li>
-<p>Compare the <code>iss</code> value in your JWT token with the <code>issuer</code> value from the <code>openid-configuration</code> endpoint. If they do not match, add the <code>iss</code> value to your configuration file in <code>keepconfig.d</code>.</p>
+<p>比對 JWT 權杖中的 <code>iss</code> 值與 <code>openid-configuration</code> 端點的 <code>issuer</code> 值。如果兩者不符，請將 <code>iss</code> 值加入 <code>keepconfig.d</code> 中的設定檔。</p>
 </li>
 <li>
-<p>Compare the <code>aud</code> value in your JWT token with the <code>aud</code> value defined in your configuration file. Update the configuration file if there is any mismatch.</p>
+<p>比對 JWT 權杖中的 <code>aud</code> 值與設定檔中定義的 <code>aud</code> 值。如有不符，請更新設定檔。</p>
 </li>
 <li>
-<p>Check the scope (<code>scp</code> or <code>scope</code>) claim to ensure it contains the expected values matching the settings in the application configuration in the <strong>Admin UI</strong>. If values are missing or incorrect, update the scope in either your Domino REST API application in the <strong>Admin UI</strong> or within your IdP's application settings.</p>
+<p>檢查 scope（<code>scp</code> 或 <code>scope</code>）宣告，確認其中包含與 <strong>Admin UI</strong> 應用程式設定相符的預期值。如果有值缺少或不正確，請在 <strong>Admin UI</strong> 的 Domino REST API 應用程式中，或在 IdP 的應用程式設定中更新 scope。</p>
 </li>
 </ul>
 <!--當目標柱已移動時,疑難排解設定的一些提示:

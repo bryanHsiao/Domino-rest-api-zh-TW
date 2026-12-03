@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1489,7 +1489,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3280,7 +3280,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3513,7 +3513,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3882,7 +3882,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -4022,7 +4022,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -4274,7 +4274,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7505,7 +7505,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7533,7 +7533,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -8108,15 +8108,15 @@
 <p>解壓縮 tar 檔案時，您可以忽略任何以 <code>Ignoring unknown extended header keyword</code> 開頭的警告。</p>
 <!-- prettier-ignore -->
 <div class="admonition warning">
-<p class="admonition-title">Important</p>
+<p class="admonition-title">重要</p>
 <ul>
-<li><strong>Starting Domino REST API version 1.0.7</strong>, the installer jar filename now includes the Domino version, for example, <code>restapiInstall-r12.jar</code>.</li>
+<li><strong>自 Domino REST API 1.0.7 版起</strong>，安裝程式 jar 檔名包含 Domino 版本，例如 <code>restapiInstall-r12.jar</code>。</li>
 <li>
-<p><strong>Starting Domino REST API version 1.1.5</strong>, there will be three installer jar files:</p>
+<p><strong>自 Domino REST API 1.1.5 版起</strong>，提供三個安裝程式 jar 檔案：</p>
 <ul>
-<li>For Domino 14.5, use <code>restapiInstall-r145.jar</code>.</li>
-<li>For Domino 14, use <code>restapiInstall-r14.jar</code>.</li>
-<li>For Domino 12, use <code>restapiInstall-r12.jar</code>.</li>
+<li>Domino 14.5 請使用 <code>restapiInstall-r145.jar</code>。</li>
+<li>Domino 14 請使用 <code>restapiInstall-r14.jar</code>。</li>
+<li>Domino 12 請使用 <code>restapiInstall-r12.jar</code>。</li>
 </ul>
 </li>
 </ul>
@@ -8147,76 +8147,76 @@
 <table>
 <thead>
 <tr>
-<th>Short</th>
-<th>Full&nbsp;parameter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
-<th>Description</th>
+<th>簡寫</th>
+<th>完整參數&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>說明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>-d</code></td>
 <td><code>--dataDir=&lt;dataDir&gt;</code></td>
-<td>Directory of your HCL Notes or Domino data.</br><strong>Mandatory</strong></td>
+<td>您的 HCL Notes 或 Domino 資料目錄。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-i</code></td>
 <td><code>--ini=&lt;notesIni&gt;</code></td>
-<td>HCL Notes/Domino notes.ini file.</br><strong>Mandatory</strong></td>
+<td>HCL Notes/Domino 的 notes.ini 檔案。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-r</code></td>
 <td><code>--restapiDir=&lt;restapiDir&gt;</code></td>
-<td>Directory to install the Domino REST API files into.</br><strong>Mandatory</strong></td>
+<td>Domino REST API 檔案的安裝目錄。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-p</code></td>
 <td><code>--programDir=&lt;programDir&gt;</code></td>
-<td>Directory where HCL Notes or Domino is installed.</br><strong>Mandatory</strong></td>
+<td>HCL Notes 或 Domino 的安裝目錄。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-u</code></td>
 <td><code>--upgrade</code></td>
-<td>Performs an upgrade from a previous version. The upgrade removes known program files and libraries from the Domino REST API directory and install the new version into the same directory.</td>
+<td>從先前的版本升級。升級時會從 Domino REST API 目錄移除已知的程式檔案和程式庫，並將新版本安裝到同一個目錄。</td>
 </tr>
 <tr>
 <td><code>-f</code></td>
 <td><code>--forceUpgrade</code></td>
-<td>Performs an upgrade without regard to the previous version. If an unknown version or unexpected files are found in the Domino REST API directory, this option deletes the entire contents of the Domino REST API directory and subdirectories first before installing the new version.</td>
+<td>不考慮先前的版本，直接執行升級。如果在 Domino REST API 目錄中發現未知的版本或非預期的檔案，此選項會先刪除 Domino REST API 目錄及其子目錄的所有內容，再安裝新版本。</td>
 </tr>
 <tr>
 <td><code>-a</code></td>
 <td><code>--accept</code></td>
-<td>Automatically accepts terms &amp; conditions.</td>
+<td>自動接受條款與條件。</td>
 </tr>
 <tr>
 <td><code>-h</code></td>
 <td><code>--help</code></td>
-<td>Shows help message and exits.</td>
+<td>顯示說明訊息並結束。</td>
 </tr>
 <tr>
 <td><code>-n</code></td>
 <td><code>--noIniUpdates</code></td>
-<td>Installs the files, shows updated <code>ini</code> entries, but doesn't write them out.</td>
+<td>安裝檔案並顯示更新後的 <code>ini</code> 項目，但不實際寫入。</td>
 </tr>
 <tr>
 <td><code>-o</code></td>
 <td><code>--oneTouchInstall</code></td>
-<td>If installing Domino REST API as part of a Domino One Touch Install, use this option to prevent checking for Notes / Domino directories and notes.ini.</td>
+<td>在 Domino One Touch Install 中一併安裝 Domino REST API 時，使用此選項可略過對 Notes／Domino 目錄和 notes.ini 的檢查。</td>
 </tr>
 <tr>
 <td><code>-y</code></td>
 <td><code>--dryRun</code></td>
-<td>Doesn't actually copy or alter files and settings.</td>
+<td>不實際複製或變更任何檔案與設定。</td>
 </tr>
 <tr>
 <td><code>-s</code></td>
 <td><code>--skipDirectoryCheck</code></td>
-<td>Skips the checks if the program and data directories contain Notes or Domino.</td>
+<td>略過檢查程式目錄和資料目錄是否包含 Notes 或 Domino。</td>
 </tr>
 <tr>
 <td><code>-V</code></td>
 <td><code>--version</code></td>
-<td>Prints version information and exits.</td>
+<td>顯示版本資訊並結束。</td>
 </tr>
 </tbody>
 </table>
@@ -8258,21 +8258,21 @@
 <!--## Limitations to client use-->
 
 <ul>
-<li>Use is for evaluation only, don't use for production.</li>
-<li>You can't run the Notes client while you are running the Domino REST API against your local Notes install.</li>
+<li>僅供評估使用，請勿用於生產環境。</li>
+<li>在針對本機 Notes 安裝執行 Domino REST API 期間，無法同時執行 Notes 客戶端。</li>
 <li>
-<p>The Notes client must have the <strong>Don't prompt for a password from other Notes-based programs</strong> option selected. This option is in the <strong>Security</strong>&nbsp;&rarr;&nbsp;<strong>User Security</strong> menu.</p>
+<p>Notes 客戶端必須選取 <strong>Don't prompt for a password from other Notes-based programs</strong> 選項。此選項位於 <strong>Security</strong>&nbsp;&rarr;&nbsp;<strong>User Security</strong> 選單中。</p>
 <p><img alt="Notes security" src="../../../assets/images/NotesSecurity.png" /></p>
 </li>
 <li>
-<p>If your organization has a policy to disable the <strong>Don't prompt for a password from other Notes-based programs</strong>, you may need to go into Notes, enable it, and immediately quit Notes. Next time you go into Notes, this setting is again disabled.</p>
+<p>如果貴組織的政策會停用 <strong>Don't prompt for a password from other Notes-based programs</strong>，您可能需要進入 Notes 啟用此選項，然後立即結束 Notes。下次進入 Notes 時，此設定會再次被停用。</p>
 </li>
-<li>On the first time run of <code>runrestapi</code>, even with <strong>Don't prompt for a password from other Notes-based programs</strong> set, you may be prompted to enter your Notes password in the Java window that the Domino REST API is running in. Even if the message prompt has scrolled, you can type in your password and Enter. Notes is prompting because Domino REST API is creating 2 databases needed to run the API.</li>
+<li>第一次執行 <code>runrestapi</code> 時，即使已設定 <strong>Don't prompt for a password from other Notes-based programs</strong>，仍可能在執行 Domino REST API 的 Java 視窗中提示您輸入 Notes 密碼。即使提示訊息已被捲動過去，您仍可直接輸入密碼並按 Enter。Notes 之所以提示，是因為 Domino REST API 正在建立執行 API 所需的 2 個資料庫。</li>
 </ul>
 <p>有關更多資訊，請參閱<a href="../../../howto/install/notesclient.html">將 HCL Domino REST API 部署到 HCL Notes Client</a> 以了解使用 Notes 客戶端所需的額外步驟。</p>
 <h2 id="check-that-domino-rest-api-is-running">檢查 Domino REST API 是否正在運行</h2>
 <!--!!! tip "Check that the REST API is running"-->
-<p>The installation, unless told otherwise, added <code>restapi</code> to the <code>servertasks</code> in the <code>notes.ini</code>. You can check on the Domino console if the REST API is running by using <code>sh ta</code>. In case <code>restapi</code> isn't listed as a running task, load it using <code>load restapi</code>. The Domino console outputs a message on the success or failure to load.</p>
+<p>除非另有指定，安裝程式會將 <code>restapi</code> 加入 <code>notes.ini</code> 的 <code>servertasks</code> 中。您可以在 Domino 主控台使用 <code>sh ta</code> 檢查 REST API 是否正在執行。如果 <code>restapi</code> 沒有列在執行中的工作裡，請使用 <code>load restapi</code> 載入。Domino 主控台會輸出載入成功或失敗的訊息。</p>
 <h2 id="additional-information">額外資訊</h2>
 <h3 id="installation-explanation-on-windows-domino-server">Windows Domino 伺服器上的安裝說明</h3>
 <p>以下詳細資訊解釋了安裝 Domino REST API 時會發生什麼。</p>

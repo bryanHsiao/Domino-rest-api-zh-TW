@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3116,7 +3116,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3349,7 +3349,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3720,7 +3720,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -3860,7 +3860,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -4035,7 +4035,7 @@
   <a href="#example-of-private-key-and-a-self-signed-certificate-using-openssl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example of private key and a self-signed certificate using openSSL
+        使用 openSSL 產生私密金鑰和自我簽署憑證的範例
       
     </span>
   </a>
@@ -4205,7 +4205,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -4999,7 +4999,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7436,7 +7436,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7464,7 +7464,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -7837,7 +7837,7 @@
   <a href="#example-of-private-key-and-a-self-signed-certificate-using-openssl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example of private key and a self-signed certificate using openSSL
+        使用 openSSL 產生私密金鑰和自我簽署憑證的範例
       
     </span>
   </a>
@@ -7941,14 +7941,14 @@
 <p>REST API 可以直接使用 TLS,並且符合 HTTP 1.1 和 HTTP/2 標準。您可以從 IT 安全團隊或您喜歡的供應商(例如 <a href="https://letsencrypt.org">Let's Encrypt</a>)獲取 TLS 憑證,並在 JSON 檔案中設定配置參數。</p>
 <!--To configure a certificate for HTTPS-->
 
-<p>Use the following entry to configure TLS for JKS or PFX (set TLSType to the correct type):</p>
+<p>使用下列項目設定 JKS 或 PFX 的 TLS（請將 TLSType 設為正確的類型）：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"TLSFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path.to.file"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"TLSPassword"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password-in-clear-protect-this"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"TLSType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pfx"</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Use the following to configure TLS for PEM:</p>
+<p>使用下列項目設定 PEM 的 TLS：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"TLSFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path.to.file"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"PEMCert"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path.to.crt.file"</span><span class="p">,</span>
@@ -7959,25 +7959,25 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
-<li><code>TLSfile</code> must point to private key, while the <code>PEMCert</code> must point to the certificate chain.</li>
-<li>If you won't define a password, you must set the value of <code>TLSPassword</code> to <code>""</code>.</li>
+<li><code>TLSfile</code> 必須指向私密金鑰，而 <code>PEMCert</code> 必須指向憑證鏈。</li>
+<li>如果不設定密碼，必須將 <code>TLSPassword</code> 的值設為 <code>""</code>。</li>
 </ul>
 </div>
 <ul>
 <li>
-<p><strong>JKS</strong>: <a href="https://en.wikipedia.org/wiki/Java_KeyStore">Java KeyStore</a>. Only used by Java. Refer to the <a href="https://docs.oracle.com/cd/E19509-01/820-3503/ggfen/index.html">JKS documentation</a> for details.</p>
+<p><strong>JKS</strong>：<a href="https://en.wikipedia.org/wiki/Java_KeyStore">Java KeyStore</a>。僅供 Java 使用。詳細資訊請參閱 <a href="https://docs.oracle.com/cd/E19509-01/820-3503/ggfen/index.html">JKS 文件</a>。</p>
 </li>
 <li>
-<p><strong>PEM</strong>: defined in <a href="https://www.rfc-editor.org/rfc/rfc1422">RFC 1422</a>, and commonly used in HTTP server</p>
+<p><strong>PEM</strong>：定義於 <a href="https://www.rfc-editor.org/rfc/rfc1422">RFC 1422</a>，常用於 HTTP 伺服器</p>
 </li>
 <li>
-<p><strong>PFX</strong>: defined in <a href="https://www.rfc-editor.org/rfc/rfc7292">RFC 7292</a>, the RSA provided Public-Key Cryptography Standards</p>
+<p><strong>PFX</strong>：定義於 <a href="https://www.rfc-editor.org/rfc/rfc7292">RFC 7292</a>，屬於 RSA 提出的公開金鑰密碼學標準（Public-Key Cryptography Standards）</p>
 </li>
 </ul>
 <!-- prettier-ignore -->
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>It's your choice which key you want to use. Main considerations are the assessment of your security team and the ease of acquisition of a specific key format in your organization.</p>
+<p>要使用哪種金鑰由您決定。主要考量是資安團隊的評估，以及在貴組織中取得特定金鑰格式的難易度。</p>
 </div>
 <!--
 ## Example of private key and a self-signed certificate using openSSL:
@@ -8006,31 +8006,31 @@ The configuration for TLS for pem would look like:
 </code></pre></div>
 -->
 
-<h2 id="example-of-private-key-and-a-self-signed-certificate-using-openssl">Example of private key and a self-signed certificate using openSSL</h2>
-<p>Bash commands for:</p>
+<h2 id="example-of-private-key-and-a-self-signed-certificate-using-openssl">使用 openSSL 產生私密金鑰和自我簽署憑證的範例</h2>
+<p>以下 Bash 指令分別用於：</p>
 <ul>
 <li>
-<p>Generating a private key</p>
+<p>產生私密金鑰</p>
 <div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>genpkey<span class="w"> </span>-algorithm<span class="w"> </span>RSA<span class="w"> </span>-out<span class="w"> </span>server-key.pem
 </code></pre></div>
 </li>
 <li>
-<p>Generating a certificate signing request (CSR)</p>
+<p>產生憑證簽署要求（CSR）</p>
 <div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-key<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server.csr
 </code></pre></div>
 </li>
 <li>
-<p>Self-signing the certificate</p>
+<p>自我簽署憑證</p>
 <div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-in<span class="w"> </span>server.csr<span class="w"> </span>-signkey<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-cert.pem
 </code></pre></div>
 </li>
 <li>
-<p>Generating a CA certificate</p>
+<p>產生 CA 憑證</p>
 <div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-x509<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-key<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>ca-cert.pem
 </code></pre></div>
 </li>
 </ul>
-<p>The TLS configuration for PEM would look like this:</p>
+<p>PEM 的 TLS 設定如下所示：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"TLSFile"</span><span class="p">:</span><span class="w"> </span><span class="err">“server</span><span class="mi">-</span><span class="err">key.pem”</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"PEMCert"</span><span class="p">:</span><span class="w"> </span><span class="err">“server</span><span class="mi">-</span><span class="err">cer</span><span class="kc">t</span><span class="err">.pem”</span><span class="p">,</span>

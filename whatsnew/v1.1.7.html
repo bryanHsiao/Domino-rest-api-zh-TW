@@ -79,7 +79,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#whats-new-in-domino-rest-api-v117" class="md-skip">
+        <a href="#domino-rest-api-v117" class="md-skip">
           跳轉至
         </a>
       
@@ -666,7 +666,7 @@
   <a href="#new-features" class="md-nav__link">
     <span class="md-ellipsis">
       
-        New features
+        新功能
       
     </span>
   </a>
@@ -677,7 +677,7 @@
   <a href="#improvements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Improvements
+        改進
       
     </span>
   </a>
@@ -688,7 +688,7 @@
   <a href="#resolved-issue" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resolved issue
+        已解決的問題
       
     </span>
   </a>
@@ -699,7 +699,7 @@
   <a href="#others" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Others
+        其他
       
     </span>
   </a>
@@ -869,7 +869,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1418,7 +1418,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3209,7 +3209,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3442,7 +3442,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3811,7 +3811,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -3951,7 +3951,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -4203,7 +4203,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -4997,7 +4997,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7434,7 +7434,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7462,7 +7462,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -7802,7 +7802,7 @@
   <a href="#new-features" class="md-nav__link">
     <span class="md-ellipsis">
       
-        New features
+        新功能
       
     </span>
   </a>
@@ -7813,7 +7813,7 @@
   <a href="#improvements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Improvements
+        改進
       
     </span>
   </a>
@@ -7824,7 +7824,7 @@
   <a href="#resolved-issue" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resolved issue
+        已解決的問題
       
     </span>
   </a>
@@ -7835,7 +7835,7 @@
   <a href="#others" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Others
+        其他
       
     </span>
   </a>
@@ -7910,132 +7910,132 @@
   
 
 
-<h1 id="whats-new-in-domino-rest-api-v117">What's new in Domino REST API v1.1.7</h1>
-<p>Release date: April 7, 2026</p>
+<h1 id="domino-rest-api-v117">Domino REST API v1.1.7 最新消息</h1>
+<p>發布日期: 2026 年 4 月 7 日</p>
 <div class="admonition danger">
-<p class="admonition-title">If you are upgrading from Domino REST API v1.1.2 or an earlier version, refer to important information regarding <a href="v1.1.3.html#cors-is-now-using-regex">CORS using Regex</a>.</p>
+<p class="admonition-title">如果您從 Domino REST API v1.1.2 或更早版本升級,請參閱有關<a href="v1.1.3.html#cors-is-now-using-regex">使用 Regex 的 CORS</a> 的重要資訊。</p>
 </div>
-<h2 id="new-features">New features</h2>
+<h2 id="new-features">新功能</h2>
 <ul>
 <li>
-<p>Added the <code>GET pim-v1/calendar/profile</code> endpoint to retrieve an authenticated user’s calendar profile document. This document stores personal calendar and scheduling settings, such as work hours and days, default meeting duration, time zone, automatic processing options, free time display settings, and other scheduling defaults.<!--DRAPI-1534--></p>
+<p>新增 <code>GET pim-v1/calendar/profile</code> 端點，用於擷取已驗證使用者的日曆設定檔文件。此文件儲存個人的日曆與排程設定，例如工作時間和工作日、預設會議時間長度、時區、自動處理選項、空閒時間顯示設定，以及其他排程預設值。<!--DRAPI-1534--></p>
 </li>
 <li>
-<p>Added the <code>POST pim-v1/pimitems/unread</code> endpoint to check and optionally update the unread status of PIM items. The endpoint accepts a request object containing a required <code>unids</code> array of UNIDs and optional <code>markRead: true</code> or <code>markUnread: true</code> flags. It returns an object that maps each UNID to a boolean value, where <code>true</code> indicates unread status and <code>false</code> indicates read status.<!--DRAPI-1521--></p>
+<p>新增 <code>POST pim-v1/pimitems/unread</code> 端點，用於檢查 PIM 項目的未讀狀態，並可選擇是否更新。此端點接受的請求物件包含必要的 <code>unids</code> 陣列（UNID 清單），以及選用的 <code>markRead: true</code> 或 <code>markUnread: true</code> 旗標。它會傳回一個物件，將每個 UNID 對應到一個布林值，<code>true</code> 表示未讀狀態，<code>false</code> 表示已讀狀態。<!--DRAPI-1521--></p>
 </li>
 <li>
-<p>Implemented the <code>PUT pim-v1/message/{unid}</code> endpoint to support updating fields on an email document identified by its UNID.<!--DRAPI-1533--></p>
+<p>實作 <code>PUT pim-v1/message/{unid}</code> 端點，支援更新以 UNID 識別的電子郵件文件上的欄位。<!--DRAPI-1533--></p>
 </li>
 <li>
-<p>Added the console commands <code>tell restapi jfr start</code> for starting Java Flight Recorder (JFR) profiling and <code>tell restapi jfr stop</code> for stopping JFR profiling. For more information, see <a href="../references/usingdominorestapi/restapitask.html#jfr-profiling-commands">Domino REST API task</a>. <!--DRAPI-361--></p>
+<p>新增控制台命令 <code>tell restapi jfr start</code> 用於開始 Java Flight Recorder (JFR) 效能分析，以及 <code>tell restapi jfr stop</code> 用於停止 JFR 效能分析。如需更多資訊，請參閱 <a href="../references/usingdominorestapi/restapitask.html#jfr-profiling-commands">Domino REST API 任務</a>。 <!--DRAPI-361--></p>
 </li>
 <li>
-<p>Added the console command <code>tell restapi jfr dump</code> for writing dump files that contain detailed JFR profiling information. These dump files are useful for diagnosing, analyzing, and troubleshooting the behavior of Java applications and the JVM. For more information, see <a href="../references/usingdominorestapi/restapitask.html#jfr-profiling-commands">Domino REST API task</a>.<!--DRAPI-361--></p>
+<p>新增控制台命令 <code>tell restapi jfr dump</code>，用於寫入包含詳細 JFR 效能分析資訊的傾印檔案。這些傾印檔案有助於診斷、分析和疑難排解 Java 應用程式和 JVM 的行為。如需更多資訊，請參閱 <a href="../references/usingdominorestapi/restapitask.html#jfr-profiling-commands">Domino REST API 任務</a>。<!--DRAPI-361--></p>
 </li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">Important</p>
-<p>Only run the <code>tell restapi jfr start</code>, <code>tell restapi jfr stop</code>, and <code>tell restapi jfr dump</code> console commands when advised by the Support team, as these commands are intended for diagnostic purposes.</p>
+<p class="admonition-title">重要</p>
+<p><code>tell restapi jfr start</code>、<code>tell restapi jfr stop</code> 和 <code>tell restapi jfr dump</code> 控制台命令是供診斷用途，請僅在支援團隊建議時執行。</p>
 </div>
-<h2 id="improvements">Improvements</h2>
+<h2 id="improvements">改進</h2>
 <ul>
 <li>
-<p>The timeout for retrieving data from Domino has been increased from 30 seconds to 180 seconds (3 minutes) to give long-running operations, such as complex DQL queries, more time to complete before timing out. As a result, fewer timeout warnings are logged, and operations that previously failed due to the shorter timeout might now complete successfully, depending on their execution time.</p>
-<p>To change the timeout value, configure the setting in <code>keepconfig.d</code> by specifying the time in seconds using the <code>httpIdleTimeout</code> parameter.</p>
-<p>For example, the following configuration changes the timeout to 240 seconds or 4 minutes:</p>
+<p>從 Domino 擷取資料的逾時時間已從 30 秒增加到 180 秒（3 分鐘），讓長時間執行的操作（例如複雜的 DQL 查詢）在逾時之前有更多時間完成。因此，記錄的逾時警告會減少，而先前因逾時時間較短而失敗的操作，視其執行時間而定，現在可能可以成功完成。</p>
+<p>若要變更逾時值，請在 <code>keepconfig.d</code> 中使用 <code>httpIdleTimeout</code> 參數以秒為單位指定時間來設定。</p>
+<p>例如，以下設定會將逾時變更為 240 秒（4 分鐘）：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"httpIdleTimeout"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">240</span>
 <span class="p">}</span>
 </code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Important</p>
-<p>The <code>httpIdleTimeout</code> parameter must be defined as the sole entry in its own configuration JSON file. It must not be added to a JSON file that contains other configuration parameters, as this may result in configuration errors.</p>
+<p class="admonition-title">重要</p>
+<p><code>httpIdleTimeout</code> 參數必須是其所在設定 JSON 檔案中的唯一項目。不得將它加入包含其他設定參數的 JSON 檔案，否則可能導致設定錯誤。</p>
 </div>
-<p>For more information, see <a href="../howto/production/timeout.html">Change timeout for retrieving data from Domino</a></p>
+<p>如需更多資訊，請參閱<a href="../howto/production/timeout.html">變更從 Domino 擷取資料的逾時時間</a></p>
 </li>
 <li>
-<p>After the installer completes successfully, the recommended next steps are displayed to guide the user. The information shown depends on the configuration settings across all JSON files in the <code>keepconfig.d</code> directory and may include reminders to complete CORS setup, functional user configuration, or TLS settings, along with relevant documentation links. If all configurations are properly set, only the link to the Domino REST API documentation is displayed. This approach ensures the Domino REST API is correctly configured to meet user requirements.<!--DRAPI-682--></p>
+<p>安裝程式成功完成後，會顯示建議的後續步驟來引導使用者。顯示的資訊取決於 <code>keepconfig.d</code> 目錄中所有 JSON 檔案的設定，可能包含完成 CORS 設定、功能使用者設定或 TLS 設定的提醒，以及相關的文件連結。如果所有設定都已正確完成，則只會顯示 Domino REST API 文件的連結。這種做法可確保 Domino REST API 已正確設定以符合使用者需求。<!--DRAPI-682--></p>
 </li>
 <li>
-<p>Optimized the process of accessing PIM endpoints on multiple servers.<!--DRAPI-1472--></p>
+<p>最佳化在多部伺服器上存取 PIM 端點的流程。<!--DRAPI-1472--></p>
 </li>
 <li>
-<p>Improved performance when reading calendar entries with an unbounded (open-ended) date range in high usage scenarios.<!--DRAPI-1557--></p>
+<p>提升在高使用量情境下，讀取日期範圍無上限（開放式）的日曆項目時的效能。<!--DRAPI-1557--></p>
 </li>
 <li>
-<p>Enhanced the login experience by dynamically switching the login form in the <strong>Admin UI</strong> on your browser, depending on your selected login option.<!--DRAPI-1544--></p>
+<p>改善登入體驗，瀏覽器中 <strong>Admin UI</strong> 的登入表單會根據您選擇的登入選項動態切換。<!--DRAPI-1544--></p>
 </li>
 <li>
-<p>Implemented updates allowing users with restricted access to a Domino database, such as those with <em>No Access</em> or <em>Depositor</em> access levels, to modify public documents when granted the optional <em>Write public documents</em> privilege. Expand the section below for more details.</p>
+<p>實作更新，讓對 Domino 資料庫存取受限的使用者（例如具有 <em>No Access</em> 或 <em>Depositor</em> 存取層級的使用者），在獲授予選用的 <em>Write public documents</em> 權限時，可以修改公開文件。展開下方區段以查看更多詳細資訊。</p>
 </li>
 </ul>
 <!--DRAPI-1492-->
 
 <details class="note">
-<summary>Public access behavior via nHTTP for users with <em>No Access</em> or <em>Depositor</em> access levels</summary>
+<summary>具有 <em>No Access</em> 或 <em>Depositor</em> 存取層級的使用者透過 nHTTP 存取公開內容的行為</summary>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Access level</th>
-<th style="text-align: left;">w/ Optional privilege</th>
-<th style="text-align: left;">Access details</th>
+<th style="text-align: left;">存取層級</th>
+<th style="text-align: left;">搭配選用權限</th>
+<th style="text-align: left;">存取詳細資訊</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">No&nbsp;access</td>
 <td style="text-align: left;">- Read public documents<br/>- Write public documents</td>
-<td style="text-align: left;"><strong>Allows a user to:</strong><br/>- Read public views, while seeing only public documents (Author/Reader fields do not override).<br/>- Read public documents, even if the form is not marked <code>$PublicAccess</code>.<br/>- Create new public documents.<br/>- Update existing public documents.<br/><br/><strong>Restricts a user from:</strong><br/>- Reading non-public views.<br/>- Reading non-public documents (Author/Reader fields do not override).<br/>- Creating non-public documents, even when using a public form.<br/><br/><strong>Summary:</strong><br/>Users can interact with public elements consistently, as if they're a separate layer of the Domino database.</td>
+<td style="text-align: left;"><strong>允許使用者：</strong><br/>- 讀取公開視圖，但只會看到公開文件（不受 Author/Reader 欄位影響）。<br/>- 讀取公開文件，即使表單未標記為 <code>$PublicAccess</code>。<br/>- 建立新的公開文件。<br/>- 更新既有的公開文件。<br/><br/><strong>不允許使用者：</strong><br/>- 讀取非公開視圖。<br/>- 讀取非公開文件（不受 Author/Reader 欄位影響）。<br/>- 建立非公開文件，即使使用公開表單也一樣。<br/><br/><strong>摘要：</strong><br/>使用者可以一致地與公開元素互動，就像這些元素是 Domino 資料庫中獨立的一層。</td>
 </tr>
 <tr>
 <td style="text-align: left;">No&nbsp;access</td>
 <td style="text-align: left;">Read public documents</td>
-<td style="text-align: left;"><strong>Allows a user to:</strong><br/>- Read public views, while seeing only public documents.<br/>- Read public documents, even if the form is not marked <code>$PublicAccess</code>.<br/><br/><strong>Restricts a user from:</strong><br/>- Reading non-public views.<br/>- Reading non-public documents (Author/Reader fields do not override).<br/>- Creating new public documents.<br/>- Updating existing public documents.<br/><br/><strong>Summary:</strong><br/>Users can interact with public elements consistently, as if they're a separate layer of the Domino database, but cannot write anything.</td>
+<td style="text-align: left;"><strong>允許使用者：</strong><br/>- 讀取公開視圖，但只會看到公開文件。<br/>- 讀取公開文件，即使表單未標記為 <code>$PublicAccess</code>。<br/><br/><strong>不允許使用者：</strong><br/>- 讀取非公開視圖。<br/>- 讀取非公開文件（不受 Author/Reader 欄位影響）。<br/>- 建立新的公開文件。<br/>- 更新既有的公開文件。<br/><br/><strong>摘要：</strong><br/>使用者可以一致地與公開元素互動，就像這些元素是 Domino 資料庫中獨立的一層，但無法寫入任何內容。</td>
 </tr>
 <tr>
 <td style="text-align: left;">No&nbsp;access</td>
 <td style="text-align: left;">Write public documents</td>
-<td style="text-align: left;"><strong>Restricts a user from:</strong><br/>- Reading public and non-public views.<br/>- Reading public documents.<br/>- Reading non-public documents (Author/Reader fields do not override).<br/>- Creating new public documents, even if the form is marked <code>$PublicAccess</code>.<br/>- Updating existing public and non-public documents.<br/><br/><strong>Summary:</strong><br/>Access configuration provides little benefit at the <em>No&nbsp;Access</em> level.</td>
+<td style="text-align: left;"><strong>不允許使用者：</strong><br/>- 讀取公開和非公開視圖。<br/>- 讀取公開文件。<br/>- 讀取非公開文件（不受 Author/Reader 欄位影響）。<br/>- 建立新的公開文件，即使表單已標記為 <code>$PublicAccess</code> 也一樣。<br/>- 更新既有的公開和非公開文件。<br/><br/><strong>摘要：</strong><br/>在 <em>No&nbsp;Access</em> 層級下，此存取設定幾乎沒有效益。</td>
 </tr>
 <tr>
 <td style="text-align: left;">Depositor</td>
 <td style="text-align: left;">- Read public documents<br/>- Write public documents</td>
-<td style="text-align: left;"><strong>Allows a user to:</strong><br/>- Read public and non-public views, while seeing only public documents (Author/Reader fields do not override).<br/>- Read public documents, even if the form is not marked <code>$PublicAccess</code>.<br/>- Create new public documents.<br/>- Update existing public documents.<br/><br/><strong>Summary:</strong><br/>Similar to the access privileges of the access level <em>No&nbsp;Access</em>, but allows reading non-public views and creating non-public documents.</td>
+<td style="text-align: left;"><strong>允許使用者：</strong><br/>- 讀取公開和非公開視圖，但只會看到公開文件（不受 Author/Reader 欄位影響）。<br/>- 讀取公開文件，即使表單未標記為 <code>$PublicAccess</code>。<br/>- 建立新的公開文件。<br/>- 更新既有的公開文件。<br/><br/><strong>摘要：</strong><br/>與 <em>No&nbsp;Access</em> 存取層級的存取權限類似，但允許讀取非公開視圖和建立非公開文件。</td>
 </tr>
 <tr>
 <td style="text-align: left;">Depositor</td>
 <td style="text-align: left;">Read public documents</td>
-<td style="text-align: left;"><strong>Allows a user to:</strong><br/>- Read public and non-public views, while seeing only public documents (Author/Reader fields do not override).<br/>- Read public documents.<br/>- Create new public and non-public documents.<br/><br/><strong>Restricts a user from:</strong><br/>- Reading non-public documents (Author/Reader fields do not override).<br/>- Updating existing public and non-public documents.<br/><br/><strong>Summary:</strong><br/>Similar to the access privileges of the <em>No Access</em> access level, but with the added ability to create new public and non-public documents.</td>
+<td style="text-align: left;"><strong>允許使用者：</strong><br/>- 讀取公開和非公開視圖，但只會看到公開文件（不受 Author/Reader 欄位影響）。<br/>- 讀取公開文件。<br/>- 建立新的公開和非公開文件。<br/><br/><strong>不允許使用者：</strong><br/>- 讀取非公開文件（不受 Author/Reader 欄位影響）。<br/>- 更新既有的公開和非公開文件。<br/><br/><strong>摘要：</strong><br/>與 <em>No Access</em> 存取層級的存取權限類似，但多了建立新的公開和非公開文件的能力。</td>
 </tr>
 <tr>
 <td style="text-align: left;">Depositor</td>
 <td style="text-align: left;">Write public documents</td>
-<td style="text-align: left;"><strong>Allows a user to:</strong><br/>- Read public and non-public views, but seeing no documents (Author/Reader fields do not override).<br/>- Create new public and non-public documents.<br/><br/><strong>Restricts a user from:</strong><br/>- Reading public documents.<br/>- Reading non-public documents (Author/Reader fields do not override).<br/>- Updating existing public and non-public documents.</td>
+<td style="text-align: left;"><strong>允許使用者：</strong><br/>- 讀取公開和非公開視圖，但看不到任何文件（不受 Author/Reader 欄位影響）。<br/>- 建立新的公開和非公開文件。<br/><br/><strong>不允許使用者：</strong><br/>- 讀取公開文件。<br/>- 讀取非公開文件（不受 Author/Reader 欄位影響）。<br/>- 更新既有的公開和非公開文件。</td>
 </tr>
 </tbody>
 </table>
 </details>
-<h2 id="resolved-issue">Resolved issue</h2>
+<h2 id="resolved-issue">已解決的問題</h2>
 <ul>
 <li>
-<p>Fixed an issue where attachments with some special characters in the filename could not be downloaded using the <code>GET v1/attachments/{unid}/{attachmentname}</code> endpoint. <!--DRAPI-1572--></p>
+<p>修正使用 <code>GET v1/attachments/{unid}/{attachmentname}</code> 端點時，檔名含有某些特殊字元的附件無法下載的問題。 <!--DRAPI-1572--></p>
 </li>
 <li>
-<p>Fixed an issue where authentication using <em>Microsoft Entra ID</em> as an external identity provider (IdP) for the <strong>Admin UI</strong> and <em>Office Round Trip Experience</em> redirected users to an error page. <!--DRAPI-1536--></p>
+<p>修正使用 <em>Microsoft Entra ID</em> 作為 <strong>Admin UI</strong> 和 <em>Office Round Trip Experience</em> 的外部身分提供者（IdP）進行驗證時，使用者會被重新導向到錯誤頁面的問題。 <!--DRAPI-1536--></p>
 </li>
 <li>
-<p>Fixed an issue where newly created meetings with participants were treated as broadcast calendar entries. This prevented invitees from accepting or declining meetings and organizers from receiving attendee responses. <!--DRAPI-1612--></p>
+<p>修正新建立且有參與者的會議被視為廣播日曆項目的問題。此問題導致受邀者無法接受或拒絕會議，召集人也無法收到與會者的回覆。 <!--DRAPI-1612--></p>
 </li>
 <li>
-<p>Fixed an issue in the <code>GET v1/lists/{name}</code> endpoint when querying categorized views using the <code>key</code> parameter. Previously, when the view contained more than 500 documents, the endpoint returned the number of documents specified by the <code>count</code> parameter, or the default value of 1000 if <code>count</code> was not provided.</p>
-<p>Include the <code>scope=all</code> query parameter in request URL for the API call to ensure complete results when querying categorized views.</p>
-<p>For example: <code>api/v1/lists/MultipleValuesAsSeparateEntries?dataSource=ViewCateg&amp;meta=false&amp;key=CatA&amp;count=2000&amp;scope=all</code></p>
+<p>修正 <code>GET v1/lists/{name}</code> 端點使用 <code>key</code> 參數查詢分類視圖時的問題。先前當視圖包含超過 500 份文件時，此端點會傳回 <code>count</code> 參數指定的文件數，若未提供 <code>count</code> 則傳回預設值 1000 份。</p>
+<p>在 API 呼叫的請求 URL 中加入 <code>scope=all</code> 查詢參數，以確保查詢分類視圖時取得完整結果。</p>
+<p>例如：<code>api/v1/lists/MultipleValuesAsSeparateEntries?dataSource=ViewCateg&amp;meta=false&amp;key=CatA&amp;count=2000&amp;scope=all</code></p>
 </li>
 </ul>
-<h2 id="others">Others</h2>
+<h2 id="others">其他</h2>
 <ul>
 <li>
-<p>Installer jar files:</p>
+<p>安裝程式 jar 檔案：</p>
 <ul>
 <li>For Domino 14.5: <em>restapiInstall-r145.jar</em></li>
 <li>For Domino 14: <em>restapiInstall-r14.jar</em></li>
@@ -8043,7 +8043,7 @@
 </ul>
 </li>
 <li>
-<p>Docker image version for docker compose .env file (CONTAINER_IMAGE):</p>
+<p>Docker compose .env 檔案的 Docker 映像版本（CONTAINER_IMAGE）：</p>
 <ul>
 <li>For Domino 14.5: <em>domino-rest-api:1.1.7-r145</em></li>
 <li>For Domino 14: <em>domino-rest-api:1.1.7-r14</em></li>
@@ -8051,7 +8051,7 @@
 </ul>
 </li>
 <li>
-<p>Docker image version for docker compose .env file from Harbor:</p>
+<p>Harbor 的 Docker compose .env 檔案的 Docker 映像版本：</p>
 <ul>
 <li>For Domino 14.5: <em>hclcr.io/domino/restapi:1.1.7-r145</em></li>
 <li>For Domino 14: <em>hclcr.io/domino/restapi:1.1.7-r14</em></li>
@@ -8079,7 +8079,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月1日 14:13:12 UTC">2026年10月1日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 12:15:13 UTC">2026年12月3日</span>
   </span>
 
     

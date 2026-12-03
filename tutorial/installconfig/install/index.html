@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1329,7 +1329,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3120,7 +3120,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3353,7 +3353,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3722,7 +3722,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -3862,7 +3862,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -4114,7 +4114,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -4908,7 +4908,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7345,7 +7345,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7373,7 +7373,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -7903,76 +7903,76 @@
 <table>
 <thead>
 <tr>
-<th>Short</th>
-<th>Full&nbsp;parameter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
-<th>Description</th>
+<th>簡寫</th>
+<th>完整參數&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>說明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>-d</code></td>
 <td><code>--dataDir=&lt;dataDir&gt;</code></td>
-<td>Directory of your HCL Notes or Domino data.</br><strong>Mandatory</strong></td>
+<td>您的 HCL Notes 或 Domino 資料目錄。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-i</code></td>
 <td><code>--ini=&lt;notesIni&gt;</code></td>
-<td>HCL Notes/Domino notes.ini file.</br><strong>Mandatory</strong></td>
+<td>HCL Notes/Domino 的 notes.ini 檔案。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-r</code></td>
 <td><code>--restapiDir=&lt;restapiDir&gt;</code></td>
-<td>Directory to install the Domino REST API files into.</br><strong>Mandatory</strong></td>
+<td>Domino REST API 檔案的安裝目錄。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-p</code></td>
 <td><code>--programDir=&lt;programDir&gt;</code></td>
-<td>Directory where HCL Notes or Domino is installed.</br><strong>Mandatory</strong></td>
+<td>HCL Notes 或 Domino 的安裝目錄。</br><strong>必要</strong></td>
 </tr>
 <tr>
 <td><code>-u</code></td>
 <td><code>--upgrade</code></td>
-<td>Performs an upgrade from a previous version. The upgrade removes known program files and libraries from the Domino REST API directory and install the new version into the same directory.</td>
+<td>從先前的版本升級。升級時會從 Domino REST API 目錄移除已知的程式檔案和程式庫，並將新版本安裝到同一個目錄。</td>
 </tr>
 <tr>
 <td><code>-f</code></td>
 <td><code>--forceUpgrade</code></td>
-<td>Performs an upgrade without regard to the previous version. If an unknown version or unexpected files are found in the Domino REST API directory, this option deletes the entire contents of the Domino REST API directory and subdirectories first before installing the new version.</td>
+<td>不考慮先前的版本，直接執行升級。如果在 Domino REST API 目錄中發現未知的版本或非預期的檔案，此選項會先刪除 Domino REST API 目錄及其子目錄的所有內容，再安裝新版本。</td>
 </tr>
 <tr>
 <td><code>-a</code></td>
 <td><code>--accept</code></td>
-<td>Automatically accepts terms &amp; conditions.</td>
+<td>自動接受條款與條件。</td>
 </tr>
 <tr>
 <td><code>-h</code></td>
 <td><code>--help</code></td>
-<td>Shows help message and exits.</td>
+<td>顯示說明訊息並結束。</td>
 </tr>
 <tr>
 <td><code>-n</code></td>
 <td><code>--noIniUpdates</code></td>
-<td>Installs the files, shows updated <code>ini</code> entries, but doesn't write them out.</td>
+<td>安裝檔案並顯示更新後的 <code>ini</code> 項目，但不實際寫入。</td>
 </tr>
 <tr>
 <td><code>-o</code></td>
 <td><code>--oneTouchInstall</code></td>
-<td>If installing Domino REST API as part of a Domino One Touch Install, use this option to prevent checking for Notes / Domino directories and notes.ini.</td>
+<td>在 Domino One Touch Install 中一併安裝 Domino REST API 時，使用此選項可略過對 Notes／Domino 目錄和 notes.ini 的檢查。</td>
 </tr>
 <tr>
 <td><code>-y</code></td>
 <td><code>--dryRun</code></td>
-<td>Doesn't actually copy or alter files and settings.</td>
+<td>不實際複製或變更任何檔案與設定。</td>
 </tr>
 <tr>
 <td><code>-s</code></td>
 <td><code>--skipDirectoryCheck</code></td>
-<td>Skips the checks if the program and data directories contain Notes or Domino.</td>
+<td>略過檢查程式目錄和資料目錄是否包含 Notes 或 Domino。</td>
 </tr>
 <tr>
 <td><code>-V</code></td>
 <td><code>--version</code></td>
-<td>Prints version information and exits.</td>
+<td>顯示版本資訊並結束。</td>
 </tr>
 </tbody>
 </table>

@@ -31,7 +31,7 @@
     
     
       
-        <title>Enable CalDAV, CardDAV, and DXL extension APIs - HCL Domino REST API 文件（繁體中文社群翻譯）</title>
+        <title>啟用 CalDAV、CardDAV 和 DXL 擴充 API - HCL Domino REST API 文件（繁體中文社群翻譯）</title>
       
     
     
@@ -79,7 +79,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#enable-caldav-carddav-and-dxl-extension-apis" class="md-skip">
+        <a href="#caldavcarddav-dxl-api" class="md-skip">
           跳轉至
         </a>
       
@@ -173,7 +173,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Enable CalDAV, CardDAV, and DXL extension APIs
+              啟用 CalDAV、CardDAV 和 DXL 擴充 API
             
           </span>
         </div>
@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3116,7 +3116,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3349,7 +3349,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3720,7 +3720,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -3869,7 +3869,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -3887,7 +3887,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -3918,7 +3918,7 @@
   <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
-        About this task
+        關於此任務
       
     </span>
   </a>
@@ -3929,7 +3929,7 @@
   <a href="#before-your-begin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Before your begin
+        開始之前
       
     </span>
   </a>
@@ -3940,7 +3940,7 @@
   <a href="#procedure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Procedure
+        程序
       
     </span>
   </a>
@@ -4194,7 +4194,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -4988,7 +4988,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7425,7 +7425,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7453,7 +7453,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -7793,7 +7793,7 @@
   <a href="#about-this-task" class="md-nav__link">
     <span class="md-ellipsis">
       
-        About this task
+        關於此任務
       
     </span>
   </a>
@@ -7804,7 +7804,7 @@
   <a href="#before-your-begin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Before your begin
+        開始之前
       
     </span>
   </a>
@@ -7815,7 +7815,7 @@
   <a href="#procedure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Procedure
+        程序
       
     </span>
   </a>
@@ -7908,54 +7908,54 @@
   
 
 
-<h1 id="enable-caldav-carddav-and-dxl-extension-apis">Enable CalDAV, CardDAV, and DXL extension APIs</h1>
-<h2 id="about-this-task">About this task</h2>
-<p>This task guides you on how to enable the CalDAV, CardDAV, and DXL extension APIs to extend Domino REST API support for calendar and contact synchronization, as well as Domino XML data exchange.</p>
+<h1 id="caldavcarddav-dxl-api">啟用 CalDAV、CardDAV 和 DXL 擴充 API</h1>
+<h2 id="about-this-task">關於此任務</h2>
+<p>本任務引導您啟用 CalDAV、CardDAV 和 DXL 擴充 API，讓 Domino REST API 能支援行事曆與聯絡人同步，以及 Domino XML 資料交換。</p>
 <div class="admonition warning">
-<p class="admonition-title">Important</p>
+<p class="admonition-title">重要</p>
 <ul>
 <li>
-<p><strong>The CalDAV, CardDAV, and DXL Extension APIs are experimental and are provided for users to try and evaluate. They are not yet supported for production use.</strong> </p>
-<p>For any feedback, questions, or issues, you may post them in the <a href="https://discord.com/invite/jmRHpDRnH4" rel="noopener noreferrer" target="_blank" title="Opens a new tab">OpenNTF Discord channel</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />.</p>
+<p><strong>CalDAV、CardDAV 和 DXL 擴充 API 屬於實驗性功能，供使用者試用與評估，尚未支援在生產環境中使用。</strong></p>
+<p>如有任何意見回饋、疑問或問題，歡迎到 <a href="https://discord.com/invite/jmRHpDRnH4" rel="noopener noreferrer" target="_blank" title="Opens a new tab">OpenNTF Discord 頻道</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />發文。</p>
 </li>
 <li>
-<p>The task is only applicable starting from Domino REST API v1.1.8 release.</p>
+<p>本任務僅適用於 Domino REST API v1.1.8 及之後的版本。</p>
 </li>
 </ul>
 </div>
-<h2 id="before-your-begin">Before your begin</h2>
-<p>Before enabling and working with the extension APIs, it is important to get familiar with the following terms:</p>
+<h2 id="before-your-begin">開始之前</h2>
+<p>在啟用及使用這些擴充 API 之前，請先熟悉下列術語：</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Term</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">術語</th>
+<th style="text-align: left;">說明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">CardDav</td>
-<td style="text-align: left;">An open Internet protocol that allows you to sync and manage your address book and contacts. The CardDAV extension APIs are only tested and supported on Mozilla Thunderbird.</td>
+<td style="text-align: left;">一種開放的網際網路協定，可讓您同步與管理通訊錄和聯絡人。CardDAV 擴充 API 僅在 Mozilla Thunderbird 上經過測試並獲得支援。</td>
 </tr>
 <tr>
 <td style="text-align: left;">CalDav</td>
-<td style="text-align: left;">An open Internet protocol that allows you to access, manage, and synchronize calendar data. The CalDav extension APIs are only tested and supported on Mozilla Thunderbird.</td>
+<td style="text-align: left;">一種開放的網際網路協定，可讓您存取、管理及同步行事曆資料。CalDav 擴充 API 僅在 Mozilla Thunderbird 上經過測試並獲得支援。</td>
 </tr>
 <tr>
 <td style="text-align: left;">DXL</td>
-<td style="text-align: left;">Domino XML (DXL) is a set of APIs for retrieving and manipulating a database's design.</td>
+<td style="text-align: left;">Domino XML（DXL）是一組用來擷取及操作資料庫設計的 API。</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Important</p>
-<p>The CalDAV, CardDAV, and DXL extension APIs are <strong>experimental and not officially supported</strong>. The CalDAV and CardDAV extension APIs have been tested only with the Mozilla Thunderbird mail client. A certain level of support is therefore available to issues limited to Mozilla Thunderbird client integrations. Kindly reach out through the <a href="https://discord.com/invite/jmRHpDRnH4" rel="noopener noreferrer" target="_blank" title="Opens a new tab">OpenNTF Discord channel</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />. </p>
+<p class="admonition-title">重要</p>
+<p>CalDAV、CardDAV 和 DXL 擴充 API 屬於<strong>實驗性功能，未獲正式支援</strong>。CalDAV 和 CardDAV 擴充 API 僅以 Mozilla Thunderbird 郵件客戶端測試過，因此僅限於 Mozilla Thunderbird 客戶端整合的問題可獲得一定程度的支援。請透過 <a href="https://discord.com/invite/jmRHpDRnH4" rel="noopener noreferrer" target="_blank" title="Opens a new tab">OpenNTF Discord 頻道</a>&nbsp;<img alt="link image" src="../../assets/images/external-link.svg" style="height:15px;width:15px" />與我們聯繫。</p>
 </div>
-<h2 id="procedure">Procedure</h2>
+<h2 id="procedure">程序</h2>
 <ol>
-<li>Create a JSON file using a text editor.</li>
+<li>使用文字編輯器建立 JSON 檔案。</li>
 <li>
-<p>Add the JSON object containing configuration settings for the CalDAV, CardDAV, and DXL extension APIs.</p>
+<p>加入包含 CalDAV、CardDAV 和 DXL 擴充 API 設定的 JSON 物件。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"versions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"caldav"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -7970,7 +7970,7 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>The configuration setting enables the CalDAV, CardDAV, and DXL extension APIs. If you want to enable only a specific one, change the value of the <code>active</code> property to <code>false</code>. In the following example configuration setting, only CalDAV and CardDAV extensions APIs are enabled.</p>
+<p>此設定會啟用 CalDAV、CardDAV 和 DXL 擴充 API。如果只想啟用其中特定的擴充 API，請將其他擴充 API 的 <code>active</code> 屬性值改為 <code>false</code>。以下範例設定只啟用 CalDAV 和 CardDAV 擴充 API。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"versions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"caldav"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -7987,17 +7987,17 @@
 </code></pre></div>
 </li>
 <li>
-<p>Save the JSON file in the <code>keepconfig.d</code> directory.</p>
+<p>將 JSON 檔案儲存在 <code>keepconfig.d</code> 目錄中。</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Use a filename for the JSON file that reveals its purpose. To learn more on how JSON files in <code>keepconfig.d</code> are processed, see <a href="../../references/configuration/understandingconfig.html">Configuration management and overlay hierarchy</a>.</p>
+<p>為 JSON 檔案取一個能表明用途的檔名。若要進一步了解 <code>keepconfig.d</code> 中的 JSON 檔案如何處理，請參閱<a href="../../references/configuration/understandingconfig.html">設定管理和覆蓋層次結構</a>。</p>
 </div>
 </li>
 <li>
-<p>Restart Domino REST API on all servers.</p>
+<p>在所有伺服器上重新啟動 Domino REST API。</p>
 </li>
 </ol>
-<p>After restarting Domino REST API, you are now able to see the CalDAV, CardDAV, and DXL extension APIs tiles under <strong>General Schemas</strong>.</p>
+<p>重新啟動 Domino REST API 後，您就能在 <strong>General Schemas</strong> 下看到 CalDAV、CardDAV 和 DXL 擴充 API 的磚塊。</p>
 <p><img alt="General Schema" src="../../assets/images/davdxl.png" style="height:80%;width:80%" /></p>
 
 
@@ -8019,7 +8019,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月13日 15:39:33 UTC">2026年11月13日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月3日 12:15:13 UTC">2026年12月3日</span>
   </span>
 
     

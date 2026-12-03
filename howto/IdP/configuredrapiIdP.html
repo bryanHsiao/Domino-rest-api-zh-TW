@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Domino REST API v1.0.14 and earlier EOS
+    Domino REST API v1.0.14 及更早 EOS 版本
   
 
     
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CORS
+    設定 CORS
   
 
     
@@ -3116,7 +3116,7 @@
   <span class="md-ellipsis">
     
   
-    Configure CSP for front-end app
+    為前端應用程式設定 CSP
   
 
     
@@ -3375,7 +3375,7 @@
   <a href="#client-ids" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Client Ids
+        客戶端 ID
       
     </span>
   </a>
@@ -3444,7 +3444,7 @@
   <span class="md-ellipsis">
     
   
-    Configure Domino REST API to use Domino 14.5 as OIDC provider
+    設定 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者
   
 
     
@@ -3813,7 +3813,7 @@
   <span class="md-ellipsis">
     
   
-    Change timeout for retrieving data from Domino
+    變更從 Domino 擷取資料的逾時時間
   
 
     
@@ -3953,7 +3953,7 @@
   <span class="md-ellipsis">
     
   
-    Enable CalDAV, CardDAV, and DXL extension APIs
+    啟用 CalDAV、CardDAV 和 DXL 擴充 API
   
 
     
@@ -4205,7 +4205,7 @@
   <span class="md-ellipsis">
     
   
-    Set the correct field type for a datetime field in a form schema
+    為表單 schema 中的日期時間欄位設定正確的欄位類型
   
 
     
@@ -4999,7 +4999,7 @@
   <span class="md-ellipsis">
     
   
-    Use Management console for encryption operations
+    使用管理控制台進行加密操作
   
 
     
@@ -7436,7 +7436,7 @@
   <span class="md-ellipsis">
     
   
-    DXL Extension API guide
+    DXL Extension API 指南
   
 
     
@@ -7464,7 +7464,7 @@
   <span class="md-ellipsis">
     
   
-    DXL extension API endpoints
+    DXL 擴充功能 API 端點
   
 
     
@@ -7826,7 +7826,7 @@
   <a href="#client-ids" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Client Ids
+        客戶端 ID
       
     </span>
   </a>
@@ -7942,15 +7942,15 @@
 <li>如果由於某種原因您需要建立 <code>oauth.nsf</code>,請參閱<a href="../../references/security/setupoauthnsf.html">設定 oauth.nsf</a>,並將其儲存在您的 Domino 資料目錄中。</li>
 </ul>
 </div>
-<h2 id="client-ids">Client Ids</h2>
-<p>When configuring an external identity provider using OpenID Connect (OIDC) or OIDC-idpcat with HCL Domino and the Domino REST API, you must specify a client ID. The default recommendation is to use <code>Domino</code> as the client ID for the Domino REST API server. However, your identity provider administrator might require a different value depending on your organization’s configuration.</p>
-<p>Separate client IDs (application registrations) are required to support the <strong>Admin UI</strong> and Office Forms Based Authentication (OFBA). To support these features, configure at least the following clients in your identity provider:</p>
+<h2 id="client-ids">客戶端 ID</h2>
+<p>使用 OpenID Connect（OIDC）或 OIDC-idpcat 為 HCL Domino 和 Domino REST API 設定外部身分提供者時，必須指定客戶端 ID。預設建議使用 <code>Domino</code> 作為 Domino REST API 伺服器的客戶端 ID。不過，視貴組織的設定而定，身分提供者的管理員可能會要求使用其他值。</p>
+<p><strong>Admin UI</strong> 和 Office Forms Based Authentication（OFBA）需要各自獨立的客戶端 ID（應用程式註冊）。若要支援這些功能，請至少在身分提供者中設定下列客戶端：</p>
 <ul>
-<li>A client used by the Domino REST API server. You can name the client <code>Domino</code> or any descriptive name. The client secret might be managed through <code>idpcat.nsf</code>.</li>
-<li>A client used by the Domino REST API <strong>Admin UI</strong>. You can name the client <code>keepadminui</code> or any descriptive name. Configure this client if you want administrators to authenticate through the external identity provider.</li>
-<li>A client used for OFBA round-trip editing of Office documents. You can name the client <code>keepofba</code> or any descriptive name.</li>
+<li>Domino REST API 伺服器使用的客戶端。您可以將此客戶端命名為 <code>Domino</code> 或任何具描述性的名稱。客戶端密碼可以透過 <code>idpcat.nsf</code> 管理。</li>
+<li>Domino REST API <strong>Admin UI</strong> 使用的客戶端。您可以將此客戶端命名為 <code>keepadminui</code> 或任何具描述性的名稱。如果希望管理員透過外部身分提供者進行驗證，請設定此客戶端。</li>
+<li>用於 OFBA 往返編輯 Office 文件的客戶端。您可以將此客戶端命名為 <code>keepofba</code> 或任何具描述性的名稱。</li>
 </ul>
-<p>You should also create separate clients for each custom application that connects to the Domino REST API.</p>
+<p>您也應該為每個連線至 Domino REST API 的自訂應用程式分別建立客戶端。</p>
 <!--
 - Use a client secret for server-side applications.
 - Use PKCE for public or browser-based clients.
