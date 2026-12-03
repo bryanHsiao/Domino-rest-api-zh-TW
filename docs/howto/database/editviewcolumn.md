@@ -20,7 +20,7 @@
 
 ### 編輯視圖
 
-1. 登入 Domino REST API Admin UI 並點擊 **Database Management - REST API**。
+1. 登入 Domino REST API **Admin UI** 並點擊 **Database Management - REST API**。
 2. 在 **Schema Management** 頁面上選擇一個 schema。
 3. 從選單列點擊 **Database Views**。 
 4. 點擊與您想要編輯的視圖名稱對應的鉛筆圖示。**Edit (view name) Columns** 頁面開啟。
@@ -32,7 +32,7 @@
         - 如果您想要新增所有欄位,請點擊 **Add All**。 
         - 要刪除選定的欄位,請點擊對應的垃圾桶圖示。 
 
-    ![Edit view name column](../../assets/images/editviewcolumn.png){: style="height:80%;width:80%"}
+    ![Edit view name column](../../assets/images/editviewcolumn.png){: style="height:90%;width:90%"}
 
 6. **(可選)** 透過在 **External Name** 下的對應文字欄位中輸入名稱來設定選定欄位的外部名稱。
 
@@ -41,22 +41,18 @@
 
 7. 點擊 **Save**。通知會告知您 schema 已成功更新。
 
-### 預期結果
+更新後的視圖現在僅顯示您選擇的欄位。在 **Database Views** 標籤上,編輯過的視圖會以粗體字型顯示,表示它已被編輯。將滑鼠懸停在它旁邊的問號圖示上,會顯示一則通知,確認已進行變更。
 
-- 視圖現在僅顯示您選擇的欄位。 
-- 在 **Database Views** 標籤上,編輯過的視圖以粗體字型顯示,如範例圖片所示。將滑鼠懸停在編輯過的視圖旁邊的問號圖示上會顯示一條聲明,指出視圖已進行變更。  
-
-![Updated view](../../assets/images/updateddbview.png){: style="height:80%;width:80%"}
+<!--![Updated view](../../assets/images/updateddbview.png){: style="height:80%;width:80%"}-->
+![Updated view](../../assets/images/ListOfViews1.png){: style="height:90%;width:90%"}
 
 ### 重設編輯過的視圖
 
-1. 登入 Domino REST API Admin UI 並點擊 **Database Management - REST API**。
+1. 登入 Domino REST API **Admin UI** 並點擊 **Database Management - REST API**。
 2. 在 **Schema Management** 頁面上,選擇一個 schema。
 3. 從選單列點擊 **Database Views**。
 4. 點擊與您想要重設的編輯過視圖名稱對應的鉛筆圖示。**Edit (view name) Columns** 頁面開啟。
 5. 點擊 **Reset**。確認對話框出現。
 6. 點擊 **Yes**。通知會告知您 schema 已成功更新。
-
-### 預期結果
 
 視圖重設為其初始狀態,顯示其所有欄位。

@@ -1,3 +1,79 @@
+---
+hide:
+  - toc
+---
+
+# 教學課程
+
+這些教學課程旨在讓 Domino REST API 管理員以及 Notes 和 Web 開發人員熟悉 Domino REST API 的功能和用法。
+
+## [快速入門](quickstart.md)
+
+適用於具有 HCL Notes 和 HCL Domino 工作經驗、想要快速安裝、配置並開始使用 Domino REST API 的使用者。
+
+## [安裝與配置](installconfig/index.md)
+
+概述安裝 Domino REST API 的步驟,以及安裝後完成生產就緒部署所需的配置工作,確保您的 Domino 應用程式具備完整功能和安全的介面。
+
+## [功能逐步引導](walkthrough/index.md)
+
+逐步引導您使用和配置 Domino REST API,運用命令列、Postman、Domino REST API **Admin UI** 和程式碼範例。
+
+## [使用 Admin UI](adminui.md)
+
+提供使用 **Admin UI** 設定和管理 Domino 資料庫的簡單逐步說明。引導您準備資料庫存取、登入、建立 schema 和 scope、配置表單、視圖和代理程式,最後從 **Admin UI** 登出。
+
+## [使用 Postman 和 curl](postmancurl.md)
+
+引導您搭配 Postman 和 curl 使用 Domino REST API。
+
+## [使用 Swagger UI](swagger.md)
+
+引導您使用 Swagger UI 視覺化 Domino REST API 端點並與之互動。
+
+## [OData 教學](odata/index.md)
+
+示範如何使用 Domino REST API 將資料從 Notes 資料庫匯出到 [OData](https://www.odata.org)。
+
+## [擴充性教學](extensibility/index.md)
+
+引導您建立一個自訂 URL 端點,用於處理一般請求的批准和拒絕。
+
+!!! note
+
+    您需要熟悉 Java 和 Domino 才能進行本教學。
+
+## 更多教學課程
+
+其他教學課程可在 [HCL Domino REST API Tutorials 頁面](https://opensource.hcltechsw.com/domino-keep-tutorials/index.html)取得。如需更多資訊,請參閱以下教學課程說明:
+
+- [Domino ToDo Database 教學](https://opensource.hcltechsw.com/domino-keep-tutorials/pages/todo/index)
+
+    適用於 Notes 和 Domino 開發人員。本教學將引導您完成:
+
+    - 使用 XPages ToDo 應用程式。
+    - 透過 Domino REST API Postman API 查看 ACL。
+    - 為經過驗證的 Domino REST API 存取進行配置。
+    - 使用 OData 在 Microsoft Excel 中存取資料 [^1]。所有步驟都透過 Domino REST API **Admin UI** 完成。
+
+[^1]: Microsoft 和 Microsoft Excel 是 Microsoft Corporation 在美國和/或其他國家/地區的註冊商標或商標。
+
+- [New Domino Database 教學](https://opensource.hcltechsw.com/domino-keep-tutorials/pages/domino-new/index)
+
+    適用於剛接觸 Domino 的 Web 開發人員。本教學將引導您完成:
+
+    - 建立新的 Domino 資料庫。
+    - 為客戶和聯絡人新增表單。
+    - 新增視圖。
+    - 為經過驗證的 REST API 存取配置資料庫。
+    - 更新資料庫的存取權限。某些步驟透過 Domino REST API **Admin UI** 完成,某些步驟透過 Postman 完成。
+
+<!--
+# 教學課程
+
+
+這些教學課程旨在讓 Domino REST API 管理員以及 Notes 或 Web 開發人員熟悉 Domino REST API。
+
 !!! note "重要"
 
     在開始教學課程之前,請確保 Domino REST API 已安裝並正在運行。如需更多資訊,請參閱[安裝和配置](../tutorial/installconfig/index.md)。

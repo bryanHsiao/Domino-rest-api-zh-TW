@@ -12,10 +12,11 @@ Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請
 
 ### 開始之前
 
-- 您必須具有此程序的正確權限,Windows 通常為 `Administrator`,Linux 為 `root`。
+您必須具有此程序的正確權限,Windows 通常為 `Administrator`,Linux 為 `root`。
 
 <!-- prettier-ignore -->
 !!! tip
+
     - 使用以下慣例:
 
         - *Domino 程式目錄*是指特定系統上可執行檔的位置。例如:
@@ -70,14 +71,11 @@ Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請
 
 7. 移除 `Domino REST API` 目錄及其所有內容。
 
-### 預期結果
-
-Domino REST API 已從您的系統中移除。
-
 ## Notes Client
 
 <!-- prettier-ignore -->
 !!! tip
+
     使用以下慣例:
 
     *Notes 資料目錄*是指通常儲存資料庫的位置。例如:
@@ -103,7 +101,3 @@ Domino REST API 已從您的系統中移除。
       - `keepweb.d`
 
 3. 移除 `Domino REST API` 目錄及其所有內容。
-
-### 預期結果
-
-Domino REST API 已從您的系統中移除。

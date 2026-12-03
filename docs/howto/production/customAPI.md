@@ -6,7 +6,8 @@
 
 ## 開始之前
 
-!!!note
+!!! note
+
     此先決條件適用於[自訂特定 API 架構中的可用端點](#customize-available-endpoints-in-a-specific-api-schema)。
 
 您必須記下特定 API 架構中您希望不可用的端點的 `operationId`。
@@ -116,7 +117,8 @@
     }
     ```
 
-    !!!note 
+    !!! note
+
         `disabledOperationIds` 是一個陣列。
 
 3. 將您希望不可用的每個端點的 `operationID` 作為 `disabledOperationIds` 屬性的陣列值輸入。
@@ -142,7 +144,7 @@
 
 以下圖片顯示在將範例 JSON 檔案儲存到 `keepconfig.d` 目錄**之前**,*HCL Domino REST API basis* API 架構上的 `POST v1/document` 和 `GET v1/document/{unid}` 端點,以及 *HCL Domino REST API setup* API 架構上的 `GET setup-v1/schema` 端點的可用性。
 
-???example "使端點不可用之前的範例圖片"
+??? example "使端點不可用之前的範例圖片"
 
     ![API schemas before admin is unavailable](../../assets/images/apischema4.png)
 
@@ -150,7 +152,7 @@
 
 以下圖片顯示在將範例 JSON 檔案儲存到 `keepconfig.d` 目錄**之後**,*HCL Domino REST API basis* API 架構上的 `POST v1/document` 和 `GET v1/document/{unid}` 端點,以及 *HCL Domino REST API setup* API 架構上的 `GET setup-v1/schema` 端點的可用性。
 
-???example "使端點不可用之後的範例圖片"
+??? example "使端點不可用之後的範例圖片"
 
     ![API schemas before admin is unavailable](../../assets/images/apischema3.png)
 
@@ -160,7 +162,8 @@
 
 此程序使您能夠根據 `keepVersion` 參數使 API 架構中的端點對最終使用者可用。API 架構中的每個端點都有一個 `x-keep-version` 屬性,其值對應於由 `keepVersion` 參數定義的受支援 API 版本。透過修改 `keepVersion` 參數的值,您可以使實驗性端點或正在開發中可能在未來版本中受支援的端點可用,以滿足您的特定使用案例。
 
-!!!warning "重要"
+!!! warning "重要"
+
     即使可以使實驗性端點或未來版本中將受支援的端點可用,也不能保證它們會按預期運作。
 
 1. 使用文字編輯器建立 JSON 檔案。

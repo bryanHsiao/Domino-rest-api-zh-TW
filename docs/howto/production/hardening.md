@@ -66,7 +66,7 @@ Domino REST API 可以配置為在託管生產資料庫的伺服器上執行,而
 - 您是否需要為其他伺服器上的靜態應用程式提供 CORS 支援?
 - Domino REST API 應該作為身份提供者 (IdP) 還是使用企業 IdP?
 
-YMMV
+<!--YMMV-->
 
 <!--## Let's connect
 

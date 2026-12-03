@@ -12,6 +12,6 @@
 {
   "type": "text/markdown",
   "encoding": "PLAIN",
-  "content": "I AM OVERWRITING THIS!  \\nCan't do anything about it :P  \\nYou have no power here...\\n"
+  "content": "I AM OVERWRITING THIS!  \nCan't do anything about it :P  \nYou have no power here...\n"
 }
 ```

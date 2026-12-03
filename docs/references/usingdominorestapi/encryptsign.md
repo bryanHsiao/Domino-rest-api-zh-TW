@@ -1,6 +1,7 @@
 # 在開發期間使用加密、解密和簽名
 
-!!!note 
+!!! note
+
     - 此功能僅從 Domino REST API v1.1.0 版本開始提供。
     - 您必須配置 Domino 伺服器以啟用此功能。有關更多資訊,請參閱[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
 

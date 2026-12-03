@@ -15,14 +15,15 @@
 ## 開始之前
 
 - 確保您的電腦已安裝 Microsoft Excel。
-- 您必須透過 HTTPs 執行 Domino REST API。
+- 您必須透過 HTTPS 執行 Domino REST API。
 
 ## 程序
 
 1. 選擇您要開啟的活動視圖。
 
-    !!!tip
-        - 要從目標架構取得視圖列表,請參閱[列出可用的資料庫視圖](../../references/usingwebui/schemaui.md#list-available-database-views)。
+    !!! tip
+
+        - 要從目標架構取得視圖列表,請參閱[列出可用的資料庫視圖](../../references/usingwebui/schemaui.md#list-database-views)。
         - 您可以隨意設定視圖架構,因為虛擬試算表會遵循已配置的視圖架構。
 
 2. 透過遵循[新增模式](../../references/usingwebui/schemaui.md#add-a-mode)的步驟,為視圖公開的每個表單建立 [`vsheet`](../../references/usingdominorestapi/modenames.md#vsheet) 模式。
@@ -42,12 +43,12 @@
 
     `ms-excel:<command name>|u|<DRAPI HTTPs hostname>/api/webdav-v1/view/<dataSource>/<view name>.xlsx`
 
-    | 屬性                 | 描述                                                                                                                             |
-    |----------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-    | command name         | 描述應用程式應執行的動作。<br><br>ofv - 檢視試算表<br>ofe - 編輯試算表 |
-    | DRAPI HTTPs hostname | Domino REST API HTTPS 主機名稱。                                                                                                         |
-    | dataSource           | 您的視圖所在的 Domino 資料庫。                                                                                                  |
-    | view name            | 您的視圖的 URL 編碼名稱。                                                                                                        |
+    | 屬性 | 描述 |
+    | --- | --- |
+    | command name | 描述應用程式應執行的動作。<br><br>ofv - 檢視試算表<br>ofe - 編輯試算表 |
+    | DRAPI HTTPS hostname | Domino REST API HTTPS 主機名稱。 |
+    | dataSource | 您的視圖所在的 Domino 資料庫。 |
+    | view name | 您的視圖的 URL 編碼名稱。 |
 
     **範例連結**:
     `ms-excel:ofe|u|https://whitepalace.projectkeep.io:8880/api/webdav-v1/view/sales/Customers.xlsx`
@@ -59,13 +60,15 @@
 
     ![Virtual Spreadsheet in MS Excel](../../assets/images/VirtualSpreadsheet.png)
 
-    !!!note
+    !!! note
+
         - 受保護的儲存格具有彩色背景。這些儲存格是公式欄或視圖條目中繼資料。儲存格保護也適用於主表格外部的儲存格。
         - 可編輯的儲存格是主表格內部的儲存格,具有白色背景。
 
 6. 根據需要實施更新,並使用 Microsoft Excel 儲存命令儲存它們。您應該會看到一個提示,指示 *Saving...*。如果提示變更為 *Saved.*,則表示您的更新已儲存。
 
-!!!warning "重要"
+!!! warning "重要"
+
     導致更新視圖條目對應文件時出錯的變更將不會被儲存。
 
     例如,如果您編輯了 10 行,其中 1 行遇到錯誤,Microsoft Excel 會提示儲存成功,但實際上,該 1 行的變更不會反映回其對應的文件中。
@@ -74,4 +77,4 @@
 
 ## 其他資訊
 
-- MS Excel 的虛擬試算表是讀寫的。如果您希望使用 MS Excel 將其設定為唯讀,您可以嘗試 [MS Excel 的 OData Feed](../../tutorial/odata/excel.md)。
+MS Excel 的虛擬試算表是讀寫的。如果您希望使用 MS Excel 將其設定為唯讀,您可以嘗試 [MS Excel 的 OData Feed](../../tutorial/odata/excel.md)。

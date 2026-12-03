@@ -32,7 +32,7 @@ this is the attachment text
 {
   "type": "text/html",
   "encoding": "PLAIN",
-  "content": "<p><strong>this is the markdown text</strong></p>\\n"
+  "content": "<p><strong>this is the markdown text</strong></p>\n"
 }
 ```
 

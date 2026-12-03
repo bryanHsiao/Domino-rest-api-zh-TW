@@ -12,3 +12,4 @@
 - [JWT 多伺服器](jwtmultiserver.md)
 - [釋放暫停的使用者](suspendeduser.md)
 - [使用 Domino 控制台](console.md)
+- [使用管理控制台進行加密操作](encryptionops.md)

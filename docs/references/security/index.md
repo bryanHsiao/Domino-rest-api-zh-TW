@@ -2,13 +2,15 @@
 
 良好的安全性不是單一手段,而是多種因素的組合。
 
---8<-- "pickYourAuth.md"
+!!! warning "重要"
+
+    在 Domino REST API 中有多種配置外部 IdP 的方式:`jwt`、`oidc` 和 `oidc-idpcat`。如有疑問,請使用 `oidc-idpcat`。有關詳細資訊,請參閱 [Auth*](authentication.md)。
 
 以下是我們實作的內容:
 
 - 在適當的地方使用[開放標準](../standards.md#standards)。標準享有更多人的審查。
 
-- Domino REST API 使用 [Eclipse Vert.x Framework](https://vertx.io),它支援許多不同版本的 [SSL 憑證](https://vertx.io/docs/vertx-core/java/#ssl),例如:
+- Domino REST API 使用 [Eclipse Vert.x Framework](https://vertx.io),它支援不同版本的 [SSL 憑證](https://vertx.io/docs/vertx-core/java/#ssl),例如:
 
     - [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail)
 

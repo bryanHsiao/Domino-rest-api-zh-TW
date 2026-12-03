@@ -10,7 +10,7 @@ Domino REST API 中有三個需要加密金鑰的領域:
 
 ## Domino REST API 端口的 HTTPS 憑證
 
-當您的伺服器面向網際網路或您無法將自訂(根)CA(憑證授權單位)分發給您的使用者時,您應該考慮使用來自官方來源的憑證,例如 [LetsEncrypt](https://letsencrypt.org/)。(本文件不描述如何執行此操作。)您可以在沒有加密的情況下執行 Domino REST API;但是,在生產環境中不建議這樣做,除非您在容器服務(如 Kubernetes 或 OpenShift)上執行,其中容器處理加密。
+當您的伺服器面向網際網路或您無法將自訂(根)CA(憑證授權單位)分發給您的使用者時,您應該考慮使用來自官方來源的憑證,例如 [Let's Encrypt](https://letsencrypt.org/)。本文件不描述如何執行此操作。您可以在沒有加密的情況下執行 Domino REST API;但是,在生產環境中不建議這樣做,除非您在容器服務(如 Kubernetes 或 OpenShift)上執行,其中容器處理加密。
 
 如果您建立自己的 CA,您必須:
 
@@ -57,19 +57,27 @@ openssl pkcs8 -topk8 -nocrypt -in privatekey_ec.pem -out privatekey.pem
 openssl ec -in privatekey.pem -pubout -out publickey.pem
 ```
 
+## 其他資訊
+
+請查看如何使用[管理控制台進行加密操作](../../howto/management/encryptionops.md)以了解更多資訊。
+
+您也可以查看 [JWT 多伺服器](../../howto/management/jwtmultiserver.md)指南,了解如何在多個 Domino 伺服器上設定 Domino REST API 以使用相同的 JWT 金鑰。
+<!--
 ## 使用管理控制台進行加密操作
 
-管理 UI 為加密和憑證相關活動提供便利功能。
+管理控制台(UI)為加密和憑證相關任務提供便利功能。
 
 ![Domino REST API Management Console](../../assets/images/mngmntconsole.png)
 
 ### 雜湊加鹽密碼
 
+關閉金鑰和指標憑證密碼以加鹽和雜湊的方式儲存在 Domino REST API 配置 `.ini` 檔案中。要變更其中一個,請在 **Salt this** 文字欄位中輸入密碼,然後點擊 **Salt**。輸入密碼的加鹽和雜湊版本將會顯示,您可以將其複製並用於配置 JSON 檔案中。
+
 關閉金鑰以及指標憑證密碼在 Domino REST API 配置 ini 檔案中以加鹽和雜湊方式儲存。要變更其中一個,可以使用 `salt` 按鈕來計算替換值。輸入密碼,這裡不會隱藏,點擊 `Salt`,加鹽和雜湊版本將顯示在 UI 中,您可以在其中複製並貼上以在配置 json 檔案中使用。
 
 ### 為 SAML 和 JWT 產生金鑰和憑證
 
-Domino REST API 使用 X509 憑證和公鑰/私鑰對與 Domino R12 IDVault<!-- [IDVault](TODO: link to vault) --> 進行 [SAML](../../howto/IdP/keepsaml.md) 互動。管理控制台提供了一種方便的方式來產生這些以及所需的配置條目。
+Domino REST API 使用 X509 憑證和公鑰/私鑰對與 Domino R12 IDVault [IDVault](TODO: link to vault) 進行 [SAML](../../howto/IdP/keepsaml.md) 互動。管理控制台提供了一種方便的方式來產生這些以及所需的配置條目。
 
 注意:您需要存取 Domino 伺服器的檔案系統來收集金鑰/憑證。
 {: .alert .alert-danger}
@@ -95,7 +103,7 @@ Domino REST API 使用 X509 憑證和公鑰/私鑰對與 Domino R12 IDVault<!-- 
   "JwtAlgorithm": "RSA"
 }
 ```
-
+<!--
 ## 如何在多個 Domino 伺服器上建立和設定 Domino REST API 以使用相同 JWT 金鑰的範例
 
 - 登入管理控制台(端口 8889)。
@@ -104,12 +112,13 @@ Domino REST API 使用 X509 憑證和公鑰/私鑰對與 Domino R12 IDVault<!-- 
     - 例如:MultiDomain
 
 - 點擊 **Create IdP Certificate**。
-- Domino REST API 在此伺服器的 `[notesdata]/keepconfig.d` 目錄中產生 4 個檔案:
+- Domino REST API 在此伺服器的 `keepconfig.d` 目錄中產生 4 個檔案:
 
     - MultiDomain.cert.pem
     - MultiDomain.json
     - MultiDomain.private.key.pem
     - MultiDomain.public.key.pem
 
-- 將這 4 個檔案複製到您的其他 Domino 伺服器的 `[notesdata]/keepconfig.d` 目錄中。
+- 將這 4 個檔案複製到您的其他 Domino 伺服器的 `keepconfig.d` 目錄中。
 - 使用此新配置在所有伺服器上重新啟動 Domino REST API,它們現在將共享相同的 JWT 金鑰。
+-->

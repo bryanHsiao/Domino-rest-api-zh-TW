@@ -6,7 +6,7 @@
 
 ## 文件章節
 
-Domino REST API 文件基於 [Diátaxis 框架](https://diataxis.fr/ "Link opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"},該框架將文件組織為以下主要章節:
+Domino REST API 文件基於 [Diátaxis 框架](https://diataxis.fr/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"},該框架將文件組織為以下主要章節:
 
 - 教學
 - 操作指南
@@ -39,6 +39,6 @@ Domino REST API 文件包含一個搜尋功能,允許您在搜尋框中輸入搜
 
 ## 支援和社群
 
-要開啟支援票證,請前往[客戶支援](https://support.hcltechsw.com/csm "Link opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 入口網站。
+要開啟支援票證,請前往[客戶支援](https://support.hcltechsw.com/csm "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 入口網站。
 
 要分享資訊、提出問題並了解 Domino REST API,請前往 [HCLSoftware Digital Solutions Community Forum](https://developer.ds.hcl-software.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 的 HCL Domino 論壇或加入 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"}。

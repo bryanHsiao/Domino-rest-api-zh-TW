@@ -6,7 +6,7 @@
 
 - 命令列 (Command line)
 - Postman
-- Domino REST API Admin UI
+- Domino REST API **Admin UI**
 - 程式碼範例
 
 ## 目標

@@ -26,7 +26,7 @@ Domino REST API 現在可以使用 Domino 的憑證配置在 Domino 中啟用 HT
 
 ## 程序
 
-1. 在 `{notesdata}/keepconfig.d` 目錄中建立或更新 JSON 檔案,包含以下配置:
+1. 在 `keepconfig.d` 目錄中建立或更新 JSON 檔案,包含以下配置:
 
     ```json
     {
@@ -38,10 +38,21 @@ Domino REST API 現在可以使用 Domino 的憑證配置在 Domino 中啟用 HT
 
 此配置將嘗試從伺服器文件的「完全限定的網際網路主機名稱」載入相符的憑證,可以是直接相符或使用相符的萬用字元憑證。要指定一個或多個要載入的憑證主機名稱,請使用此配置:
 
+範例 1:
+
 ```json
 {
     "TLSCertStore" : true,
     "TLSCertStoreName" : ["foo.bar.com", "api.bar.com"]
+}
+```
+
+範例 2(示範萬用字元用法):
+
+```json
+{
+    "TLSCertStore" : true,
+    "TLSCertStoreName" : ["*.bar.com"]
 }
 ```
 

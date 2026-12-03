@@ -1,8 +1,6 @@
 # 架構和範圍
 
-要有效使用 Domino REST API,了解一些關鍵概念、它們如何應用以及誰負責管理它們非常重要。
-
-要有效操作 Domino REST API,您需要熟悉以下術語、它們的應用和責任範圍。
+要有效使用和操作 Domino REST API,了解其關鍵概念、它們如何應用以及管理它們的相關責任非常重要。
 
 ## 架構
 
@@ -23,6 +21,8 @@
 範圍是資料庫呈現給 REST API 使用者的名稱。一旦發布,變更範圍就很困難,因為所有 API 使用者都需要更新其參考。這使得範圍成為比使用 NSF 檔案路徑或副本 ID 更穩定和可管理的識別碼。
 
 每個範圍都透過 REST 目錄中的條目映射到 NSF 資料庫,目前是 `KeepConfig.nsf`。管理範圍是 Domino 管理員的責任。
+
+有關更多資訊,請參閱 [範圍](scopes.md)。
 
 ## 有用的連結
 
@@ -51,7 +51,3 @@
 - [範圍管理](../usingwebui/scopeui.md)
 - [資料庫、架構和範圍](../../topicguides/understanding.md#databases-schemas-and-scopes)
 - [表單和別名處理](../usingdominorestapi/formnames.md)
-
-<!--## Let's Connect
-
-"feedback.md"-->

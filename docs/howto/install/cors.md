@@ -60,7 +60,7 @@ CORS 對應使用 [Java 正規表示式](https://www.w3schools.com/java/java_reg
 
     *最終,伺服器開發人員在處理 HTTP 回應方面有很大的自由度,這些策略在對 [CORS 預檢請求](https://fetch.spec.whatwg.org/#cors-preflight-request)的回應和隨後的 [CORS 請求](https://fetch.spec.whatwg.org/#cors-request)的回應之間可能有所不同。*
 
-    我們決定謹慎行事,對於呈現的 `origin` 標頭不匹配的任何請求都會失敗。因此,您必須在 CORS 設定中包含您的 Domino REST API 主機。
+    為了謹慎起見,任何與所呈現的 `origin` 標頭不匹配的請求都會失敗。因此,您必須在 CORS 設定中包含您的 Domino REST API 主機。
 
 !!! tip
 

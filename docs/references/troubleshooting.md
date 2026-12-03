@@ -180,7 +180,7 @@ Domino REST API 應該啟動並正常運作。
 
 ## 使用 Notes 進行 Domino REST API 測試時重複請求使用者 ID 和密碼
 
-有時在初始啟動 Domino REST API 或建立 KeepConfig 和 KeepAgents 資料庫,或執行諸如在郵件資料庫中建立資料夾等操作時,您會被重複提示輸入使用者 ID 和密碼。如果未選擇 **User Security** 下的 **Don't prompt for a password** 核取方塊,或者根據組織的政策重設了該核取方塊,則會發生這種情況。
+有時在初始啟動 Domino REST API 或建立 `KeepConfig` 和 `KeepAgents` 資料庫,或執行諸如在郵件資料庫中建立資料夾等操作時,您會被重複提示輸入使用者 ID 和密碼。如果未選擇 **User Security** 下的 **Don't prompt for a password** 核取方塊,或者根據組織的政策重設了該核取方塊,則會發生這種情況。
 
 **解決方案**:
 

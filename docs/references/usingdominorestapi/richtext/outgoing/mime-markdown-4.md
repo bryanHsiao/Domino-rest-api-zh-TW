@@ -32,7 +32,7 @@ this is the attachment text
 {
   "type": "text/markdown",
   "encoding": "PLAIN",
-  "content": "```\\nthis is the plain text\\r\\n```\\n\\n\\n|-------------------------------------------------------------------------------------------------------------------------|----------------------------------------|\\n| [![Document Icon](/icons/medoc.gif)test.txt](/Demo.nsf/0/2d7369e981bf1c8400258b1d003e1a01/Body/M2/test.txt?OpenElement) | **Type:** text/plain **Name:**test.txt |\\n\\n<br />\\n\\n"
+  "content": "```\nthis is the plain text\r\n```\n\n\n|-------------------------------------------------------------------------------------------------------------------------|----------------------------------------|\n| [![Document Icon](/icons/medoc.gif)test.txt](/Demo.nsf/0/2d7369e981bf1c8400258b1d003e1a01/Body/M2/test.txt?OpenElement) | **Type:** text/plain **Name:**test.txt |\n\n<br />\n\n"
 }
 ```
 

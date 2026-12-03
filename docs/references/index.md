@@ -84,11 +84,19 @@ List of tools you can use when dealing with REST APIs.
 
 可用的 Domino REST API SDK 列表
 
+## [DXL Extension API](dxl/index.md)
+
+!!! warning "重要"
+
+    **DXL Extension API 為實驗性功能,僅供使用者試用與評估,尚未支援在生產環境中使用。**
+
+介紹 DXL Extension API、其功能、端口以及目前的特性。
+
 ## [疑難排解](troubleshooting.md)
 
 詳細說明安裝和執行 Domino REST API 服務時的常見錯誤及其相應的解決方案。
 
-## [限制和約束](limitation.md)
+## [限制和注意事項](limitation.md)
 
 概述使用 Domino REST API 的已知限制和重要注意事項。
 

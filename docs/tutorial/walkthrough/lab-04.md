@@ -20,14 +20,14 @@
 4. 從 **Database** 中選擇 `ApprovalCentral.nsf`。
 5. 在 **Schema Name** 中填寫 `training`，並填寫其他欄位，如圖所示。
 
-    ![Add Schema](img/AddSchema.png){: style="height:30%;width:30%"}
+    ![Add Schema](img/AddSchema.png){: style="height:80%;width:80%"}
 
 6. 點擊 **Save Schema**。
 7. 在 **Schema Management** 頁面上，將頁面視圖切換為 **NSF View**。
 
-    ![NSF View](img/nsfView.png){: style="height:40%;width:40%"}
+    <!--![NSF View](img/nsfView.png){: style="height:40%;width:40%"}-->
 
-    ![TrainingSchema](img/TrainingSchema.png){: style="height:60%;width:60%"}
+    ![TrainingSchema](img/TrainingSchema.png){: style="height:80%;width:80%"}
 
 8. 點擊 `training` schema 進行編輯。
 9. 在 **Database Forms** 下，僅配置表單 `Training`。
@@ -53,7 +53,7 @@
 
 5. 點擊 **Add**。新 scope 將新增到您的 scopes 列表中。
 
-    ![Added scope](img/AddScope.png){: style="height:40%;width:40%"}
+    ![Added scope](img/AddScope.png){: style="height:70%;width:70%"}
 
 或者，您可以使用 `POST` 到 `/api/setup-v1/admin/scope`
 

@@ -60,7 +60,7 @@
 
       - **Host names or addresses mapped to this site**: 新增您的主機名稱。
       - **Service provider ID**: 新增您的伺服器 URL。
-      - **Single sign-on service URL**: https://keycloak.quattro.rocks/auth/realms/hcllabs/protocol/saml
+      - **Single sign-on service URL**: `https://keycloak.quattro.rocks/auth/realms/hcllabs/protocol/saml`
 
       您的機器上應該有 _descriptor.xml_ 檔案。使用 **Import XML file** 在此處匯入它。
 

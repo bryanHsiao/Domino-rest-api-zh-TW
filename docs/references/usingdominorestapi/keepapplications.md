@@ -2,12 +2,9 @@
 
 ## 將您的應用程式連接到 Domino REST API
 
-任何程式語言都能夠連接到 REST API。
-根據您的方法,有一些特殊性需要注意。
+任何程式語言都能夠連接到 REST API。根據您的方法,有一些特殊性需要注意。
 
-我們區分基於客戶端和基於伺服器的應用程式。
-**基於客戶端的應用程式**可以存取已標記為 **Open Access** 的資料庫,
-而**基於伺服器的應用程式**可以提供應用程式 id 和應用程式密鑰以獲得不同層級的存取權限。
+我們區分基於客戶端和基於伺服器的應用程式。**基於客戶端的應用程式**可以存取已標記為 **Open Access** 的資料庫,而**基於伺服器的應用程式**可以提供應用程式 ID 和應用程式密鑰以獲得不同層級的存取權限。
 
 ### 基於瀏覽器的應用程式
 
@@ -94,7 +91,7 @@ Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、Re
 
 ### 基於伺服器的應用程式
 
-在 Admin UI 或 [Admin API](../../references/usingwebui/index.md) 中,您可以定義一個「應用程式」,其中包括:
+在 **Admin UI** 或 [Admin API](../../references/usingwebui/index.md) 中,您可以定義一個「應用程式」,其中包括:
 
 <!--[![Application](../../assets/images/Application.png)](../../assets/images/Application.png "CLick to open in a new tab"){: target="_blank" rel="noopener noreferrer"}-->
 
@@ -105,7 +102,7 @@ Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、Re
 - App ID 或 Application ID
 - App Secret
 
-在 Admin UI 中,您還可以:
+在 **Admin UI** 中,您還可以:
 
 - 編輯應用程式。
 - 產生或重新產生應用程式密鑰。
@@ -116,7 +113,7 @@ Domino REST API 的典型用例是使用現代 Web 開發框架(如 Angular、Re
 
 建立新應用程式時,輸入應用程式名稱、應用程式描述、回呼 URL 或 URL 以及一個或多個範圍。範圍提供對應用程式想要從中獲取資料的 Domino REST API 架構的存取。
 
-當應用程式在請求的標頭中呈現 App ID 和 App Secret 時,即使資料庫未定義為「Open Access」,它也可以存取資料庫。應用程式使用 OAuth 流程獲得對資料的存取需要此資訊。因此,應用程式伺服器可以比瀏覽器應用程式擁有更多存取權限。
+當應用程式在請求的標頭中呈現 App ID 和 App Secret 時,即使資料庫未定義為 *Open Access*,它也可以存取資料庫。應用程式使用 OAuth 流程獲得對資料的存取需要此資訊。因此,應用程式伺服器可以比瀏覽器應用程式擁有更多存取權限。
 
 Domino REST API 提供 OAuth/OIDC 控制的存取。
 
@@ -124,4 +121,4 @@ Domino REST API 提供 OAuth/OIDC 控制的存取。
 
 這些是使用 Java 或 .NET、Electron 或帶有 curl 的 shell 腳本設計的應用程式。
 
-由於桌面應用程式無法保守秘密,我們將它們視為瀏覽器應用程式。它們只能存取標記為「Open Access」的 Domino 資料庫。您不需要擔心 CORS 設定,除非您執行本地 http 伺服器。這就是為什麼 localhost 在預設 CORS 權限列表中的原因。
+由於桌面應用程式無法保守秘密,我們將它們視為瀏覽器應用程式。它們只能存取標記為 *Open Access* 的 Domino 資料庫。您不需要擔心 CORS 設定,除非您執行本地 HTTP 伺服器。這就是為什麼 localhost 在預設 CORS 權限列表中的原因。

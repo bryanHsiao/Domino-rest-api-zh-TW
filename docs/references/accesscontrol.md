@@ -13,9 +13,9 @@ Domino REST API 要求各種[角色](usingdominorestapi/roles.md)具有相符的
 
 [Domino 開發人員](../references/usingdominorestapi/roles.md#domino-developer)建立**架構**。架構位於個別資料庫中。要建立、更新或刪除架構,他們需要對應用程式資料庫具有 `Designer` 存取權限。對 `KeepConfig.nsf` 的存取權限可以低至 `Reader`,這是預設值。
 
-<!-- prettier-ignore -->
-!!! note "角色不是互斥的"
-    各種角色不是互斥的。使用者可以同時擁有管理員和開發人員角色。在這種情況下,他們需要存取權限的總和。
+!!! note
+
+    這些角色並非互斥。使用者可以同時擁有管理員和開發人員角色。在這種情況下,他們的存取權限會合併,取得兩個角色的全部權限。
 
 ## 應用程式存取
 
@@ -29,4 +29,4 @@ Domino REST API **不**支援匿名存取。
 
 ## 透過 curl / Postman 存取
 
-透過 `curl` 或 `Postman` 直接存取配置與 Admin UI 具有相同的存取要求。請求標頭需要具有帶有有效 [JWT](../references/security/jwt.md) 權杖的 `Authorization: Bearer heading`。由於直接存取不執行查找,只存取目標資料庫,因此只需要正確設定對 `KeepConfig.nsf`(管理員)和應用程式資料庫(開發人員)的存取權限。
+透過 `curl` 或 `Postman` 直接存取配置與 **Admin UI** 具有相同的存取要求。請求標頭需要具有帶有有效 [JWT](../references/security/jwt.md) 權杖的 `Authorization: Bearer heading`。由於直接存取不執行查找,只存取目標資料庫,因此只需要正確設定對 `KeepConfig.nsf`(管理員)和應用程式資料庫(開發人員)的存取權限。

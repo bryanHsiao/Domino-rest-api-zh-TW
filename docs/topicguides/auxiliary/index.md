@@ -5,7 +5,7 @@ hide:
 
 # 輔助服務
 
-雖然 REST API 的主要目的是透過 https 提供資料(主要是 JSON),但任何完整的系統都附帶一系列輔助服務。HCL Domino REST API 也不例外。請查看詳細資訊。
+雖然 REST API 的主要目的是透過 HTTPS 提供資料(主要是 JSON),但任何完整的系統都附帶一系列輔助服務。HCL Domino REST API 也不例外。請查看詳細資訊。
 
 ## [身分提供者 (IdP)](idp.md)
 

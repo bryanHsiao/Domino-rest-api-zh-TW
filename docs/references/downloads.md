@@ -4,7 +4,7 @@
 
 ## Domino REST API
 
-從 [My HCLSoftware Portal](https://my.hcltechsw.com/){: target="_blank"} 下載。
+從 [My HCLSoftware](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:13px;width:13px"} 入口網站下載。
 
 ## 簡報
 
@@ -31,39 +31,42 @@
 
 ## Demo.nsf
 
-- [Demo.nsf](../assets/downloads/Demo.nsf) - Postman 和教學範例的示範資料庫。
+[Demo.nsf](../assets/downloads/Demo.nsf) 是 Postman 和教學範例的示範資料庫。
 
 ## Bruno
 
-- [Domino REST API Bruno 集合和環境](../assets/downloads/Domino%20REST%20Bruno%20Collection.zip){: download="Domino REST API bruno collection"}。
+[Domino REST API Bruno 集合和環境](../assets/downloads/Domino%20REST%20Bruno%20Collection.zip){: download="Domino REST API bruno collection"}。
 
 這是 Postman 集合和環境的轉換,在仍然適用的地方。它期望 [Demo.nsf](../assets/downloads/Demo.nsf) 安裝在 Domino 資料目錄的根目錄中。
 
-以下腳本僅供參考。它們已被安裝程式提供的腳本取代,因此除了滿足好奇心之外,無需下載它們。
+## 腳本
 
-## Mac
+**以下腳本僅供參考**。它們已被安裝程式提供的腳本取代,因此除了滿足好奇心之外,無需下載它們。
 
-- [Shell 腳本](../assets/downloads/macClient.sh) 用於在 MacOS 上啟動 Domino REST API。
+### Mac
 
-- 修改腳本並在使用前替換 Shell 腳本中的所有實例,如下所示:
+[Shell 腳本](../assets/downloads/macClient.sh)用於在 MacOS 上啟動 Domino REST API。
 
-    - programDir 替換為 Notes 所在的目錄
-    - dataDir 替換為 Notes Data 所在的目錄
-    - keepDir 替換為 Domino REST API 所在的目錄
+修改腳本並在使用前替換 Shell 腳本中的所有實例,如下所示:
 
-## Windows
+- programDir 替換為 Notes 所在的目錄
+- dataDir 替換為 Notes Data 所在的目錄
+- keepDir 替換為 Domino REST API 所在的目錄
 
-- [命令檔案](../assets/downloads/winClient.cmd) 用於在 Windows 客戶端上啟動 Domino REST API。
+### Windows
 
-- 修改腳本並在使用前替換命令檔案中的所有實例,如下所示:
+[命令檔案](../assets/downloads/winClient.cmd)用於在 Windows 客戶端上啟動 Domino REST API。
 
-    - programDir 替換為 Notes 所在的目錄
-    - dataDir 替換為 Notes Data 所在的目錄
-    - keepDir 替換為 Domino REST API 所在的目錄
+修改腳本並在使用前替換命令檔案中的所有實例,如下所示:
+
+- programDir 替換為 Notes 所在的目錄
+- dataDir 替換為 Notes Data 所在的目錄
+- keepDir 替換為 Domino REST API 所在的目錄
 
 ## Microsoft Entra ID(以前稱為 Azure Active Directory)
 
-[AzureTester.zip](../assets/downloads/AzureTester.zip) 是一個簡單的測試應用程式,您可以在本地 http 伺服器上執行,以檢查 Microsoft Entra ID(以前稱為 Azure Active Directory)中註冊的應用程式是否可以用作 Domino REST API 的 JWT 提供者。
+[AzureTester.zip](../assets/downloads/AzureTester.zip) 是一個簡單的測試應用程式,您可以在本地 HTTP 伺服器上執行,以檢查 Microsoft Entra ID(以前稱為 Azure Active Directory)中註冊的應用程式是否可以用作 Domino REST API 的 JWT 提供者。
 
-!!!warning 
+!!! warning
+
     這僅用於測試。**請勿**在生產環境中使用此程式碼。

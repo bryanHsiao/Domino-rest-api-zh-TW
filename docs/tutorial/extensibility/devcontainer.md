@@ -23,7 +23,6 @@
 - 支援的 IDE
 - HCL [Domino Container](https://opensource.hcltechsw.com/domino-container/) 儲存庫
 - 用於獲取 Domino 安裝程式的 HCL 憑證
-<!-- some patience and a few hours time-->
 
 ## 初始映像檔
 
@@ -34,7 +33,3 @@
 ## Side cars anyone?
 
 --8<-- "future.md"
-
-<!--## Let's connect
-
-"feedback.md"-->

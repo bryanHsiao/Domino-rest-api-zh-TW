@@ -30,7 +30,7 @@ this is the plain text
 {
   "type": "text/html",
   "encoding": "PLAIN",
-  "content": "<p><strong>this is the html text</strong></p>\\r\\n"
+  "content": "<p><strong>this is the html text</strong></p>\r\n"
 }
 ```
 

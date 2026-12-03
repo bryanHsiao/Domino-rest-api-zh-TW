@@ -1,11 +1,12 @@
 # 設定 oauth.nsf
 
 ## 關於此任務
+
 此程序指導您從範本建立和設定 `oauth.nsf`。
 
 ## 程序
 
-**從範本建立 oauth.nsf**
+從範本建立 `oauth.nsf`
 
 1. 啟動 Notes 客戶端。
 2. 前往 **File > Application > New** 或按 **Ctrl+N**。
@@ -18,7 +19,11 @@
 3. 使用您的 Notes 客戶端將角色 `[OAuthAdmin]` 分配給伺服器和您的管理使用者或使用者群組。我們建議使用 `[LocalKeepAdmins]`。
 4. 確保有一個類型為 `server` 的存取控制清單 (ACL) 條目,該條目具有 `Manager` 存取權限和 `OAuthAdmin` 角色。確保選擇對應 `OAuthAdmin` 的核取方塊。
 
-![Domino REST API oauth.nsf ACL](../../assets/images/keep-oauthnsf-acl.png)
+    ![Domino REST API oauth.nsf ACL](../../assets/images/keep-oauthnsf-acl.png)
+
+!!! note
+
+    設定 `oauth.nsf` 之後,您必須對其進行配置。有關配置詳細資訊,請參閱[啟用 OAuth](../../tutorial/walkthrough/lab-11.md#enable-oauth)。
 
 ## 其他詳細資訊
 
@@ -39,5 +44,5 @@ curl --location --request PUT 'http://yourkeepserver.io:8880/api/admin-v1/acl/en
 ```
 
 !!! note
+
     範例中 URL 中 `/entries/` 之後和 `?dataSource` 之前的部分必須進行 [URL 編碼](https://en.wikipedia.org/wiki/Percent-encoding)。
-    {: .alert .alert-info}

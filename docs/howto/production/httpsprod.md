@@ -1,10 +1,10 @@
 # 生產環境的 HTTPS
 
-任何 REST API 存取的最佳實踐是使用 TLS(俗稱 SSL)來保護連線。這也適用於 Domino REST API。一般來說,您有兩個選項:
+任何 REST API 存取的最佳實踐是使用 TLS(俗稱 SSL)來保護連線。這也適用於 Domino REST API。一般來說,您有以下選項:
 
 ## 使用反向代理
 
-在代理處終止您的 TLS 連線。當代理在同一「機器」上執行時,這是一種常見且被接受的做法。我們已經[概述了使用 nginx 的步驟](../../howto/web/httpsproxy.md)作為參考。
+在代理處終止您的 TLS 連線。當代理在同一台機器上執行時,這是一種常見且被接受的做法。此處提供[使用 nginx 的步驟](../../howto/web/httpsproxy.md)作為參考。
 
 ## 使用 Domino Certificate Manager 啟用 HTTPS
 
@@ -14,7 +14,7 @@
 
 ## 使用 TLS 憑證
 
-REST API 可以直接使用 TLS,並且符合 HTTP 1.1 和 HTTP/2 標準。您可以從 IT 安全團隊或您喜歡的供應商獲取 TLS 憑證(我們喜歡 [LetsEncypt](https://letsencrypt.org),它是免費的),並在 json 檔案中設定配置參數。
+REST API 可以直接使用 TLS,並且符合 HTTP 1.1 和 HTTP/2 標準。您可以從 IT 安全團隊或您喜歡的供應商(例如 [Let's Encrypt](https://letsencrypt.org))獲取 TLS 憑證,並在 JSON 檔案中設定配置參數。
 
 --8<-- "tlssettings.md"
 

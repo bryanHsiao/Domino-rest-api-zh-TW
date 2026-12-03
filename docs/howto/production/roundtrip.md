@@ -33,14 +33,14 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
 
         其中:
 
-        |屬性|描述|
-        |:-----|:--------|
-        |scheme name|Microsoft Office 應用程式的方案名稱</br></br>當安裝 Microsoft Office 時,每個方案名稱都會在作業系統中註冊,由同名的 Office 產品處理。以下是方案名稱列表:</br></br>ms-word</br>ms-powerpoint</br>ms-excel</br>ms-visio</br>ms-access</br>ms-project</br>ms-publisher</br>ms-infopath|
-        |command name|描述應用程式應執行的動作。</br></br>**ofv** - 檢視檔案附件</br>**ofe** - 編輯檔案附件</br>|
-        |DRAPI HTTPS hostname| Domino REST API HTTPS 主機名稱|
-        | dataSource | 您當前文件上傳或附加到的 Domino 資料庫。|
-        | document UNID| Domino 文件的通用 ID。|
-        | filename | 附加到 Domino 文件的 Microsoft Office 檔案的檔案名稱。|
+        | 屬性 | 描述 |
+        | :--- | :--- |
+        | scheme name | Microsoft Office 應用程式的方案名稱</br></br>當安裝 Microsoft Office 時,每個方案名稱都會在作業系統中註冊,由同名的 Office 產品處理。以下是方案名稱列表:</br></br>ms-word</br>ms-powerpoint</br>ms-excel</br>ms-visio</br>ms-access</br>ms-project</br>ms-publisher</br>ms-infopath |
+        | command name | 描述應用程式應執行的動作。</br></br>**ofv** - 檢視檔案附件</br>**ofe** - 編輯檔案附件</br> |
+        | DRAPI HTTPS hostname | Domino REST API HTTPS 主機名稱 |
+        | dataSource | 您當前文件上傳或附加到的 Domino 資料庫。 |
+        | document UNID | Domino 文件的通用 ID。 |
+        | filename | 附加到 Domino 文件的 Microsoft Office 檔案的檔案名稱。 |
 
         **範例連結**:</br>
         `ms-word:ofv|u|whitepalace.keepproject.io:8880/api/webdav-v1/attachment/attachmentdb/2D88CDF9549379C700258A9F002797CA/sample.docx`
@@ -88,7 +88,6 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
     3. 選擇 **Trust Center** &rarr; **Trust Center Settings** &rarr; **Protected View**。
     4. 清除 **Enable Protected View for files originating from the Internet** 核取方塊,然後點擊 **OK**。
 
-
 1. 在網頁瀏覽器中開啟建立的 MS Office 檔案附件連結。
 2. 在 Open MS Office application 對話框中,點擊 **Open**。
 
@@ -134,13 +133,13 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
 
 本節列出 Domino REST API 為 Office Forms Based Authentication 識別的副檔名。
 
-|應用程式|副檔名|
-|:---|:---|
-|Microsoft Word|`.doc`, `.docm`, `.docx`, `.dot`, `.dotm`, `.dotx` |
-|Microsoft PowerPoint|`.pot`, `.potm`, `.potx`, `.ppt`, `.pptm`, `.pptx`, `.pps`, `.ppsm`, `.ppsx`, `.sldm`, `.sldx`|
-|Microsoft Excel|`.xla`, `.xla`, `.xlm`, `.xls`, `.xlsb`, `.xlsm`, `.xlsx`, `.xlt`, `.xltm`, `.xltx`, `.xlw`, `.csv`|
-|Microsoft Visio|`.vdx`, `.vsd`, `.vsdx`, `.vss`, `.vst`, `.vsw`, `.vsx`, `.vtx`|
-|Microsoft Access|`.accda`, `.accdb`, `.accdc`, `.accde`, `.accdp`, `.accdr`, `.accdt`, `.accdu`, `.mdb`|
-|Microsoft Project|`.mpd`, `.mpp`, `.mpt`|
-|Microsoft Publisher|`.pub`|
-|Microsoft InfoPath|`.xsn`, `.xsf`|
+| 應用程式 | 副檔名 |
+| :--- | :--- |
+| Microsoft Word | `.doc`, `.docm`, `.docx`, `.dot`, `.dotm`, `.dotx` |
+| Microsoft PowerPoint | `.pot`, `.potm`, `.potx`, `.ppt`, `.pptm`, `.pptx`, `.pps`, `.ppsm`, `.ppsx`, `.sldm`, `.sldx` |
+| Microsoft Excel | `.xla`, `.xla`, `.xlm`, `.xls`, `.xlsb`, `.xlsm`, `.xlsx`, `.xlt`, `.xltm`, `.xltx`, `.xlw`, `.csv` |
+| Microsoft Visio | `.vdx`, `.vsd`, `.vsdx`, `.vss`, `.vst`, `.vsw`, `.vsx`, `.vtx` |
+| Microsoft Access | `.accda`, `.accdb`, `.accdc`, `.accde`, `.accdp`, `.accdr`, `.accdt`, `.accdu`, `.mdb` |
+| Microsoft Project | `.mpd`, `.mpp`, `.mpt` |
+| Microsoft Publisher | `.pub` |
+| Microsoft InfoPath | `.xsn`, `.xsf` |

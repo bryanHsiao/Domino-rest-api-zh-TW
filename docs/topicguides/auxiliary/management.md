@@ -15,6 +15,6 @@
 
 ## 參考資料
 
-- [使用管理控制台進行加密操作](../../references/security/encryption.md#using-the-management-console-for-encryption-operations)
+- [使用管理控制台進行加密操作](../../howto/management/encryptionops.md)
 - [使用 Domino 控制台](../../howto/management/console.md)
 - [管理連接埠 (8889)](../configuringPorts.md#management-port-8889)

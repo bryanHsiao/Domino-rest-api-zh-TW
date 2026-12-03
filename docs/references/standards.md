@@ -39,15 +39,15 @@ In alphabetical order:-->
 
 - [RFC 7235](https://httpwg.org/specs/rfc7235.html): HTTP/1.1 身份驗證
 
-- [RFC 7517](https://tools.ietf.org/html/rfc7517): Json Web Key (JWK)
+- [RFC 7517](https://tools.ietf.org/html/rfc7517): JSON Web Key (JWK)
 
-- [RFC 7519](https://tools.ietf.org/html/rfc7519): Json Web Token (JWT)。我們除了登入和 OData 之外的所有端點(OData 需要基本驗證,Excel 無法處理 JWT)
+- [RFC 7519](https://tools.ietf.org/html/rfc7519): JSON Web Token (JWT)。我們除了登入和 OData 之外的所有端點(OData 需要基本驗證,Excel 無法處理 JWT)
 
 - [RFC 7540](https://tools.ietf.org/html/rfc7540): HTTP/2
 
 - [RFC 7807](https://tools.ietf.org/html/rfc7807): HTTP API 的問題詳細資訊
 
-- [RFC 8681](https://jmap.io/spec-mail.html): 郵件和其他的 JSON 實作
+- [RFC 8681](https://jmap.io/spec/rfc8621/): 郵件和其他的 JSON 實作
 
 ## 詞彙表
 
@@ -55,11 +55,11 @@ Domino REST API 的常用術語。
 
 ### JKS
 
-Java KeyStore,用於 SSL 加密的安全憑證儲存庫。包括授權和公鑰和私鑰。
+Java KeyStore (JKS) 是 Java 專用的儲存庫,用於存放 TLS/SSL 驗證與安全通訊所使用的私鑰、公鑰憑證和受信任憑證。
 
 ### JWT
 
-JSON Web Token,用於兩個受信任系統之間的身份驗證。
+JSON Web Token (JWT) 是一種簽署過的權杖,用於驗證使用者,並在系統之間安全地傳遞身份和授權聲明。
 
 ### NSF
 

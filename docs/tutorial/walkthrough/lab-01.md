@@ -6,9 +6,11 @@
 
 ## 開始之前
 
-- 您已完成 [Lab 0 - 概覽](lab-00.md)。
-- 您有一個正在運行且 REST API 已啟用的 Domino 伺服器。
-- 您已下載 KEEP 工具：Mac/Linux 用 [`keep`](../downloads/keep) 或 Windows 用 [`keep.cmd`](../downloads/keep.cmd)。
+您已經：
+
+- 完成 [Lab 0 - 概覽](lab-00.md)
+- 有一個正在運行且 REST API 已啟用的 Domino 伺服器
+- 下載 KEEP 工具：Mac/Linux 用 [`keep`](../downloads/keep) 或 Windows 用 [`keep.cmd`](../downloads/keep.cmd)。
 
 ## 程序
 
@@ -16,7 +18,7 @@
 
 資料庫 `KeepConfig.nsf` 使用群組 `LocalKeepAdmins` 進行存取控制。您需要在您的 Domino 目錄中建立此群組，並將您的使用者帳戶指派給此群組。
 
-!!! note "使用您自己的憑證"
+!!! note
 
     以下步驟使用 "KEEP Admin" 和 "passw0rd" 作為憑證。請將其替換為您 Domino 伺服器上的管理員使用者。
 
@@ -32,7 +34,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
    --data-raw '{"username" : "KEEP Admin", "password" : "passw0rd"}'
 ```
 
-!!! note "全部在同一行"
+!!! note
 
     上面的 curl 命令是一行。為了提高可讀性，使用「續行字元」將其分成多行。在 macOS/Linux 上是 `\`。在 Windows 上是 `^`。
 
@@ -78,9 +80,9 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
     ![Admin Login](../../assets/images/AdminLogin.png){: style="height:70%;width:70%"}
 
-    登入成功後將顯示 Admin UI。
+    登入成功後將顯示 **Admin UI**。
 
-    ![Admin UI](img/AdminUI.png){: style="height:70%;width:70%"}
+    ![Admin UI](../../assets/images/AdminLanding.png){: style="height:70%;width:70%"}
 
 ### 使用 Postman 登入
 

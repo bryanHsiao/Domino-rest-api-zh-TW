@@ -26,6 +26,7 @@ Domino REST API 支援可以產生 JWT 存取令牌的身分提供者。一些�
 
 <!-- prettier-ignore -->
 !!! tip
+
     查看 [Keycloak](configuringKeycloak.md) 範例配置。
 
 ## JWT 編碼範例
@@ -110,14 +111,14 @@ JSON 檔案如下所示:
 
 其中:
 
-- `disableJwtExpiryCheck`: 透過將值設定為 `true`,可以停用 JWT 到期的強制執行。**不要**在生產系統上這樣做(預設為 `false`)。
+- `disableJwtExpiryCheck`: 預設值為 `false`。設定為 `true` 時會停用 JWT 到期的強制執行。**不要**在生產系統上將值設定為 `true`。
 - `jwt`: 與 JWT 授權相關的項目。
 - `my-idp`: 您為 IdP 指定的名稱。它可以是 `Rumpelstielzchen`,但需要在您的伺服器上是唯一的。
-- `active`: True/false。
-- `algorithm`: 目前支援: `RS256`。
+- `active`: `true` 或 `false`。設定為 `false` 時 IdP 為停用狀態。
+- `algorithm`: 支援 `RS256`。
 - `keyFile`: 公鑰檔案(PEM 格式)的路徑,相對於 `keepconfig.d` 或絕對路徑。
 
-Domino REST API 支援多個 IdP,透過範例中的名稱 `my-idp` 來區分。存取檢查需要的時間越長,您配置的身分提供者越多,因為 Domino REST API 會檢查每個提供者的金鑰,直到找到匹配項。
+Domino REST API 支援多個 IdP,透過範例中的名稱 `my-idp` 來區分。您配置的身分提供者越多,存取檢查需要的時間就越長,因為 Domino REST API 會檢查每個提供者的金鑰,直到找到匹配項。
 
 ## 直接從 IdP 取得公鑰
 

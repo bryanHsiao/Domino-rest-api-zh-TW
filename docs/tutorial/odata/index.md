@@ -15,7 +15,7 @@ Domino REST API 允許按照 OData 標準公開 Domino 資料。以下是所需�
 
 ## 準備 OData 存取
 
-存取是基於每個表單的
+存取是基於每個表單的：
 
 - 建立 schema 和 scope
 - 在 schema 中選擇表單

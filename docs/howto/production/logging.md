@@ -2,7 +2,7 @@
 
 ## 日誌概覽
 
-Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) 日誌框架。預設情況下,日誌儲存在 `Notes/Domino` 資料目錄的 `IBM_TECHNICAL_SUPPORT` 子目錄中的 `domino-keep.log` 檔案中。
+Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) 日誌框架。預設情況下,日誌儲存在 Notes/Domino 資料目錄的 `IBM_TECHNICAL_SUPPORT` 子目錄中的 `domino-keep.log` 檔案中。
 
 日誌檔案設定為每天或達到 10 MB 大小時滾動。日誌保留期限為 **30 天**。
 
@@ -26,7 +26,7 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
 
     2. 新增 `KeepLogConfigFile` 參數並使用以下設定,然後儲存。
 
-        - **Windows:** `KeepLogConfigFile=C:\\path\\to\\log4j2.properties`
+        - **Windows:** `KeepLogConfigFile=C:\path\to\log4j2.properties`
         - **Linux:** `KeepLogConfigFile=/path/to/log4j2.properties`
 
 2. 在您指定的位置提供您的配置檔案。
@@ -37,9 +37,8 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
 
 ## 其他資訊
 
-- "`jar`" 元件包含在您的 Java 安裝中。如果您的路徑沒有指向那裡,請指示到您的 `java\\bin folder` 的目錄。
+- "`jar`" 元件包含在您的 Java 安裝中。如果您的路徑沒有指向那裡,請指向您的 `java\bin` 資料夾。
 - 如果您想提取預設的 `log4j2.properties` 檔案,請指定您的 `keep-core jar` 檔案的版本
 - 從您的 Rest API 目錄中刪除 `log4j2.properties` 檔案,以避免升級時可能出現的問題。
-- Domino REST API 的 `log4j.properites` 檔案可能會在沒有事先通知的情況下變更。當您在最近升級後觀察到日誌記錄行為有任何差異時,請提取並檢視更新的 `log4j` 檔案。
-
+- Domino REST API 的 `log4j.properties` 檔案可能會在沒有事先通知的情況下變更。當您在最近升級後觀察到日誌記錄行為有任何差異時,請提取並檢視更新的 `log4j` 檔案。
 - 查看 [Log4J 文件](https://logging.apache.org/log4j/log4j-2.0-beta7/manual/appenders.html)以了解可用設定的詳細資訊。

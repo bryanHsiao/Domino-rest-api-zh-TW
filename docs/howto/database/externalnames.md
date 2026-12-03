@@ -1,7 +1,5 @@
 # 在 schema 定義中使用外部名稱
 
-<!--External names enable you to specify the names of the matching configured forms used in the Domino REST API service URL. **Customer** is one of the configured forms that can deliver the same data using multiple cases from different clients and schemas. Data is sent and received using the `default` mode if no schema mode is identified.-->
-
 外部名稱允許您透過為欄位提供外部或特定名稱來使用配置表單中的欄位。 
 
 例如,如果表單或文件上的欄位名稱是 `date`,您可以將其 `ExternalName` 設定為 `orderDate` 以更具體。如果您取得該文件,JSON 中的結果欄位將是 `orderDate`。如果您透過指定 `orderDate = "2023/12/6"` 來更新該欄位,即使您根據其外部名稱指定欄位,它也會將日期寫回文件作為 `date`。  
@@ -15,7 +13,7 @@
 ### 開始之前
 
 - 您必須具有使用服務使用者介面的憑證。
-- 配置的 schema 和範圍
+- 您需要已配置的 schema 和範圍。
 
 ### 程序
 
@@ -33,22 +31,6 @@
 
 10. 點擊 **Save**。 
 
-
-<!--7. Enter the new mode name (i.e. test) and click **_Save_**. The new mode will be available. The customer fields can be seen in the left pane.
-
-      The new mode will be added on the schema **Mode** dropdown menu. Click the dropdown menu to see the schema modes.
-
-8. Hover over the available field name and click "+" to add the field to your newly created mode.
-
-      This customer field on the left pane came from the schema **default** mode. You can include these fields in your newly created mode. You can modify the field name from the schema **default** mode and use it as your field name in the new mode.
-
-9. The field name added is available on the right pane. Modify the name displayed in the `Field Name` field (i.e., email, `field name`= Sulatroniko).
-
-      
-      The field name you change will be used as the translation for the **default** field name on the mode you created. When using this new schema mode to create, get, or update data through API, this field will refer to the default customer field name. This is the case regardless of which mode is being used.
-
-10. Click **Save**. You can add more fields to your new mode using the fields in the **default** mode.-->
-
 ### 預期結果
 
 以下圖片顯示了選擇欄位 `email` 並具有欄位名稱 `email` 的 **default** 模式。 
@@ -65,7 +47,7 @@
 
 ### 開始之前
 
-- 配置的 Postman
+您需要已配置的 Postman。
 
 ### 程序
 

@@ -59,7 +59,6 @@
 
         寫下或記下 App Secret 和 App Id。
 
-
 或者，您可以使用 `POST` 到 `/api/setup-v1/admin/application/{{CLIENT_ID}}/secret?force=true`
 
 ```json
@@ -69,13 +68,15 @@
 }
 ```
 
-!!! warning "無法再次檢索 App Secrets"
+!!! warning
+
+    **無法再次檢索 App Secrets**。
 
     一旦您離開顯示 App Secret 的應用程式畫面，生成的密鑰將無法再存取，因為它是使用加鹽雜湊 (salted hashing) 安全儲存的，無法還原為原始形式。
 
 ## 如何驗證
 
-- 應用程式出現在 Admin UI 中。
+- 應用程式出現在 **Admin UI** 中。
 - 應用程式出現在 Domino REST API 登陸畫面上。
 
 ## 探索事項

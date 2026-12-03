@@ -1,6 +1,6 @@
 # 實作業務邏輯
 
-為了實作該功能，涉及兩個 Java 類別。一個是處理程序類別，用於接收 http 請求並將其轉發到 Eventbus 上。另一個是 dbrequest 類別，用於執行資料庫互動。
+為了實作該功能，涉及兩個 Java 類別。一個是處理程序類別，用於接收 HTTP 請求並將其轉發到 Eventbus 上。另一個是 dbrequest 類別，用於執行資料庫互動。
 
 對於 JSON 輸入/輸出的最常見用例，預設處理程序執行所有必要的操作，不需要自訂程式碼。
 
@@ -19,7 +19,7 @@
 
 ## DBRequests
 
-有兩個 OperationID 需要處理：`getApprovals` 和 `submitDecision`。它們都作用於 `dataSource` 查詢參數中指定的資料庫，並接受/返回 JSON 資料。所需的實用方法有一些重疊，我們將為此使用一個實用類別。兩者都繼承抽象類別 `AsyncDominoJNXJson`，該類別只需要實作 `process` 方法。
+有兩個 OperationID 需要處理：`getApprovals` 和 `submitDecision`。它們都作用於 `dataSource` 查詢參數中指定的資料庫，並接受/返回 JSON 資料。<!--There is some overlap in utility methods needed, we shall entertain a utility class for that.-->鑑於所需的實用方法有所重疊，可考慮為此使用一個實用類別。兩者都繼承抽象類別 `AsyncDominoJNXJson`，該類別只需要實作 `process` 方法。
 
 ## DbRequestParameters<?> 入門
 
@@ -40,7 +40,7 @@
 
 ### 要拋出的錯誤
 
-雖然您可以拋出任何 [Exception](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) 來終止失敗的操作，但 DRAPI 有一組 Exception 類別，用於確定異常如何映射到 http 狀態碼。
+雖然您可以拋出任何 [Exception](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) 來終止失敗的操作，但 DRAPI 有一組 Exception 類別，用於確定異常如何映射到 HTTP 狀態碼。
 
 ![KEEP Exceptions](../../assets/images/KeepErrors.png){: style="height:80%;width:80%"}
 
@@ -94,13 +94,13 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
     您會編寫更清晰的程式碼：
 
     ```java
-    // 當您有預設回退時
+    // When you have a default fallback
     SomeObject some = someOptional().orElse(makeDefault());
-    // 當沒有值引發錯誤時
+    // When no value raises an error
     SomeObject some = someOptional().orElseThrow(new ShitHappenedException());
-    // 當您只對現有結果感興趣時
+    // When you only are interested in an existing result
     someOptional().ifPresent(this::doTheGoodCase);
-    // Java > 8 有更多選項，請查看它們
+    // Java > 8 has more options, check them out
     ```
 
 ```java
@@ -120,12 +120,12 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
         missing.add(colName);
       }
     });
-    // 我們不發送不完整的記錄
+    // We don't send incomplete records
     if (missing.isEmpty()) {
       logger.trace("Record {} processed {}", unid, source.toString());
       return Optional.of(result);
     }
-    logger.error("record {} has misssing columns: {}", unid, missing);
+    logger.error("record {} has missing columns: {}", unid, missing);
     return Optional.empty();
   }
 ```
@@ -148,7 +148,7 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
     final Date now = new Date();
 
     try (Database approvalLog = request.session.getDatabaseDomino("ApprovalLog.nsf")) {
-      // 寫入日誌
+      // Write to log
       Document logEntry = approvalLog.createDocument();
       logEntry.replaceItemValue("Form", "logentry");
       logEntry.replaceItemValue("unid",unid);
@@ -159,7 +159,7 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
       logEntry.replaceItemValue("TransactionDate",now);
       logEntry.save();
 
-      // 現在更新文件
+      // Now update document
       if (delegee.isPresent() && "delegated".equals(status)) {
         doc.replaceItemValue("Approver",delegee.get());
         doc.replaceItemValue("Status","pending");
@@ -198,8 +198,7 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
 
 ## 測試
 
-編譯 Jar 並將其放入 DRAPI 的 `libs` 資料夾中。重新啟動 DRAPI，它應該會出現。
-使用 curl 或 Bruno 進行測試
+編譯 Jar 並將其放入 Domino REST API 的 `libs` 資料夾中。重新啟動 Domino REST API，它應該會出現，然後使用 curl 或 Bruno 進行測試。
 
 ## 下一步
 

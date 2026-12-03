@@ -1,8 +1,8 @@
-# webDAV
+# WebDAV
 
 ## 概覽
 
-Domino REST API 實作 [webDAV](../../references/openapidefinitions.md#webdav) HTTP 擴充功能,以促進 [Office 往返體驗](../../howto/production/roundtrip.md)。
+Domino REST API 實作 [WebDAV](../../references/openapidefinitions.md#webdav) HTTP 擴充功能,以促進 [Office 往返體驗](../../howto/production/roundtrip.md)。
 
 ## 運作方式
 
@@ -11,6 +11,5 @@ WebDAV 使使用者代理能夠直接在 HTTP Web 伺服器上協作建立和編
 ## 參考資料
 
 - [WebDAV](https://en.wikipedia.org/wiki/WebDAV)
-- [WebDaV Resources]()
 - [OpenAPI 定義和規範](../../references/openapidefinitions.md#webdav)
 - [RFC 4918](https://datatracker.ietf.org/doc/html/rfc4918) - Web 分散式編寫和版本控制的 HTTP 擴充功能 (WebDAV)

@@ -12,6 +12,6 @@
 {
   "type": "text/plain",
   "encoding": "PLAIN",
-  "content": "I AM OVERWRITING THIS!Can't do anything about it :P\\n\\nYou have no power here..."
+  "content": "I AM OVERWRITING THIS!Can't do anything about it :P\n\nYou have no power here..."
 }
 ```

@@ -16,7 +16,7 @@
 
 參考資料
 
-- [列出可用的資料庫表單](../usingwebui/schemaui.md#list-available-database-forms)
+- [列出可用的資料庫表單](../usingwebui/schemaui.md#list-database-forms)
 - [新增新表單架構](../usingwebui/schemaui.md#add-new-form-schema)
 - [啟動表單](../usingwebui/schemaui.md#activate-a-form)
 - [變更表單配置](../usingwebui/schemaui.md#change-form-configuration)
@@ -24,8 +24,6 @@
 ## 視圖定義
 
 視圖定義配置視圖可見性以及視圖欄的選擇和命名。它是一個條目陣列,描述視圖設計元素的名稱或別名(如果有)以及 UNID。視圖顯示包含的所有欄。
-
-### 有用的連結
 
 教學
 
@@ -39,7 +37,7 @@
 
 參考資料
 
-- [列出可用的資料庫視圖](../usingwebui/schemaui.md#list-available-database-views)
+- [列出可用的資料庫視圖](../usingwebui/schemaui.md#list-database-views)
 - [啟動視圖](../usingwebui/schemaui.md#activate-a-view)
 - [編輯視圖](../usingwebui/schemaui.md#edit-a-view)
 
@@ -51,15 +49,13 @@
 
     API 不檢查代理程式是否適合單獨呼叫。確保這一點是開發人員的責任。
 
-### 有用的連結
-
 教學
 
 - [管理資料庫代理程式](../../tutorial/adminui.md#manage-database-agents)
 
 操作指南
 
-- [在 Admin UI 中列出可用的代理程式](../usingwebui/schemaui.md#list-available-database-agents)
+- [在 Admin UI 中列出可用的代理程式](../usingwebui/schemaui.md#list-database-agents)
 - [在 Admin UI 中啟動代理程式](../usingwebui/schemaui.md#activate-an-agent)
 
 參考資料
@@ -68,12 +64,10 @@
 - [代理程式處理](../../topicguides/agents.md)
 - [執行代理程式](../../topicguides/agents.md#running-agents)
 
+<!--
 ## 中繼資料
 
 !!! info
 
     章節開發中
-
-<!--## Let's connect
-
-"feedback.md"-->
+-->

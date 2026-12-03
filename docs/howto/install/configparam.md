@@ -13,7 +13,6 @@ Domino REST API 預先配置了允許您立即開始使用的設定。此任務�
          - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
          - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
 
-
 - 透過查看以下主題,更好地了解核心配置概念和參數,以實現 Domino REST API 的有效管理和自訂:
 
     - [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)
@@ -73,18 +72,16 @@ Domino REST API 預先配置了允許您立即開始使用的設定。此任務�
 
 ## 其他範例
 
-在此其他範例中,將透過停用 `TLSv1.2` 並啟用 `TLSv1.3` 來交換協定。
+在此其他範例中,可以透過停用 `TLSv1.2` 並啟用 `TLSv1.3` 來交換協定。
 
 您將在 **Management Console** 的 **Config** 標籤中看到的預設配置項目如下所示:
 
 ```json
 {
-  /* Lots of JSON here */
   "enabledProtocols": {
     "TLSv1.3": false,
     "TLSv1.2": true
   }
-  /* more JSON here */
 }
 ```
 

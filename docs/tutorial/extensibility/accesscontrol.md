@@ -21,7 +21,7 @@ Domino REST API 遵循 Domino 的存取控制，沒有例外。但是，您可�
 public class SubmitDecision extends AsyncDominoJNXJson {
   public void process(final DbRequestParameters<JsonObject> request) throws Exception {
     request.validate();
-    // 您的程式碼在這裡
+    // Your code goes here
   }
 }
 ```
@@ -39,33 +39,33 @@ public class SubmitDecision extends AsyncDominoJNXJson {
 典型的程式碼模式如下所示：
 
 ```java
-// 獲取特定文件
+// Get a specific document
 final Optional<Document> optionalNote = request.session.getDocumentByUNID(request.db, unid, DocumentScope.VALID_DOCUMENTS_ONLY);
 
-// 拋出錯誤
+// Throw an error
 final Document note = optionalNote.orElseThrow(() -> new KeepExceptionNotFound(KeepExceptionStrings.NO_DOCUMENT_ACCESS, unid));
 
-// 建立新文件
+// Create a new doc
 final Document note = optionalNote.orElse(() -> db.createDocument());
 ```
 
 ## 特權操作
 
-Web 應用程式中的典型需求是需要操作特定的提升權限。例如，如果您希望 "ApprovalLog.nsf" 的預設存取權限為 Reader，以便沒有人可以手動建立或更改文件，但 `SubmitDecision` 中的程式碼需要能夠建立。對於這種情況，`KeepJnxSession` 允許使用伺服器權限作為伺服器執行操作。
+Web 應用程式中的典型需求是需要操作特定的提升權限。例如，如果您希望 `ApprovalLog.nsf` 的預設存取權限為 Reader，以便沒有人可以手動建立或更改文件，但 `SubmitDecision` 中的程式碼需要能夠建立。對於這種情況，`KeepJnxSession` 允許使用伺服器權限作為伺服器執行操作。
 
 來自[業務邏輯](./businesslogic.md)的修改後程式碼如下所示：
 
 ```java
     try (KeepClient kc = request.session.getClientAsIDUser(); // Session as server
         Database approvalLog = kc.openDatabase("ApprovalLog.nsf")) {
-      // 寫入日誌
+      // Write to log
       Document logEntry = approvalLog.createDocument();
       logEntry.replaceItemValue("Form", "logentry");
-      // 像以前一樣
+      // like before
       logEntry.save();
 
-      // 更新文件
-      // 像以前一樣
+      // Update document
+      // like before
       doc.save();
     } catch (Exception e) {
       logger.error(e.getMessage());
@@ -80,7 +80,3 @@ Web 應用程式中的典型需求是需要操作特定的提升權限。例如�
 ## 下一步
 
 前往[部署](deployment.md)。
-
-<!--## Let's connect
-
-"feedback.md"-->

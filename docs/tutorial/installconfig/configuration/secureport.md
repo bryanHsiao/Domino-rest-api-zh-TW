@@ -29,7 +29,7 @@ Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並�
     - 向您的基礎架構、安全性或網路團隊（如果您有的話）索取有效憑證。
 
 2. 將憑證複製到安裝 Domino REST API 的 Domino 伺服器本地的首選位置。
-3. 在安裝 Domino REST API 的 Domino 伺服器上，在 keepconfig.d 目錄中建立一個包含以下資訊的 JSON 檔案：
+3. 在安裝 Domino REST API 的 Domino 伺服器上，在 `keepconfig.d` 目錄中建立一個包含以下資訊的 JSON 檔案：
 
     - 使用以下內容為 JKS 或 PFX 配置 TLS。請務必將 `TLSType` 設定為正確的類型。
 

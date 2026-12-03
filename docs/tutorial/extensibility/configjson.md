@@ -58,7 +58,3 @@ Domino REST API 由[動態配置](../../references/configuration/understandingco
 ## 下一步
 
 前往[實作業務邏輯](businesslogic.md)。
-
-<!--## Let's connect
-
-"feedback.md"-->

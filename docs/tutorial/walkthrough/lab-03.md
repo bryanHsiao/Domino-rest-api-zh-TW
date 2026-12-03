@@ -2,9 +2,9 @@
 
 ## 您將學到什麼
 
-- 了解表單模式 (form mode)
-- 了解欄位群組 (field group)
-- 用於控制存取權限的公式
+- 了解表單模式 (form mode)。
+- 了解欄位群組 (field group)。
+- 使用公式控制存取權限。
 
 ## 開始之前
 
@@ -17,7 +17,7 @@
 
     在開始修改 schema 之前，請使用 **Postman**（如 [如何驗證](#how-to-verify) 中所述）觀察修改 schema 之前和之後的 API 行為。
 
-1. 在 Admin UI 中，編輯 `ApprovalsCentral.nsf` 的 `default` schema，並選擇 Equipment 表單。
+1. 在 **Admin UI** 中，編輯 `ApprovalsCentral.nsf` 的 `default` schema，並選擇 Equipment 表單。
 2. 在 `default` 模式中，將以下欄位新增到名為 *stuff* 的 `field group` (欄位群組) 中。
 
     - childRN

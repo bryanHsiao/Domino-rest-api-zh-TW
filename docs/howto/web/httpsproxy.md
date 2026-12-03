@@ -4,19 +4,13 @@
 
 提供的資訊將指導您將 nginx 配置為具有子網域的 HTTPS 代理。
 
-<!--
-!!! tip
-
-    了解更多關於 [Domino REST API 和代理](../../topicguides/keepasproxy.md)。
--->
-
 ## 將 nginx 配置為具有子網域的 HTTPS 代理
 
 使用代理的典型部署如下所示:
 
-![Nginx Proxy](../../assets/images/NginxProxy.png)
+![nginx Proxy](../../assets/images/NginxProxy.png)
 
-Domino 自己的 http 在連接埠 81 上執行,HTTPS 由 nginx 代理處理。代理還處理將子網域分配給正確的連接埠。我們將使用三個網域:
+Domino 自己的 HTTP 在連接埠 81 上執行,HTTPS 由 nginx 代理處理。代理還處理將子網域分配給正確的連接埠。使用以下網域:
 
 - keep.someserver.keep - 存取 API
 - domino.someserver.keep - 存取 Domino
@@ -26,7 +20,7 @@ Domino 自己的 http 在連接埠 81 上執行,HTTPS 由 nginx 代理處理。�
 
 我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
 
-此範例使用 [Nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。
+此範例使用 [nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。
 
 ```bash
 server {

@@ -4,7 +4,7 @@
 
 - 如何導航 **Admin UI**。
 - 如何使用 **Admin UI** 配置 "Approval Central" 資料庫。
-- 了解 *Schema* 和 *Scope* 之間的區別。
+- 區分 *schema* 和 *scope*。
 
 ## 開始之前
 
@@ -14,13 +14,10 @@
 
 ## 程序
 
-本程序將引導您使用 Admin UI 中的 **Quick Config** 建立 schema 和 scope。
+本程序將引導您使用 **Admin UI** 中的 **Quick Config** 建立 schema 和 scope。
 
 1. 登入 **Admin UI**。
-2. 展開側邊面板並點擊 **Quick Config**。
-
-    ![Quick config](img/AdminUIExpanded.png){: style="height:70%;width:70%"}
-
+2. 展開側邊導覽面板並點擊 **Quick Config**。
 3. 從 **Available Databases** 中選擇 `ApprovalCentral.nsf`，並填寫表單。
 
     - **Schema Name**: default
@@ -85,7 +82,7 @@
 
 - Navigate the Admin UI
 - Configure the "Approval Central" database using the Admin UI
-- Difference between **Schema** and **Scope**
+- Difference between *schema* and *scope*
 
 ## Prerequisites
 

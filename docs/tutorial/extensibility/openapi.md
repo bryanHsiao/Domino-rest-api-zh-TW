@@ -1,6 +1,6 @@
 # 建立 OpenAPI 3.0.x 規範
 
-您將建立一個 OpenAPI 3.0.x 規範。可以使用記事本完成，但您會想要使用[可用的工具](https://openapi.tools/#gui-editors)。您可以使用 [Swagger Editor](https://editor.swagger.io/)、Redhat 的 [Apicurio](https://www.apicur.io/)（在大多數情況下 Apicurito 就足夠了）或 [APIGit](https://apigit.com/)。
+您可以建立一個 OpenAPI 3.0.x 規範。可以使用記事本完成，但您會想要使用[可用的工具](https://openapi.tools/#gui-editors)。您可以使用 [Swagger Editor](https://editor.swagger.io/)、Redhat 的 [Apicurio](https://www.apicur.io/) 或 [APIGit](https://apigit.com/)。
 
 ## 概念
 
@@ -8,7 +8,7 @@
 
 實作了一個基本功能來給您一個概念。該範例可以輕鬆擴充以新增通知、與外部系統通訊等。您甚至可以為沒有文件寫入權限的使用者實作批准。
 
-!!! note "JSON 和檔案命名"
+!!! note
 
     - OpenApi 的 3.0.x JSON 格式是唯一支援的格式。不支援 YAML 或 3.1.x。
     - 檔案名稱必須以 `openapi.` 開頭並以 `.json` 結尾。
@@ -21,7 +21,7 @@
 
 在典型的開發週期中，您將從 URL 開始，並將資料格式保留為未指定的 JSON 物件以進行初始迭代。在稍後的迭代中，模式將被詳細指定並鎖定。
 
-!!! note "迭代您的設計"
+!!! note
 
     OpenAPI 不需要大量的前期設計，但允許方便地不斷改進迭代。
 
@@ -41,36 +41,36 @@
   "properties": {
     "unid": {
       "type": "string",
-      "description": "主鍵",
+      "description": "primary key",
       "readOnly": true,
       "minLength": 32,
       "maxLength": 32
     },
     "requestor": {
       "type": "string",
-      "description": "需要批准的人員",
+      "description": "person needing an approval",
       "readOnly": true
     },
     "value": {
       "type": "number",
-      "description": "以美元為單位的價值",
+      "description": "value in USD",
       "readOnly": true,
       "format": "float"
     },
     "status": {
       "$ref": "#/components/schemas/ApprovalStatus",
-      "description": "我們在哪裡"
+      "description": "Where are we"
     },
     "subject": {
       "type": "string",
-      "description": "請求描述",
+      "description": "Description of the request",
       "readOnly": true
     },
     "submission": {
       "type": "string",
       "format": "date",
       "readOnly": true,
-      "description": "建立日期"
+      "description": "creation date"
     }
   },
   "required": ["unid", "requestor", "value", "status", "subject", "submission"],
@@ -78,7 +78,7 @@
 }
 ```
 
-![A pendig approval](../../assets/images/PendingApproval.png){: style="height:80%;width:80%"}
+![A pending approval](../../assets/images/PendingApproval.png){: style="height:80%;width:80%"}
 
 #### 決定
 
@@ -96,7 +96,7 @@
     },
     "delegee": {
       "type": "string",
-      "description": "實際決定的人員"
+      "description": "Person who actually decides"
     }
   },
   "required": ["unid", "status"],
@@ -108,7 +108,7 @@
 
 ### URL
 
-對於本教學專案，單個 URL `/appovals`（使用 `GET` 獲取清單，使用 `POST` 進行決定）就足夠了。
+對於本教學專案，單個 URL `/approvals`（使用 `GET` 獲取清單，使用 `POST` 進行決定）就足夠了。
 
 ![Get Approvals](../../assets/images/GetApprovals.png){: style="height:80%;width:80%"}
 
@@ -123,8 +123,8 @@
 ```json
 {
   "get": {
-    "summary": "獲取當前使用者的批准清單",
-    "description": "檢索當前使用者必須決定的批准清單",
+    "summary": "get the list of approvals for the current user",
+    "description": "Retrieves a list of approvals the current user has to decide",
     "operationId": "getApprovals",
     "tags": ["approval"],
     "parameters": [],
@@ -140,8 +140,8 @@
     ]
   },
   "post": {
-    "summary": "提交批准決定",
-    "description": "提交批准、拒絕或委派",
+    "summary": "submit an approval decision",
+    "description": "Submission of approval, rejection or delegation",
     "operationId": "submitDecision",
     "tags": ["approval"],
     "parameters": [],
@@ -159,14 +159,14 @@
       }
     ],
     "requestBody": {
-      "$ref": "#/components/requestBodies/DecissionBody"
+      "$ref": "#/components/requestBodies/DecisionBody"
     }
   },
   "parameters": [
     {
       "in": "query",
       "name": "dataSource",
-      "description": "要檢查哪個資料庫",
+      "description": "Which database to check",
       "schema": {
         "type": "string"
       },
@@ -192,8 +192,4 @@
 
 ## 下一步
 
-前往[提供 config.json](configjson.md)。
-
-<!--## Let's connect
-
-"feedback.md"-->
+前往[建立 config.json](configjson.md)。

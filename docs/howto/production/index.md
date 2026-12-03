@@ -6,11 +6,17 @@
 
 - [變更檔案大小限制](changefilesize.md)
 
+- [變更從 Domino 擷取資料的逾時時間](timeout.md)
+
 - [配置指標](metrics.md)
 
 - [配置端口](prodports.md)
 
+- [配置 `computeTotalCount` 查詢參數](totalcount.md)
+
 - [自訂可用的 API 架構和端點](customAPI.md)
+
+- [啟用 CalDav、CardDav 和 DXL 擴充 API](davdxl.md)
 
 - [使用 Domino Certificate Manager 啟用 HTTPS](dominohttps.md)
 
@@ -27,6 +33,8 @@
 - [提供您自己的日誌配置](logging.md)
 
 - [使用 Collabora 容器執行 Domino REST API WOPI](drapiwithcollabora.md)
+
+- [在表單架構中為 *datetime* 欄位設定正確的欄位類型](datetime.md)
 
 - [設定 Office 往返體驗](roundtrip.md)
 

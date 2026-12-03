@@ -2,11 +2,7 @@
 
 ## 概覽
 
-Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器映像檔外。您可以從 **My HCLSoftware Portal** 下載安裝程式和 Docker 映像檔。
-<!--
-- For **Domino customers**, download the Domino REST API via [My HCLSoftware Portal](#download-via-my-hclsoftware-portal).
- For **Volt MX Go customers**, download the Domino REST API via [HCL Software License and Download Portal](#download-via-hcl-software-license-and-download-portal) or via [My HCLSoftware Portal](#download-via-my-hclsoftware-portal).
--->
+Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器映像檔外。您可以從 **My HCLSoftware** 入口網站下載安裝程式和 Docker 映像檔。
 
 ## 安裝檔案
 
@@ -29,9 +25,9 @@ Domino REST API 使用基於 Java 的安裝程式，除了 Docker 使用容器�
 - `Domino_REST_API_V1.1.5_R12_Docker.tar.gz`
 - `Domino_REST_API_V1.1.5_R12_Installer.tar.gz`
 
-## 程序 <!--Download via My HCLSoftware Portal-->
+## 程序 <!--Download via My HCLSoftware portal-->
 
-1. 前往 [My HCLSoftware Portal](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
+1. 前往 [My HCLSoftware](https://my.hcltechsw.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 入口網站。
 
 2. 在登陸頁面上，點擊 **Sign in**。
 3. 在登入頁面上，使用您的憑證登入。

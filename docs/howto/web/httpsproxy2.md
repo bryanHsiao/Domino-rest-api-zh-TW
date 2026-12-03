@@ -3,11 +3,7 @@
 ## 關於此任務
 
 本節中的資訊將指導您將 nginx 配置為 HTTPS 代理 - 單一網域。
-<!--
-!!! tip
 
-    了解更多關於 [Domino REST API 和代理](../../topicguides/keepasproxy.md)。
--->
 ## 將 nginx 配置為 HTTPS 代理 - 單一網域
 
 當安裝需要限制為單一網域時,需要基於路徑配置路由。
@@ -16,7 +12,7 @@
 路徑分配如下所示:
 
 - /api: 連接埠 8880 上的 Domino REST API
-- /admin/ui/: 連接埠 8880 上的 Domino REST API Admin UI
+- /admin/ui/: 連接埠 8880 上的 Domino REST API **Admin UI**
 - /keep: 連接埠 8880 上的 Domino REST API 首頁
 - /openapi: 連接埠 8880 上的 OpenAPI 規範檔案和 UI
 - /EWS: 連接埠 3000 上的自訂應用程式
@@ -28,7 +24,7 @@
 - /jmapdownload 連接埠 3001 上的自訂應用程式
 - 所有其他: 連接埠 81 上的 Domino
 
-此範例使用 [Nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
+此範例使用 [nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
 
 ## 初始配置
 

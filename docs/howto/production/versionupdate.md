@@ -25,10 +25,10 @@
 ### Docker
 
 1. 移除現有的 docker 容器。
-2. 如果使用來自 *My HCLSoftware portal* 的 docker 映像,請使用以下命令載入 docker 映像:
+2. 如果使用來自 **My HCLSoftware** portal 的 docker 映像,請使用以下命令載入 docker 映像:
 
     ```bash
-	docker load -i [name_of_tar_file].tar
+    docker load -i [name_of_tar_file].tar
     ```
 
     !!! note
@@ -39,7 +39,7 @@
 
 3. 記下映像名稱。
 
-    - 使用來自 *My HCLSoftware Portal* 的 docker 映像時,記下載入後輸出的映像名稱。映像名稱也在每個版本的 Domino REST API 的 [What's New](../../whatsnew/index.md) 中指示,並標記為 *Docker image version for docker compose .env file (CONTAINER_IMAGE)*。
+    - 使用來自 **My HCLSoftware** portal 的 docker 映像時,記下載入後輸出的映像名稱。映像名稱也在每個版本的 Domino REST API 的 [What's New](../../whatsnew/index.md) 中指示,並標記為 *Docker image version for docker compose .env file (CONTAINER_IMAGE)*。
 
         !!! example "範例載入的映像名稱"
 
@@ -76,8 +76,8 @@
 
     **Command**:
     ```
-    mkdir ~/\u003cnew directory name\u003e
-    cd ~/\u003cnew directory name\u003e
+    mkdir ~/<new directory name>
+    cd ~/<new directory name>
     ```
 
     **Example**:
@@ -101,7 +101,7 @@
     2. If *hclcr* is already defined, proceed to **Download Domino REST Helm chart** step. Otherwise, run the following command to set up Helm.
 
         ```
-        helm repo add hclcr https://hclcr.io/chartrepo/domino --username \u003cyour hclcr username\u003e --password \u003cyour hclcr password\u003e
+        helm repo add hclcr https://hclcr.io/chartrepo/domino --username <your hclcr username> --password <your hclcr password>
         ```
 
         Example
@@ -153,9 +153,10 @@
 -->
 ### Linux
 
-!!!note
-    - 不要使用 `/opt/hcl/domino/bin/` 中的 java 可執行檔進行安裝。
-    - 如果您的系統未安裝 Java,您可以使用 `/opt/hcl/domino/notes/latest/linux/jvm/bin/` 目錄中的 java 可執行檔。
+!!! note
+
+    - 不要使用 `/opt/hcl/domino/bin/` 中的 Java 可執行檔進行安裝。
+    - 如果您的系統未安裝 Java,您可以使用 `/opt/hcl/domino/notes/latest/linux/jvm/bin/` 目錄中的 Java 可執行檔。
 
 要更新到最新發行版本,請執行以下命令:
 
@@ -191,7 +192,6 @@ java -jar restapiInstall.jar \
 
     有關與客戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Mac 上安裝](../../tutorial/installconfig/install/mac.md)。
 
-
 ### Windows
 
 要更新到最新發行版本,請執行以下命令:
@@ -200,32 +200,31 @@ java -jar restapiInstall.jar \
 
     Domino REST API 安裝程式需要以管理員身分執行。
 
-
 --8<-- "jarfilename.md"
 
-**對於 Windows Domino Server**
+=== "對於 Windows Domino Server"
 
-```bash
-java -jar restapiInstall.jar ^ 
- -d="C:\Program Files\HCL\Domino\Data" ^ 
- -i="C:\Program Files\HCL\Domino\notes.ini" ^ 
- -p="C:\Program Files\HCL\Domino" ^ 
- -r="C:\Program Files\HCL\Domino\restapi" ^ 
- -u ^
- -a
-```
+    ```bash
+    java -jar restapiInstall.jar ^ 
+     -d="C:\Program Files\HCL\Domino\Data" ^ 
+     -i="C:\Program Files\HCL\Domino\notes.ini" ^ 
+     -p="C:\Program Files\HCL\Domino" ^ 
+     -r="C:\Program Files\HCL\Domino\restapi" ^ 
+     -u ^
+     -a
+    ```
 
-**對於 Windows Notes Client**
+=== "對於 Windows Notes Client"
 
-```bash
-java -jar restapiInstall.jar ^
- -d="C:\Program Files\HCL\Notes\Data" ^
- -i="C:\Program Files\HCL\Notes\notes.ini" ^
- -r="C:\Program Files\HCL\Notes\restapi" ^
- -p="C:\Program Files\HCL\Notes" ^
- -u ^
- -a
-```
+    ```bash
+    java -jar restapiInstall.jar ^
+     -d="C:\Program Files\HCL\Notes\Data" ^
+     -i="C:\Program Files\HCL\Notes\notes.ini" ^
+     -r="C:\Program Files\HCL\Notes\restapi" ^
+     -p="C:\Program Files\HCL\Notes" ^
+     -u ^
+     -a
+    ```
 
 在為 Windows Notes Client 執行命令時,安裝程式會在 Domino REST API 安裝目錄中建立 `runrestapi.cmd` 腳本。執行它以啟動 Domino REST API。
 

@@ -5,11 +5,11 @@
 ## 先決條件
 
 - 您需要安裝相符的 JDK，因為 Domino 不附帶 JDK；
-  - Domino 12 使用 Java 8
-  - Domino 14 使用 Java 17
-  - Domino 14.5 使用 Java 21
+    - Domino 12 使用 Java 8
+    - Domino 14 使用 Java 17
+    - Domino 14.5 使用 Java 21
 - Apache [Maven](https://maven.apache.org/) 最新 3.9 版本
-- 版本控制，本教學假設使用 `Git`
+- 版本控制方面，本教學假設使用 Git。
 - 一個 IDE，但如果您知道如何退出 `vi`，也可以使用它
 
 安裝 JDK 時請小心，它可能有授權要求，例如 Oracle 版本，因此請堅持使用 OpenJDK。
@@ -44,7 +44,7 @@ mvn install:install-file -dfile=keep-extension-1.38.0-javadoc.jar
 
 將所有程式碼保存在 `~/Code`（Windows 為 `%HOME%\Code`）中。不要將受版本控制的檔案放在 `Documents` 或 `Desktop` 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。
 
-決定您的組織，通常是反向 URL，因此當您的網址是 `acme.com` 時，您使用 `com.acme` 作為組織，這是您的封包層次結構的入口。為了本教學的目的，我們將使用 `io.projectkeep`。請**不要**在您的實際程式碼中使用它。
+選擇一個組織識別碼。通常它是依據您的網域名稱反向排列而成。例如，如果您的網域是 `acme.com`，則使用 `com.acme` 作為組織識別碼。此識別碼是您的封包層次結構的入口。本教學使用的組織識別碼是 `io.projectkeep`。
 
 ![Directory Structure](../../assets/images/DirectoryStructure.png)
 
@@ -68,7 +68,7 @@ mkdir "extension-tutorial\src\test\java\io\projectkeep\domino\keep\dbrequests\ap
 mkdir "extension-tutorial\src\test\resources"
 ```
 
-該結構遵循 Maven 預設值和 DRAPI 中使用的套件命名。
+該結構遵循 Maven 預設值和 Domino REST API 中使用的套件命名。
 
 ## 新增 `pom.xml`
 
@@ -199,7 +199,7 @@ mkdir "extension-tutorial\src\test\resources"
 
 ## 配置版本控制
 
-在專案的根目錄中建立檔案 `.gitignore`。從[這裡](https://github.com/github/gitignore/blob/main/Maven.gitignore)或[這裡](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore)的現有檔案中獲取靈感。也**強烈**建議建立檔案 [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes)。建立後，初始化並填充儲存庫：
+在專案的根目錄中建立檔案 `.gitignore`。從這個[檔案](https://github.com/github/gitignore/blob/main/Maven.gitignore)或這個[檔案](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore)中獲取靈感。也**強烈**建議建立檔案 [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes)。建立後，初始化並填充儲存庫：
 
 ```bash
 git init
@@ -212,7 +212,3 @@ git commit -m 'initial creation'
 ## 下一步
 
 前往[OpenAPI 規範](openapi.md)。
-
-<!--## Let's connect
-
-"feedback.md"-->

@@ -32,7 +32,7 @@ this is the attachment text
 {
   "type": "text/html",
   "encoding": "PLAIN",
-  "content": "<pre>this is the plain text\\r\\n</pre>\\r\\n<p>\\r\\n<table border=\\\"1\\\" cellspacing=\\\"2\\\" cellpadding=\\\"4\\\">\\r\\n<tr valign=\\\"middle\\\"><td><a href=\\\"/Demo.nsf/0/e2dc5306e0c6fc2400258b1d003accff/Body/M2/test.txt?OpenElement\\\"><img hspace=\\\"4\\\" align=\\\"middle\\\" src=\\\"/icons/medoc.gif\\\" border=\\\"0\\\" alt=\\\"Document Icon\\\" />test.txt</a></td><td><B>Type: </B>text/plain<br />\\r\\n<B>Name: </B>test.txt</td></tr>\\r\\n</table>\\r\\n</p>\\r\\n"
+  "content": "<pre>this is the plain text\r\n</pre>\r\n<p>\r\n<table border=\"1\" cellspacing=\"2\" cellpadding=\"4\">\r\n<tr valign=\"middle\"><td><a href=\"/Demo.nsf/0/e2dc5306e0c6fc2400258b1d003accff/Body/M2/test.txt?OpenElement\"><img hspace=\"4\" align=\"middle\" src=\"/icons/medoc.gif\" border=\"0\" alt=\"Document Icon\" />test.txt</a></td><td><B>Type: </B>text/plain<br />\r\n<B>Name: </B>test.txt</td></tr>\r\n</table>\r\n</p>\r\n"
 }
 ```
 

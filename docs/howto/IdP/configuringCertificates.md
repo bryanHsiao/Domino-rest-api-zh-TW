@@ -47,13 +47,15 @@ Domino REST API 使用憑證用於:
 ```
 
 <!-- prettier-ignore -->
-!!! Info
-    當您[使用 Domino REST API 管理 API(連接埠 8889)](../../references/security/encryption.md) 建立檔案時,會自動建立 JSON 檔案。
+!!! info
+
+    當您[使用 Domino REST API 管理 API(連接埠 8889)](../../howto/management/encryptionops.md) 建立檔案時,會自動建立 JSON 檔案。
 
 ## 配置用於 JWT 驗證的憑證
 
 <!-- prettier-ignore -->
 !!! note
+
     支援 PEM 格式的金鑰(RSA/EC)。
 
 <!--To configure certificates for JWT validation-->

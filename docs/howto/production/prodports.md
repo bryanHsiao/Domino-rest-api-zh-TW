@@ -20,11 +20,18 @@ Domino REST API 使用具有不同用途的端口。每個端口都有預設的�
     ```json
     {
     "PORT": 8857,
-    "MANAGEMENTPORT": 9000
+    "MANAGEMENTPORT": 9000,
+    "METRICSPORT": 8877,
+    "HEALTHCHECKPORT": 8865
     }
     ```
 
-    範例 JSON 物件將把主 API 端口的端口號從預設的 8880 變更為 8857。該範例還將把存取管理控制台的端口號從預設的 8889 變更為 9000。
+    範例 JSON 物件會變更以下端口號:
+
+    - 主 API 端口:從 8880(預設)變更為 8857
+    - 管理控制台端口:從 8889(預設)變更為 9000
+    - Prometheus 指標端口:從 8890(預設)變更為 8877
+    - 健康檢查端口:從 8890(預設)變更為 8865
 
 3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
@@ -46,14 +53,14 @@ Domino REST API 使用具有不同用途的端口。每個端口都有預設的�
 3. Open each `.json` file and see if the ports are being changed. To know that there are changes, the following settings are modified.
 
     - "PORT" for the main API port
-    - "MANAGMENTPORT" for the Management page port
+    - "MANAGEMENTPORT" for the Management page port
     - "METRICSPORT" for the Metrics port
     - "HEALTHCHECKPORT" for the Health Check port
 
     ```json    
         {
         "PORT": 8857,
-        "MANAGMENTPORT": 8889,
+        "MANAGEMENTPORT": 8889,
         "METRICSPORT": 8890,
         "HEALTHCHECKPORT": 8886,
         "FIREHOSEPORT": 42424

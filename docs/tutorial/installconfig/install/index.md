@@ -4,15 +4,10 @@
 
 ## 安裝步驟
 
-1. [檢查系統需求](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789)
+1. 檢閱並確認符合所有[系統需求](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789)。
 
-    在開始安裝之前，請確保您檢查了[系統需求](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789)。
+2. [下載 Domino REST API](downloaddrapi.md)。
 
-2. [下載 Domino REST API](downloaddrapi.md)
-<!--
-    - For **Domino customers**, you can download the Domino REST API via [My HCLSoftware Portal](../install/downloaddrapi.md#download-via-my-hclsoftware-portal).
-    - For **Volt MX Go and other customers**, you can download the Domino REST API via [HCL Software License and Download Portal](../install/downloaddrapi.md#download-via-hcl-software-license-and-download-portal) or via [My HCLSoftware Portal](../install/downloaddrapi.md#download-via-my-hclsoftware-portal).
--->
 3. 安裝 Domino REST API 於：
 
     - [Linux](linux.md) 上的 Domino Server
@@ -43,7 +38,7 @@
 該檔案每行包含一個參數。以 `#` 開頭的行會被忽略。帶有 `\` 的變數需要轉義為 `\\`：
 
 ```properties
-# 安裝程式回應檔範例
+# Sample of an installer response file
 --dataDir=D:\\Domino\\data
 --ini=D:\\Domino\\data\\notes.ini
 --restapiDir=C:\\Program Files\\HCL\\restapi

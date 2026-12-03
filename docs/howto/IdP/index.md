@@ -8,6 +8,8 @@
 
 - [配置 Domino REST API 以使用 OIDC 提供者](configureoidc.md)
 
+- [配置 Domino REST API 以使用 Domino 14.5 作為 OIDC 提供者](configdomino145oidc.md)
+
 - [將 Microsoft Entra ID 配置為 IdP](configuringAD.md)
 
 - [配置憑證](configuringCertificates.md)

@@ -9,7 +9,3 @@
 ## 下一步
 
 前往[設定開發容器](devcontainer.md)。
-
-<!--## Let's connect
-
-"feedback.md"-->

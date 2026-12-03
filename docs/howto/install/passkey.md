@@ -8,7 +8,7 @@
 這些程序將指導您使用 passkey 登入 **Admin UI**。程序包括:
 
 - 使用 passkey 註冊
-- 使用 passkey 登入 Admin UI
+- 使用 passkey 登入 **Admin UI**
 - 清除 passkey
 
 Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建立安全體驗。Passkey 允許使用生物識別感測器、PIN 或圖案登入網站,而無需記住和管理密碼。有關更多資訊,請參閱 [passkey.org](https://passkey.org/)。
