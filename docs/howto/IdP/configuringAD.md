@@ -34,7 +34,7 @@
       |表單輸入名稱|描述|
       |:---|:---|
       |Name|輸入應用程式的描述性名稱。|
-      |Supported account types|選擇可以登入的物件。|
+      |Supported account types|選擇哪些人可以登入。|
       |Redirect URI|指定驗證回應應傳送到的位置。<br/><br/>選擇 **Web** 作為平台,並使用 `{{origin}}/redirect/` 作為 Redirect URI。<br/>其中:`{{origin}}` 是範本預留位置,代表託管 Domino REST API 伺服器的基礎 URL。<br/><br/>如果您不確定要使用什麼值,請使用 `http://localhost:8080/redirect/`。您可以稍後在 **Authentication** 頁面上變更。|
 
       ![Azure app registration](../../assets/images/entraID1.png){: style="height:70%;width:70%"}
@@ -326,9 +326,9 @@
 
 3. 儲存變更並重新啟動 Domino REST API。
 
-!!! danger "Azure AD / Entra ID 是一個移動目標"
+!!! danger "Azure AD / Entra ID 會不斷變動"
 
-    根據您的設定,您需要調整設定檔中的 `aud` 和 `iss` 值。要確定正確的值,請使用下面的測試應用程式來檢查 Azure 存取權杖實際發送的值。對於 `aud`,您可能會獲得應用程式 ID 和 `iss` 的不同內容。此外,演算法可能包含在某處。使用下面的測試應用程式!
+    根據您的設定,您需要調整設定檔中的 `aud` 和 `iss` 值。要確定正確的值,請使用下面的測試應用程式來檢查 Azure 存取權杖實際發送的值。`aud` 可能會是應用程式 ID,而 `iss` 也可能是不同的內容。此外,演算法可能包含在某處。使用下面的測試應用程式!
 
 ## 測試應用程式 {: #test-the-application}
 
@@ -362,7 +362,7 @@
 
     因此,要在 JWT 中獲得 `scp : "$DATA MAIL demo"`,請指定 `api://dominorest/$DATA api://dominorest/MAIL api://dominorest/demo`,其中 `api://dominorest` 是您指定為 **Application ID URI** 的任何內容。
 
-Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,但您想要欣賞授權碼。當您點擊 **Exchange token** 時,ExpressJS 伺服器會將程式碼交換為 JWT 並傳回設定的端點清單作為範例。您無法僅使用瀏覽器執行此操作,[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) 會阻止它。
+Azure 將您重新導向到 `/redirect` URL。通常,此頁面會自動處理,但您想要欣賞授權碼。當您點擊 **Exchange token** 時,ExpressJS 伺服器會將授權碼交換為 JWT 並傳回設定的端點清單作為範例。您無法僅使用瀏覽器執行此操作,[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) 會阻止它。
 
 ![Azure app registration](../../assets/images/configuringAD-21.png){: style="height:70%;width:70%"}
 
@@ -396,7 +396,7 @@ Microsoft Entra ID 對 JWT 相容性有自己的想法:
 - `aud` 屬性固定為應用程式的 ID,而不是像通常那樣固定為目標系統的 URL。
 - 沒有 `scope` 屬性,而是使用 `scp` 來描述請求的 scope。
 -->
-## 沖洗並重複 {: #rinse-and-repeat}
+## 重複上述步驟 {: #rinse-and-repeat}
 
 - [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
 

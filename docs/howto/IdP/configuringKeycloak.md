@@ -268,8 +268,8 @@ SPA(單頁應用程式)或行動用戶端無法保留用戶端金鑰。對於這
 | 鍵 | 說明 |
 | --- | --- |
 | jwt | 指示設定屬於 JWT |
-| Ameca | 範例 Keycloak 領網域名稱稱。它在 JWT 鍵中必須是唯一的。用您選擇的領域替換它。 |
-| providerUrl | 指向 Keycloak 的端點與公鑰。請注意,最後一段是領網域名稱稱。字串區分大小寫。 |
+| Ameca | 範例 Keycloak 領域名稱。它在 JWT 鍵中必須是唯一的。用您選擇的領域替換它。 |
+| providerUrl | 指向 Keycloak 提供公鑰的端點。請注意,最後一段是領域名稱。字串區分大小寫。 |
 
 !!! note
 
@@ -288,7 +288,7 @@ SPA(單頁應用程式)或行動用戶端無法保留用戶端金鑰。對於這
 1. 透過 POST 修改權杖端點,使用 `{{server}}/realms/{{realm}}/protocol/openid-connect/token`
 
    - server: 您的 Keycloak 伺服器
-   - realm: 您的領網域名稱稱,例如 Ameca
+   - realm: 您的領域名稱,例如 Ameca
 
 2. 在 `Body` 中,提供來自您的 Keycloak 的 `client_id`、`client_secret`、`grant_type`、`user_name` 和 `password`。
 3. 點擊 **Send**。

@@ -228,7 +228,7 @@ ewogICJ0eXBlIjogImltYWdlL3BuZyIsCiAgImVuY29kaW5nIjogImJhc2U2NCIsCiAgImNvbnRlbnQi
 
 ## 其他資訊 {: #additional-information}
 
-要成功撰寫 MIME 酬載,請先熟悉相關規範。請參閱以下連結以取得更多資訊:
+要成功撰寫 MIME payload,請先熟悉相關規範。請參閱以下連結以取得更多資訊:
 
 - [W3C Multipart specification](https://www.w3.org/Protocols/rfc1341/7_2_Multipart.html)
 

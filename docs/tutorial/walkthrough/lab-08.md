@@ -47,7 +47,7 @@
 
 - [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- 修改應用程式以包含上傳資料。
+- 修改應用程式以上傳資料。
 
 ## 下一步 {: #next-step}
 

@@ -1,6 +1,6 @@
 # 了解 HCL Domino REST API
 
-HCL Domino REST API 是連接 Notes & Domino 與現代 REST API 的中介軟體，主要消費和生產 JSON 資料。每個元素都有其自己的屬性（您可能會稱之為怪癖），需要考慮和決策。畢竟，設計功能就是在相互競爭的方法之間平衡權衡。
+HCL Domino REST API 是連接 Notes & Domino 與現代類 REST API 的中介軟體，主要消費和生產 JSON 資料。每個元素都有其自己的屬性（您可能會稱之為怪癖），需要考慮和決策。畢竟，設計功能就是在相互競爭的方法之間平衡權衡。
 
 [![Understanding Domino REST API](../assets/images/UnderstandingKEEP640.png)](../assets/images/UnderstandingKEEP.png)
 
@@ -8,7 +8,7 @@ HCL Domino REST API 是連接 Notes & Domino 與現代 REST API 的中介軟體�
 
 Notes 資料庫中的文件 note（又稱文件）可以包含任意數量的項目。這些項目通常被稱為 _欄位_，但這個說法其實不準確。這些項目是自成一體的，描述了它們的資料類型、基數（單值或多值）和內容。與任何定義欄位的表單沒有固定的關係。
 
-按照 _慣例_，文件包含一個名為 `Form` 的項目，指向文件暫時可能包含的內容。**暫時！** 文件可能不包含所引用表單中每個欄位的項目，可能包含由操作、代理或外部程式碼建立的項目，而這些項目在表單中沒有匹配的欄位，或者項目的資料類型與欄位定義不匹配。
+按照 _慣例_，文件包含一個名為 `Form` 的項目，指向文件「推定」可能包含的內容。**只是推定！** 文件可能不包含所引用表單中每個欄位的項目，可能包含由操作、代理或外部程式碼建立的項目，而這些項目在表單中沒有匹配的欄位，或者項目的資料類型與欄位定義不匹配。
 
 此外，文件在其生命週期中可能會使用不同的表單查看，和/或更改其表單項目的值。
 
@@ -27,7 +27,7 @@ Notes 資料庫中的文件 note（又稱文件）可以包含任意數量的項
 [Notes 的安全性](https://wissel.net/blog/2014/02/domino-development-back-to-basics-part-6-better-safe-than-sorry-security.html) 使用 ACL 條目和特殊的項目類型 `Reader`、`Name` 和 `Author` 來定義存取權限。由於這對所有應用程式都至關重要，因此 API 需要支援這一點：
 
 - schema 的格式包含 `date-time` 或 `int64` 等值，已擴充為包括 `readers`、`names`、`authors` 和 `richtext`。這允許適當的資料映射。
-- JSON 的布林資料類型映射為 0 and 1。
+- JSON 的布林資料類型映射為 0 和 1。
 
 ## 你是誰？視情況而定 {: #who-are-you-it-depends}
 
@@ -36,7 +36,7 @@ Domino 提供自己的身分來源，即 Domino 目錄。然而，這並不是�
 - 授權是使用定義允許 scope 和使用者身分的 JWT 權杖提供的。
 - 為使用者提供直接登入，可以將其停用。
 - 可以設定信任第三方 JWT，因此可以使用您的企業 [IdP](https://en.wikipedia.org/wiki/Identity_provider) 簽發有效的 JWT。
-- API 允許設定 OAuth 應用程式，提供 `client_id` 和 `client_secret`，以授權使用者存取定義 scope 的 API。
+- API 允許設定 OAuth 應用程式，提供 `client_id` 和 `client_secret`，讓使用者能授權應用程式在定義的 scope 範圍內存取 API。
 - 管理 (8889)、指標 (8890) 和健康檢查 (8886) 端點使用儲存在 Domino REST API 設定中的 `identities : { ... }` 中的身分。預設情況下，未設定任何身分。
 
 ## 資料庫、schema 和 scope {: #databases-schemas-and-scopes}
@@ -58,7 +58,7 @@ Domino 提供自己的身分來源，即 Domino 目錄。然而，這並不是�
 
 ## Rich Text
 
-在 [深入細節](../references/usingdominorestapi/richtext/index.md) 之前，先回顧一下 IT 歷史。[Rich Text (RTF)](https://en.wikipedia.org/wiki/Rich_Text_Format) 由 Microsoft 於 1987 年指定。Notes/Domino 使用類似的規範。它本質上是一種容器格式，旨在支援 [純文字](https://www.youtube.com/watch?v=_mZBa3sqTrI)、格式化文字、圖片、附件、嵌入物件和佈局資訊。它是 [空白敏感的](https://twitter.com/jordwalke/status/1272431278868987904)，這是一個花哨的術語，意思是：能夠通過重複按空白鍵來「格式化」某些內容。
+在 [深入細節](../references/usingdominorestapi/richtext/index.md) 之前，先回顧一下 IT 歷史。[Rich Text (RTF)](https://en.wikipedia.org/wiki/Rich_Text_Format) 由 Microsoft 於 1987 年制定。Notes/Domino 使用類似的規範。它本質上是一種容器格式，旨在支援 [純文字](https://www.youtube.com/watch?v=_mZBa3sqTrI)、格式化文字、圖片、附件、嵌入物件和佈局資訊。它是 [空白敏感的](https://twitter.com/jordwalke/status/1272431278868987904)，這是一個花哨的術語，意思是：能夠通過重複按空白鍵來「格式化」某些內容。
 
 今天類似這些功能的容器格式有 [ECMA-376 (ISO/IEC-29500)](https://www.ecma-international.org/publications-and-standards/standards/ecma-376/) (又稱 Office Open XML)、[ISO/IEC 26300:2006](http://www.oasis-open.org/committees/download.php/19274/OpenDocument-v1.0ed2-cs1.pdf) (又稱 Open Document Format)，它們都是基於 XML 的，以及廣泛用於電子郵件的 [MIME (RFC 1341)](https://datatracker.ietf.org/doc/html/rfc1341)。主要用於文字處理器的 XML 格式不是 Web 原生的，而 MIME 沒有規定（畢竟它是 **多用途** 的）其內容部分 **並且** 也不是 Web 瀏覽器原生的。
 

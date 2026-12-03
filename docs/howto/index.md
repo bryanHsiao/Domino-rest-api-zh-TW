@@ -11,7 +11,7 @@ hide:
 
 ## [安裝](install/index.md) {: #installation}
 
-完成與 Domino REST API 的安裝、設定和設定相關的目標和任務的指南。
+完成與 Domino REST API 的安裝、組態與各項設定相關的目標和任務的指南。
 
 ## [Web](web/index.md)
 

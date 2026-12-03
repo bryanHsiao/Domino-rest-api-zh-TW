@@ -45,7 +45,7 @@ Domino REST API 由[動態設定](../../references/configuration/understandingco
 |4|指定在資料庫端使用的 verticle。預設項目適用於所有常規 API 呼叫。|
 |5|tags 項目用於確定您的實作類別的套件名稱（見下文）。|
 |6|這必須與項目 2 和您的 OpenAPI 檔案名稱的中間部分相符。|
-|7|最終 HTTP 端處理程序的套件名稱，只要您處理 JSON 輸入/輸出就不相關。|
+|7|可能用到的 HTTP 端處理程序的套件名稱，只要您處理 JSON 輸入/輸出就不相關。|
 |8|route 需要與您的 OpenAPI 檔案相符，並且是實際使用的路由。如果不匹配，互動式 Swagger 將無法運作。|
 |9|保持預設項目不變。進階用例不是本教學的主題。|
 

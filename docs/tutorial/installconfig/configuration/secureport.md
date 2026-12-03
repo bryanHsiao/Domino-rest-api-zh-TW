@@ -1,6 +1,6 @@
 # 安全連接埠
 
-Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並保證不同的存取/安全性設定。透過將 Domino REST API 存取權限分配到多個連接埠，管理員可以利用作業系統和/或防火牆提供的存取安全性。
+Domino REST API 使用四個連接埠，這些連接埠具有不同的用途，因此需要不同的存取/安全性設定。透過將 Domino REST API 存取權限分配到多個連接埠，管理員可以利用作業系統和/或防火牆提供的存取安全性。
 
 |連接埠|描述|
 |:---|:---|
@@ -66,11 +66,11 @@ Domino REST API 使用四個連接埠，這些連接埠具有不同的用途並�
         - `TLSfile` 必須指向私有金鑰，而 `PEMCert` 必須指向憑證鏈。
         - 如果您不定義密碼，則必須將 `TLSPassword` 的值設定為 `""`。
 
-4. 使用文字編輯器開啟 `notes.ini`，並將 `KeepManagementURL` 的值更新為以 `https://` 開頭，後跟頒發 TLS 憑證的伺服器主機名稱。
+4. 使用文字編輯器開啟 `notes.ini`，並將 `KeepManagementURL` 的值更新為以 `https://` 開頭，後跟 TLS 憑證所簽發對象的伺服器主機名稱。
 
     範例：
 
-    當頒發 TLS 憑證的伺服器主機名稱為 `domino.demo.com` 時，`KeepManagementURL` 的新值為 `https://domino.demo.com:8889`。如果 notes.ini 中缺少 `KeepManagementURL`，請使用新值新增它。
+    當 TLS 憑證所簽發對象的伺服器主機名稱為 `domino.demo.com` 時，`KeepManagementURL` 的新值為 `https://domino.demo.com:8889`。如果 notes.ini 中缺少 `KeepManagementURL`，請使用新值新增它。
 
 5. 在 Domino 控制台上，發出 `tell restapi reload` 以使用新設定重新啟動 Domino REST API。
 

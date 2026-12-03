@@ -46,7 +46,7 @@ PIM 代表「個人資訊管理」,包括對郵件、日曆、聯絡人、待辦
 
 ## POI
 
-我們以 [Apache 專案](https://poi.apache.org/)的名義命名此 API,該專案可以存取 Microsoft Office 格式。
+我們為紀念一個 [Apache 專案](https://poi.apache.org/)而如此命名此 API,該專案可以存取 Microsoft Office 格式。
 
 [使用 ReDoc 檢視器探索 POI API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.poi.json)
 

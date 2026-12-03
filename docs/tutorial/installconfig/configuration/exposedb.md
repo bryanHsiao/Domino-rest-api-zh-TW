@@ -131,7 +131,7 @@ Schema 是在您想要公開的 Domino 資料庫中建立的。Domino 資料庫�
 
 !!! note
 
-    - Form 模式指定可以使用 form 名稱在其 form 項目中讀取或寫入文件的資料。**Admin UI** 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。
+    - Form 模式指定對於 form 項目中使用該 form 名稱的文件，可以讀取或寫入哪些資料。**Admin UI** 列出了四種提供特殊用途的模式。它們是 default、dql、odata 和 raw。根據使用案例，開發人員可能會定義除預設模式之外的更多模式。
     - 有關設定 form 的更多資訊，請參閱[更改 form 設定](../../../references/usingwebui/schemaui.md#change-form-configuration)。
 
 ### 啟用 view {: #activate-a-view}
@@ -178,7 +178,7 @@ Scope 設定儲存在 `keepconfig.nsf` 資料庫中。這種 scope 和 schema �
 
 !!! note
 
-    **Maximum Access Level** 可防止應用程式在使用者授予應用程式存取權限時繼承使用者的存取權限，從而防止未經授權更改 schema 或存取控制清單。要了解有關每個存取層級允許的內容以及存取層級分配給誰的更多資訊，請參閱[ ACL 中的存取層級](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html)。
+    **Maximum Access Level** 可防止在使用者授予應用程式存取權限時繼承了該使用者存取權限的應用程式，未經授權更改 schema 或存取控制清單。要了解有關每個存取層級允許的內容以及存取層級分配給誰的更多資訊，請參閱[ ACL 中的存取層級](https://help.hcltechsw.com/domino/14.0.0/admin/conf_accesslevelsintheacl_c.html)。
 
 ## 建立 OAuth 應用程式 {: #create-an-oauth-application}
 

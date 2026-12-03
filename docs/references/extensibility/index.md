@@ -8,7 +8,7 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 
 它使用 [DominoJNX](https://opensource.hcltechsw.com/domino-jnx/) 和用 RUST 編寫的伺服器任務 `restapi` 連接到 Domino 的核心 C 函式庫。
 
-網路連接、應用程式邏輯、存取控制和事件處理由 [Eclipse vert.x](https://vertx.io/) 框架提供(該框架也支援 [Quarkus](https://quarkus.io/))。需要了解的重要概念是 [Verticles](https://vertx.io/docs/vertx-core/java/#_verticles)、[The Event Bus](https://vertx.io/docs/vertx-core/java/#event_bus) 和使用 [Futures](https://vertx.io/docs/vertx-core/java/#_future_results) 的非同步程式設計。
+網路連接、應用程式邏輯、存取控制和事件處理由 [Eclipse vert.x](https://vertx.io/) 框架提供(該框架也是 [Quarkus](https://quarkus.io/) 的底層基礎)。需要了解的重要概念是 [Verticles](https://vertx.io/docs/vertx-core/java/#_verticles)、[The Event Bus](https://vertx.io/docs/vertx-core/java/#event_bus) 和使用 [Futures](https://vertx.io/docs/vertx-core/java/#_future_results) 的非同步程式設計。
 
 !!! note "Domino 的 C API 是嚴格同步的"
 

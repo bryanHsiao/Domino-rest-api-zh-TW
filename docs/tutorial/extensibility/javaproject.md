@@ -44,7 +44,7 @@ mvn install:install-file -dfile=keep-extension-1.38.0-javadoc.jar
 
 將所有程式碼儲存在 `~/Code`（Windows 為 `%HOME%\Code`）中。不要將受版本控制的檔案放在 `Documents` 或 `Desktop` 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。
 
-選擇一個組織識別碼。通常它是依據您的網網域名稱稱反向排列而成。例如，如果您的網域是 `acme.com`，則使用 `com.acme` 作為組織識別碼。此識別碼是您的封包層次結構的入口。本教學使用的組織識別碼是 `io.projectkeep`。
+選擇一個組織識別碼。通常它是依據您的網域名稱反向排列而成。例如，如果您的網域是 `acme.com`，則使用 `com.acme` 作為組織識別碼。此識別碼是您的套件階層結構的起點。本教學使用的組織識別碼是 `io.projectkeep`。
 
 ![Directory Structure](../../assets/images/DirectoryStructure.png)
 

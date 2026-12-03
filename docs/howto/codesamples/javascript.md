@@ -89,7 +89,7 @@ const loadApprovals = async (bearer, status) => {
 
 ## 處理清單結果 {: #processing-list-results}
 
-Domino REST API 對任何傳回陣列的內容使用分塊傳回([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1)),因此可能傳回大量資料。不使用 `await response.json()`,而是使用 [HTTP Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)。瀏覽器在原生程式碼中實作該 API 以實現快速處理。fetch 請求傳回一個[可讀流](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),可以使用 [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)(既可讀又可寫的流)進行處理,然後由[可寫流](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)使用。涉及幾個步驟:
+Domino REST API 對任何傳回陣列、因而可能傳回大量資料的內容使用分塊傳回([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1))。不使用 `await response.json()`,而是使用 [HTTP Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)。瀏覽器在原生程式碼中實作該 API 以實現快速處理。fetch 請求傳回一個[可讀流](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),可以使用 [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)(既可讀又可寫的流)進行處理,然後由[可寫流](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)使用。涉及幾個步驟:
 
 ![Stream Steps](../../assets/images/StreamSteps.jpg)
 

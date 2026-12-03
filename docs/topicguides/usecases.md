@@ -6,7 +6,7 @@ Domino REST API 使 Notes 資料庫中的資料能夠以任何使用 HTTP(S) 的
 
 一家工程公司將其產品的安全資料表儲存在 Notes 資料庫中。這些資料表包含有關產品危害和必要安全預防措施的資訊。使用 Domino REST API,所有資訊都可以在 Web 應用程式上提供,允許沒有 Notes 用戶端存取權限的人在 Web 上查看安全資料表。
 
-第三方正在為 Domino 客戶建立職缺網站。該網站需要從您的 Domino 資料庫存取職位詳細資訊,並將職位申請發布到 Domino 應用程式。但是,Domino 應用程式包含的資訊比第三方需要互動的資訊更多,並且應用程式隨後會進入工作流程。因此,申請必須僅在正確的狀態下提交,並且必須驗證資料,否則 Notes 用戶端部分將中斷。使用 Domino REST API,Domino 客戶可以管理所有這些,而無需 Java 或 JavaScript 技能。
+第三方正在為 Domino 客戶建立職缺網站。該網站需要從您的 Domino 資料庫存取職位詳細資訊,並將職位申請發布到 Domino 應用程式。但是,Domino 應用程式包含的資訊比第三方需要互動的資訊更多,並且申請隨後會進入工作流程。因此,申請必須僅在正確的狀態下提交,並且必須驗證資料,否則 Notes 用戶端部分將中斷。使用 Domino REST API,Domino 客戶可以管理所有這些,而無需 Java 或 JavaScript 技能。
 
 ## 行動應用程式 {: #mobile-applications}
 

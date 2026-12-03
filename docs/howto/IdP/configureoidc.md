@@ -51,7 +51,7 @@
 
 5. 在所有伺服器上重新啟動 Domino REST API。
 
-## 沖洗並重複 {: #rinse-and-repeat}
+## 重複上述步驟 {: #rinse-and-repeat}
 
 - [為 Office Round Trip Experience 設定外部 IdP](roundtripidp.md)
 - [為 Admin UI 登入設定外部 IdP](adminuiidp.md)

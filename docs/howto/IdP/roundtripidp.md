@@ -38,7 +38,7 @@
 
         !!! tip
 
-            請確認您位於正確的目錄。選擇 Azure 入口網站右上角的個人資料圖示,然後選擇 **Switch directory**。請使用與您打算註冊應用程式的目錄相同的帳戶。
+            請確認您位於正確的目錄。選擇 Azure 入口網站右上角的個人資料圖示,然後選擇 **Switch directory**。請使用與您打算註冊應用程式位於同一目錄中的帳戶。
 
     2. 在 **Microsoft Entra ID** 中,選擇 **App registrations**,然後選擇 **New registration**。
     3. 在 **App registrations** 頁面上,輸入下表所述的應用程式註冊詳細資訊。

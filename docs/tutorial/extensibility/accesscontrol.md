@@ -7,7 +7,7 @@ Domino REST API 遵循 Domino 的存取控制，沒有例外。但是，您可�
 您可以使用一系列 [Java 註解](https://en.wikipedia.org/wiki/Java_annotation)來裝飾每個請求類別，以記錄並早期強制執行存取需求：
 
 - `@MinimumAcl(AclLevel)` - 指定所需的 ACL 存取權限。雖然 *Editor* 存取權限足以更新文件，但您可以指定此函式需要 *Designer* 存取權限。
-- `@AclAttributes(AclAccessFlags)` - 需要特定的旗標，例如 `CreateDocuments` 或 `CreateSharedFoldersViews`，即 ACL 中的所有核取方塊。
+- `@AclAttributes(AclAccessFlags)` - 需要特定的旗標，例如 `CreateDocuments` 或 `CreateSharedFoldersViews`，也就是 ACL 中的各個核取方塊。
 - `@AclRoles(String[])` - 使用者必須具有其中一個角色才能執行操作。
 - `@ServerAclSecurity(ServerAclType)` - 需要伺服器 ACL 項目，例如 `SERVER_ADMIN`、`FULL_ADMIN`、`DATABASE_ADMIN` 等。
 - `@ServerEclSecurity(ServerEclType)` - 需要執行權限，例如 `RUN_UNRESTRICTED_CODE`、`RUN_RESTRICTED_CODE` 和 `RUN_FORMULA`。

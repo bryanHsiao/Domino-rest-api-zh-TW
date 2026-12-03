@@ -12,7 +12,7 @@
 
     - [下載最新發行版本的 Domino REST API 的 docker 映像](../../tutorial/installconfig/install/downloaddrapi.md)。
 
-    - 您還可以從 [What's New](../../whatsnew/index.md) 中的 Harbor 記下用於 docker compose `.env` 檔案的最新 Docker 映像版本。
+    - 您也可以在 [What's New](../../whatsnew/index.md) 中記下來自 Harbor、用於 docker compose `.env` 檔案的最新 Docker 映像版本。
 
 ## 程序 {: #procedure}
 

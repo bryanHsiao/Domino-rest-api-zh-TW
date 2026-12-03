@@ -90,7 +90,7 @@ List of tools you can use when dealing with REST APIs.
 
     **DXL Extension API 為實驗性功能,僅供使用者試用與評估,尚未支援在生產環境中使用。**
 
-介紹 DXL Extension API、其功能、連接埠以及目前的特性。
+介紹 DXL Extension API、其功能、端點以及目前的特性。
 
 ## [疑難排解](troubleshooting.md) {: #troubleshooting}
 

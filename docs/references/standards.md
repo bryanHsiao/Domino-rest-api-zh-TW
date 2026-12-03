@@ -27,7 +27,7 @@ In alphabetical order:-->
 
 - [RFC 3886](https://tools.ietf.org/html/rfc3986): URI 通用語法
 
-- [RFC 5246](https://tools.ietf.org/html/rfc5246): TLS 1.2(即將推出 [RFC8446](https://tools.ietf.org/html/rfc8446))
+- [RFC 5246](https://tools.ietf.org/html/rfc5246): TLS 1.2(即將支援 [RFC8446](https://tools.ietf.org/html/rfc8446))
 
 - [RFC 6797](https://tools.ietf.org/html/rfc6797): HTTP 嚴格傳輸安全
 
@@ -41,7 +41,7 @@ In alphabetical order:-->
 
 - [RFC 7517](https://tools.ietf.org/html/rfc7517): JSON Web Key (JWK)
 
-- [RFC 7519](https://tools.ietf.org/html/rfc7519): JSON Web Token (JWT)。除了登入和 OData 之外的所有端點(OData 需要基本驗證,Excel 無法處理 JWT)
+- [RFC 7519](https://tools.ietf.org/html/rfc7519): JSON Web Token (JWT)。除了登入和 OData 之外,所有端點都使用 JWT(OData 需要基本驗證,Excel 無法處理 JWT)
 
 - [RFC 7540](https://tools.ietf.org/html/rfc7540): HTTP/2
 

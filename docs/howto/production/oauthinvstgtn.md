@@ -127,7 +127,7 @@
 
 ### 將授權碼交換為存取權杖 {: #exchange-authorization-code-for-access-token}
 
-使用以下 API 發布授權決策。確保在 **Body** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
+使用以下 API 送出（POST）授權決策。確保在 **Body** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno post exchange authorization code API](../../assets/images/bruno30.png)
 

@@ -42,7 +42,7 @@ Domino REST API 安全且符合標準，使其成為您的 Notes 和 Domino 生�
 <!-- prettier-ignore -->
 !!! info
 
-    就像加固城堡的建築防禦工事一樣，Project Domino REST API 增強了 Notes 和 Domino 提供的現有功能。
+    就像鞏固城堡的主堡（keep）一樣，Project Domino REST API 增強了 Notes 和 Domino 提供的現有功能。
 
 <!-- prettier-ignore -->
 Domino REST API 可以執行在您的開發者桌面上，您可以從您的 Notes 用戶端評估它。Domino REST API 可作為 Notes 和 Domino 12.0.2 及更高版本的附加元件，在 Windows（用戶端和伺服器）、Linux（伺服器）、Docker（伺服器）和 macOS（用戶端）上使用。

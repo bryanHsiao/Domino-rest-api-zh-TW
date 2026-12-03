@@ -1,6 +1,6 @@
 # 加固的生產環境設定
 
-Domino REST API 可以設定為在託管生產資料庫的伺服器上執行,而無需設定和管理員存取權限。以下概述如何實現。
+Domino REST API 可以設定為在託管生產資料庫的伺服器上執行時,不開放設定和管理存取功能。以下概述如何實現。
 
 ![生產環境設定](../../assets/images/access/productionsample.jpg)
 

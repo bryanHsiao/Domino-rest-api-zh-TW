@@ -19,7 +19,7 @@ hide:
 
 ## [了解 HCL Domino REST API](understanding.md) {: #understanding-hcl-domino-rest-api}
 
-解釋 Domino REST API 如何作為中介軟體運作,將 Notes 和 Domino 連接到現代 REST API,主要消費和生產 JSON 資料。它還涵蓋了基本概念,為了解如何透過 REST API 安全地公開和管理 Domino 資料提供基礎。
+解釋 Domino REST API 如何作為中介軟體運作,將 Notes 和 Domino 連接到現代類 REST API,主要消費和生產 JSON 資料。它還涵蓋了基本概念,為了解如何透過 REST API 安全地公開和管理 Domino 資料提供基礎。
 
 ## [Schema 備份](schemabackup.md) {: #schema-backup}
 

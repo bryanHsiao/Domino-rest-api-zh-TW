@@ -18,7 +18,7 @@ Domino REST API 允許將 Notes 資料庫中的資料匯出為 [OData](https://w
 
       ![NotesDatabase](../../assets/images/NotesDatabase.png)
 
-5. 選擇 **載入** 以在 Excel 中顯示 Notes 資料。Notes 資料庫的結構已被理解。
+5. 選擇 **載入** 以在 Excel 中顯示 Notes 資料。Excel 能辨識 Notes 資料庫的結構。
 
       ![NotesDataInExcel](../../assets/images/NotesDataInExcel.png)
 

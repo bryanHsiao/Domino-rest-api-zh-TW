@@ -1,6 +1,6 @@
 # 快速入門
 
-本指南旨在幫助具有 HCL Notes 和 HCL Domino 使用經驗的新使用者快速安裝、設定並開始使用 Domino REST API。按照本指南操作，您將能順利執行 Domino REST API，理解核心概念，並使用 Swagger UI、Postman 或 curl 等工具成功執行您的第一個 API 請求。
+本指南旨在幫助具有 HCL Notes 和 HCL Domino 使用經驗的使用者快速安裝、設定並開始使用 Domino REST API。按照本指南操作，您將能順利執行 Domino REST API，理解核心概念，並使用 Swagger UI、Postman 或 curl 等工具成功執行您的第一個 API 請求。
 
 ## 步驟 1：下載 Domino REST API {: #step-1-download-the-domino-rest-api}
 

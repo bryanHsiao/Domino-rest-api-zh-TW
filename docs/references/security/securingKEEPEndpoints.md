@@ -4,7 +4,7 @@ Domino REST API 使用三個端點:
 
 ![Domino REST API Endpoints](../../assets/images/PortUse.png){: style="height:70%;width:70%"}
 
-只有一個必須可供使用者(人類或伺服器)存取。相應地設定您的防火牆,並最終使用[代理](../../howto/web/httpsproxy.md)。
+只有一個必須可供使用者(人類或伺服器)存取。相應地設定您的防火牆,並視需要使用[代理](../../howto/web/httpsproxy.md)。
 
 要能夠安全有效地將 Domino REST API 部署到生產環境中,您必須了解 Domino REST API 設定的工作原理。有關更深入的了解,請參閱[設定概覽](../configuration/index.md)。
 
@@ -22,7 +22,7 @@ Domino REST API 設定包括 Domino REST API 二進位目錄、`keepconfig.d` �
 - 指標端點 (8890) 使用 BASIC 身分驗證,使用者名稱設定在設定變數 `metrics/metricsUser` 中,加鹽和加密的密碼設定在設定變數 `metrics/metricsPassword` 中。請更新這些值,並僅與指標擁有者共享。指標端點是唯讀的。
 - 管理端點 (8889) 使用基本身分驗證。它可以為設定的 `managementAPI` 鍵中設定的多個使用者提供服務。
 
-管理端點的憑證**故意不**從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(最後的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。
+管理端點的憑證**故意不**從目錄服務(Domino 或其他)檢索,以便能夠在單個元件失敗時存取管理 API(作為最後仍能運作的程式碼)。嘗試將此 API 連結到目錄服務將違背管理端點的目的。
 {: .alert .alert-danger}
 
 ## 要評估和實作的安全領域 {: #areas-of-security-to-assess-and-implement}

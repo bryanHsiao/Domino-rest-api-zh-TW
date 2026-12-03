@@ -30,13 +30,13 @@ CORS 對應使用 [Java 正規表示式](https://www.w3schools.com/java/java_reg
 
     在 JSON 中,Regex 的 `\` 會被跳脫為 `\\`。
 
-### 一些指標 {: #a-few-pointers}
+### 幾點提示 {: #a-few-pointers}
 
 - `^` &rarr; 字串的開頭
 - `http` &rarr; 字面字串 `http`
 - `s?` &rarr; 可選的字串 `s`
 - `\\/` &rarr; 雙重跳脫字串 `/`
-- `.*` &rarr; 一個或多個任何類型的字元
+- `.*` &rarr; 零個或多個任何類型的字元
 - `\\.` &rarr; 雙重跳脫字串 `.`
 - `(?:\\:\\d+)?` &rarr; 雙重跳脫的可選冒號和連接埠號
 - `$` &rarr; 字串的結尾

@@ -2,7 +2,7 @@
 
 一旦 Domino REST API 啟動並執行，請檢查通訊是否如預期運作。在此檢查中，將使用以下名稱作為範例：
 
-- 完整網網域名稱稱 ([FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name)): `domino.acme.com`
+- 完整網域名稱 ([FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name)): `domino.acme.com`
 - Domino 伺服器完整名稱: `CN=tango/OU=servers/O=ACME Inc`
 - Domino 伺服器通用名稱: `tango`
 
@@ -10,7 +10,7 @@
 
 !!! note
 
-    避免使用 `localhost` 或任何 `*.local` 網網域名稱稱。它們無法路由。
+    避免使用 `localhost` 或任何 `*.local` 網域名稱。它們無法路由。
 
 ## 基本檢查 - PING {: #basic-check-ping}
 

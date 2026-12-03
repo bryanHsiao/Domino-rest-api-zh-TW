@@ -53,7 +53,7 @@ Domino REST API 中的設定如下:
 | 項目 | 描述 |
 | :--- | :--- |
 | `active` | **可選** - 可用於設定為 `false` 以暫時停用某些內容而不完全刪除設定。 |
-| `providerUrl` | 這是 OIDC 提供者特定的 URL。它是 Keycloak 的常見形式,但 Azure 和其他形式看起來不同。 |
+| `providerUrl` | 這是 OIDC 提供者特定的 URL。範例是 Keycloak 常見的形式,Azure 和其他提供者的形式則不同。 |
 | `scope` | 期望包含在來自 OIDC 提供者的權杖中的 scope。 |
 | `aud` | 期望包含在權杖中的受眾字串或字串陣列。 |
 | `additionalClientIds` | **可選** - 可以是字串或字串陣列,除了在 `idpcat.nsf` 中設定的用戶端 ID 之外,將被視為有效的用戶端 ID。 |
@@ -65,10 +65,10 @@ Domino REST API 中的設定如下:
 
     - 您可以在以前使用「JWT」設定區塊的相同位置使用 `oidc-idpcat` 身分驗證,只需與核心 Domino 進行一些協調。
     - 「JWT」在 Domino 14 上的工作方式相同。如果 Domino REST API 和 Domino 具有完全不同的身分驗證提供者,則沒有衝突。
-    - 如果您:
+    - 如果您符合下列情況,「oidc-idpcat」就會發揮作用:
 
         - 希望 Domino REST API 和核心 Domino 使用相同的提供者。
-        - 在 Domino 14 或更高版本上,則「oidc-idpcat」發揮作用。如果您使用「jwt」或「oidc」而不設定 Domino,或者即使它們碰巧指向同一位置,也沒有害處。
+        - 使用 Domino 14 或更高版本。如果您使用「jwt」或「oidc」而不設定 Domino,或者即使它們碰巧指向同一位置,也沒有害處。
 
 ### Domino 作為 OIDC 提供者 {: #domino-as-an-oidc-provider}
 
@@ -137,12 +137,12 @@ OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Ent
 }
 ```
 
-「oidc」類似於「oidc-idpcat」或「jwt」。金鑰可以是任何內容,如「any-name」。這與[外部 JWT 提供者設定](#external-jwtoidc-providers)中記錄的想法相同。
+「oidc」類似於「oidc-idpcat」或「jwt」。其下的鍵名可以是任何內容,如「any-name」。這與[外部 JWT 提供者設定](#external-jwtoidc-providers)中記錄的想法相同。
 
 | 項目 | 描述 |
 | :--- | :--- |
 | `active` | **可選** 可設定為 `false` 以暫時停用某些內容而不完全刪除設定。 |
-| `providerURL` | 這是 OIDC 提供者特定的 URL。它是 Keycloak 的常見形式,但 Azure 和其他形式看起來不同。 |
+| `providerURL` | 這是 OIDC 提供者特定的 URL。範例是 Keycloak 常見的形式,Azure 和其他提供者的形式則不同。 |
 | `clientId` | 這是來自 OIDC 提供者的設定用戶端 ID。強烈建議使用 `Domino` 作為用戶端名稱。 |
 | `clientSecret` | 這是來自 OIDC 提供者的產生用戶端金鑰,通常是隨機產生的十六進位字串。 |
 | `userIdentifier` and `userIdentifierInLdapFormat` | **可選** |
@@ -162,7 +162,7 @@ OIDC (OpenID Connect) 支援讓您指向標準 OIDC 提供者,如 [Microsoft Ent
 
 ## JWT 授權 {: #jwt-authorization}
 
-Domino REST API 中的所有操作都使用 JWT 保護。對於初學者,Domino 提供登入端點,該端點發出有效的 JWT 權杖以存取 Domino REST API,以交換 Domino 憑證(使用者名稱和 HTTP 密碼)。
+Domino REST API 中的所有操作都使用 JWT 保護。首先,Domino 提供登入端點,讓您以 Domino 憑證(使用者名稱和 HTTP 密碼)換取用來存取 Domino REST API 的有效 JWT 權杖。
 
 Domino 產生的 JWT:
 
@@ -170,7 +170,7 @@ Domino 產生的 JWT:
 - 與一個 Domino 伺服器一起使用。
 - 可以在 Domino REST API 設定中使用 `"disableDominoLogin" :true` 停用。
 
-如果 Domino 使用永久 JWT 金鑰,您可以使用公鑰/私鑰對並將其新增到 Domino REST API 設定中:
+如果要讓 Domino 使用永久 JWT 金鑰,您可以使用公鑰/私鑰對並將其新增到 Domino REST API 設定中:
 
 ```json
 {
@@ -329,7 +329,7 @@ Domino REST API 探測 JWT 權杖中各種聲明的存在以確定使用者名�
 
 ## Domino REST API 和 OAuth {: #domino-rest-api-and-oauth}
 
-Domino REST API 旨在使用存取權杖。此權杖可以是 OAuth 舞蹈的結果,或僅僅是交換 Domino 憑證的結果。Domino REST API 提供執行 OAuth 舞蹈的 IdP。
+Domino REST API 旨在使用存取權杖。此權杖可以是 OAuth 流程的結果,或僅僅是交換 Domino 憑證的結果。Domino REST API 提供執行 OAuth 流程的 IdP。
 
 ??? tip "搭配應用程式伺服器的 OAuth 流程"
 

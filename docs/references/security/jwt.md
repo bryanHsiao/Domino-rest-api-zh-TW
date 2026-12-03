@@ -15,15 +15,15 @@ Domino REST API 可以透過 OpenAPI 中的 `POST/auth` 端點使用使用者的
 |scope|String|指使用者存取的資料庫和服務。值必須是資料庫別名、`Mail`、`$SETUP` 和/或 `$DATA` 的空格分隔列表。</br></br>有關更多資訊,請參閱[Scopes](../schemacomponents/scopes.md)|
 |email|String|使用其 Domino 憑證發出 JWT 的使用者的電子郵件地址。|
 
-處理和使用來自外部 IdP 的傳入 JWT 時,您需要透過在 `keepconfig.d` 中建立 JSON 檔案來設定 Domino REST API。JSON 檔案可能包括以下金鑰:
+處理和使用來自外部 IdP 的傳入 JWT 時,您需要透過在 `keepconfig.d` 中建立 JSON 檔案來設定 Domino REST API。JSON 檔案可能包括以下鍵:
 
-|金鑰|描述|
+|鍵|描述|
 |:---|:---|
 |jwt|指示設定與 JWT 相關。|
 |IdP name|您為 IdP 指定的名稱。這不是固定值,但應在您的伺服器上是唯一的。|
 |active|識別是否載入 JWT 設定。值為 true 或 false|
 |algorithm|指示支援的演算法,目前為 `RS256`。|
-|providerUrl|指向外部 IdP 的端點 URI,以從金鑰伺服器取得用於 JWT 驗證的公鑰。</br></br>Domino REST API 透過新增 `/.well-known/openid-configuration` 來擴充此 URL,並檢查包含 `jwks_uri` 金鑰的 JSON 傳回。</br></br>如果您的 IdP 不使用 `.well-known` 方法,例如 Keycloak,您需要直接指向金鑰 URL。|
+|providerUrl|指向外部 IdP 的端點 URI,以從金鑰伺服器取得用於 JWT 驗證的公鑰。</br></br>Domino REST API 透過新增 `/.well-known/openid-configuration` 來擴充此 URL,並檢查包含 `jwks_uri` 鍵的 JSON 傳回。</br></br>如果您的 IdP 不使用 `.well-known` 方法,例如 Keycloak,您需要直接指向金鑰 URL。|
 |keyFile|指示相對於 `keepconfig.d` 的公鑰檔案路徑或絕對路徑。當管理員將金鑰檔案本地儲存在安全位置時使用。|
 |kid|代表 *key ID*,指示使用哪個金鑰來保護 JWS。當管理員將金鑰檔案本地儲存在安全位置時使用。|
 |iss|代表 *Issuer*,指向外部 IdP 的端點 URL,其中包含公鑰,以防 URL 在 IdP 設定期間變更。</br></br>如果管理員將金鑰檔案本地儲存在安全位置,它也可以指向外部 IdP 的端點 URL。|

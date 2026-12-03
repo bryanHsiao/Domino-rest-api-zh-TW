@@ -135,7 +135,7 @@ Domino REST API 支援多個 IdP,透過範例中的名稱 `my-idp` 來區分。�
   }
 ```
 
-Domino REST API 會將此 URL 擴充為 `https://someidp.your.domain/.well-known/openid-configuration` 並檢查包含 `jwks_uri` 金鑰的 JSON 傳回。當您的 IdP 不使用 `.well-known` 方法時,例如 [Keycloak](./configuringKeycloak.md),您需要直接指向金鑰 URL。
+Domino REST API 會將此 URL 擴充為 `https://someidp.your.domain/.well-known/openid-configuration` 並檢查傳回的 JSON 是否包含 `jwks_uri` 鍵。當您的 IdP 不使用 `.well-known` 方法時,例如 [Keycloak](./configuringKeycloak.md),您需要直接指向金鑰 URL。
 
 !!! note
 

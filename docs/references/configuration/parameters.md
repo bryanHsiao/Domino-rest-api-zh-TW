@@ -4,7 +4,7 @@
 
 環境參數被使用是因為它們是在虛擬環境(如 Docker、IBM Cloud 和 Kubernetes)中設定實例的常見且方便的方法。
 
-Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` 中的預設設定。**這些檔案不受使用者修改**。
+Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` 中的預設設定。**使用者不應修改這些檔案**。
 
 要變更設定參數,您可以設定環境參數或在 `keepconfig.d` 目錄中建立 JSON 檔案。有關詳細說明,請參閱[修改 Domino REST API 的設定](../../howto/install/configparam.md)。
 
@@ -116,7 +116,7 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | instances | int | 僅與 RestAPI verticle 相關,載入每個使用執行緒池的多個實例。您需要了解可用核心數和可擴充性,請參閱 [Vert.x 文件](https://vertx.io/docs/vertx-core/java/#_specifying_number_of_verticle_instances)。 |
 | threadPoolName | String | 當 verticle 應該為 `executeBlocking` 操作使用專用池時,執行緒池的名稱。預設情況下,它分配 10 個執行緒,但這可以用 `threadPoolSize` 覆寫。不要讓多個 verticle 使用相同的 `threadPoolName`,不支援共享。 |
 | threads | int | 僅用於具有特定 `threadPoolName` 的工作執行緒。預設為 10,但可以覆寫。 |
-| worker | Boolean | 使其成為 [worker verticle](https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab)。Worker verticle 在自己的事件循環執行緒上執行,從預設定的 20 個執行緒池中提取。用於重型 verticle。 |
+| worker | Boolean | 使其成為 [worker verticle](https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab)。Worker verticle 在自己的事件循環執行緒上執行,該執行緒取自預先設定、含 20 個執行緒的執行緒池。用於重型 verticle。 |
 | threadTimeout | long | 預設為 2。[`executeBlocking`](https://vertx.io/docs/vertx-core/java/#blocking_code) 逾時的分鐘數。僅在指定 `threadPoolName` 時有效。 |
 
 以下是具有其他參數的 verticle 類型:

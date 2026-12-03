@@ -79,7 +79,7 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 
     當前版本可能不支援。
 
-這用於透過 Domino REST API 非同步執行代理程式。成功的回應包含 "processing" 狀態和請求的 uuid。uuid 可用於檢查代理程式的狀態（GET **/run/agentAsync/{uuid}**）或取消代理程式（DELETE **/run/agentAsync/{uuid}**）。有效負載的格式為：
+這用於透過 Domino REST API 非同步執行代理程式。成功的回應包含 "processing" 狀態和請求的 uuid。uuid 可用於檢查代理程式的狀態（GET **/run/agentAsync/{uuid}**）或取消代理程式（DELETE **/run/agentAsync/{uuid}**）。payload 的格式為：
 
 ```json
 {

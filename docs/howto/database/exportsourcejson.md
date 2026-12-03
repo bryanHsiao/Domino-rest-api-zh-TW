@@ -18,7 +18,7 @@
 
 2. 在指示 schema 已下載為 `schema.json` 的對話框中,點擊 **OK**。
 
-包含 `schema.json` 檔案名稱和包含來源文字的 JSON 檔案將下載到您的預設下載位置。 
+檔名為 `schema.json`、包含來源文字的 JSON 檔案將下載到您的預設下載位置。 
 
 ### 建立 JSON 檔案 {: #to-create-a-json-file}
 

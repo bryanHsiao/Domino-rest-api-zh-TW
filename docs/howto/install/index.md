@@ -2,7 +2,7 @@
 
 --8<-- "future.md"
 
-指導您完成與 Domino REST API 的安裝、設定和設定相關的目標和任務的主題:
+指導您完成與 Domino REST API 的安裝、組態與各項設定相關的目標和任務的主題:
 
 - [安裝和設定](../../tutorial/installconfig/index.md)
 

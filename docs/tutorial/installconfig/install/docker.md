@@ -8,7 +8,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 <!-- prettier-ignore -->
 !!! tip
 
-    Domino REST API Docker 映像檔**包含**一個 Domino 伺服器。您不需要單獨安裝 Domino。該映像檔是完全獨立的。Domino REST API 是一個 Domino 服務，使用無網路 C API。因此，沒有「僅 Domino REST API」容器可以工作的情況。
+    Domino REST API Docker 映像檔**包含**一個 Domino 伺服器。您不需要單獨安裝 Domino。該映像檔是完全獨立的。Domino REST API 是一個 Domino 服務，使用不經網路的 C API。因此，沒有「僅 Domino REST API」容器可以工作的情況。
 
 ## 開始之前 <!--Prerequisites--> {: #before-you-begin}
 
@@ -104,7 +104,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
     | 變數 | 範例 | 
     | :---- | :---- | 
-    | CONTAINER_HOSTNAME | domino.acme.com <br/><br/>提示：使用 something.local 進行本地測試| 
+    | CONTAINER_HOSTNAME | domino.acme.com <br/><br/>提示：本地測試時，請使用本地的主機名稱| 
     | CONTAINER_IMAGE | docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0 (來自早期版本的 My HCLSoftware Portal 的 docker 映像檔範例名稱)</br></br>domino-rest-api:1.0.7 (從 v1.0.7 版本開始來自 My HCLSoftware Portal 的 docker 映像檔範例名稱)</br></br>hclcr.io/domino/restapi:1.0.6 (來自 Harbor 的 docker 映像檔範例名稱)</br></br>**備註**：</br>對於從 My HCLSoftware Portal 下載的 docker 映像檔，請根據載入的映像檔名稱進行更新，如上所示的範例，或使用 `docker images ls` 查看確切的映像檔名稱。<br><br>對於從 Harbor 下載的 docker 映像檔，請根據發行版本的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 docker 映像檔版本的映像檔名稱進行更新。|
     | CONTAINER_NAME | domino-keep-test02 |
     | CONTAINER_VOLUMES | domino_keep_notesdata<br/><br>**備註**：</br>無空格或特殊字元 |
@@ -114,7 +114,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
     | SERVERSETUP_ADMIN_PASSWORD | domin4ever| |
     | SERVERSETUP_EXISTINGSERVER_CN | domino01<br/><br>**備註**：</br>您的現有伺服器
     | SERVERSETUP_EXISTINGSERVER_<br/>HOSTNAMEORIP | 10.45.10.3<br/><br>**備註**：</br>必須可達，也可以使用 DNS |  
-    | SERVERSETUP_NETWORK_HOSTNAME  | keep01.domino.acme.com<br/><br>**備註**：</br>必須解析 |
+    | SERVERSETUP_NETWORK_HOSTNAME  | keep01.domino.acme.com<br/><br>**備註**：</br>必須能夠解析 |
     | SERVERSETUP_ORG_<br/>CERTIFIERPASSWORD | supersecret | 
     | SERVERSETUP_ORG_ORGNAME | Stark Industries<br/><br>**備註**：</br>您的現有組織 |  
     | SERVERSETUP_SERVER_DOMAINNAME | MarvelPhase4<br/><br>**備註**：</br>您的現有 Notes 網域 |  

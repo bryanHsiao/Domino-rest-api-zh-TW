@@ -25,7 +25,7 @@
 |命令|用途|
 |:---|:---|
 |`tell restapi [show] info`|顯示載入的元件。|
-|`tell restapi [show] config`|以 JSON 格式顯示目前生效的設定。</br></br>您可以新增 JSON 指標參數來篩選設定輸出。參數可以是 JSON 設定中的任何第一層 JSON 金鑰。</br></br>例如,執行 `tell restapi config oidc`,其中 `oidc` 是參數,僅顯示設定的 *oidc* 部分的有效設定。|
+|`tell restapi [show] config`|以 JSON 格式顯示目前生效的設定。</br></br>您可以新增 JSON 指標參數來篩選設定輸出。參數可以是 JSON 設定中的任何第一層 JSON 鍵。</br></br>例如,執行 `tell restapi config oidc`,其中 `oidc` 是參數,僅顯示設定的 *oidc* 部分的有效設定。|
 |`tell restapi [show] status`|顯示版本資訊和執行狀態。|
 |`tell restapi idpstatus`|顯示設定的身分提供者的狀態。|
 
@@ -103,4 +103,4 @@
 
 !!! danger "保持 `KeepManagementURL` 參數最新"
 
-    當設定 REST API 以[直接使用 TLS](../../howto/production/httpsprod.md) 時,您需要將 `KeepManagementURL` 更新為使用 `https://` 和您的 TLS 憑證發給的網網域名稱稱。
+    當設定 REST API 以[直接使用 TLS](../../howto/production/httpsprod.md) 時,您需要將 `KeepManagementURL` 更新為使用 `https://` 以及您 TLS 憑證所核發的網域名稱。

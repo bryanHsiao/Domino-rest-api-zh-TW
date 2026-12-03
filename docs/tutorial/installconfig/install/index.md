@@ -29,7 +29,7 @@
 
 ### 使用回應檔 {: #use-of-response-file}
 
-除了在命令列上提供所有參數外，還可以使用[回應檔](https://picocli.info/#AtFiles)呼叫 Domino REST API 安裝程式：
+您不必在命令列上提供所有參數，也可以改用[回應檔](https://picocli.info/#AtFiles)呼叫 Domino REST API 安裝程式：
 
 ```bash
 [sudo] java -jar restapiInstaller.jar @responses.txt

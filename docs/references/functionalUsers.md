@@ -22,6 +22,6 @@
 
 !!! note
 
-    功能帳戶名稱是逐字的。Domino REST API 不接受您在 Domino 登入中期望的任何變體。
+    功能帳戶名稱必須逐字完全相符。Domino REST API 不接受您在 Domino 登入中期望的任何變體。
   
 有關設定功能帳戶的資訊,請參閱[設定功能帳戶](../tutorial/installconfig/configuration/setupfunctionalaccount.md)。

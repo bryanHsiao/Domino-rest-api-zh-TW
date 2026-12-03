@@ -56,7 +56,7 @@ Barbican 充當 Domino REST API 的 schema 定義。
 
 ## 驗證規則 {: #validation-rules}
 
-驗證規則允許確保無論用戶端(其他應用程式、Web 應用程式、行動應用程式、curl)如何都強制執行業務規則。Domino REST API 使用 [`@Formula` 語言](https://help.hcltechsw.com/dom_designer/12.0.0/basic/H_NOTES_FORMULA_LANGUAGE.html)
+驗證規則允許確保無論用戶端(其他應用程式、Web 應用程式、行動應用程式、curl)如何都強制執行業務規則。Domino REST API 使用 [`@Formula` 語言](https://help.hcltechsw.com/dom_designer/12.0.0/basic/H_NOTES_FORMULA_LANGUAGE.html)來撰寫這些規則
 
 | 欄位 | 範例 | 目的 |
 | --- | --- | ---- |

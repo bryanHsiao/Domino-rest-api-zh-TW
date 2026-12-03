@@ -8,7 +8,7 @@ Schema 是位於 NSF 資料庫內部的設計元素。它定義了透過 REST AP
 
 ### 表單項目,而非表單設計元素 {: #form-item-not-form-design-element}
 
-在 schema 中提到**表單**時,這是不同的。**表單**定義適用於具有指定值的表單項目的文件。即使 NSF 中沒有表單設計元素,REST API 也能運作,否則在 Notes 用戶端或使用 nhttp 時將難以使用。
+在 schema 中提到**表單**時,這是不同的。**表單**定義適用於具有指定值的表單項目的文件。即使 NSF 中沒有表單設計元素,REST API 也能運作;而這樣的 NSF 若在 Notes 用戶端或透過 nhttp 使用,會相當困難。
 
 換句話說:
 
@@ -20,7 +20,7 @@ Schema 是位於 NSF 資料庫內部的設計元素。它定義了透過 REST AP
 
 Scope 是資料庫呈現給 REST API 使用者的名稱。一旦發布,變更 scope 就很困難,因為所有 API 使用者都需要更新其參考。這使得 scope 成為比使用 NSF 檔案路徑或副本 ID 更穩定和可管理的識別碼。
 
-每個 scope 都透過 REST 目錄中的條目映射到 NSF 資料庫,目前是 `KeepConfig.nsf`。管理 scope 是 Domino 管理員的責任。
+每個 scope 都透過 REST 目錄(目前是 `KeepConfig.nsf`)中的條目映射到 NSF 資料庫。管理 scope 是 Domino 管理員的責任。
 
 有關更多資訊,請參閱 [Scope](scopes.md)。
 

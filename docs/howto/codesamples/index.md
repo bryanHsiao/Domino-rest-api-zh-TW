@@ -12,10 +12,10 @@ Domino REST API 可以由任何語言的任何 HTTP 函式庫呼叫,只需遵循
 
 | 提及 | 來源 | 語言 |
 |----| ---- | ---- |
-| Walkthrough [Lab 06](../../tutorial/walkthrough/lab-06.md) | [Source](../../tutorial/downloads/apps-src.zip) | NodeJS (OAuth) |
-| Walkthrough [Lab 07](../../tutorial/walkthrough/lab-07.md) | [Source](../../tutorial/downloads/apps-src.zip) | JavaScript (Browser) |
-| Walkthrough [Lab 08](../../tutorial/walkthrough/lab-08.md) | [Source](../../tutorial/downloads/apps-src.zip) | Java |
-| The landing page | use `view source` | JavaScript |
+| 逐步引導 [Lab 06](../../tutorial/walkthrough/lab-06.md) | [原始碼](../../tutorial/downloads/apps-src.zip) | NodeJS (OAuth) |
+| 逐步引導 [Lab 07](../../tutorial/walkthrough/lab-07.md) | [原始碼](../../tutorial/downloads/apps-src.zip) | JavaScript (Browser) |
+| 逐步引導 [Lab 08](../../tutorial/walkthrough/lab-08.md) | [原始碼](../../tutorial/downloads/apps-src.zip) | Java |
+| 登陸頁面 | 使用 `view source` | JavaScript |
 
 <!--Read more details in the sub-pages (menu on the left).-->
 

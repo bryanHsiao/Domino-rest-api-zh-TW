@@ -2,7 +2,7 @@
 
 ## 關於此任務 {: #about-this-task}
 
-Domino REST API 實作了 OAuth2 提供者。以下是設定和設定 Domino REST API 的 OAuth2 提供者的指南。
+Domino REST API 實作了 OAuth2 提供者。以下是建置並設定 Domino REST API OAuth2 提供者的指南。
 
 ## 開始之前 {: #before-you-begin}
 
@@ -42,7 +42,7 @@ Domino REST API 實作了 OAuth2 提供者。以下是設定和設定 Domino RES
          | `active`                | **必填** <br><br>它具有一個布林值,指示提供的權杖現在是否處於活動狀態。如果權杖是由此授權伺服器發行的,未被使用者撤銷,並且尚未過期,則該值應為 `true`。 |
          | `database`              | 儲存授權詳細資訊的 `nsf` 檔案。 |
          | `url`                   | 伺服器 URL |
-         | `authCodeExpiresIn`     | 程式碼到期時間(以秒為單位)。 |
+         | `authCodeExpiresIn`     | 授權碼到期時間(以秒為單位)。 |
          | `accessTokenExpiresIn`  | 存取權杖到期時間(以秒為單位)。 |
          | `refreshTokenExpiresIn` | 重新整理權杖到期時間(以秒為單位)。 |
 

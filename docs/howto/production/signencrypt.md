@@ -126,7 +126,7 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
 4. 開啟 ID Vault 資料庫本身。
 
     1. 在左側導航器中點擊 Configuration。
-    2. 編輯 Vault 設定檔。
+    2. 編輯 Vault 設定文件。
     3. 將 `Bearer token (JWT) approved OIDC provider configurations` 設定為您在 IdP 目錄中輸入的相同 `bearer.vault`。
 
         **範例**: `bearer.vault.my.site.com`

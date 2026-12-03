@@ -202,7 +202,7 @@
 
 ### Admin UI 外部 IdP 登入 {: #admin-ui-external-idp-login}
 
-**Admin UI** 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 **Admin UI** 顯示所有 IdP 登入,請將 `AdminUIOIDCLogin` 參數的值設定為 `false`。要停用使用密碼按鈕登入,請將 `AdminUIKeepLogin` 參數設定為 `false`。有關如何修改設定的更多資訊,請參閱[修改設定參數](../install/configparam.md)。
+**Admin UI** 顯示 OIDC 登入和 Domino REST API 登入,後者使用 Domino REST API IdP。要防止 **Admin UI** 顯示所有 IdP 登入,請將 `AdminUIOIDCLogin` 參數的值設定為 `false`。要停用「使用密碼登入」按鈕,請將 `AdminUIKeepLogin` 參數設定為 `false`。有關如何修改設定的更多資訊,請參閱[修改設定參數](../install/configparam.md)。
 
 <!--
 !!! note
