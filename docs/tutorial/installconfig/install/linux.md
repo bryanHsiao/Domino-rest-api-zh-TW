@@ -24,7 +24,7 @@
 
 !!! warning "重要"
 
-    強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 `notes.ini`，這可能會與正在運行的 Domino 伺服器發生衝突。
+    強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 `notes.ini`，這可能會與正在執行的 Domino 伺服器發生衝突。
 
 要進行安裝，請執行以下命令：
 
@@ -85,7 +85,7 @@ sudo java -jar restapiInstall-r14.jar \
 在 Linux 上，您需要仔細檢查您的檔案和目錄擁有權以及存取權限是否設定正確。**強烈**建議的慣例是：
 {: .alert .alert-danger}
 
-- 運行 Domino 伺服器的使用者：`notes`。
+- 執行 Domino 伺服器的使用者：`notes`。
 - 安裝在 `/opt/hcl/domino` 的 Domino &rarr; 由 `root` 擁有。
 - 安裝在 `/opt/hcl/restapi` 的 Domino REST API &rarr; 由 `root` 擁有。
 - Domino data 目錄 `/local/notesdata` &rarr; 由 `notes` 擁有。
@@ -98,7 +98,7 @@ sudo java -jar restapiInstall-r14.jar \
     - 目錄必須具有執行 (x) 權限才能存取。對任何需要存取的使用者類別，請使用奇數的權限數字。
     - 避免使用 777 權限。
 
-## 檢查 Domino REST API 是否正在運行 {: #check-that-domino-rest-api-is-running}
+## 檢查 Domino REST API 是否正在執行 {: #check-that-domino-rest-api-is-running}
 
 --8<-- "iskeeprunning.md"
 
@@ -132,7 +132,7 @@ sudo java -jar restapiInstall-r14.jar \
         - 如果您在命令列上指定了 `-u`，則會移除舊檔案並執行新版本的安裝。
         - 如果您沒有指定 `-u`，系統會詢問您是否要升級。回答 `A <enter>` 繼續移除舊檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案，放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的所有內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。
+    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案，放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的所有內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何設定或使用者檔案，只會儲存其執行環境和函式庫。
   
         - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
         - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。

@@ -6,7 +6,7 @@ Domino REST API 沒有解除安裝程式。如果您想從系統中移除它,請
 
 <!-- prettier-ignore -->
 !!! caution
-    以下程序將永久移除 *Domino REST API*,包括所有配置和自訂設定。在繼續之前請進行完整備份。
+    以下程序將永久移除 *Domino REST API*,包括所有設定和自訂設定。在繼續之前請進行完整備份。
 
 ## Domino 伺服器 {: #domino-server}
 

@@ -37,4 +37,4 @@ this is the attachment text
 ```
 
 !!!note
-    由於儲存的 multipart MIME 中沒有 `text/plain` 部分,也沒有可備援的 `text/html` 部分,因此會檢查 `text/markdown` 部分,將其轉換為純文字,然後將其作為回應返回。
+    由於儲存的 multipart MIME 中沒有 `text/plain` 部分,也沒有可備援的 `text/html` 部分,因此會檢查 `text/markdown` 部分,將其轉換為純文字,然後將其作為回應傳回。

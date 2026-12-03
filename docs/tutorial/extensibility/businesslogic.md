@@ -13,13 +13,13 @@
 - 檢查 JWT Token 的有效性
 - 檢查是否符合 API 規範（所有必填欄位都存在，如果 API 中有指定，則拒絕額外欄位）
 - 收集 EventBus 的所有參數和主體
-- 為陣列或 blob 返回準備分塊回應類型
+- 為陣列或 blob 傳回準備分塊回應類型
 
 所有這些都已處理完畢。
 
 ## DBRequests
 
-有兩個 OperationID 需要處理：`getApprovals` 和 `submitDecision`。它們都作用於 `dataSource` 查詢參數中指定的資料庫，並接受/返回 JSON 資料。<!--There is some overlap in utility methods needed, we shall entertain a utility class for that.-->鑑於所需的實用方法有所重疊，可考慮為此使用一個實用類別。兩者都繼承抽象類別 `AsyncDominoJNXJson`，該類別只需要實作 `process` 方法。
+有兩個 OperationID 需要處理：`getApprovals` 和 `submitDecision`。它們都作用於 `dataSource` 查詢參數中指定的資料庫，並接受/傳回 JSON 資料。<!--There is some overlap in utility methods needed, we shall entertain a utility class for that.-->鑑於所需的實用方法有所重疊，可考慮為此使用一個實用類別。兩者都繼承抽象類別 `AsyncDominoJNXJson`，該類別只需要實作 `process` 方法。
 
 ## DbRequestParameters<?> 入門 {: #primer-on-dbrequestparameters}
 
@@ -34,9 +34,9 @@
 | `session` or `session()` | KeepJNXSession | 常規操作、使用者、其他資料庫的進入點 |
 | emit(JsonObject)         | void           | 發送資料回傳，可以被呼叫多次    |
 
-還有更多，請查看 JavaDoc 以獲取詳細資訊。
+還有更多，請查看 JavaDoc 以取得詳細資訊。
 
-簡而言之，`process` 方法需要至少呼叫 `emit()` 一次或拋出錯誤。當返回類型是陣列時，它可以多次呼叫 `emit()`。
+簡而言之，`process` 方法需要至少呼叫 `emit()` 一次或拋出錯誤。當傳回類型是陣列時，它可以多次呼叫 `emit()`。
 
 ### 要拋出的錯誤 {: #errors-to-throw}
 
@@ -78,7 +78,7 @@ final static String APPROVAL_VIEW_NAME = "PendingApprovalByApprover";
 
 ??? tip "風格：Optional 優於 null"
 
-    沒有人喜歡 [null](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/)(PointerExceptions)。因此，作為一種風格決策，DRAPI 不返回 `null`（除非它壞了），而是返回 Java 的 [Optional](https://www.baeldung.com/java-optional)，這使得程式碼中的意圖更加明顯。
+    沒有人喜歡 [null](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/)(PointerExceptions)。因此，作為一種風格決策，DRAPI 不傳回 `null`（除非它壞了），而是傳回 Java 的 [Optional](https://www.baeldung.com/java-optional)，這使得程式碼中的意圖更加明顯。
 
     而不是
 

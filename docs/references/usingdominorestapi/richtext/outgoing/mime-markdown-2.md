@@ -35,4 +35,4 @@ this is the plain text
 ```
 
 !!!note
-    由於儲存的 multipart MIME 中有 `text/markdown` 部分,因此會取得該部分並將其作為回應返回。
+    由於儲存的 multipart MIME 中有 `text/markdown` 部分,因此會取得該部分並將其作為回應傳回。

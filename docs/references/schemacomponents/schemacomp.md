@@ -1,8 +1,8 @@
-# 架構元件
+# Schema 元件
 
 <!--Make yourself familiar with [Schema and Scope](schemascope.md) to make full use of this article.-->
 
-架構儲存中繼資料、表單定義、視圖定義和代理程式定義。所有這些都以 JSON 表示,盡可能基於 [OpenAPI 規範](https://swagger.io/specification/)。
+schema 儲存中繼資料、表單定義、視圖定義和代理程式定義。所有這些都以 JSON 表示,盡可能基於 [OpenAPI 規範](https://swagger.io/specification/)。
 
 ## 表單定義 {: #form-definitions}
 
@@ -17,13 +17,13 @@
 參考資料
 
 - [列出可用的資料庫表單](../usingwebui/schemaui.md#list-database-forms)
-- [新增新表單架構](../usingwebui/schemaui.md#add-new-form-schema)
+- [新增新表單 schema](../usingwebui/schemaui.md#add-new-form-schema)
 - [啟動表單](../usingwebui/schemaui.md#activate-a-form)
-- [變更表單配置](../usingwebui/schemaui.md#change-form-configuration)
+- [變更表單設定](../usingwebui/schemaui.md#change-form-configuration)
 
 ## 視圖定義 {: #view-definitions}
 
-視圖定義配置視圖可見性以及視圖欄的選擇和命名。它是一個條目陣列,描述視圖設計元素的名稱或別名(如果有)以及 UNID。視圖顯示包含的所有欄。
+視圖定義設定視圖可見性以及視圖欄的選擇和命名。它是一個條目陣列,描述視圖設計元素的名稱或別名(如果有)以及 UNID。視圖顯示包含的所有欄。
 
 教學
 
@@ -33,7 +33,7 @@
 
 操作指南
 
-- [編輯架構的資料庫視圖](../../howto/database/editviewcolumn.md)
+- [編輯 schema 的資料庫視圖](../../howto/database/editviewcolumn.md)
 
 參考資料
 

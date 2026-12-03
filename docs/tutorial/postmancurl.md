@@ -20,7 +20,7 @@
     1. 啟動 Postman 並匯入您下載的 Postman 集合和環境。
     2. 點擊 **Environments** 並選擇 `Domino REST API` 以開啟 Domino REST API 環境。
     3. 在您的 Postman 環境中找到並設定 `AdminName` 和 `AdminPassword` 初始值變數為您的使用者名稱和密碼。
-    4. 您可能還需要更新 `HOST`、`SETUPHOST`、`ADMINHOST` 和 `METRICSADMINHOST` 為您的 Domino 伺服器的正確 URL。如果您使用的是 Notes 客戶端，預設值 `localhost` 應該可以。
+    4. 您可能還需要更新 `HOST`、`SETUPHOST`、`ADMINHOST` 和 `METRICSADMINHOST` 為您的 Domino 伺服器的正確 URL。如果您使用的是 Notes 用戶端，預設值 `localhost` 應該可以。
     5. 點擊 **Save**。
     6. 前往 **Collections** 並展開 `Domino REST API`。
     7. 展開 `Authentication` 並選擇 `Admin Login`。
@@ -41,7 +41,7 @@
     }'
     ```
 
-    這將返回一個 bearer token，用於替換本教學中的所有 `$Bearer`。
+    這將傳回一個 bearer token，用於替換本教學中的所有 `$Bearer`。
 
 ## 列出可用資料庫 {: #list-available-databases}
 
@@ -67,9 +67,9 @@
 
     如果 `Demo.nsf` 在 Notes data 目錄中，您應該能在資料庫清單中看到它。
 
-## 建立架構 (Schema) {: #create-a-schema}
+## 建立 schema {: #create-a-schema}
 
-使用以下命令建立架構：
+使用以下命令建立 schema：
 
 === "Postman"
 
@@ -409,11 +409,11 @@
 
     ```
 
-    建立的架構將包含已配置的表單和視圖。
+    建立的 schema 將包含已設定的表單和視圖。
 
-## 建立範圍 (Scope) {: #create-a-scope}
+## 建立 scope {: #create-a-scope}
 
-使用以下命令為我們建立的架構建立一個範圍：
+使用以下命令為已建立的 schema 建立一個 scope：
 
 === "Postman"
 
@@ -445,7 +445,7 @@
 
 === "curl"
 
-    請將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo 範圍名稱。
+    請將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo scope 名稱。
 
     ```bash
     curl --location --request GET 'localhost:8880/api/setup-v1/design/forms?dataSource=$scope' \
@@ -463,7 +463,7 @@
 
 === "curl"
 
-    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo 範圍名稱。
+    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo scope 名稱。
 
     ```bash
     curl --location --request GET 'localhost:8880/api/v1/lists?dataSource=$scope' \
@@ -481,7 +481,7 @@
 
 === "curl"
 
-    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo 範圍名稱。
+    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$scope` 替換為 demo scope 名稱。
 
     ```bash
     curl --location --request POST 'localhost:8880/api/v1/document?dataSource=$scope' \
@@ -509,7 +509,7 @@
 
 === "curl"
 
-    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$UNID` 替換為先前建立的文件的 UNID，將 `$scope` 替換為 demo 範圍名稱。
+    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$UNID` 替換為先前建立的文件的 UNID，將 `$scope` 替換為 demo scope 名稱。
 
     ```bash
     curl --location --request GET 'localhost:8880/api/v1/document/$UNID?dataSource=$scope' \
@@ -526,14 +526,14 @@
 
 === "curl"
 
-    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$UNID` 替換為先前建立的文件的 UNID，將 `$scope` 替換為 demo 範圍名稱。
+    將 `$Bearer` 替換為登入時取得的 bearer token，將 `$UNID` 替換為先前建立的文件的 UNID，將 `$scope` 替換為 demo scope 名稱。
 
     ```bash
     curl --location --request DELETE 'localhost:8880/api/v1/document/$UNID?dataSource=$scope' \
     --header 'Authorization: Bearer $Bearer'
     ```
 
-使用前面顯示的檢索命令再次獲取文件，以驗證文件是否已刪除。檢索應該會失敗。
+使用前面顯示的檢索命令再次取得文件，以驗證文件是否已刪除。檢索應該會失敗。
 
 ## 登出 {: #logout}
 

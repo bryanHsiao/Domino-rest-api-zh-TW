@@ -2,7 +2,7 @@
 
 Domino REST API 可以由任何語言的任何 HTTP 函式庫呼叫,只需遵循以下簡單步驟:
 
-1. 從您配置的身分提供者取得有效的 [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token) 存取令牌。開箱即用,這將是您啟用 REST 的 Domino 伺服器,使用 `POST` 請求,將 JSON `username` 和 `password` 作為主體發送到 URL `/api/v1/auth`。在結果 JSON 中,`bearer` 是您的 JWT 存取令牌。
+1. 從您設定的身分提供者取得有效的 [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token) 存取權杖。開箱即用,這將是您啟用 REST 的 Domino 伺服器,使用 `POST` 請求,將 JSON `username` 和 `password` 作為主體發送到 URL `/api/v1/auth`。在結果 JSON 中,`bearer` 是您的 JWT 存取權杖。
 
 2. 從 [OpenAPI 規範](../../references/openapidefinitions.md)中選擇您想要完成的操作,並在 `Authorization` 標頭中提供 bearer 作為 `Bearer [insert bearer here]`。您可以預先檢查 bearer 是否仍然有效。
 
@@ -21,7 +21,7 @@ Domino REST API 可以由任何語言的任何 HTTP 函式庫呼叫,只需遵循
 
 ## 關於 Postman 使用 {: #on-postman-usage}
 
-Postman 提供為使用者處理驗證,這「只是」一個閃亮的 UI,涵蓋了 `Authorization` 標頭中的內容。對於我們的範例集合,我們採取了不同的方法,遵循上述 2 個步驟。我們使用 [Postman 環境](https://learning.postman.com/docs/sending-requests/managing-environments/)在測試中捕獲 bearer:
+Postman 提供為使用者處理驗證,這「只是」一個閃亮的 UI,涵蓋了 `Authorization` 標頭中的內容。對於範例集合,採取了不同的方法,遵循上述 2 個步驟。使用 [Postman 環境](https://learning.postman.com/docs/sending-requests/managing-environments/)在測試中捕獲 bearer:
 
 1. 設定一個環境並將集合設定為 `No Auth`。
 

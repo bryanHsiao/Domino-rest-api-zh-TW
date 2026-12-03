@@ -4,7 +4,7 @@
 !!! caution
 
     - Domino REST API 支援安裝在 Windows 上的 *HCL Notes client* 或 *HCL Domino server*，**但不能同時安裝在同一台機器上**。
-    - Notes 客戶端支援是實驗性的，不支援任何生產用途。提供它是為了方便評估 Domino REST API 和進行實驗，而無需配置 Domino 伺服器。
+    - Notes 用戶端支援是實驗性的，不支援任何生產用途。提供它是為了方便評估 Domino REST API 和進行實驗，而無需設定 Domino 伺服器。
 
 ## 開始之前 {: #before-you-begin}
 
@@ -12,7 +12,7 @@
 
 - Domino REST API 安裝程式需要以管理員身分執行。
 
-- 從下載的 tar 檔案中解壓縮安裝程式 jar 檔案。較新版本的 Windows 支援透過 Windows 檔案總管進行解壓縮。此外，大多數第三方壓縮工具也支援解壓縮 tar 檔案。請參閱您的第三方工具文件以獲取更多資訊。
+- 從下載的 tar 檔案中解壓縮安裝程式 jar 檔案。較新版本的 Windows 支援透過 Windows 檔案總管進行解壓縮。此外，大多數第三方壓縮工具也支援解壓縮 tar 檔案。請參閱您的第三方工具文件以取得更多資訊。
 
   解壓縮 tar 檔案時，您可以忽略任何以 `Ignoring unknown extended header keyword` 開頭的警告。
 
@@ -22,7 +22,7 @@
 
 !!! warning "重要"
 
-    強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 `notes.ini`，這可能會與正在運行的 Domino 伺服器發生衝突。
+    強烈建議您在執行安裝程式之前關閉您的 Domino 伺服器。安裝程式會更新 `notes.ini`，這可能會與正在執行的 Domino 伺服器發生衝突。
 
 要進行安裝，請執行以下命令：
 
@@ -58,7 +58,7 @@ java -jar restapiInstall-r14.jar ^
 
     從 v1.0.9 開始，Domino REST API 安裝程式針對 Windows 上 Domino REST API 和 Domino 14.0 之間的問題提供了解決方法。有關更多資訊或如果在安裝過程中收到錯誤，請參閱[為 Domino 14 和 Domino Rest API 建立符號連結](../../../howto/install/symlink.md)。
 
-## 在 Windows Notes 客戶端上安裝 {: #install-on-windows-notes-client}
+## 在 Windows Notes 用戶端上安裝 {: #install-on-windows-notes-client}
 
 要進行安裝，請執行以下命令：
 
@@ -92,13 +92,13 @@ java -jar restapiInstall-r14.jar ^
  - Copy all binary files needed by Domino REST API to that directory.
  - Create `runrestapi.cmd` in the Domino REST API directory.
  -->
-### 客戶端使用的限制 {: #limitations-to-client-use}
+### 用戶端使用的限制 {: #limitations-to-client-use}
 
 --8<-- "limitclientuse.md"
 
-有關更多資訊，請參閱[將 HCL Domino REST API 部署到 HCL Notes Client](../../../howto/install/notesclient.md) 以了解使用 Notes 客戶端所需的額外步驟。
+有關更多資訊，請參閱[將 HCL Domino REST API 部署到 HCL Notes Client](../../../howto/install/notesclient.md) 以了解使用 Notes 用戶端所需的額外步驟。
 
-## 檢查 Domino REST API 是否正在運行 {: #check-that-domino-rest-api-is-running}
+## 檢查 Domino REST API 是否正在執行 {: #check-that-domino-rest-api-is-running}
 
 --8<-- "iskeeprunning.md"
 
@@ -132,12 +132,12 @@ java -jar restapiInstall-r14.jar ^
         - 如果您在命令列上指定了 `-u`，則會移除舊檔案並執行新版本的安裝。
         - 如果您沒有指定 `-u`，系統會詢問您是否要升級。回答 `A <enter>` 繼續移除舊檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案。放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的任何內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。
+    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案。放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的任何內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何設定或使用者檔案，只會儲存其執行環境和函式庫。
 
         - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
         - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-### Windows Notes 客戶端上的安裝說明 {: #installation-explanation-on-windows-notes-client}
+### Windows Notes 用戶端上的安裝說明 {: #installation-explanation-on-windows-notes-client}
 
 以下詳細資訊解釋了安裝 Domino REST API 時會發生什麼。
 

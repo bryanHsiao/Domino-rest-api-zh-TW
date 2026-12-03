@@ -19,7 +19,7 @@
 
 ### 資料格式 {: #data-formats}
 
-在典型的開發週期中，您將從 URL 開始，並將資料格式保留為未指定的 JSON 物件以進行初始迭代。在稍後的迭代中，模式將被詳細指定並鎖定。
+在典型的開發週期中，您將從 URL 開始，並將資料格式保留為未指定的 JSON 物件以進行初始迭代。在稍後的迭代中，schema 將被詳細指定並鎖定。
 
 !!! note
 
@@ -29,7 +29,7 @@
 
 #### 待處理批准 {: #pending-approvals}
 
-模式如下所示。URL（見下文）將返回它們的陣列。
+schema 如下所示。URL（見下文）將傳回它們的陣列。
 
 !!! note
 
@@ -108,7 +108,7 @@
 
 ### URL {: #urls}
 
-對於本教學專案，單個 URL `/approvals`（使用 `GET` 獲取清單，使用 `POST` 進行決定）就足夠了。
+對於本教學專案，單個 URL `/approvals`（使用 `GET` 取得清單，使用 `POST` 進行決定）就足夠了。
 
 ![Get Approvals](../../assets/images/GetApprovals.png){: style="height:80%;width:80%"}
 
@@ -184,7 +184,7 @@
 
 ## 擴充功能 {: #extensions}
 
-[DRAPI 中定義](../../references/openapidefinitions.md#custom-attributes)了幾個擴充功能，可用於進一步改進模式。結果如下所示：
+[DRAPI 中定義](../../references/openapidefinitions.md#custom-attributes)了幾個擴充功能，可用於進一步改進 schema。結果如下所示：
 
 ![Approval Swagger](../../assets/images/ApprovalSwagger.png){: style="height:80%;width:80%"}.
 

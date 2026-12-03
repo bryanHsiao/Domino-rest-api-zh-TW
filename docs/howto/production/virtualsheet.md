@@ -4,7 +4,7 @@
 
 [^1]: Microsoft 和 Microsoft Excel 是 Microsoft Corporation 在美國和/或其他國家的註冊商標或商標。
 
-來自「虛擬」一詞,虛擬試算表並不作為試算表檔案存在於任何地方。它僅在需要時建立並作為試算表檔案返回給使用者。它也不會作為整個試算表檔案儲存回去。相反,Domino REST API 讀取每一行並更新與其各自視圖條目相關聯的每個文件。
+來自「虛擬」一詞,虛擬試算表並不作為試算表檔案存在於任何地方。它僅在需要時建立並作為試算表檔案傳回給使用者。它也不會作為整個試算表檔案儲存回去。相反,Domino REST API 讀取每一行並更新與其各自視圖條目相關聯的每個文件。
 
 虛擬試算表最適合用於使用 Microsoft Excel 檢視列表視圖並執行批量更新。
 
@@ -23,8 +23,8 @@
 
     !!! tip
 
-        - 要從目標架構取得視圖列表,請參閱[列出可用的資料庫視圖](../../references/usingwebui/schemaui.md#list-database-views)。
-        - 您可以隨意設定視圖架構,因為虛擬試算表會遵循已配置的視圖架構。
+        - 要從目標 schema 取得視圖列表,請參閱[列出可用的資料庫視圖](../../references/usingwebui/schemaui.md#list-database-views)。
+        - 您可以隨意設定視圖 schema,因為虛擬試算表會遵循已設定的視圖 schema。
 
 2. 透過遵循[新增模式](../../references/usingwebui/schemaui.md#add-a-mode)的步驟,為視圖公開的每個表單建立 [`vsheet`](../../references/usingdominorestapi/modenames.md#vsheet) 模式。
 

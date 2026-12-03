@@ -178,7 +178,7 @@
         2. 將回應複製到文字編輯器，參考其他 Form schema 加入「Profile」表單與所需欄位。
         3. 使用 `POST setup-v1/schema` 端點更新整個 schema。 
  
-        <span style="color:red">請務必保存一份 `GET setup-v1/schema` 回應的副本，以便需要時還原到先前版本。在未來的版本中，您將可以為資料庫中不存在的表單新增 Form schema，並可用這個方式加入 Profile。</span> 
+        <span style="color:red">請務必儲存一份 `GET setup-v1/schema` 回應的副本，以便需要時還原到先前版本。在未來的版本中，您將可以為資料庫中不存在的表單新增 Form schema，並可用這個方式加入 Profile。</span> 
  
         !!!note
             `GET v1/profiledocument` 端點不再建立設定檔文件。請改用 `POST v1/profiledocument` 端點建立。
@@ -353,9 +353,9 @@
 
     - HCL Domino REST API 現在支援 WebAuthn，使用者可[使用 passkey 登入 **Admin UI**](../howto/install/passkey.md)。
     
-    - 為 scope 導入以最高存取層級控制存取的機制，可控制任何使用該 scope 的人所能擁有的最高存取權。例如，若 scope 的最高存取層級是 Editor 而您是 Manager，API 會以 Editor 身分執行。此功能不會提高使用者的存取層級。既有 scope 的預設值為 Editor。
+    - 為 scope 匯入以最高存取層級控制存取的機制，可控制任何使用該 scope 的人所能擁有的最高存取權。例如，若 scope 的最高存取層級是 Editor 而您是 Manager，API 會以 Editor 身分執行。此功能不會提高使用者的存取層級。既有 scope 的預設值為 Editor。
     
-    - 導入 `$SETUP` scope，可加入需要存取 `$SETUP` 端點的應用程式。如需詳細資訊，請參閱 [Scope](../references/schemacomponents/scopes.md)。
+    - 匯入 `$SETUP` scope，可加入需要存取 `$SETUP` 端點的應用程式。如需詳細資訊，請參閱 [Scope](../references/schemacomponents/scopes.md)。
     
     - `GET v1/lists/{name}` 端點新增 `ftSearchQuery`，可依全文檢索查詢篩選視圖。
     - 使用 `GET v1/lists?columns=true` 端點擷取視圖資訊時，新增欄的多值分隔符號與欄位置。 

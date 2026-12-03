@@ -2,12 +2,12 @@
 
 ## 您將學到什麼 {: #what-youll-learn}
 
-如何運行一個與 Domino REST API 互動的自訂 NodeJS 應用程式。
+如何執行一個與 Domino REST API 互動的自訂 NodeJS 應用程式。
 
 ## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 05 - 建立應用程式](lab-05.md)。
-- 您的 Domino 伺服器必須正在運行。
+- 您的 Domino 伺服器必須正在執行。
 - 您的機器上已安裝 NodeJS。
 - 您擁有網際網路連線。
 
@@ -24,10 +24,10 @@
 
     !!! note
 
-        作為使用者，您必須知道運行 `setup.json` 需要修改哪些欄位。
+        作為使用者，您必須知道執行 `setup.json` 需要修改哪些欄位。
 
-6. 在您的 IDE 終端機中運行 `npm install`。
-7. 運行 `npm start`。您必須啟動瀏覽器進行檢查。
+6. 在您的 IDE 終端機中執行 `npm install`。
+7. 執行 `npm start`。您必須啟動瀏覽器進行檢查。
 
 ## 如何驗證 {: #how-to-verify}
 

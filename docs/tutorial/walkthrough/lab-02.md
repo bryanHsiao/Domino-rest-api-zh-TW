@@ -1,15 +1,15 @@
-# Lab 02 - 快速配置
+# Lab 02 - 快速設定
 
 ## 您將學到什麼 {: #what-youll-learn}
 
 - 如何導航 **Admin UI**。
-- 如何使用 **Admin UI** 配置 "Approval Central" 資料庫。
+- 如何使用 **Admin UI** 設定 "Approval Central" 資料庫。
 - 區分 *schema* 和 *scope*。
 
 ## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 01 - 登入 REST API](lab-01.md)。
-- 您的 Domino 伺服器必須正在運行。
+- 您的 Domino 伺服器必須正在執行。
 - 您已在 Domino 伺服器上部署資料庫 `ApprovalCentral.nsf`。
 
 ## 程序 {: #procedure}
@@ -65,7 +65,7 @@
 - [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
 - 檢查 Swagger UI 以查看新建立的項目。
-- 使用 Postman 使用 `recipe.nsf` 建立第二個快速配置。
+- 使用 Postman 使用 `recipe.nsf` 建立第二個快速設定。
 - 開啟 Domino Designer 檢查資源。
 
     ![Schema in Designer](img/schemaInDesigner.png){: style="height:70%;width:70%"}

@@ -10,7 +10,7 @@
 
 - 取得要測試其存取權限的使用者的階層式或標準名稱。
 - 取得要測試使用者存取權限的資料庫表單的 UNID。
-- 前往 **Admin UI** 中的資料庫表單 **Access Mode** 頁面。有關更多資訊,請參閱[變更表單配置](../../references/usingwebui/schemaui.md#change-form-configuration)。
+- 前往 **Admin UI** 中的資料庫表單 **Access Mode** 頁面。有關更多資訊,請參閱[變更表單設定](../../references/usingwebui/schemaui.md#change-form-configuration)。
 
 ## 程序 {: #procedure}
 

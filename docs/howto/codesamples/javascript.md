@@ -8,11 +8,11 @@
 
     [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) API 可在所有現代瀏覽器中使用。不過在伺服器端 JavaScript 環境(如 NodeJS)中,只有較新的版本才提供此 API,因此請務必查看相關文件。
 
-我們將查看三個可以讓您快速入門的函數。
+接下來查看三個可以讓您快速入門的函式。
 
 ## URL 集合 {: #url-collection}
 
-與其在 JS 函數中散佈 URL,不如使用全域物件將它們抽象化:
+與其在 JS 函式中散佈 URL,不如使用全域物件將它們抽象化:
 
 ```js
 const urls = {
@@ -23,9 +23,9 @@ const urls = {
 
 您需要根據需要調整清單。
 
-## 登入函數 {: #login-function}
+## 登入函式 {: #login-function}
 
-該函數返回 bearer 或拋出錯誤。
+該函式傳回 bearer 或拋出錯誤。
 
 ```js
 const login = async (user, pwd) => {
@@ -51,7 +51,7 @@ const login = async (user, pwd) => {
 
 ## 呼叫 API {: #calling-an-api}
 
-在此範例中,您呼叫查詢端點並在成功時返回 JSON。
+在此範例中,您呼叫查詢端點並在成功時傳回 JSON。
 
 ```js
 const loadApprovals = async (bearer, status) => {
@@ -89,24 +89,24 @@ const loadApprovals = async (bearer, status) => {
 
 ## 處理清單結果 {: #processing-list-results}
 
-Domino REST API 對任何返回陣列的內容使用分塊返回([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1)),因此可能返回大量資料。我們不使用 `await response.json()`,而是使用 [HTTP Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)。瀏覽器在原生程式碼中實作該 API 以實現快速處理。fetch 請求返回一個[可讀流](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),可以使用 [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)(既可讀又可寫的流)進行處理,然後由[可寫流](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)使用。涉及幾個步驟:
+Domino REST API 對任何傳回陣列的內容使用分塊傳回([RFC9112](https://tools.ietf.org/html/rfc9112#section-7.1)),因此可能傳回大量資料。不使用 `await response.json()`,而是使用 [HTTP Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)。瀏覽器在原生程式碼中實作該 API 以實現快速處理。fetch 請求傳回一個[可讀流](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),可以使用 [TransformStream](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)(既可讀又可寫的流)進行處理,然後由[可寫流](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)使用。涉及幾個步驟:
 
 ![Stream Steps](../../assets/images/StreamSteps.jpg)
 
-所有這些步驟都使用 `pipeThrough` 方法呼叫綁定在一起。讓我們逐步查看:
+所有這些步驟都使用 `pipeThrough` 方法呼叫繫結在一起。以下逐步查看:
 
 ### 位元組到字串 {: #byte-to-string}
 
-第一部分「**Byte to String**」是使用 [`TextDecoderStream`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream) 內建的。結果,我們得到一個字元流,現在我們將其切成部分。
+第一部分「**Byte to String**」是使用 [`TextDecoderStream`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream) 內建的。結果,您得到一個字元流,現在將其切成部分。
 
 ### 字串到行 {: #string-to-lines}
 
-字串到行是我們的第一個 [`TransformStream`](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)。實例需要實作兩個方法:
+字串到行是您的第一個 [`TransformStream`](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream)。實例需要實作兩個方法:
 
 - `transform(incoming, controller)` 讀取傳入資料並最終呼叫控制器的 `enqueue(output)` 方法 0:n 次
 - `flush(controller)` 呼叫以進行清理
 
-在我們的情況下,傳入的字元流被切成行。
+在此情況下,傳入的字元流被切成行。
 
 ```js
 /* Chops arriving chunks along new lines,
@@ -130,7 +130,7 @@ const splitStream = () => {
 
 ### 字串到 JSON {: #string-to-json}
 
-我們切掉前導 `[` 和尾隨 `]` 並使用 `JSON.parse()`。在生產程式碼中,您可以將解析打包在 try/catch 區塊中。
+您切掉前導 `[` 和尾隨 `]` 並使用 `JSON.parse()`。在生產程式碼中,您可以將解析打包在 try/catch 區塊中。
 
 ```js
 /* Parses JSON if row looks like JSON (with eventual comma at end of line) */
@@ -150,7 +150,7 @@ const parseJSON = () => {
 
 ### JSON 到 HTML {: #json-to-html}
 
-這在很大程度上取決於您的預期輸出,表格、卡片、圖形等。對於我們的範例,我們建立表格行。您可以使用更複雜的方法,使用參數來驅動表格形狀,您的 JS 技能將有所幫助。
+這在很大程度上取決於您的預期輸出,表格、卡片、圖形等。對於此範例,您建立表格行。您可以使用更複雜的方法,使用參數來驅動表格形狀,您的 JS 技能將有所幫助。
 
 ```js
 const rowMaker = () => {
@@ -174,7 +174,7 @@ const rowMaker = () => {
 
 ### 更新 UI {: #update-the-ui}
 
-我們使用 [`WritableStream`](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream) 來更新 UI。
+您可以使用 [`WritableStream`](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream) 來更新 UI。
 
 ```js
 const updateUI = (parent) => {
@@ -188,7 +188,7 @@ const updateUI = (parent) => {
 
 ### 將所有內容組合在一起 {: #putting-it-all-together}
 
-有了物件實例,我們可以依照[這篇文章](https://wissel.net/blog/2023/07/handle-http-chunked-responses.html)將管道粘在一起以執行流程。
+有了物件實例,您可以依照[這篇文章](https://wissel.net/blog/2023/07/handle-http-chunked-responses.html)將管道粘在一起以執行流程。
 
 ```js
 const insertPoint = document.getElementById('resultTableBody');
@@ -211,4 +211,4 @@ await httpResponse.body
     一種常見的方法是使用[本地儲存](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage),這也需要[小心](https://auth0.com/docs/secure/security-guidance/data-security/token-storage)處理。
 
 - 加強您的 [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP),並且**只**使用 HTTP**S**。
-- 除了提取 bearer 之外,您還可以獲取到期時間並建立一個函數,在進行呼叫之前首先驗證令牌的生命週期。
+- 除了提取 bearer 之外,您還可以取得到期時間並建立一個函式,在進行呼叫之前首先驗證權杖的生命週期。

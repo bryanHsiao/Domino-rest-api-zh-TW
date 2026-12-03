@@ -2,7 +2,7 @@
 
 ## 關於此任務 {: #about-this-task}
 
-API 使用 JWT Bearer 令牌進行驗證,但由於存取令牌來自不同的令牌伺服器,因此需要變更令牌的驗證。 
+API 使用 JWT Bearer 權杖進行驗證,但由於存取權杖來自不同的權杖伺服器,因此需要變更權杖的驗證。 
 
 本指南將引導您在多台 Domino 伺服器上設定 Domino REST API,使其使用相同的 JWT 金鑰。
 
@@ -13,7 +13,7 @@ API 使用 JWT Bearer 令牌進行驗證,但由於存取令牌來自不同的令
 !!! note
 
     - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
-    - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
+    - **Management console** 的憑證不是由設定的 IdP 管理,而是從[功能帳戶的設定](../../references/functionalUsers.md)衍生的。
 
 ## 程序 {: #procedure}
 
@@ -34,4 +34,4 @@ API 使用 JWT Bearer 令牌進行驗證,但由於存取令牌來自不同的令
 
 4. 將這 4 個檔案複製到您的其他 Domino 伺服器的 `keepconfig.d` 目錄中。
 
-5. 在所有伺服器上重新啟動 Domino REST API 以套用新配置。這些伺服器現在共享相同的 JWT 金鑰。
+5. 在所有伺服器上重新啟動 Domino REST API 以套用新設定。這些伺服器現在共享相同的 JWT 金鑰。

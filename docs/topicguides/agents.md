@@ -59,7 +59,7 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 - **HTTPS** 設定為 "ON"。
 - **SERVER_PORT** 設定為 "443"。
 - **QUERY_STRING** 設定為 "openagent"
-- **REQUEST_CONTENT** 設定為有效負載中的任何其他內容。
+- **REQUEST_CONTENT** 設定為 payload 中的任何其他內容。
 
 ### **POST: /run/agentWithContext**
 
@@ -67,7 +67,7 @@ One of the differentiators for Domino compared to some other NoSQL databases is 
 
     當前版本可能不支援。
 
-這用於即時執行代理程式,傳遞要用作上下文的文件的 `unid` 和用於生成代理程式回應的 `returnMode`。如果未指定 `returnMode` 或不存在,則返回預設的 `{"agentResponse":"done"}` 回應。
+這用於即時執行代理程式,傳遞要用作上下文的文件的 `unid` 和用於生成代理程式回應的 `returnMode`。如果未指定 `returnMode` 或不存在,則傳回預設的 `{"agentResponse":"done"}` 回應。
 
 !!! note
 
@@ -120,6 +120,6 @@ Domino REST API 仍然可以在代理程式執行或排隊時停止。在這種�
 
 ## 觸發器 {: #triggers}
 
-某些觸發器（如選定的文件或程式化集合,如 `unprocessedDocuments`）僅在 Notes 客戶端中有意義。其他觸發器（如 "Before Mail Arrives"）僅在伺服器排程的上下文中有意義。如果您嘗試從 Notes 客戶端上下文之外執行代理程式,用於與 Notes 客戶端互動的 LotusScript UI 類別將導致代理程式出錯。
+某些觸發器（如選定的文件或程式化集合,如 `unprocessedDocuments`）僅在 Notes 用戶端中有意義。其他觸發器（如 "Before Mail Arrives"）僅在伺服器排程的上下文中有意義。如果您嘗試從 Notes 用戶端上下文之外執行代理程式,用於與 Notes 用戶端互動的 LotusScript UI 類別將導致代理程式出錯。
 
-為了進一步澄清,開發人員可以使用 `/design/agents?dataSource=` 端點來獲取有關代理程式屬性的完整資訊。**@validForKeep** 屬性將確認代理程式是否可以從 Domino REST API 使用。***這（目前）不會內省 LotusScript 以檢查 NotesUI 類別。它僅使用觸發器來識別無法從 Notes 客戶端外部呼叫的代理程式。***
+為了進一步澄清,開發人員可以使用 `/design/agents?dataSource=` 端點來取得有關代理程式屬性的完整資訊。**@validForKeep** 屬性將確認代理程式是否可以從 Domino REST API 使用。***這（目前）不會內省 LotusScript 以檢查 NotesUI 類別。它僅使用觸發器來識別無法從 Notes 用戶端外部呼叫的代理程式。***

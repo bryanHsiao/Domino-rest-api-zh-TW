@@ -1,12 +1,12 @@
 # OpenAPI 定義和規範
 
-Domino REST API 由多個 OpenAPI 3.0.2 規範驅動。每個 Domino 伺服器都根據其配置顯示規範。此外,每個配置的資料庫存取(稱為範圍)都可在您的伺服器上使用。
+Domino REST API 由多個 OpenAPI 3.0.2 規範驅動。每個 Domino 伺服器都根據其設定顯示規範。此外,每個設定的資料庫存取(稱為 scope)都可在您的伺服器上使用。
 
 以下定義作為參考和指南,因此您可以在未安裝 API 的情況下了解 API。
 
 !!! info "API 定義是個別的"
 
-    根據您的伺服器配置,並非所有端點都將處於活動狀態。自訂存取定義在此處不可見
+    根據您的伺服器設定,並非所有端點都將處於活動狀態。自訂存取定義在此處不可見
 
 ## Basis
 
@@ -30,7 +30,7 @@ Domino REST API 的主要 API。它允許存取文件、視圖、資料夾和代
 
 ## Setup
 
-setup API 提供端點來配置對資料庫的存取。您可以指定在 REST API 中提供哪些文件、視圖、資料夾、代理程式和項目。需要對資料庫的設計者存取權限和 `LocalKeepAdmins` 成員資格。
+setup API 提供端點來設定對資料庫的存取。您可以指定在 REST API 中提供哪些文件、視圖、資料夾、代理程式和項目。需要對資料庫的設計者存取權限和 `LocalKeepAdmins` 成員資格。
 
 [使用 ReDoc 檢視器探索 setup API](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.setup.json)
 
@@ -94,14 +94,14 @@ PIM 代表「個人資訊管理」,包括對郵件、日曆、聯絡人、待辦
 
     DXL Extension APIs 為實驗性功能,尚未支援在生產環境中使用。
 
-**DXL Extension APIs** 透過基於 DXL 的操作,以程式設計方式存取 Domino 設計元素,從而擴展 Domino 的設計管理功能。
+**DXL Extension APIs** 透過基於 DXL 的操作,以程式設計方式存取 Domino 設計元素,從而擴充 Domino 的設計管理功能。
 
 [開啟 `openapi.dxlext.json` 檔案](../assets/downloads/openapi.dxlext.json)
 
-## OpenAPI 擴展 {: #openapi-extensions}
+## OpenAPI 擴充 {: #openapi-extensions}
 
-OpenAPI 規範是可擴展的,一方面您可以定義超出[預設類型](https://spec.openapis.org/oas/v3.0.3#schema-object)的新資料類型,另一方面您可以引入以 `x-` 為前綴的新方法屬性。
-我們新增了以下資料類型:
+OpenAPI 規範是可擴充的,一方面您可以定義超出[預設類型](https://spec.openapis.org/oas/v3.0.3#schema-object)的新資料類型,另一方面您可以引入以 `x-` 為前綴的新方法屬性。
+新增了以下資料類型:
 
 - Names : 從/到 Domino names 項目轉換
 - Authors: 從/到 Domino authors 項目轉換
@@ -115,5 +115,5 @@ OpenAPI 規範是可擴展的,一方面您可以定義超出[預設類型](https
 | x-keep-version | number | 自哪個 API 版本起處於活動狀態,由 `config.json` 管理 |
 | x-keep-nofly | enum (SERVER,CLIENT,EOS) | 在哪種模式 client、server、light 中此功能不可用 |
 | x-preview | boolean | 端點是否僅作為預覽版可用 |
-| x-keep-scope | string | ANY, $SETUP &rarr; 端點的範圍要求 |
+| x-keep-scope | string | ANY, $SETUP &rarr; 端點的 scope 要求 |
 | x-content-disposition | string | 指定內容使用(附件 vs. 內嵌) |

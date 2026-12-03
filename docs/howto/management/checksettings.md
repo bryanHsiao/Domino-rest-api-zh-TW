@@ -13,7 +13,7 @@
 !!! note
 
     - 確保 **Management console** 是安全的。有關更多資訊,請參閱[功能帳戶](../../references/functionalUsers.md)。
-    - **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
+    - **Management console** 的憑證不是由設定的 IdP 管理,而是從[功能帳戶的設定](../../references/functionalUsers.md)衍生的。
 
 ## 程序 {: #procedure}
 
@@ -25,6 +25,6 @@
 
     ![Management console](../../assets/images/mngmntconsole.png)
 
-    **Management console** 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
+    **Management console** 的憑證不是由設定的 IdP 管理,而是從[功能帳戶的設定](../../references/functionalUsers.md)衍生的。
 
 2. 點擊 **Config**。config 標籤開啟,以 JSON 格式顯示 Domino REST API 設定。

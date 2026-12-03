@@ -4,15 +4,15 @@
 
 本教學將引導您使用 Swagger UI 來視覺化並與 Domino REST API 端點進行互動。
 
-Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源組件，並打包成 [WebJar](https://www.webjars.org) 以渲染構成 Domino REST API 的定義集合。它使您能夠在沒有任何實際實作邏輯的情況下視覺化並與 API 進行互動。這些 API 是從 [OpenAPI 規範](https://swagger.io/specification/) 自動生成的，視覺化的文檔使得在後續階段實作後端程式碼變得更加容易。
+Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源元件，並打包成 [WebJar](https://www.webjars.org) 以呈現構成 Domino REST API 的定義集合。它使您能夠在沒有任何實際實作邏輯的情況下視覺化並與 API 進行互動。這些 API 是從 [OpenAPI 規範](https://swagger.io/specification/) 自動生成的，視覺化的文件使得在後續階段實作後端程式碼變得更加容易。
 
 ## 開始之前 {: #before-you-begin}
 
 您已經：
 
-- 使用 `Demo.nsf` 資料庫建立了一個架構 (schema)。
-- 啟用了所建立架構的資料庫表單和視圖。
-- 建立了一個範圍 (scope)。
+- 使用 `Demo.nsf` 資料庫建立了一個 schema。
+- 啟用了所建立 schema 的資料庫表單和視圖。
+- 建立了一個 scope。
 
 更多資訊，請參閱 [使用 Admin UI](../tutorial/adminui.md)。
 
@@ -63,7 +63,7 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
      ![Data Document](../assets/images/data.png){: style="height:80%;width:80%"}
 
-2. 確保為 **dataSource** 參數提供的範圍名稱與您為架構建立的範圍名稱相同。
+2. 確保為 **dataSource** 參數提供的 scope 名稱與您為 schema 建立的 scope 名稱相同。
 
 3. 在 **Request body** 中，輸入所有必填欄位值如下所示，然後點擊 **Execute**。
 
@@ -85,9 +85,9 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 ## 列出視圖 {: #list-views}
 
 1. 前往並展開 **data**，然後前往並展開 **GET /lists** 端點。
-2. 在 **dataSource** 中，輸入範圍名稱，然後點擊 **Execute**。
+2. 在 **dataSource** 中，輸入 scope 名稱，然後點擊 **Execute**。
 
-      確保您輸入的範圍名稱與您為架構建立的範圍名稱相同。
+      確保您輸入的 scope 名稱與您為 schema 建立的 scope 名稱相同。
 
       ![SwaggerAPIViews](../assets/images/ApiSwaggerViews.png){: style="height:80%;width:80%"}
 
@@ -115,9 +115,9 @@ Swagger UI 是一個由 [SmartBear](https://swagger.io) 支援和維護的開源
 
          ![SwaggerAPIDatabase](../assets/images/ApiSwaggerDatabase.png){: style="height:80%;width:80%"}
 
-3. 檢視底部的架構 (schemas)。如果您尚未在表單上指定讀取/寫入欄位，您將看到 genericFormResponse/genericFormRequest。如果您已指定讀取或寫入欄位，您將看到 `formName-modeName Responses`/`formName-modeName Requests` 的架構。
+3. 檢視底部的 schema。如果您尚未在表單上指定讀取/寫入欄位，您將看到 genericFormResponse/genericFormRequest。如果您已指定讀取或寫入欄位，您將看到 `formName-modeName Responses`/`formName-modeName Requests` 的 schema。
 
-      在以下範例圖片中，已指定讀取或寫入欄位，因此您可以看到 `formName-modeName Responses`/`formName-modeName Requests` 的架構。其中，`formName` 是 *Customer*，`modeName` 是 *default* 和 *odata*。
+      在以下範例圖片中，已指定讀取或寫入欄位，因此您可以看到 `formName-modeName Responses`/`formName-modeName Requests` 的 schema。其中，`formName` 是 *Customer*，`modeName` 是 *default* 和 *odata*。
 
       ![SwaggerAPIDatabase](../assets/images/drapidb2.png){: style="height:80%;width:80%"}
 

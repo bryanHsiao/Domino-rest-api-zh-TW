@@ -1,6 +1,6 @@
 # 啟用資料庫
 
-Domino REST API 預設不會將任何資料庫公開給 HTTP(S)。為 REST 存取啟用資料庫首先需要一些配置:
+Domino REST API 預設不會將任何資料庫公開給 HTTP(S)。為 REST 存取啟用資料庫首先需要一些設定:
 
 ![From DB to schema to scope](../../assets/images/KeepAPISteps.png)
 
@@ -14,7 +14,7 @@ Domino REST API 預設不會將任何資料庫公開給 HTTP(S)。為 REST 存�
 
     勇敢的開發人員可以使用 Domino designer 來建立或更新 schema。如果您手動修改 schema,請確保重新整理 schema 快取,詳細資訊請參閱 [**Domino REST API task**](../../references/usingdominorestapi/restapitask.md#domino-rest-api-task-commands)。
 
-2. **將 schema 連結到 scope** scope 配置儲存在 `KeepConfig.nsf` 資料庫中。`scope` 和 `schema` 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 `dataSource` 的值。您可以使用 API 或 **Admin UI** 建立 scope。
+2. **將 schema 連結到 scope** scope 設定儲存在 `KeepConfig.nsf` 資料庫中。`scope` 和 `schema` 的這種分離意味著多個 scope 可以連結到單個 schema。執行所有 CRUD 操作時使用 scope 名稱,它是查詢參數 `dataSource` 的值。您可以使用 API 或 **Admin UI** 建立 scope。
 
 3. 可選 **建立 OAuth 應用程式** 當您使用 Domino REST API 作為您的 IdP 時,您可以建立一個或多個可以存取一個或多個已定義 scope 的 OAuth 應用程式。
 
@@ -26,7 +26,7 @@ schema 定義了可以透過 Domino REST API 存取哪些視圖、資料夾、�
 
 ![From DB to schema to scope](../../assets/images/KeepSchemaToApp.png)
 
-雖然 **Admin UI** 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 客戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。
+雖然 **Admin UI** 有助於從現有表單生成 Domino REST API schema,但在技術上不需要表單存在,除了在 Notes 用戶端中也能開啟 Notes 文件的可能性。建立這樣的 Schema 需要直接 post 到 API。
 
 ## Schema 元件 {: #schema-components}
 
@@ -95,7 +95,7 @@ form 陣列具有包含 2 個元素的 Form 項目:
 
 ## Domino REST API Fields
 
-我們遵循 [JSON schema](https://json-schema.org) 提出的想法,目的是在某個時間點支援那裡可用的大部分約束。
+遵循 [JSON schema](https://json-schema.org) 提出的想法,目的是在某個時間點支援那裡可用的大部分約束。
 
 ![Domino REST API Fields](../../assets/images/SchemaKeepFields.png)
 
@@ -113,7 +113,7 @@ form 陣列具有包含 2 個元素的 Form 項目:
 
 ## FieldGroups
 
-典型的 Notes 結構是包含一組多值欄位的文件,其中具有相同索引位置的值形成記錄。在 REST API 上,這是一個奇怪的結構。文件可能會像這樣返回:
+典型的 Notes 結構是包含一組多值欄位的文件,其中具有相同索引位置的值形成記錄。在 REST API 上,這是一個奇怪的結構。文件可能會像這樣傳回:
 
 ![Domino REST API Fields](../../assets/images/SampleJsonNoFieldGroup.png)
 
@@ -130,7 +130,7 @@ form 陣列具有包含 2 個元素的 Form 項目:
 @endjson
 -->
 
-透過將欄位 `Name`、`age` 和 `fruit` 指定 **fieldGroup** `LostBoys`,Domino REST API 會將它們呈現為 JSON 物件中的記錄。我們選擇物件以簡化處理和定址,因為陣列可能無法保證順序。結果如下所示:
+透過將欄位 `Name`、`age` 和 `fruit` 指定 **fieldGroup** `LostBoys`,Domino REST API 會將它們呈現為 JSON 物件中的記錄。選擇物件是為了簡化處理和定址,因為陣列可能無法保證順序。結果如下所示:
 
 ![Domino REST API Fields](../../assets/images/SampleJsonFieldGroup.png)
 
@@ -158,7 +158,7 @@ form 陣列具有包含 2 個元素的 Form 項目:
 
 ### Form aliases
 
-form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 配置。**Admin UI** 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束
+form aliases 物件允許指定 form 項目中的其他值以映射到 schema 中的 form 設定。**Admin UI** 將使用從資料庫設計中提取的 form alias 資訊,但 API 不受這些設定的約束
 
 ### 範例 Schema {: #sample-schema}
 
@@ -175,7 +175,7 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
 
 <!-- prettier-ignore -->
 !!! note
-    以下範例需要 `bearer` 令牌,該令牌在 `/api/v1/auth` api 的回應中返回。將以下範例中的 `$Bearer` 替換為該 `bearer` 令牌。
+    以下範例需要 `bearer` 權杖,該權杖在 `/api/v1/auth` api 的回應中傳回。將以下範例中的 `$Bearer` 替換為該 `bearer` 權杖。
 
 ### 新增資料庫 schema {: #add-a-database-schema}
 
@@ -614,13 +614,13 @@ form aliases 物件允許指定 form 項目中的其他值以映射到 schema �
 
 <!-- prettier-ignore -->
 !!! tip "文件 UniversalID (unid)"
-    此 API 需要文件的 UniversalID (`unid`)。`unid` 在 API 的回應中返回,例如建立文件(來自前面的範例)以及從視圖檢索的文件清單(也來自前面的範例)。
+    此 API 需要文件的 UniversalID (`unid`)。`unid` 在 API 的回應中傳回,例如建立文件(來自前面的範例)以及從視圖檢索的文件清單(也來自前面的範例)。
 
 ![RetrieveDoc](../../assets/images/retrievedoc.png)
 
 <!-- prettier-ignore -->
 !!! tip "Postman 變數"
-    在上圖中,`{{UNID_0}}` 是一個 Postman 環境變數,如果您執行了 `Create Document` Postman 測試,它會自動建立。這是我們提供的 Postman 集合中內建的功能。
+    在上圖中,`{{UNID_0}}` 是一個 Postman 環境變數,如果您執行了 `Create Document` Postman 測試,它會自動建立。這是所提供的 Postman 集合中內建的功能。
     如果您不使用 Postman,請將其替換為您想要檢索的文件的 `unid`。
 
 ???note "cURL 程式碼片段"

@@ -190,7 +190,7 @@ java -jar restapiInstall.jar \
 
 !!! note
 
-    有關與客戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Mac 上安裝](../../tutorial/installconfig/install/mac.md)。
+    有關與用戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Mac 上安裝](../../tutorial/installconfig/install/mac.md)。
 
 ### Windows
 
@@ -230,4 +230,4 @@ java -jar restapiInstall.jar \
 
 !!! note
 
-    有關與客戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Windows 上安裝](../../tutorial/installconfig/install/win.md)。
+    有關與用戶端使用相關的安裝支援和限制的更多資訊,請參閱[在 Windows 上安裝](../../tutorial/installconfig/install/win.md)。

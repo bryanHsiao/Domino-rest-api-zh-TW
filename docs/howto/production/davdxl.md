@@ -24,7 +24,7 @@
 
 !!! warning "重要"
 
-    CalDAV、CardDAV 和 DXL 擴充 API 屬於**實驗性功能，未獲正式支援**。CalDAV 和 CardDAV 擴充 API 僅以 Mozilla Thunderbird 郵件客戶端測試過，因此僅限於 Mozilla Thunderbird 客戶端整合的問題可獲得一定程度的支援。請透過 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}與我們聯繫。
+    CalDAV、CardDAV 和 DXL 擴充 API 屬於**實驗性功能，未獲正式支援**。CalDAV 和 CardDAV 擴充 API 僅以 Mozilla Thunderbird 郵件用戶端測試過，因此僅限於 Mozilla Thunderbird 用戶端整合的問題可獲得一定程度的支援。請透過 [OpenNTF Discord 頻道](https://discord.com/invite/jmRHpDRnH4 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}聯繫。
 
 ## 程序 {: #procedure}
 

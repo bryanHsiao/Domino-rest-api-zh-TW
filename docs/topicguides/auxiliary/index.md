@@ -9,7 +9,7 @@ hide:
 
 ## [身分提供者 (IdP)](idp.md) {: #identity-provider-idp}
 
-Domino REST API 具有雙重功能。它可以作為您自己的 [OIDC](../../references/security/authentication.md#oidc) 相容身分提供者,也可以配置為接受來自外部身分提供者的驗證,例如 [Keycloak](../../howto/IdP/configuringKeycloak.md)、Okta 或 [Microsoft Entra ID](../../howto/IdP/configuringAD.md)(以前稱為 Azure Active Directory)。
+Domino REST API 具有雙重功能。它可以作為您自己的 [OIDC](../../references/security/authentication.md#oidc) 相容身分提供者,也可以設定為接受來自外部身分提供者的驗證,例如 [Keycloak](../../howto/IdP/configuringKeycloak.md)、Okta 或 [Microsoft Entra ID](../../howto/IdP/configuringAD.md)(以前稱為 Azure Active Directory)。
 
 ## [webDAV](webdav.md)
 

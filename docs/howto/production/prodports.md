@@ -1,19 +1,19 @@
-# 在生產環境中配置端口
+# 在生產環境中設定連接埠
 
-Domino REST API 使用具有不同用途的端口。每個端口都有預設的端口號。例如,主 API 端口的預設端口號為 8880,Prometheus 指標端口的預設端口號為 8890。
+Domino REST API 使用具有不同用途的連接埠。每個連接埠都有預設的連接埠號。例如,主 API 連接埠的預設連接埠號為 8880,Prometheus 指標連接埠的預設連接埠號為 8890。
 
 ## 關於此任務 {: #about-this-task}
 
-本程序將引導您如何建立新的配置設定來變更端口的預設端口號。
+本程序將引導您如何建立新的設定來變更連接埠的預設連接埠號。
 
 ## 開始之前 {: #before-you-begin}
 
-查看[配置參數](../../references/configuration/parameters.md)以了解在新配置設定中使用的參數和允許的端口號。
+查看[設定參數](../../references/configuration/parameters.md)以了解在新設定中使用的參數和允許的連接埠號。
 
 ## 程序 {: #procedure}
 
 1. 使用文字編輯器建立 JSON 檔案。
-2. 將 JSON 物件新增到 JSON 檔案中。JSON 物件包含對應於要配置的端口的參數和新端口號。
+2. 將 JSON 物件新增到 JSON 檔案中。JSON 物件包含對應於要設定的連接埠的參數和新連接埠號。
 
     例如:
 
@@ -26,18 +26,18 @@ Domino REST API 使用具有不同用途的端口。每個端口都有預設的�
     }
     ```
 
-    範例 JSON 物件會變更以下端口號:
+    範例 JSON 物件會變更以下連接埠號:
 
-    - 主 API 端口:從 8880(預設)變更為 8857
-    - 管理控制台端口:從 8889(預設)變更為 9000
-    - Prometheus 指標端口:從 8890(預設)變更為 8877
-    - 健康檢查端口:從 8890(預設)變更為 8865
+    - 主 API 連接埠:從 8880(預設)變更為 8857
+    - 管理控制台連接埠:從 8889(預設)變更為 9000
+    - Prometheus 指標連接埠:從 8890(預設)變更為 8877
+    - 健康檢查連接埠:從 8890(預設)變更為 8865
 
 3. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
     !!! tip
 
-        為 JSON 檔案使用能夠顯示其用途的檔案名稱。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
+        為 JSON 檔案使用能夠顯示其用途的檔案名稱。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
 4. 在所有伺服器上重新啟動 Domino REST API。
 

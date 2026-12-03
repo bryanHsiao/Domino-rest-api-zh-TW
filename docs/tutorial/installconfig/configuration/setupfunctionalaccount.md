@@ -99,7 +99,7 @@
     | CN | **可選** - X500 格式的通用名稱。定義後，該名稱僅用於顯示。您仍然需要使用 JSON key 作為使用者名稱登入。 |
     | secret | 您[產生](setupfunctionalaccount.md#generate-salted-password)的加鹽和加密密碼。|
 
-3. 使用此新配置在所有伺服器上重新啟動 Domino REST API。
+3. 使用此新設定在所有伺服器上重新啟動 Domino REST API。
 
 ## 預期輸出 {: #expected-output}
 
@@ -131,10 +131,10 @@
     }
   ```
 
-根據範例，您可以使用使用者名稱 *Doctor Notes* 登入 **Management console** (Port 8889)，使用使用者名稱 *metrics* 登入指標端點 (Port 8890)，並使用使用者名稱 *John Doe* 登入健康檢查 (Port 8886)。您必須使用與您為每個使用者名稱配置的加鹽密碼相對應的密碼。
+根據範例，您可以使用使用者名稱 *Doctor Notes* 登入 **Management console** (Port 8889)，使用使用者名稱 *metrics* 登入指標端點 (Port 8890)，並使用使用者名稱 *John Doe* 登入健康檢查 (Port 8886)。您必須使用與您為每個使用者名稱設定的加鹽密碼相對應的密碼。
 
 有關更多資訊，請參閱[功能帳戶](../../../references/functionalUsers.md)。
 
 ## 下一步 {: #next-step}
 
-前往[配置 JWT](jwtconfig.md)。
+前往[設定 JWT](jwtconfig.md)。

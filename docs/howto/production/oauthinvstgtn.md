@@ -2,7 +2,7 @@
 
 ## 關於此任務 {: #about-this-task}
 
-引導您使用 [Bruno](../../references/usertools.md) 進行 OAuth 身份驗證以使用 Domino REST API。
+引導您使用 [Bruno](../../references/usertools.md) 進行 OAuth 身分驗證以使用 Domino REST API。
 
 ## 開始之前 {: #before-you-begin}
 
@@ -47,9 +47,9 @@
 
 ![Bruno Post API](../../assets/images/bruno6.png)
 
-### 取得範圍 {: #get-the-scopes}
+### 取得 scope {: #get-the-scopes}
 
-使用以下 API 取得範圍。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
+使用以下 API 取得 scope。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get scope API](../../assets/images/bruno7.png)
 
@@ -65,13 +65,13 @@
 
 ![Bruno get app API](../../assets/images/bruno11.png)
 
-### 重設客戶端密鑰 {: #reset-client-secret}
+### 重設用戶端金鑰 {: #reset-client-secret}
 
-使用以下 API 重設客戶端密鑰。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Params** 標籤中新增參數,在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
+使用以下 API 重設用戶端金鑰。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Params** 標籤中新增參數,在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 !!! warning "重要!"
 
-    重設客戶端密鑰時要格外小心。您必須在使用它的任何地方更新它。否則,您將無法建立與應用程式的連線。此外,請務必記下您將使用的客戶端密鑰。
+    重設用戶端金鑰時要格外小心。您必須在使用它的任何地方更新它。否則,您將無法建立與應用程式的連線。此外,請務必記下您將使用的用戶端金鑰。
 
 ![Bruno reset client secret API](../../assets/images/bruno12.png)
 
@@ -137,7 +137,7 @@
 
 ### 檢查存取權杖是否有效 {: #check-if-access-token-works}
 
-使用以下 API 取得範圍以檢查存取權杖是否有效。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
+使用以下 API 取得 scope以檢查存取權杖是否有效。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get scope to check access token API](../../assets/images/bruno33.png)
 
@@ -155,7 +155,7 @@
 
 ### 檢查重新整理權杖是否有效 {: #check-if-the-refresh-token-works}
 
-使用以下 API 取得範圍以檢查重新整理權杖是否有效。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
+使用以下 API 取得 scope以檢查重新整理權杖是否有效。確保在 **Headers** 標籤中新增所需的詳細資訊,並在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
 ![Bruno get scope to check access token API](../../assets/images/bruno33.png)
 

@@ -2,35 +2,35 @@
 
 ## 關於此任務 {: #about-this-task}
 
-本任務說明如何配置外部身分提供者(IdP),用於登入 Office Round Trip Experience。
+本任務說明如何設定外部身分提供者(IdP),用於登入 Office Round Trip Experience。
 
-## 客戶端 ID {: #cliend-ids}
+## 用戶端 ID {: #cliend-ids}
 
-透過 OpenID Connect(OIDC)或 OIDC-idpcat 為 HCL Domino 與 Domino REST API 配置外部身分提供者時,您必須指定客戶端 ID。預設建議使用 Domino 作為 Domino REST API 伺服器的客戶端 ID。不過,視您組織的配置而定,您的身分提供者管理員可能會要求使用不同的值。
+透過 OpenID Connect(OIDC)或 OIDC-idpcat 為 HCL Domino 與 Domino REST API 設定外部身分提供者時,您必須指定用戶端 ID。預設建議使用 Domino 作為 Domino REST API 伺服器的用戶端 ID。不過,視您組織的設定而定,您的身分提供者管理員可能會要求使用不同的值。
 
-要支援 Office Forms Based Authentication,需要另一個客戶端 ID。為此,您需要在外部 IdP 中配置另一個客戶端。客戶端 ID 的值可以由您指定,也可能取決於您組織的 IdP 配置。
+要支援 Office Forms Based Authentication,需要另一個用戶端 ID。為此,您需要在外部 IdP 中設定另一個用戶端。用戶端 ID 的值可以由您指定,也可能取決於您組織的 IdP 設定。
 
 <!--8<-- "onclientids.md"-->
 
 ## 開始之前 {: #before-you-begin}
 
-如果您打算使用 Microsoft Entra ID 作為外部身分提供者(IdP),請確保您已在 Azure 入口網站中註冊供 Domino REST API 伺服器使用的應用程式。相關說明請參閱[將 Microsoft Entra ID 配置為 IdP](../IdP/configuringAD.md)。
+如果您打算使用 Microsoft Entra ID 作為外部身分提供者(IdP),請確保您已在 Azure 入口網站中註冊供 Domino REST API 伺服器使用的應用程式。相關說明請參閱[將 Microsoft Entra ID 設定為 IdP](../IdP/configuringAD.md)。
 
 ## 設定外部 IdP {: #set-up-an-external-idp}
 
-配置您選擇的外部 IdP。有關更多資訊,請參閱[配置外部 IdP](../IdP/index.md)。
+設定您選擇的外部 IdP。有關更多資訊,請參閱[設定外部 IdP](../IdP/index.md)。
 
 !!! warning "重要"
 
-    配置外部 IdP 時,請確保將 `{{origin}}/api/webdav-v1/login/callback` 設定為您的重新導向 URI 之一。
+    設定外部 IdP 時,請確保將 `{{origin}}/api/webdav-v1/login/callback` 設定為您的重新導向 URI 之一。
 
 ### 將 Microsoft Entra ID 設定為 Office Forms Based Authentication 的外部 IdP {: #setup-microsoft-entra-id-as-external-idp-for-office-forms-based-authentication}
 
 !!! note
 
-    將 Microsoft Entra ID 配置為外部身分提供者(IdP)時,您必須指定客戶端 ID。此值必須與您在 Microsoft Entra ID 中配置的客戶端應用程式的應用程式(客戶端)ID 相符。
+    將 Microsoft Entra ID 設定為外部身分提供者(IdP)時,您必須指定用戶端 ID。此值必須與您在 Microsoft Entra ID 中設定的用戶端應用程式的應用程式(用戶端)ID 相符。
 
-    此處所述的客戶端 ID 僅適用於 Office Forms Based Authentication。要支援 Domino REST API 伺服器,需要另一個客戶端 ID(應用程式註冊)。有關更多資訊,請參閱[將 Microsoft Entra ID 配置為 IdP](configuringAD.md)。
+    此處所述的用戶端 ID 僅適用於 Office Forms Based Authentication。要支援 Domino REST API 伺服器,需要另一個用戶端 ID(應用程式註冊)。有關更多資訊,請參閱[將 Microsoft Entra ID 設定為 IdP](configuringAD.md)。
 
 1. 註冊應用程式。
 
@@ -55,15 +55,15 @@
 
     註冊完成後,您會看到 **Overview** 頁面。記下 **Application (client) ID** 的值。
 
-2. 新增客戶端憑證。
+2. 新增用戶端憑證。
 
     1. 在 **Manage** 下,選擇 **Certificates &amp; secrets** &rarr; **Client secrets** &rarr; **New client secret**。
-    2. 為您的客戶端密鑰新增描述,並選擇密鑰的到期時間或指定自訂的有效期限。
+    2. 為您的用戶端金鑰新增描述,並選擇金鑰的到期時間或指定自訂的有效期限。
 
         ![Azure app registration](../../assets/images/entraID22.png){: style="height:70%;width:70%"}
 
     3. 點擊 **Add**。
-    4. 記下客戶端密鑰的 **Value**。離開此頁面後,此密鑰值將不再顯示。
+    4. 記下用戶端金鑰的 **Value**。離開此頁面後,此金鑰值將不再顯示。
 
         ![Azure app registration](../../assets/images/entraID23.png){: style="height:70%;width:70%"}
 
@@ -72,29 +72,29 @@
     1. 在 **Manage** 下,選擇 **Expose an API**。
     2. 在頁面頂端,選擇 **Application ID URI** 旁邊的 **Add**。
 
-        預設值為 `api://<application-client-id>`。請記下此值,在 Domino REST API 的配置中會用到。
+        預設值為 `api://<application-client-id>`。請記下此值,在 Domino REST API 的設定中會用到。
 
         ![Azure app registration](../../assets/images/entraID24.png){: style="height:70%;width:70%"}
 
     3. 點擊 **Save**。
 
-4. 配置 API 權限。
+4. 設定 API 權限。
 
-    1. 在 **Manage** 下,選擇 **API permissions**。**API permissions** 頁面開啟,其中已配置 `User.Read` 權限。
+    1. 在 **Manage** 下,選擇 **API permissions**。**API permissions** 頁面開啟,其中已設定 `User.Read` 權限。
     2. 點擊 **Add a permission**。**Request API permissions** 窗格開啟。
-    3. 選擇 **APIs my organization uses** 分頁,然後從清單中選擇您為 Domino REST API 伺服器配置的應用程式。詳細資訊請參閱[開始之前](#before-you-begin)一節。
+    3. 選擇 **APIs my organization uses** 分頁,然後從清單中選擇您為 Domino REST API 伺服器設定的應用程式。詳細資訊請參閱[開始之前](#before-you-begin)一節。
 
         ![Azure app registration](../../assets/images/entraID25.png){: style="height:70%;width:70%"}
 
         範例圖片中選擇的是 **DRAPI-API** 應用程式,也就是[開始之前](#before-you-begin)一節所述供 Domino REST API 伺服器使用的應用程式。
 
-    4. 在 **Select permissions** 下,選擇所需的範圍,然後點擊 **Add permissions**。
+    4. 在 **Select permissions** 下,選擇所需的 scope,然後點擊 **Add permissions**。
 
         ![Azure app registration](../../assets/images/entraID26.png){: style="height:70%;width:70%"}
 
         新增權限後,您應該會在 **API permissions** 頁面的 **Configured permissions** 下看到所選權限。
 
-    5. 點擊 **Grant admin consent for {your tenant}**,為應用程式所配置的權限授予管理員同意。
+    5. 點擊 **Grant admin consent for {your tenant}**,為應用程式所設定的權限授予管理員同意。
     6. 在 **Grant admin consent confirmation** 對話方塊中,點擊 **Yes**。授予同意後,需要管理員同意的權限會顯示為已授予同意。
 
         ![Azure app registration](../../assets/images/entraID27.png){: style="height:70%;width:70%"}
@@ -146,15 +146,15 @@
         - `OAuth 2.0 authorization endpoint (v2)`
         - `OAuth 2.0 token endpoint (v2)`
 
-## 在 Domino REST API 中設定 OFBA 配置 {: #set-up-ofba-configuration-in-domino-rest-api}
+## 在 Domino REST API 中設定 OFBA 設定 {: #set-up-ofba-configuration-in-domino-rest-api}
 
-要使用已配置的外部 IdP 進行 Office Round Trip Experience 登入,您需要在儲存於 `keepconfig.d` 的外部 IdP 配置檔案中加入 `ofba` 屬性。有關 `ofba` 屬性的更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
+要使用已設定的外部 IdP 進行 Office Round Trip Experience 登入,您需要在儲存於 `keepconfig.d` 的外部 IdP 設定檔中加入 `ofba` 屬性。有關 `ofba` 屬性的更多資訊,請參閱 [JWT 參數](../../references/configuration/parameters.md#jwt-parameters)。
 
-### 設定 OFBA 配置以使用 Microsoft Entra ID 作為外部 IdP {: #set-up-ofba-configuration-to-use-microsoft-entra-id-as-external-idp}
+### 設定 OFBA 設定以使用 Microsoft Entra ID 作為外部 IdP {: #set-up-ofba-configuration-to-use-microsoft-entra-id-as-external-idp}
 
-1. 開啟您在配置 Domino REST API 使用 Microsoft Entra ID 作為外部 IdP 時所用、儲存在 `keepconfig.d` 目錄中的 JSON 檔案。
+1. 開啟您在設定 Domino REST API 使用 Microsoft Entra ID 作為外部 IdP 時所用、儲存在 `keepconfig.d` 目錄中的 JSON 檔案。
 
-2. 將以下 JSON 物件新增到 JSON 檔案中的 Microsoft Entra ID 配置。
+2. 將以下 JSON 物件新增到 JSON 檔案中的 Microsoft Entra ID 設定。
 
     ```json
         "ofba": {
@@ -173,7 +173,7 @@
 
     ![Azure app registration](../../assets/images/entraID30.png){: style="height:70%;width:70%"}
 
-    新增 JSON 物件後,配置應類似以下內容:
+    新增 JSON 物件後,設定應類似以下內容:
 
       ```json
       {
@@ -194,7 +194,7 @@
       }
       ```
 
-    有關 `providerUrl`、`aud` 和 `iss` 鍵的定義與值的更多資訊,請參閱 [Domino REST API 中的配置](../IdP/configuringAD.md#configuration-in-domino-rest-api),了解 Microsoft Entra ID 配置的詳細資訊。
+    有關 `providerUrl`、`aud` 和 `iss` 鍵的定義與值的更多資訊,請參閱 [Domino REST API 中的設定](../IdP/configuringAD.md#configuration-in-domino-rest-api),了解 Microsoft Entra ID 設定的詳細資訊。
 
 3. 儲存變更並重新啟動 Domino REST API。
 
@@ -202,7 +202,7 @@
 
 ### OFBA 登入 {: #ofba-log-in}
 
-配置完成後,OFBA 的登入 UI 應如以下範例圖片所示。在範例圖片中,使用 _Keycloak_ 作為外部 IdP。
+設定完成後,OFBA 的登入 UI 應如以下範例圖片所示。在範例圖片中,使用 _Keycloak_ 作為外部 IdP。
 
 ![OFBA external IdP login UI](../../assets/images/OfbaExternalIdp.png){: style="height:70%;width:70%"}
 
@@ -214,9 +214,9 @@
     Office Round Trip Experience 外部 IdP 登入使用帶有 PKCE 的授權碼流程。
 -->
 
-### 使用 Keycloak 作為外部 IdP 的 OFBA 配置範例 {: #example-ofba-configuration-to-use-keycloak-as-external-idp}
+### 使用 Keycloak 作為外部 IdP 的 OFBA 設定範例 {: #example-ofba-configuration-to-use-keycloak-as-external-idp}
 
-以下是 Keycloak IdP 的範例配置:
+以下是 Keycloak IdP 的範例設定:
 
 ```json
 {

@@ -1,6 +1,6 @@
-# 可擴展性
+# 可擴充性
 
-Domino REST API 從一開始就被設計為可擴展的。雖然已經花費了努力來簡化可擴展性,但仍需要對架構、工具和擴展點有一些基本的了解。本頁將作為介紹。
+Domino REST API 從一開始就被設計為可擴充的。雖然已經花費了努力來簡化可擴充性,但仍需要對架構、工具和擴充點有一些基本的了解。本頁將作為介紹。
 
 ## 涉及的元件 {: #components-involved}
 
@@ -14,9 +14,9 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 
     我們為您解決了 vert.x 的基於事件循環的高效能非同步模型與 Domino API 的同步呼叫之間的轉換
 
-程式碼風格大量依賴現代 Java,使用[函數式介面](https://www.baeldung.com/java-8-functional-interfaces)、[Optional](https://www.baeldung.com/java-optional) 和 [Stream API](https://www.baeldung.com/java-8-streams)
+程式碼風格大量依賴現代 Java,使用[函式式介面](https://www.baeldung.com/java-8-functional-interfaces)、[Optional](https://www.baeldung.com/java-optional) 和 [Stream API](https://www.baeldung.com/java-8-streams)
 
-測試使用 [JUnit5](https://www.baeldung.com/junit-5)、[Mockito](https://site.mockito.org/)、vert.x 測試擴展和 [Rest-assured](https://rest-assured.io/) 完成
+測試使用 [JUnit5](https://www.baeldung.com/junit-5)、[Mockito](https://site.mockito.org/)、vert.x 測試擴充和 [Rest-assured](https://rest-assured.io/) 完成
 
 最後但同樣重要的是,所有介面定義都以 JSON 格式維護為 [OpenAPI 3.0.x](https://spec.openapis.org/oas/v3.0.4.html) 規範。
 
@@ -30,9 +30,9 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 - IDE,例如 VSCode、IntelliJ 或 Eclipse
 - 可選,但強烈建議:容器技能
 
-## 規劃您的擴展 {: #planning-your-extension}
+## 規劃您的擴充 {: #planning-your-extension}
 
-有三個起點可以編寫擴展(複雜性遞增):
+有三個起點可以編寫擴充(複雜性遞增):
 
 - 建立自訂 [RichText 處理器](../../references/richtextension.md)
 - 建立您自己的 API 端點,例如用於批准的端點:`/api/v1-workflow/approve`。
@@ -46,10 +46,10 @@ DRAPI 是用 [Java](https://www.java.com/en/) 編寫的,在 [JVM 上執行,該 J
 
 建立您自己的 API 端點需要更多規劃和更多步驟:
 
-1. 以 JSON 格式建立您的 OpenAPI 3.0.x 規範。請注意,OpenAPI 規範的最新版本是 3.1.x,由於 Java8 限制,DRAPI 1.1.x 目前不支援該版本。您需要以 JSON 格式儲存規範,我們不支援 YAML。有關檔案位置和命名的詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到。
+1. 以 JSON 格式建立您的 OpenAPI 3.0.x 規範。請注意,OpenAPI 規範的最新版本是 3.1.x,由於 Java8 限制,DRAPI 1.1.x 目前不支援該版本。您需要以 JSON 格式儲存規範,不支援 YAML。有關檔案位置和命名的詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到。
 2. 建立遵循標準 Maven 佈局的 Java [Maven](https://maven.apache.org/) 專案。您將使用 [JNX 提供的父模組](https://central.sonatype.com/artifact/com.hcl.domino/domino-jnx-parent)。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
-3. 建立 `src/main/resources/config/config.json`。在該檔案中,您指向您的 OpenAPI 檔案,指定端點如何處理。雖然您可以稍後在 `keepconfig.d` 中覆寫配置,但您希望在該 `config.json` 中有合理的預設值。確保您了解[配置如何運作](../../references/configuration/understandingconfig.md)。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
-4. 實作執行您的業務邏輯的類別。只要您的 API 只發送和接收 JSON,您只需要實作一個擴展抽象類別 `AsyncDominoJNXJson` 的類別,並在該類別中實作單個方法 `process`,該方法使您可以存取會話、資料庫和傳入請求。您可以使用 `@Annotations` 來定義存取要求。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
+3. 建立 `src/main/resources/config/config.json`。在該檔案中,您指向您的 OpenAPI 檔案,指定端點如何處理。雖然您可以稍後在 `keepconfig.d` 中覆寫設定,但您希望在該 `config.json` 中有合理的預設值。確保您了解[設定如何運作](../../references/configuration/understandingconfig.md)。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
+4. 實作執行您的業務邏輯的類別。只要您的 API 只發送和接收 JSON,您只需要實作一個擴充抽象類別 `AsyncDominoJNXJson` 的類別,並在該類別中實作單個方法 `process`,該方法使您可以存取會話、資料庫和傳入請求。您可以使用 `@Annotations` 來定義存取要求。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
 5. 部署就像將您的 jar 放入 `libs/` 目錄一樣簡單。對於容器化部署,您可以使用利用 [jib](https://github.com/GoogleContainerTools/jib) 的自訂 Domino 容器。詳細資訊可以在[教學中](../../tutorial/extensibility/index.md)找到
 
 ### 自訂 Verticle {: #custom-verticles}

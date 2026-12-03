@@ -97,13 +97,13 @@ Microsoft[^1] Office 往返體驗是 Domino REST API 中的一項功能,可簡�
 
 3. 在登入對話框中,輸入您的 Domino REST API 登入憑證並點擊 **Login**。
 
-    身份驗證基於 [Office Forms Based Authentication (OFBA)](https://learn.microsoft.com/en-us/openspecs/sharepoint_protocols/ms-ofba/30c7bbe9-b284-421f-b866-4e7ed4866027) 協定。這是必要的,因為瀏覽器和 Office 應用程式目前不支援 Cookie 和標頭共享。
+    身分驗證基於 [Office Forms Based Authentication (OFBA)](https://learn.microsoft.com/en-us/openspecs/sharepoint_protocols/ms-ofba/30c7bbe9-b284-421f-b866-4e7ed4866027) 協定。這是必要的,因為瀏覽器和 Office 應用程式目前不支援 Cookie 和標頭共享。
 
     ![Login dialog](../../assets/images/ofbalogin.png){: style="height:50%;width:50%"}
 
     !!! note
 
-        在 **Windows** 上執行此操作時,您可能會看到功能較少的不同 OFBA 登入對話框。這是因為 **Windows** 中的某些 Microsoft 應用程式仍在使用 **Internet Explorer**,而我們在原始登入對話框中使用的許多功能都不受支援。
+        在 **Windows** 上執行此操作時,您可能會看到功能較少的不同 OFBA 登入對話框。這是因為 **Windows** 中的某些 Microsoft 應用程式仍在使用 **Internet Explorer**,而原始登入對話框中使用的許多功能都不受支援。
 
     MS Office 檔案附件現在在適用的 MS Office 應用程式中開啟。在以下圖片中,您可以看到開啟的 MS Word 文件範例。
 

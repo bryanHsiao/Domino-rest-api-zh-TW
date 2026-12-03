@@ -20,9 +20,9 @@ Domino REST API 允許在其 `keepweb.d` 目錄中託管 [SPA](https://en.wikipe
 
     !!! note
 
-        在您的配置中,`keepweb` 可能是其他名稱。
+        在您的設定中,`keepweb` 可能是其他名稱。
         
-2. 重新配置 React 以使用 [HashRouter](https://reactrouter.com/api/declarative-routers/HashRouter) 而不是 [BrowserRouter](https://reactrouter.com/api/declarative-routers/BrowserRouter)。
+2. 重新設定 React 以使用 [HashRouter](https://reactrouter.com/api/declarative-routers/HashRouter) 而不是 [BrowserRouter](https://reactrouter.com/api/declarative-routers/BrowserRouter)。
 
 3. 確保所有連結都有 `%PUBLIC_URL%` 前綴。例如,對於 favicon.ico,它是 `<link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">`。
 4. 執行 `npm run build`,或您使用的任何建置程序。

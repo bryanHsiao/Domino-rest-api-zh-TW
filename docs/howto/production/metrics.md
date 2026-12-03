@@ -1,14 +1,14 @@
-# 配置指標
+# 設定指標
 
-指標在由配置設定 `METRICSPORT` 指定的專用端口上公開。如果未定義此設定,則使用的預設端口為 `8890`。Domino REST API 以 [Prometheus](https://prometheus.io/) 相容格式公開由 [MicroMeter](https://micrometer.io) 產生的指標,可以透過此指標端口進行輪詢。
+指標在由設定 `METRICSPORT` 指定的專用連接埠上公開。如果未定義此設定,則使用的預設連接埠為 `8890`。Domino REST API 以 [Prometheus](https://prometheus.io/) 相容格式公開由 [MicroMeter](https://micrometer.io) 產生的指標,可以透過此指標連接埠進行輪詢。
 
 ## 關於此任務 {: #about-this-task}
 
-本程序將引導您配置 Domino REST API,以在專用端口上公開指標。
+本程序將引導您設定 Domino REST API,以在專用連接埠上公開指標。
 
 ## 開始之前 {: #before-you-begin}
 
-查看[指標參數](../../references/configuration/parameters.md#metrics-parameters)以了解和理解您可以在配置 Domino REST API 以公開指標時使用的參數。
+查看[指標參數](../../references/configuration/parameters.md#metrics-parameters)以了解和理解您可以在設定 Domino REST API 以公開指標時使用的參數。
 
 ## 程序 {: #procedure}
 
@@ -27,15 +27,15 @@
     !!! note
 
         - 透過將 `jvmMetricsEnabled` 設定為 `true` 來啟用它會增加收集的指標資料量,並可能影響系統效能。僅在必要進行疑難排解時啟用此選項。
-        - 將 `enabled` 變更為 `false` 會阻止在專用端口上公開指標。
+        - 將 `enabled` 變更為 `false` 會阻止在專用連接埠上公開指標。
 
-3. 根據需要在 JSON 物件中新增指標參數以修改配置。有關參數詳細資訊,請參閱[指標參數](../../references/configuration/parameters.md#metrics-parameters)。
+3. 根據需要在 JSON 物件中新增指標參數以修改設定。有關參數詳細資訊,請參閱[指標參數](../../references/configuration/parameters.md#metrics-parameters)。
 
 4. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
     !!! tip
 
-        為 JSON 檔案使用能夠顯示其用途的檔案名稱。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
+        為 JSON 檔案使用能夠顯示其用途的檔案名稱。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
 5. 在所有伺服器上重新啟動 Domino REST API。
 
@@ -45,7 +45,7 @@
 
 |指標|描述|標籤|
 |:---|:---|:---|
-|`keep.unauthenticated.request.count`|未經身份驗證或身份驗證錯誤的請求計數器| `className`(來源類別名稱)</br>`errorClassName`(錯誤類別名稱)|
+|`keep.unauthenticated.request.count`|未經身分驗證或身分驗證錯誤的請求計數器| `className`(來源類別名稱)</br>`errorClassName`(錯誤類別名稱)|
 |`keep.web.handler.requests.total`|API 請求計數器|`route`(例如 `api.v1`、`api.admin.v1`)</br>`operationId`(例如 `fetchjwt`)|
 |`keep.database.handler.count`|面向資料庫的處理程序請求計數器|`className`(來源類別名稱)</br>`keepDatabase`(查詢的 Domino REST API 資料庫)</br>`type`(請求類型:application、basic auth、user token)|
 |`keep.database.handler.errors.count`|面向資料庫的處理程序失敗請求計數器|`classname`(來源類別名稱)</br>`keepdatabase`(查詢的 Domino REST API 資料庫)</br>`type`(請求類型:application、basic auth、user token)|

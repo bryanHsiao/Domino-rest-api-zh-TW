@@ -2,11 +2,11 @@
 
 Domino REST API 遵循 Domino 的存取控制，沒有例外。但是，您可以進一步加強安全性，以針對個別存取需求進行非常具體的設定。
 
-## 存取註釋 {: #access-annotations}
+## 存取註解 {: #access-annotations}
 
-您可以使用一系列 [Java 註釋](https://en.wikipedia.org/wiki/Java_annotation)來裝飾每個請求類別，以記錄並早期強制執行存取需求：
+您可以使用一系列 [Java 註解](https://en.wikipedia.org/wiki/Java_annotation)來裝飾每個請求類別，以記錄並早期強制執行存取需求：
 
-- `@MinimumAcl(AclLevel)` - 指定所需的 ACL 存取權限。雖然 *Editor* 存取權限足以更新文件，但您可以指定此函數需要 *Designer* 存取權限。
+- `@MinimumAcl(AclLevel)` - 指定所需的 ACL 存取權限。雖然 *Editor* 存取權限足以更新文件，但您可以指定此函式需要 *Designer* 存取權限。
 - `@AclAttributes(AclAccessFlags)` - 需要特定的旗標，例如 `CreateDocuments` 或 `CreateSharedFoldersViews`，即 ACL 中的所有核取方塊。
 - `@AclRoles(String[])` - 使用者必須具有其中一個角色才能執行操作。
 - `@ServerAclSecurity(ServerAclType)` - 需要伺服器 ACL 項目，例如 `SERVER_ADMIN`、`FULL_ADMIN`、`DATABASE_ADMIN` 等。
@@ -28,7 +28,7 @@ public class SubmitDecision extends AsyncDominoJNXJson {
 
 ## 輔助方法 {: #helper-methods}
 
-有許多輔助方法可用於執行常見檢查。其中大多數可以在 `KeepJnxSession` 中找到，或者作為 `DocumentFunctions` 中的靜態方法。查看 JavaDoc 以獲取詳細資訊：
+有許多輔助方法可用於執行常見檢查。其中大多數可以在 `KeepJnxSession` 中找到，或者作為 `DocumentFunctions` 中的靜態方法。查看 JavaDoc 以取得詳細資訊：
 
 - `Optional<Document> session.getDocumentByUNID(request.db, unid, DocumentScope.VALID_DOCUMENTS_ONLY)`
 - `Document validateDocumentAccessRequest(final Database db, final String unid, final DocumentAccess docAccess, final Optional<KeepRequestId> requestId)`

@@ -1,15 +1,15 @@
 # 安裝後
 
-安裝後，Domino REST API 將在連接埠 8880 上運行，使用 HTTP 和用於單一伺服器使用的臨時 JWT token。這很適合試用，但尚未準備好用於生產環境。需要執行以下配置任務來完成**值得用於生產環境**的 Domino REST API 部署，並確保完整的功能和與 Domino 應用程式的安全介面。
+安裝後，Domino REST API 將在連接埠 8880 上執行，使用 HTTP 和用於單一伺服器使用的臨時 JWT token。這很適合試用，但尚未準備好用於生產環境。需要執行以下設定任務來完成**值得用於生產環境**的 Domino REST API 部署，並確保完整的功能和與 Domino 應用程式的安全介面。
 
 !!! caution "重要"
 
-    - 在部署到生產環境之前，您應該熟悉所有[配置參數](../../../references/configuration/parameters.md)和[安全性](../../../references/security/index.md)設定。
+    - 在部署到生產環境之前，您應該熟悉所有[設定參數](../../../references/configuration/parameters.md)和[安全性](../../../references/security/index.md)設定。
     - Domino REST API 遵循所有 Domino 存取控制機制，不允許匿名存取。有關更多資訊，請參閱[存取控制](../../../references/accesscontrol.md)。
 
-## [配置 CORS](configcors.md) {: #configure-cors}
+## [設定 CORS](configcors.md) {: #configure-cors}
 
-配置跨來源資源共用 (CORS) 可讓經核准的 Web 應用程式、**Admin UI** 和 OAuth 客戶端，從不同的網域、主機或連接埠安全地存取 Domino REST API。
+設定跨來源資源共用 (CORS) 可讓經核准的 Web 應用程式、**Admin UI** 和 OAuth 用戶端，從不同的網域、主機或連接埠安全地存取 Domino REST API。
 
 ## [檢查連線](connectivity.md) {: #check-connectivity}
 
@@ -17,7 +17,7 @@
 
 ## [安全連接埠](secureport.md) {: #secure-ports}
 
-生產環境必須在任何客戶端和 Domino REST API 伺服器之間進行加密通訊。Domino REST API 使用多個連接埠，了解如何保護它們。
+生產環境必須在任何用戶端和 Domino REST API 伺服器之間進行加密通訊。Domino REST API 使用多個連接埠，了解如何保護它們。
 
 ## [設定功能帳戶](setupfunctionalaccount.md) {: #setup-functional-accounts}
 
@@ -29,9 +29,9 @@
 
 要啟用對這些連接埠的存取，您需要功能帳戶。
 
-## [配置 JWT](jwtconfig.md) {: #configure-jwt}
+## [設定 JWT](jwtconfig.md) {: #configure-jwt}
 
-Domino REST API 使用 JSON Web Token (JWT) 進行授權。為了允許在不部署外部身分提供者 (IdP) 的情況下使用 Domino REST API，可以將 Domino REST API 配置為在通過 Domino 憑證驗證後提供 JWT。
+Domino REST API 使用 JSON Web Token (JWT) 進行授權。為了允許在不部署外部身分提供者 (IdP) 的情況下使用 Domino REST API，可以將 Domino REST API 設定為在通過 Domino 憑證驗證後提供 JWT。
 
 JWT token 也可以在伺服器之間共享，以啟用 Domino REST API 的 SSO (單一登入)。
 

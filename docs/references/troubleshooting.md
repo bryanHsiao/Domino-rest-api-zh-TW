@@ -19,9 +19,9 @@ ps -eaf | grep launch.class
 kill -9 [pid number]
 ```
 
-## 身份驗證變慢 {: #authentication-has-gotten-slower}
+## 身分驗證變慢 {: #authentication-has-gotten-slower}
 
-Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後未被移除,導致身份驗證處理緩慢並最終登入逾時。
+Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後未被移除,導致身分驗證處理緩慢並最終登入逾時。
 
 **解決方案**
 
@@ -29,7 +29,7 @@ Domino 臨時目錄中名為 `keyutil_<somename>_` 的臨時檔案在建立後�
 
 ## 資料庫未完全初始化錯誤 {: #database-is-not-fully-initialized-error}
 
-當您前往 Notes 客戶端並執行以下操作時,您會收到此錯誤:
+當您前往 Notes 用戶端並執行以下操作時,您會收到此錯誤:
 
 1. 選擇 **File** &rarr; **Open** &rarr; **HCL Notes Application**。
 2. 選擇 `KeepConfig.nsf` 檔案以開啟。
@@ -92,16 +92,16 @@ Domino REST API 應該啟動並正常運作。
 
 *如果 Domino REST API 未啟動*:
 
-1. 檢查 `domino-keep.log` 中的 `Failed to load resource {pathToDominoData}\keepconfig.d\{somefile.json}` 錯誤,其中 `{somefile.json}` 是有錯誤的配置 JSON 檔案的檔案名稱。
+1. 檢查 `domino-keep.log` 中的 `Failed to load resource {pathToDominoData}\keepconfig.d\{somefile.json}` 錯誤,其中 `{somefile.json}` 是有錯誤的設定 JSON 檔案的檔案名稱。
 
     此錯誤的可能原因是:  
 
-    - 配置 JSON 檔案是無效的 JSON。
-    - 檔案包含未轉義或不正確轉義的字元。
+    - 設定 JSON 檔案是無效的 JSON。
+    - 檔案包含未跳脫或不正確跳脫的字元。
     - 檔案不是 UTF-8 編碼。
     - 檔案不使用 US 字元集。
 
-2. 使用本地 JSON 驗證器(例如 VS Code 或帶有 JSON 外掛程式的 Notepad++)更正配置 JSON 檔案。
+2. 使用本地 JSON 驗證器(例如 VS Code 或帶有 JSON 外掛程式的 Notepad++)更正設定 JSON 檔案。
 
     !!! tip
 
@@ -159,18 +159,18 @@ Domino REST API 應該啟動並正常運作。
 
 **解決方案**:
 
-您需要配置 CORS。有關更多資訊,請參閱[為 Admin UI、OAuth 和您的應用程式配置 CORS](../howto/install/cors.md)。
+您需要設定 CORS。有關更多資訊,請參閱[為 Admin UI、OAuth 和您的應用程式設定 CORS](../howto/install/cors.md)。
 
 ## 伺服器升級後執行 API 請求方法時收到空回應 {: #getting-an-empty-response-when-executing-an-api-request-method-after-a-server-upgrade}
 
-檢查架構和範圍是否仍然存在。架構儲存在架構所屬的資料庫中,而範圍儲存在 `KeepConfig.nsf` 中。架構可能遺失。一個可能的原因是伺服器升級替換了資料庫的設計,而不僅僅是重新整理設計。替換設計會移除資料庫中的所有設計元素(包括架構),並使用範本中的最新設計進行更新。這可能發生在系統和非系統資料庫中。
+檢查 schema 和 scope 是否仍然存在。schema 儲存在 schema 所屬的資料庫中,而 scope 儲存在 `KeepConfig.nsf` 中。schema 可能遺失。一個可能的原因是伺服器升級替換了資料庫的設計,而不僅僅是重新整理設計。替換設計會移除資料庫中的所有設計元素(包括 schema),並使用範本中的最新設計進行更新。這可能發生在系統和非系統資料庫中。
 
 **解決方案**:
 
-- 您可以建立新的架構和範圍並重複 API 請求方法。
-- 然後您可以保護資料庫的個別設計元素,包括您建立的新架構。有關更多資訊,請參閱 *Domino Designer* 文件中的[相關主題](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_TO_COPY_AN_INDIVIDUAL_DESIGN_ELEMENT_STEPS_MIDTOPIC_182746832029234956.html)。
+- 您可以建立新的 schema 和 scope 並重複 API 請求方法。
+- 然後您可以保護資料庫的個別設計元素,包括您建立的新 schema。有關更多資訊,請參閱 *Domino Designer* 文件中的[相關主題](https://help.hcl-software.com/dom_designer/14.0.0/basic/H_TO_COPY_AN_INDIVIDUAL_DESIGN_ELEMENT_STEPS_MIDTOPIC_182746832029234956.html)。
 
-## 將配置更新為使用 https 後無法啟動 Domino REST API Domino 任務 {: #unable-to-start-the-domino-rest-api-domino-task-after-updating-configuration-to-use-https}
+## 將設定更新為使用 https 後無法啟動 Domino REST API Domino 任務 {: #unable-to-start-the-domino-rest-api-domino-task-after-updating-configuration-to-use-https}
 
 `notes.ini` 中的 `KeepManagementURL` 設定是 Domino REST API Domino 任務與 Domino REST API 的 Java 端通訊所需的 URL。預設情況下,這設定為 `http`。
 

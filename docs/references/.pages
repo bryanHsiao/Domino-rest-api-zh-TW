@@ -4,19 +4,19 @@ nav:
     - index.md
   #  - What's new: whatsnew
     - 系統需求: https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0101789
-    - 安裝和配置: tutorial/installconfig/index.html
-    - 配置概覽: configuration
+    - 安裝和設定: tutorial/installconfig/index.html
+    - 設定概覽: configuration
   #  - understandingconfig.md
     - 功能帳戶: functionalUsers.md
   #  - hostingstatic.md
     - OpenAPI: openapidefinitions.md
     - accesscontrol.md
-    - 架構和範圍概覽: schemacomponents
+    - Schema 和 scope 概覽: schemacomponents
     - 使用 Domino REST API: usingdominorestapi
-    - 使用管理 UI: usingwebui
+    - 使用 Admin UI: usingwebui
     - 安全性: security
   #  - User tools: usertools
-    - 擴展性: extensibility
+    - 擴充性: extensibility
   #  - parameters.md
     - sdk.md
     - DXL Extension API: dxl

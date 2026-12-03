@@ -1,10 +1,10 @@
 # 將 DRAPI 部署到多個伺服器
 
-Domino REST API 設計為支援在多個伺服器之間共享配置。要有效做到這一點,請仔細規劃部署,並遵循此處概述的步驟。配置共享不僅適用於緊密耦合的系統,也適用於同一組織內甚至跨網域邊界的伺服器,前提是信任關係和複製已正確設定且正常運作。
+Domino REST API 設計為支援在多個伺服器之間共享設定。要有效做到這一點,請仔細規劃部署,並遵循此處概述的步驟。設定共享不僅適用於緊密耦合的系統,也適用於同一組織內甚至跨網域邊界的伺服器,前提是信任關係和複製已正確設定且正常運作。
 
 !!! warning "重要"
 
-    `KeepConfig.nsf` 中的設定(主要是範圍和 oauth 應用程式)會複製。`keepconfig.d` 和 `keepweb.d` 中的配置設定是針對每個伺服器的。當您想要共享這些設定時,需要手動複製它們。
+    `KeepConfig.nsf` 中的設定(主要是 scope 和 oauth 應用程式)會複製。`keepconfig.d` 和 `keepweb.d` 中的設定是針對每個伺服器的。當您想要共享這些設定時,需要手動複製它們。
 
 <!--!!!info "我們正在努力改進配置共享。"-->
 
@@ -22,19 +22,19 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 - 遵循[安裝步驟](../../tutorial/installconfig/index.md)在您的主伺服器上安裝 DRAPI,以下稱為中樞(hub)。
 - 使用 Domino 控制台命令 `load restapi` 在中樞上啟動 DRAPI。這將建立資料庫 `KeepConfig.nsf`。當您升級 DRAPI 時,需要從 `KeepConfig.ntf` 重新整理 `KeepConfig.nsf` 的設計。
 - 使用 Domino Administrator 在所有參與的伺服器上建立 `KeepConfig.nsf` 的副本。您必須保留名稱和位置。
-- 如果其中一個參與的伺服器已經有一個具有不同 `replicaId` 的 `KeepConfig.nsf`,您必須移除它。如果它沒有配置項目,只需刪除它。當有配置項目或您不確定時,請重新命名它並稍後處理。
+- 如果其中一個參與的伺服器已經有一個具有不同 `replicaId` 的 `KeepConfig.nsf`,您必須移除它。如果它沒有設定項目,只需刪除它。當有設定項目或您不確定時,請重新命名它並稍後處理。
 - 在參與的伺服器(以下稱為分支 spoke)和中樞之間建立或驗證排程或叢集複製。
 - 現在在分支上安裝 DRAPI。
 
-## 配置 {: #configuration}
+## 設定 {: #configuration}
 
-您需要配置三個區域:
+您需要設定三個區域:
 
 - TLS 以保護 Web 流量
 - OIDC/OAuth
 - 共享 JWT 金鑰以登入 DRAPI(如果不使用外部 IdP)
 
-所有這些都會將其配置項目寫入 `keepconfig.d`。目前,在伺服器之間手動複製它們,直到有更方便的解決方案可用。請小心只複製您想要共享的設定。
+所有這些都會將其設定項目寫入 `keepconfig.d`。目前,在伺服器之間手動複製它們,直到有更方便的解決方案可用。請小心只複製您想要共享的設定。
 
 ### TLS 以保護 Web 流量 {: #tls-to-secure-web-traffic}
 
@@ -46,7 +46,7 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 }
 ```
 
-將檔案複製到所有參與的伺服器。這將導致每個伺服器嘗試尋找與其伺服器文件中配置的完全限定網域名稱匹配的憑證。
+將檔案複製到所有參與的伺服器。這將導致每個伺服器嘗試尋找與其伺服器文件中設定的完全限定網網域名稱稱匹配的憑證。
 
 您有[其他選項](../production/httpsprod.md),但它們需要更多工作。
 
@@ -68,13 +68,13 @@ Domino REST API 設計為支援在多個伺服器之間共享配置。要有效�
 
 `MyCertForKeep` 需要與 certstore.nsf 中現有的憑證鏈匹配。
 
-您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來[生成 JWT 的金鑰](../management/encryptionops.md)。截至 2025 年,您應該偏好 [EC](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) 憑證。這將使用 Domino 伺服器的通用名稱在憑證存儲中建立憑證,並配置本地伺服器使用它。
+您可以使用 DRAPI 生成憑證鏈,使用 Management Console 來[生成 JWT 的金鑰](../management/encryptionops.md)。截至 2025 年,您應該偏好 [EC](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) 憑證。這將使用 Domino 伺服器的通用名稱在憑證儲存中建立憑證,並設定本地伺服器使用它。
 
-要啟用其他伺服器對此憑證的存取,請開啟[憑證存儲資料庫](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html)並找到新建立的憑證文件。在該文件中,修改 **Servers with access\*\*** 欄位以包含將存取它的其他 Domino 伺服器,然後點擊 **Submit Request**。這會導致 Certificate Manager 以與每個命名伺服器相容的方式加密憑證。
+要啟用其他伺服器對此憑證的存取,請開啟[憑證儲存資料庫](https://help.hcl-software.com/domino/14.0.0/admin/secu_le_using_certificate_manager.html)並找到新建立的憑證文件。在該文件中,修改 **Servers with access\*\*** 欄位以包含將存取它的其他 Domino 伺服器,然後點擊 **Submit Request**。這會導致 Certificate Manager 以與每個命名伺服器相容的方式加密憑證。
 
 然後,在每個伺服器上將 `KeepCertStoreNameJWT` notes.ini 參數設定為第一個伺服器的通用名稱,例如 `MyServer`。
 
-或者,要在沒有憑證存儲的情況下共享憑證,請遵循[步驟](../management/jwtmultiserver.md)並跨伺服器複製 4 個檔案。
+或者,要在沒有憑證儲存的情況下共享憑證,請遵循[步驟](../management/jwtmultiserver.md)並跨伺服器複製 4 個檔案。
 
 ## 限制管理員存取 {: #limit-admin-access}
 

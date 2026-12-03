@@ -16,7 +16,7 @@ hide:
 
     - [了解 Domino REST API 如何運作](topicguides/understanding.md)
 
-    - [安裝與配置](tutorial/installconfig/index.md)
+    - [安裝與設定](tutorial/installconfig/index.md)
 
     - [快速入門](tutorial/quickstart.md)
 
@@ -84,14 +84,14 @@ hide:
 
     ---
 
--   :material-map:{ .lg .middle } __文檔指南__
+-   :material-map:{ .lg .middle } __文件指南__
 
     ---
 
-    提供有關文檔組織方式以及如何使用 Domino REST API 文檔的資訊。
+    提供有關文件組織方式以及如何使用 Domino REST API 文件的資訊。
 
     ---
 
-    [:octicons-arrow-right-24: 前往文檔指南](references/docguide.md)
+    [:octicons-arrow-right-24: 前往文件指南](references/docguide.md)
 
 </div>

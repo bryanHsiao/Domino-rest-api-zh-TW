@@ -2,7 +2,7 @@
 
 ## 您將學到什麼 {: #what-youll-learn}
 
-- 如何驗證您的筆記型電腦設置以進行研討會。
+- 如何驗證您的筆記型電腦設定以進行研討會。
 - 獲得 Domino REST API 的初步概覽。
 
 ## 開始之前 {: #before-you-begin}
@@ -17,13 +17,13 @@
 
 1. 驗證 Domino 伺服器。
 
-    確認您擁有一個具有管理員存取權限的運行中 Domino 伺服器。這是練習所必需的。
+    確認您擁有一個具有管理員存取權限的執行中 Domino 伺服器。這是練習所必需的。
 
 2. 下載 KEEP 工具。
     - 對於 Mac/Linux，下載 [`keep`](../downloads/keep)。
     - 對於 Windows，下載 [`keep.cmd`](../downloads/keep.cmd)。
   
-    如果您計劃在本地運行 Domino REST API，則會使用此工具。
+    如果您計劃在本地執行 Domino REST API，則會使用此工具。
 
 3. 下載資料庫檔案。
 
@@ -45,7 +45,7 @@
 
 - Postman 已安裝並能夠啟動。
 
-- Domino 正在運行且 REST API 已啟用。
+- Domino 正在執行且 REST API 已啟用。
 
     - 如果使用本地安裝的 Domino REST API，請在瀏覽器中開啟 [http://localhost:8880](http://localhost:8880)。
     - 如果連接到基於網際網路的 Domino REST API 伺服器，請開啟您的 Domino REST API 伺服器的網址。

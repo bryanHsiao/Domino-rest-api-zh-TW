@@ -35,7 +35,7 @@
 [sudo] java -jar restapiInstaller.jar @responses.txt
 ```
 
-該檔案每行包含一個參數。以 `#` 開頭的行會被忽略。帶有 `\` 的變數需要轉義為 `\\`：
+該檔案每行包含一個參數。以 `#` 開頭的行會被忽略。帶有 `\` 的變數需要跳脫為 `\\`：
 
 ```properties
 # Sample of an installer response file

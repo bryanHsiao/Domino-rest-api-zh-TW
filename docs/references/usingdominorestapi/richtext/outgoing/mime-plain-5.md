@@ -38,4 +38,4 @@ Content-Disposition: attachment;
 ```
 
 !!!note
-    由於儲存的 multipart MIME 中沒有 `text/html` 部分,也沒有可備援的 `text/html` 和 `text/markdown` 部分,因此會返回所有 MIME 部分的純文字轉換。
+    由於儲存的 multipart MIME 中沒有 `text/html` 部分,也沒有可備援的 `text/html` 和 `text/markdown` 部分,因此會傳回所有 MIME 部分的純文字轉換。

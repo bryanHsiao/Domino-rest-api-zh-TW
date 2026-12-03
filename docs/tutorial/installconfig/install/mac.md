@@ -3,8 +3,8 @@
 <!-- prettier-ignore -->
 !!! caution
 
-    - Domino 伺服器不支援 macOS，因此您只能將 Domino REST API 與 Notes 客戶端一起使用。
-    - Notes 客戶端支援是實驗性的，不支援任何生產用途。提供它是為了方便評估 Domino REST API 和進行實驗，而無需配置 Domino 伺服器。
+    - Domino 伺服器不支援 macOS，因此您只能將 Domino REST API 與 Notes 用戶端一起使用。
+    - Notes 用戶端支援是實驗性的，不支援任何生產用途。提供它是為了方便評估 Domino REST API 和進行實驗，而無需設定 Domino 伺服器。
 
 ## 開始之前 {: #before-you-begin}
 
@@ -52,13 +52,13 @@ java -jar restapiInstall-r14.jar \
 
 !!! tip
 
-    如果您的 Notes 客戶端在執行 `runrestapi.sh` 時遇到問題，請下載並安裝 `openJ9` SDK，並修改 `runrestapi.sh` 中的 `JAVA_HOME` 變數以指向您的 `openJ9` 目錄。
+    如果您的 Notes 用戶端在執行 `runrestapi.sh` 時遇到問題，請下載並安裝 `openJ9` SDK，並修改 `runrestapi.sh` 中的 `JAVA_HOME` 變數以指向您的 `openJ9` 目錄。
 
-## 客戶端使用的限制 {: #limitations-to-client-use}
+## 用戶端使用的限制 {: #limitations-to-client-use}
 
 --8<-- "limitclientuse.md"
 
-有關更多資訊，請參閱[將 HCL Domino REST API 部署到 HCL Notes Client](../../../howto/install/notesclient.md) 以了解使用 Notes 客戶端所需的額外步驟。
+有關更多資訊，請參閱[將 HCL Domino REST API 部署到 HCL Notes Client](../../../howto/install/notesclient.md) 以了解使用 Notes 用戶端所需的額外步驟。
 
 ## 額外資訊 {: #additional-information}
 
@@ -88,7 +88,7 @@ java -jar restapiInstall-r14.jar \
         - 如果您在命令列上指定了 `-u`，則會移除舊檔案並執行新版本的安裝。
         - 如果您沒有指定 `-u`，系統會詢問您是否要升級。回答 `A <enter>` 繼續移除舊檔案並安裝新版本。按任何其他鍵將中止該過程。
 
-    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案。放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的任何內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何配置或使用者檔案，只會儲存其執行環境和函式庫。
+    - 如果這不是 V1，您將收到通知發現未知版本，如果您想繼續，則需要強制升級才能繼續。強制升級會從 Domino REST API 目錄及其子目錄中移除**所有**檔案。放在這些目錄中的任何檔案也會被刪除，因此請務必在繼續之前備份您想保留的任何內容。Domino REST API 不會在 Domino REST API 目錄中儲存任何設定或使用者檔案，只會儲存其執行環境和函式庫。
 
         - 如果您在命令列上指定了 `-f`，則會移除 Domino REST API 目錄結構中的所有檔案並執行新版本的安裝。
         - 如果您沒有指定 `-f`，系統會詢問您是否要強制升級。回答 `A <enter>` 繼續移除 REST API 目錄結構中的所有檔案並安裝新版本。按任何其他鍵將中止該過程。

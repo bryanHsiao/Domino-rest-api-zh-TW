@@ -1,13 +1,13 @@
 # 規劃您的應用程式
 
-Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料存儲。這種靈活性要求您根據 Domino REST API 的特性進行周密規劃並考慮幾個問題。
+Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料儲存。這種靈活性要求您根據 Domino REST API 的特性進行周密規劃並考慮幾個問題。
 
 ## 關於此任務 {: #about-this-task}
 
 本程序將引導您透過考慮以下關鍵標準來規劃您的應用程式:
 
 - 應用程式類型
-- 身份驗證
+- 身分驗證
 - 存取管理
 
 ## 程序 {: #procedure}
@@ -30,15 +30,15 @@ Domino REST API 允許靈活地使用 Domino 作為 NoSQL 資料存儲。這種�
 
         ![應用程式伺服器](../../assets/images/access/AppServer-App.png)
 
-2. 確定您要為應用程式實作的身份驗證方法。
+2. 確定您要為應用程式實作的身分驗證方法。
 
     - 您可以使用 Domino REST API,它提供一個端點,允許您將 Domino 使用者名稱和密碼交換為 JWT 存取權杖。
 
-    - 對於更強大和靈活的身份驗證方法,您可以使用外部身份提供者 (IdP),它會在 OAuth 流程的結果中產生 JWT 存取權杖。請參考以下圖表以更好地理解 OAuth 流程。
+    - 對於更強大和靈活的身分驗證方法,您可以使用外部身分提供者 (IdP),它會在 OAuth 流程的結果中產生 JWT 存取權杖。請參考以下圖表以更好地理解 OAuth 流程。
 
         ![Domino REST API 屬性](../../assets/images/OAuthDance.png)
 
-3. 透過 Domino REST API 配置微調您的存取權限。Domino REST API 允許您:
+3. 透過 Domino REST API 設定微調您的存取權限。Domino REST API 允許您:
 
     - 執行 DQL 查詢。可以使用 `@Formula` 進一步微調存取權限。
     - 發布程式碼片段(JS 或 Groovy)以供執行。

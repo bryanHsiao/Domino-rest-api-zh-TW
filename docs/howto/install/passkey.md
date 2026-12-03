@@ -33,7 +33,7 @@ Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建�
 
 ### 其他 Passkey 管理器 {: #other-passkey-managers}
 
-某些第三方密碼管理器,例如 [1Password](https://1password.com/product/passkeys) 也支援 Passkey。請參閱其文件以了解配置和要求的詳細資訊。
+某些第三方密碼管理器,例如 [1Password](https://1password.com/product/passkeys) 也支援 Passkey。請參閱其文件以了解設定和要求的詳細資訊。
 
 ## 程序 {: #procedures}
 
@@ -60,7 +60,7 @@ Passkey 是比密碼更好的選擇,因為它們使用公開金鑰加密來建�
 
 !!! note
 
-    請參閱[使用 Domino REST API 和 Domino 14 配置 WebAuthn](../../howto/install/webauthn.md) 以使用相同的 passkey。
+    請參閱[使用 Domino REST API 和 Domino 14 設定 WebAuthn](../../howto/install/webauthn.md) 以使用相同的 passkey。
 
 1. 在瀏覽器中開啟 **Domino REST API Admin UI** 登入頁面。
 2. 點擊 **LOG IN WITH PASSKEY**。**Username** 欄位已填入您使用 passkey 註冊時使用的使用者名稱。  

@@ -1,6 +1,6 @@
-# 使用 Domino REST API 和 Domino 14 或更高版本配置 WebAuthn
+# 使用 Domino REST API 和 Domino 14 或更高版本設定 WebAuthn
 
-WebAuthn (Passkey) 驗證預設啟用,可以透過 `keepconfig.d` 中的 JSON 檔案配置以與 Domino 14 中的 Passkey 支援整合。 
+WebAuthn (Passkey) 驗證預設啟用,可以透過 `keepconfig.d` 中的 JSON 檔案設定以與 Domino 14 中的 Passkey 支援整合。 
 
 ## 關於此任務 {: #about-this-task}
 
@@ -27,7 +27,7 @@ WebAuthn (Passkey) 驗證預設啟用,可以透過 `keepconfig.d` 中的 JSON �
     }
     ```
 
-3. 將 `rpId` 參數的值變更為 Domino 目錄中配置的相同 URL。 
+3. 將 `rpId` 參數的值變更為 Domino 目錄中設定的相同 URL。 
 
     ```json
         {
@@ -50,9 +50,9 @@ WebAuthn (Passkey) 驗證預設啟用,可以透過 `keepconfig.d` 中的 JSON �
 
     !!! tip
 
-        使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
+        使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
-5. 使用此新配置在所有伺服器上重新啟動 Domino REST API。
+5. 使用此新設定在所有伺服器上重新啟動 Domino REST API。
 
 !!! note
 

@@ -1,9 +1,9 @@
 <!--# Docker-->
 
-# 使用 Docker 映像檔運行 Domino REST API
+# 使用 Docker 映像檔執行 Domino REST API
 
 Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上**，靈感來自[開源模板](https://github.com/HCL-TECH-SOFTWARE/domino-container)。
-在那裡找到的所有配置選項都可以應用於 Domino REST API Docker 映像檔。您需要決定是要運行獨立伺服器還是現有 Domino 網域中的額外伺服器。
+在那裡找到的所有設定選項都可以應用於 Domino REST API Docker 映像檔。您需要決定是要執行獨立伺服器還是現有 Domino 網域中的額外伺服器。
 
 <!-- prettier-ignore -->
 !!! tip
@@ -12,7 +12,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
 ## 開始之前 <!--Prerequisites--> {: #before-you-begin}
 
-使用 Docker 映像檔運行 Domino REST API 需要以下內容：
+使用 Docker 映像檔執行 Domino REST API 需要以下內容：
 
 - **[Docker Desktop](https://docs.docker.com/get-docker/)**
 
@@ -35,7 +35,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
         - 如果使用來自 [HCL Container Repository (Harbor)](https://hclcr.io/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../../assets/images/external-link.svg){: style="height:15px;width:15px"} 的 Docker 映像檔，請注意發行版的 [What's New](../../../whatsnew/index.md) 中指出的 Harbor 最新 Docker 映像檔版本的映像檔名稱，更新 [.env 檔案](#update-env-file) 中的 CONTAINER_IMAGE 變數，然後[執行 docker-compose](#run-domino-rest-api)。
 
-        - 如果提示輸入 HCL Container Repository (Harbor) 的存取權限，請[獲取您的 HCL Container Repository 使用者名稱和密碼](../../../howto/install/obtainauthenticationtoken.md)，然後使用 `docker login hclcr.io` 命令和獲取的憑證登入。
+        - 如果提示輸入 HCL Container Repository (Harbor) 的存取權限，請[取得您的 HCL Container Repository 使用者名稱和密碼](../../../howto/install/obtainauthenticationtoken.md)，然後使用 `docker login hclcr.io` 命令和取得的憑證登入。
 
 - **Docker compose 檔案**
 
@@ -45,7 +45,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
     從[可下載資源](../../../references/downloads.md)下載 `sample.env`。**將檔案重新命名為 `.env`**<!--, and **update** the `.env` file with your values-->。
 
-- 一個有效的 **Domino server id**，當您想在現有網域中運行額外伺服器時。
+- 一個有效的 **Domino server id**，當您想在現有網域中執行額外伺服器時。
 
 ## 將檔案儲存在資料夾中 {: #store-files-in-a-folder}
 
@@ -61,7 +61,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
     !!! note
 
-        您可以在單個 compose 檔案中配置多個 Domino 伺服器。有關詳細資訊，請查看 [Docker compose](https://docs.docker.com/compose/) 文件。考慮到 Domino REST API，每個伺服器都需要自己的磁碟區。
+        您可以在單個 compose 檔案中設定多個 Domino 伺服器。有關詳細資訊，請查看 [Docker compose](https://docs.docker.com/compose/) 文件。考慮到 Domino REST API，每個伺服器都需要自己的磁碟區。
 
 - **.env**
 
@@ -92,13 +92,13 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
 
 ## 更新 .env 檔案 {: #update-env-file}
 
-根據您選擇的 compose 檔案，需要替換一組不同的變數。如果變數不在 compose 檔案中，您就不需要它。我們保持變數名稱與 [One-touch Domino setup](https://help.hcl-software.com/domino/14.0.0/admin/inst_onetouch.html) 同步，因此在 compose 檔案中您會發現像 `SERVERSETUP_SERVER_NAME: "${SERVERSETUP_SERVER_NAME}"` 這樣的東西。這使得變數命名保持一致。
+根據您選擇的 compose 檔案，需要替換一組不同的變數。如果變數不在 compose 檔案中，您就不需要它。變數名稱與 [One-touch Domino setup](https://help.hcl-software.com/domino/14.0.0/admin/inst_onetouch.html) 保持同步，因此在 compose 檔案中您會發現像 `SERVERSETUP_SERVER_NAME: "${SERVERSETUP_SERVER_NAME}"` 這樣的東西。這使得變數命名保持一致。
 
 !!! tip
 
     請參閱官方的 [One-touch 環境變數清單](https://help.hcltechsw.com/domino/14.0.0/admin/inst_onetouch_preparing_sysenv.html)以供參考。
 
-**要更新 compose 檔案中的變數，請使用您的值更新 `.env` 檔案中的變數**。替換等號 `=` 之後的所有值。請參閱變數表以獲取有關變數、其範例值和額外資訊的指導。
+**要更新 compose 檔案中的變數，請使用您的值更新 `.env` 檔案中的變數**。替換等號 `=` 之後的所有值。請參閱變數表以取得有關變數、其範例值和額外資訊的指導。
 
 ??? tip "展開以查看變數表"
 
@@ -121,7 +121,7 @@ Domino REST API Docker 映像檔是建立在 **HCL Domino Docker 映像檔之上
     | SERVERSETUP_SERVER_NAME | keep-server-01 |
     | SERVERSETUP_SERVER_SERVERTASKS | replica, router, update, amgr, adminp, http, keep<br/><br>**備註**：</br>請參閱 [Domino REST API 任務](../../../references/usingdominorestapi/restapitask.md)頁面。 | 
 
-## 運行 Domino REST API {: #run-domino-rest-api}
+## 執行 Domino REST API {: #run-domino-rest-api}
 
 透過執行以下命令，在所有支援的平台上使用 `docker-compose` 啟動 Domino REST API：
 
@@ -135,7 +135,7 @@ docker-compose up
     - 在 `server.id` 和 `docker-compose.yml` 檔案所在的目錄中啟動。
     - 設定可能需要幾分鐘，具體取決於您的硬體和到主伺服器的網路速度。
     
-    - 如果提示輸入 HCL Container Repository (Harbor) 的存取憑證，請參閱[從 HCL Container Repository 獲取身分驗證 token](../../../howto/install/obtainauthenticationtoken.md)。
+    - 如果提示輸入 HCL Container Repository (Harbor) 的存取憑證，請參閱[從 HCL Container Repository 取得身分驗證 token](../../../howto/install/obtainauthenticationtoken.md)。
 
 <!-- prettier-ignore -->
 !!! tip
@@ -146,14 +146,14 @@ docker-compose up
     - Windows 上的 `C:\Windows\System32\drivers\etc\hosts`
 
 - 然後您可以使用 Docker desktop 啟動/停止容器。
-- 使用 `docker-compose up -d` 在背景運行 docker。
-- **不要同時運行兩個共享相同磁碟區的 Domino REST API 容器**，交替（例如偵錯/非偵錯）或使用 2 個不同的磁碟區是可以的。
+- 使用 `docker-compose up -d` 在背景執行 docker。
+- **不要同時執行兩個共享相同磁碟區的 Domino REST API 容器**，交替（例如偵錯/非偵錯）或使用 2 個不同的磁碟區是可以的。
 
 ## 驗證 {: #validation}
 
-要驗證實例是否在容器上成功運行：
+要驗證實例是否在容器上成功執行：
 
-- 應該在您的 Docker 機器上建立並運行一個 Docker 容器。要檢查容器是否已啟動，請在終端機上執行以下命令：
+- 應該在您的 Docker 機器上建立並執行一個 Docker 容器。要檢查容器是否已啟動，請在終端機上執行以下命令：
 
     ```bash
     docker ps
@@ -165,7 +165,7 @@ docker-compose up
     docker exec -it $containername /bin/bash
     ```
 
-- Domino 應該可以在 `http://$host:80` 上存取（可能需要配置）。
+- Domino 應該可以在 `http://$host:80` 上存取（可能需要設定）。
 - Domino REST API 應該可以在 `http://$host:8880` 上存取。
 - Domino REST API Management 應該可以在 `http://$host:8889` 上存取。
 - Metrics 應該可以在 `http://$host:8890/metrics` 上存取。
@@ -181,11 +181,11 @@ Domino 伺服器使用一個持久性磁碟區來儲存其資料。此磁碟區�
 <!-- prettier-ignore -->
 !!! note
 
-    當您想運行多個伺服器時，請為每個伺服器建立單獨的磁碟區。**不要**在運行實例之間共享磁碟區。
+    當您想執行多個伺服器時，請為每個伺服器建立單獨的磁碟區。**不要**在執行實例之間共享磁碟區。
 
-### 替代 Docker 配置 {: #alternate-docker-configuration}
+### 替代 Docker 設定 {: #alternate-docker-configuration}
 
-當您在 Linux 上運行 Domino 伺服器時，您可能會使用 Domino 的 [Nashcom 啟動腳本](https://www.nashcom.de/nshweb/pages/startscript.htm)。
+當您在 Linux 上執行 Domino 伺服器時，您可能會使用 Domino 的 [Nashcom 啟動腳本](https://www.nashcom.de/nshweb/pages/startscript.htm)。
 在此基礎上，GitHub.com 託管的 [Domino Docker](https://github.com/HCL-TECH-SOFTWARE/domino-container) 專案提供了管理腳本，允許使用命令 `domino_container` 輕鬆管理您的 Docker 容器。
 
 安裝步驟如下：
@@ -201,8 +201,8 @@ Domino 伺服器使用一個持久性磁碟區來儲存其資料。此磁碟區�
 
 現在您可以使用 `domino_container` 命令：
 
-- 使用 `domino_container cfg` 設定您的配置。
-- 使用 `domino_container env` 獲取環境值。
+- 使用 `domino_container cfg` 設定您的設定。
+- 使用 `domino_container env` 取得環境值。
 - 使用 `domino_container start` 啟動 Domino 和 Domino REST API。
 - 使用 `domino_container help` 了解有關腳本的更多資訊。
 

@@ -9,7 +9,7 @@ hide:
 
 !!! warning "重要"
 
-    請務必透過檢查[已棄用的功能](../references/deprecated.md)來了解當前和早期版本中已棄用的功能。
+    請務必透過檢查[已淘汰的功能](../references/deprecated.md)來了解當前和早期版本中已淘汰的功能。
 
 ## Domino REST API v1.1.8
 
@@ -29,9 +29,9 @@ hide:
 
     !!! warning "補充說明"
 
-        Domino REST API v1.1.8 發布後發現一個問題:連接到架構的範圍,可能會在 **Admin UI** 的架構圖塊上顯示紅點而非綠點,錯誤地表示範圍與架構之間的連接無法正常運作。
+        Domino REST API v1.1.8 發布後發現一個問題:連接到 schema 的 scope,可能會在 **Admin UI** 的 schema 圖塊上顯示紅點而非綠點,錯誤地表示 scope 與 schema 之間的連接無法正常運作。
 
-        這是 **Admin UI** 中**僅限視覺上的問題**。底層 API 以及已連接的範圍和架構仍會正常運作。
+        這是 **Admin UI** 中**僅限視覺上的問題**。底層 API 以及已連接的 scope 和 schema 仍會正常運作。
 
         如需更多詳細資訊以及解決此問題的建議因應措施,請參閱[技術說明](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0134263 "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 

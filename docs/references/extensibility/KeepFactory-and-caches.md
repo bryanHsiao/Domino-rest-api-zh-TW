@@ -35,7 +35,7 @@ KeepConfig 包含兩個主要物件:
     - 擁有者列表,僅供參考
     - FormulaEngine(目前僅為「domino」,未來計劃將包括 OpenFormula)
     - 是否活動
-    - Domino REST API 配置資料庫中 Notes 文件的 UNID
+    - Domino REST API 設定資料庫中 Notes 文件的 UNID
     - ConfigInfo,指示:
         - 資料庫是否允許從瀏覽器存取 (openAccess)。
         - 資料庫是否允許透過「/run/code」和「/run/codejs」端點提交程式碼 (allowCode)。
@@ -50,7 +50,7 @@ KeepConfig 包含兩個主要物件:
             - 公開給讀取存取的欄位列表 (readAccessFields)
             - 公開給寫入存取的欄位列表 (writeAccessFields)
             - 用於讀取存取的公式(根據 formulaEngine 應用)(readAccessFormula)
-            - 用於寫入存取的公式(根據 formulaEngine 應用)(writeAccessFormula)。這可以包括有效負載的驗證。
+            - 用於寫入存取的公式(根據 formulaEngine 應用)(writeAccessFormula)。這可以包括 payload 的驗證。
             - 要為表單模式的任何 GET 請求應用的公式 (onLoad)
             - 在為此表單模式儲存任何文件之前要應用的公式 (onSave)
         - 是否應該應用基礎 Notes 表單上的輸入轉換和輸入驗證公式 (computeWithForm)。

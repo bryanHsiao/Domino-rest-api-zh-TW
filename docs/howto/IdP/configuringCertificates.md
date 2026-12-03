@@ -1,13 +1,13 @@
-# 配置憑證
+# 設定憑證
 
 ## 關於此任務 {: #about-this-task}
 
-這些程序將指導您取得和配置憑證。
+這些程序將指導您取得和設定憑證。
 
 Domino REST API 使用憑證用於:
 
-- 當您使用 Domino REST API 的登入 API 時簽署 JWT 令牌 - 0..1 個憑證
-- 驗證受信任的身分提供者 (IdP) 發行的 JWT 令牌 - 0..n 個憑證
+- 當您使用 Domino REST API 的登入 API 時簽署 JWT 權杖 - 0..1 個憑證
+- 驗證受信任的身分提供者 (IdP) 發行的 JWT 權杖 - 0..n 個憑證
 - 保護 HTTPS 流量 - 0..1 個憑證
 
 ## 取得憑證 {: #obtain-certificates}
@@ -28,7 +28,7 @@ Domino REST API 使用憑證用於:
 
 - 對於公鑰/私鑰生成(用於 JWT),使用 Domino REST API 管理 API/UI 並讓它生成公鑰/私鑰檔案對和憑證。
 
-## 配置用於發行 JWT 的憑證 {: #configure-a-certificate-for-issuing-a-jwt}
+## 設定用於發行 JWT 的憑證 {: #configure-a-certificate-for-issuing-a-jwt}
 
 <!--To configure a certificate for issuing a JWT:-->
 
@@ -51,7 +51,7 @@ Domino REST API 使用憑證用於:
 
     當您[使用 Domino REST API 管理 API(連接埠 8889)](../../howto/management/encryptionops.md) 建立檔案時,會自動建立 JSON 檔案。
 
-## 配置用於 JWT 驗證的憑證 {: #configure-certificates-for-jwt-validation}
+## 設定用於 JWT 驗證的憑證 {: #configure-certificates-for-jwt-validation}
 
 <!-- prettier-ignore -->
 !!! note
@@ -76,9 +76,9 @@ Domino REST API 使用憑證用於:
 }
 ```
 
-## 配置用於 HTTPS 的憑證 {: #configure-a-certificate-for-https}
+## 設定用於 HTTPS 的憑證 {: #configure-a-certificate-for-https}
 
-配置 TLS 時,您可以使用 JSON 值或[環境變數](../../references/configuration/parameters.md#environment)。您可以使用其中一種。當兩者都使用時,環境變數將優先。
+設定 TLS 時,您可以使用 JSON 值或[環境變數](../../references/configuration/parameters.md#environment)。您可以使用其中一種。當兩者都使用時,環境變數將優先。
 
 --8<-- "tlssettings.md"
 

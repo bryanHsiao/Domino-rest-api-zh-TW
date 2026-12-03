@@ -1,10 +1,10 @@
-# 將 nginx 配置為具有子網域的 HTTPS 代理
+# 將 nginx 設定為具有子網域的 HTTPS 代理
 
 ## 關於此任務 {: #about-this-task}
 
-提供的資訊將指導您將 nginx 配置為具有子網域的 HTTPS 代理。
+提供的資訊將指導您將 nginx 設定為具有子網域的 HTTPS 代理。
 
-## 將 nginx 配置為具有子網域的 HTTPS 代理 {: #configuring-nginx-as-an-https-proxy-with-subdomains}
+## 將 nginx 設定為具有子網域的 HTTPS 代理 {: #configuring-nginx-as-an-https-proxy-with-subdomains}
 
 使用代理的典型部署如下所示:
 
@@ -16,9 +16,9 @@ Domino 自己的 HTTP 在連接埠 81 上執行,HTTPS 由 nginx 代理處理。�
 - domino.someserver.keep - 存取 Domino
 - quatto.someserver.keep - 存取應用程式
 
-或者,可以將代理配置為使用單一網域並[使用位置路由](./httpsproxy2.md)來實現相同的結果。
+或者,可以將代理設定為使用單一網域並[使用位置路由](./httpsproxy2.md)來實現相同的結果。
 
-我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
+從連接埠 80 設定開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 設定。
 
 此範例使用 [nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。
 
@@ -139,4 +139,4 @@ server {
 
 ![Proxy system diagram](../../assets/images/ProxySetup.png)
 
-流程與[單一網域流程](./httpsproxy2.md)相同。關鍵是 nginx 配置。
+流程與[單一網域流程](./httpsproxy2.md)相同。關鍵是 nginx 設定。

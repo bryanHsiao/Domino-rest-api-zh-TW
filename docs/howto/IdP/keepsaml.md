@@ -1,6 +1,6 @@
-# 將 Domino REST API 配置為 SAML 身分提供者
+# 將 Domino REST API 設定為 SAML 身分提供者
 
-要能夠存取加密資源,例如電子郵件或應用程式資料庫中的機密文件,需要將 Domino REST API 配置為 SAML 身分提供者。
+要能夠存取加密資源,例如電子郵件或應用程式資料庫中的機密文件,需要將 Domino REST API 設定為 SAML 身分提供者。
 
 有兩種情況:
 
@@ -13,7 +13,7 @@
 
 由於 SAML 已經可供您使用,此程序將指導您新增 Domino REST API 作為身分提供者並設定網站以透過 SAML 使用 ID Vault。
 
-此程序將指導您配置
+此程序將指導您設定
 
 ## 程序 {: #procedure}
 

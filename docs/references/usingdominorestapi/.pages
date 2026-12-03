@@ -6,7 +6,7 @@ nav:
     - restapitask.md
     - roles.md
     - dataformats.md
-    - 加密、解密和簽名: encryptsign.md
+    - 加密、解密和簽署: encryptsign.md
     - formnames.md
     - modenames.md
     - Rich Text: richtext

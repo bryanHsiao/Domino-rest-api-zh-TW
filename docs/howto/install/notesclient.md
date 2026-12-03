@@ -3,7 +3,7 @@
 <!-- prettier-ignore -->
 !!! danger "**Notes Client 上的 Domino REST API**"
 
-    HCL Domino REST API 專為與 HCL Domino 伺服器一起使用而設計。將其部署到 Windows 或 macOS 上的 Notes 客戶端的功能是為了您的方便而提供的,以便您可以評估和實驗。您可以在不設定 HCL Domino 伺服器的情況下探索 API。
+    HCL Domino REST API 專為與 HCL Domino 伺服器一起使用而設計。將其部署到 Windows 或 macOS 上的 Notes 用戶端的功能是為了您的方便而提供的,以便您可以評估和實驗。您可以在不設定 HCL Domino 伺服器的情況下探索 API。
     
     **此設定不支援任何生產用途**。HCL 支援不會受理相關的工單。
 

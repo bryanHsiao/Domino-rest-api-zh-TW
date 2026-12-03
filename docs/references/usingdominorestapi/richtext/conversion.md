@@ -30,7 +30,7 @@
 
 !!! warning
 
-    在 Notes 客戶端中更新 `richtext` 欄位可能會改變 Domino REST API 儲存在其中的內容。例如,如果使用 Notes 客戶端更新 `richtext` 欄位,儲存的 `multipart/alternative` 會被覆寫。
+    在 Notes 用戶端中更新 `richtext` 欄位可能會改變 Domino REST API 儲存在其中的內容。例如,如果使用 Notes 用戶端更新 `richtext` 欄位,儲存的 `multipart/alternative` 會被覆寫。
 
 ## 傳出 Rich Text {: #outgoing-rich-text}
 

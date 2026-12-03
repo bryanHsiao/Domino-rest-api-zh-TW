@@ -2,7 +2,7 @@
 
 ## 概覽 {: #overview}
 
-本逐步引導將帶領您一步步使用和配置 Domino REST API，使用工具包括：
+本逐步引導將帶領您一步步使用和設定 Domino REST API，使用工具包括：
 
 - 命令列 (Command line)
 - Postman
@@ -12,7 +12,7 @@
 ## 目標 {: #objective}
 
 - 了解如何透過不同的介面使用 Domino REST API。
-- 學習 Domino REST API 的配置。
+- 學習 Domino REST API 的設定。
 - 透過程式碼練習獲得實作經驗。
 
 ## 開始之前 {: #before-you-begin}
@@ -21,13 +21,13 @@
 
 ### 先決條件 {: #prerequisites}
 
-請確保您已完成以下設置：
+請確保您已完成以下設定：
 
-- 一個已安裝 Domino REST API 且正在運行的 Domino 伺服器。這可以是：
+- 一個已安裝 Domino REST API 且正在執行的 Domino 伺服器。這可以是：
     - 在您的本地機器上
     - 在遠端伺服器上（必須擁有 OS 存取權限）
     - 在虛擬機內
-    - 在運行 Domino REST API 容器映像的 Docker 容器內
+    - 在執行 Domino REST API 容器映像的 Docker 容器內
 - 已安裝 Postman 用於 API 測試。
 - 已安裝 curl 用於命令列 API 呼叫。
 - 已安裝 IDE，例如 Eclipse 或 Visual Studio Code，用於程式碼練習。
@@ -38,7 +38,7 @@
 
 !!! danger "重要"
 
-    **請勿** 使用生產環境伺服器進行此逐步引導，因為將會進行配置更改。建議使用臨時的本地伺服器。
+    **請勿** 使用生產環境伺服器進行此逐步引導，因為將會進行設定更改。建議使用臨時的本地伺服器。
 
 ### 所需技能 {: #skills-required}
 

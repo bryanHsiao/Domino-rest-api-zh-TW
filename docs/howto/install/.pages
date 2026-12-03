@@ -1,6 +1,6 @@
 nav:
     - index.md
-    - 安裝和配置: tutorial/installconfig/index.html
+    - 安裝和設定: tutorial/installconfig/index.html
     - symlink.md
     - cors.md
     - webauthn.md

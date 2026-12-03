@@ -79,6 +79,6 @@
 
     !!! tip
 
-        使用能夠顯示其用途的檔案名稱作為 JSON 檔案,例如 `enable-names-nsf.json`。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置來源和覆蓋過程](../../references/configuration/understandingconfig.md#configuration-sources-and-overlay-process)。
+        使用能夠顯示其用途的檔案名稱作為 JSON 檔案,例如 `enable-names-nsf.json`。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[設定來源和覆蓋過程](../../references/configuration/understandingconfig.md#configuration-sources-and-overlay-process)。
 
 5. 在所有伺服器上重新啟動 Domino REST API。

@@ -1,17 +1,17 @@
-# 自訂身份提供者 (IdP)
+# 自訂身分提供者 (IdP)
 
-Domino REST API 需要 [JWT](https://jwt.io/)([RFC 7519](https://tools.ietf.org/html/rfc7519))格式的存取權杖。只要 Domino REST API 信任所呈現權杖的簽名,權杖如何獲得並不重要。
+Domino REST API 需要 [JWT](https://jwt.io/)([RFC 7519](https://tools.ietf.org/html/rfc7519))格式的存取權杖。只要 Domino REST API 信任所呈現權杖的簽章,權杖如何獲得並不重要。
 
 <!-- prettier-ignore -->
 !!! error "注意"
 
-    仔細檢查您信任哪些系統來提供身份。它們掌握著資料存取的鑰匙。
+    仔細檢查您信任哪些系統來提供身分。它們掌握著資料存取的鑰匙。
 
 當現有的 IdP 解決方案都不符合您的需求時,您可以使用產生 JWT 權杖的自訂提供者。只要確保這樣的程式碼不會被濫用為未經授權的冒充。
 
-## 範例函數 {: #sample-function}
+## 範例函式 {: #sample-function}
 
-此函數將給定的使用者名稱和範圍轉換為簽名的 JWT 權杖。
+此函式將給定的使用者名稱和 scope 轉換為簽署的 JWT 權杖。
 
 ```js
 const template = require('./template.json');

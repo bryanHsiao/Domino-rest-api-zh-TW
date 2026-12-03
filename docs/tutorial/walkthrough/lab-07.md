@@ -7,7 +7,7 @@
 ## 開始之前 {: #before-you-begin}
 
 - 您已完成 [Lab 06 - 建立 NodeJS 應用程式](lab-06.md)。
-- 您的 Domino 伺服器必須正在運行。
+- 您的 Domino 伺服器必須正在執行。
 - 您擁有網際網路連線。
 
 ## 程序 {: #procedure}

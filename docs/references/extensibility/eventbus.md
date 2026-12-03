@@ -1,6 +1,6 @@
 # EventBus
 
-[Vert.x](https://vertx.io) EventBus 是 Domino REST API 的神經系統。Vert.x 依賴於可以在請求/回覆或廣播模式下運作的內部 EventBus。為了模擬 flowable(來自反應式原則),我們遵循一個模式:
+[Vert.x](https://vertx.io) EventBus 是 Domino REST API 的神經系統。Vert.x 依賴於可以在請求/回覆或廣播模式下運作的內部 EventBus。為了模擬 flowable(來自反應式原則),要遵循一個模式:
 
 - 當 HttpListener 從 HttpClient 接收請求時,它根據 OperationId 將其轉發到 WebHandler。
 - WebHandler 產生一個臨時位址來監聽結果,並將請求轉發到 EventBus。
@@ -68,9 +68,9 @@ EventBus 使用標頭值來傳輸中繼資料。
 以下是使用 [`EventBus.request()`](https://vertx.io/docs/apidocs/io/vertx/core/eventbus/EventBus.html#request-java.lang.String-java.lang.Object-io.vertx.core.eventbus.DeliveryOptions-io.vertx.core.Handler-) 透過 EventBus 發送的初始請求中的值
 
 - db: 請求資料庫的 Domino REST API 別名名稱(Quattro 為 `MAIL`)
-- jwtclaim: 使用者進行身份驗證的 JWT 字串
+- jwtclaim: 使用者進行身分驗證的 JWT 字串
 - appId: (可選) 呼叫伺服器應用程式的 ID
-- appSecret: (可選) 呼叫伺服器應用程式的密鑰
+- appSecret: (可選) 呼叫伺服器應用程式的金鑰
 - operationId: OpenApiSpec 中定義的 `operationId`
 - replyAddress: 處理器將監聽回覆的位址
 

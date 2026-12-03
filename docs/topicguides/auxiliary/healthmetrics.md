@@ -12,7 +12,7 @@ Domino REST API 的運作透過健康檢查連接埠 8886 進行檢查。這使�
 
 ### 指標 {: #metrics}
 
-指標在其專用連接埠上公開,即配置中的 **METRICSPORT**。如果未設定,預設為連接埠 8890。Domino REST API 支援由 MicroMeter 產生的指標,採用 Prometheus 相容格式,可從指標連接埠輪詢。
+指標在其專用連接埠上公開,即設定中的 **METRICSPORT**。如果未設定,預設為連接埠 8890。Domino REST API 支援由 MicroMeter 產生的指標,採用 Prometheus 相容格式,可從指標連接埠輪詢。
 
 ## 教學課程 {: #tutorials}
 
@@ -20,7 +20,7 @@ Domino REST API 的運作透過健康檢查連接埠 8886 進行檢查。這使�
 
 ## 操作指南 {: #how-to-guide}
 
-- [在生產環境中配置連接埠](../../howto/production/prodports.md)
+- [在生產環境中設定連接埠](../../howto/production/prodports.md)
 
 ## 參考資料 {: #references}
 

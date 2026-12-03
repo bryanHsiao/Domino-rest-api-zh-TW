@@ -1,6 +1,6 @@
 # 開發容器 (Development Container)
 
-[開發容器](https://containers.dev/) 是微軟發起的一項開放標準，將容器（俗稱 Docker）的使用案例擴展到開發環境。目前，[VSCode](https://code.visualstudio.com/) 和 [IntelliJ](https://www.jetbrains.com/idea/) 都支援此標準。
+[開發容器](https://containers.dev/) 是微軟發起的一項開放標準，將容器（俗稱 Docker）的使用案例擴充到開發環境。目前，[VSCode](https://code.visualstudio.com/) 和 [IntelliJ](https://www.jetbrains.com/idea/) 都支援此標準。
 
 !!! info "簡而言之"
 
@@ -18,15 +18,15 @@
     - [MicroK8s](https://microk8s.io/) (Linux)
     - [Orbstack](https://orbstack.dev/) (Mac)
 
-    根據您的選擇，您可能需要獲取授權。請務必檢查。
+    根據您的選擇，您可能需要取得授權。請務必檢查。
 
 - 支援的 IDE
 - HCL [Domino Container](https://opensource.hcltechsw.com/domino-container/) 儲存庫
-- 用於獲取 Domino 安裝程式的 HCL 憑證
+- 用於取得 Domino 安裝程式的 HCL 憑證
 
 ## 初始映像檔 {: #initial-image}
 
-我們從 Java 開發映像檔開始，並新增 Domino 和工具。
+從 Java 開發映像檔開始，並新增 Domino 和工具。
 
 ## .devcontainer 和腳本 {: #devcontainer-and-scripts}
 

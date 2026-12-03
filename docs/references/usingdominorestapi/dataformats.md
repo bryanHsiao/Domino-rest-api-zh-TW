@@ -2,12 +2,12 @@
 
 ## Domino 和 JSON 資料格式 {: #domino-and-json-data-formats}
 
-Domino REST API 在原生 Domino 結構和 JSON 架構衍生格式之間轉換資料。由於此轉換不是一對一映射,請參閱以下表格以了解支援的轉換詳細資訊:
+Domino REST API 在原生 Domino 結構和 JSON schema 衍生格式之間轉換資料。由於此轉換不是一對一映射,請參閱以下表格以了解支援的轉換詳細資訊:
 <!--The Domino REST API translates between native Domino and JSON schema derived data. Since it isn't a 1:1 mapping, refer to the following tables:-->
 
 ### 單一值,JSON 到 Domino {: #single-values-json-to-domino}
 
-| 架構       | JSON 原生 | Text[^1] | Number | Date | RichText |
+| Schema     | JSON 原生 | Text[^1] | Number | Date | RichText |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | String       | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | Password     | String      | &#10003; | &#10003;| &#10003;| &#10003;|
@@ -38,7 +38,7 @@ Domino REST API 在原生 Domino 結構和 JSON 架構衍生格式之間轉換�
 
 Domino 文件可能包含或不包含預期的項目,並且這些項目可能並不總是符合預期的資料格式。下表總結了支援哪些情況:
 
-| 架構       | JSON 原生 | Text | Number | Date | RichText |
+| Schema     | JSON 原生 | Text | Number | Date | RichText |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | String       | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | Password     | String      | &#10003; | &#10003;| &#10003;| &#10003;|
@@ -55,9 +55,9 @@ Domino 文件可能包含或不包含預期的項目,並且這些項目可能並
 | Authors      | String      | &#10003; | &#10003;| &#10003;| &#10003;|
 | RichText[^3] | Object      | &#10003; | &#10003;| &#10003;| &#10003;|
 
-[^3]: RichText 始終作為 JSON 物件返回。有關更多資訊,請參閱 [Rich Text](./richtext/index.md)。
+[^3]: RichText 始終作為 JSON 物件傳回。有關更多資訊,請參閱 [Rich Text](./richtext/index.md)。
 
 ### 多值,Domino 到 JSON {: #multi-values-domino-to-json}
 
 - 多值作為 JSON 陣列檢索。
-- 當在架構中定義為單一值,但包含超過 1 個值時,僅返回第一個值。
+- 當在 schema 中定義為單一值,但包含超過 1 個值時,僅傳回第一個值。

@@ -37,11 +37,11 @@ In alphabetical order:-->
 
 - [RFC 7231](https://httpwg.org/specs/rfc7231.html): HTTP 狀態碼
 
-- [RFC 7235](https://httpwg.org/specs/rfc7235.html): HTTP/1.1 身份驗證
+- [RFC 7235](https://httpwg.org/specs/rfc7235.html): HTTP/1.1 身分驗證
 
 - [RFC 7517](https://tools.ietf.org/html/rfc7517): JSON Web Key (JWK)
 
-- [RFC 7519](https://tools.ietf.org/html/rfc7519): JSON Web Token (JWT)。我們除了登入和 OData 之外的所有端點(OData 需要基本驗證,Excel 無法處理 JWT)
+- [RFC 7519](https://tools.ietf.org/html/rfc7519): JSON Web Token (JWT)。除了登入和 OData 之外的所有端點(OData 需要基本驗證,Excel 無法處理 JWT)
 
 - [RFC 7540](https://tools.ietf.org/html/rfc7540): HTTP/2
 
@@ -59,7 +59,7 @@ Java KeyStore (JKS) 是 Java 專用的儲存庫,用於存放 TLS/SSL 驗證與�
 
 ### JWT
 
-JSON Web Token (JWT) 是一種簽署過的權杖,用於驗證使用者,並在系統之間安全地傳遞身份和授權聲明。
+JSON Web Token (JWT) 是一種簽署過的權杖,用於驗證使用者,並在系統之間安全地傳遞身分和授權聲明。
 
 ### NSF
 

@@ -3,9 +3,9 @@ nav:
     - changefilesize.md
     - timeout.md
     - metrics.md
-    - 配置端口: prodports.md
+    - 設定連接埠: prodports.md
     - 設定 computeTotalCount: totalcount.md
-    - 自訂 API 架構和端點: customAPI.md
+    - 自訂 API schema 和端點: customAPI.md
     - davdxl.md
     - dominohttps.md
     - hardening.md
@@ -19,6 +19,6 @@ nav:
     - computeform.md
     - roundtrip.md
     - virtualsheet.md
-    - 設定加密、解密、簽名: signencrypt.md
+    - 設定加密、解密、簽署: signencrypt.md
     - testformulas.md
     - 更新 Domino REST API: versionupdate.md

@@ -25,7 +25,7 @@
 
 ## Postman
 
-- [Domino REST API Postman 集合](../assets/downloads/Domino%20REST%20API%20Postman%20Collection.json){: download="Domino REST API Postman collection"} 用於執行 Domino REST API 以配置和使用資料庫。
+- [Domino REST API Postman 集合](../assets/downloads/Domino%20REST%20API%20Postman%20Collection.json){: download="Domino REST API Postman collection"} 用於執行 Domino REST API 以設定和使用資料庫。
 
 - [Domino REST API Postman 環境](../assets/downloads/Domino%20REST%20API%20Postman%20Environment.json){: download="Domino REST API Postman environment"} 適用於兩個集合。
 
@@ -55,7 +55,7 @@
 
 ### Windows
 
-[命令檔案](../assets/downloads/winClient.cmd)用於在 Windows 客戶端上啟動 Domino REST API。
+[命令檔案](../assets/downloads/winClient.cmd)用於在 Windows 用戶端上啟動 Domino REST API。
 
 修改腳本並在使用前替換命令檔案中的所有實例,如下所示:
 

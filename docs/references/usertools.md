@@ -2,7 +2,7 @@
 
 ## 概覽 {: #overview}
 
-本主題介紹您可以用於與 HCL Domino REST API 互動和測試的工具。這些工具包括命令列客戶端、API 測試平台、資料產生器和版本控制系統。它們支援各種工作流程,增強您的開發和整合體驗。
+本主題介紹您可以用於與 HCL Domino REST API 互動和測試的工具。這些工具包括命令列用戶端、API 測試平台、資料產生器和版本控制系統。它們支援各種工作流程,增強您的開發和整合體驗。
 
 ## 工具列表 {: #tool-list}
 
@@ -15,18 +15,18 @@
 |[curl](https://curl.haxx.se/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個多功能的命令列工具,用於使用 URL 傳輸資料。非常適合從終端機編寫 REST API 呼叫腳本和快速測試。</br></br>有關更多資訊,請參閱[其他資訊](#curl)。|
 |[jq](https://stedolan.github.io/jq/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個命令列 JSON 處理器,與 curl 配合使用效果很好,用於過濾、解析和操作 JSON 資料。|
 
-### API 客戶端 {: #api-clients}
+### API 用戶端 {: #api-clients}
 
 | 工具名稱 | 描述 |
 |:---|:---|
-|[Postman](https://www.postman.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|跨平台圖形化 API 客戶端,用於互動式探索和測試 API。</br></br>提供範例 Domino REST API 集合。有關更多資訊,請參閱[其他資訊](#postman)。|
-|[Bruno](https://www.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個開源、Git 整合、完全離線的 API 客戶端,支援 REST 互動。適用於 macOS、Windows 和 Linux。<br/><br/>要了解更多關於 Bruno 的資訊,請查看 [Bruno 文件](https://docs.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。<br/><br/>Bruno 可作為 macOS、Windows 和 Linux 的原生桌面應用程式使用。有關更多資訊,請參閱[下載 Bruno 的桌面應用程式](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。|
+|[Postman](https://www.postman.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|跨平台圖形化 API 用戶端,用於互動式探索和測試 API。</br></br>提供範例 Domino REST API 集合。有關更多資訊,請參閱[其他資訊](#postman)。|
+|[Bruno](https://www.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|一個開源、Git 整合、完全離線的 API 用戶端,支援 REST 互動。適用於 macOS、Windows 和 Linux。<br/><br/>要了解更多關於 Bruno 的資訊,請查看 [Bruno 文件](https://docs.usebruno.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。<br/><br/>Bruno 可作為 macOS、Windows 和 Linux 的原生桌面應用程式使用。有關更多資訊,請參閱[下載 Bruno 的桌面應用程式](https://docs.usebruno.com/get-started/bruno-basics/download "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。|
 
 ### 除錯和代理工具 {: #debugging-and-proxy-tools}
 
 | 工具名稱 | 描述 |
 |:---|:---|
-|[Charles Proxy](https://www.charlesproxy.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|用於除錯 API 流量的 HTTP(S) 代理,特別適用於客戶端應用程式不是瀏覽器的情況。|
+|[Charles Proxy](https://www.charlesproxy.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|用於除錯 API 流量的 HTTP(S) 代理,特別適用於用戶端應用程式不是瀏覽器的情況。|
 
 ### 資料產生和安全性 {: #data-generation-and-security}
 
@@ -39,7 +39,7 @@
 
 | 工具名稱 | 描述 |
 |:---|:---|
-|[SourceTree for GIT](https://www.sourcetreeapp.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|圖形化 Git 版本控制客戶端,用於管理程式碼儲存庫。|
+|[SourceTree for GIT](https://www.sourcetreeapp.com/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}|圖形化 Git 版本控制用戶端,用於管理程式碼儲存庫。|
 
 ### 文件和支援工具 {: #documentation-and-supporting-tools}
 
@@ -64,13 +64,13 @@ curl 命令的基本佈局是 `curl [options] [URL]`,其中:
 
     | 命令選項                     | 描述                                                          |
     | :--------------------------- | :-------------------------------------------------------------------- |
-    | -d, --data \<data\>          | HTTP POST 資料(即 post 請求的資料有效負載)                    |
+    | -d, --data \<data\>          | HTTP POST 資料(即 post 請求的資料 payload)                    |
     | -i, --include                | 在輸出中包含回應標頭                                          |
     | -I, --head                   | 僅顯示文件資訊(即僅標頭)                                      |
-    | -K, --config \<file\>        | 從檔案讀取配置(即從檔案獲取選項)                              |
+    | -K, --config \<file\>        | 從檔案讀取設定(即從檔案取得選項)                              |
     | -o, --output \<file\>        | 將回應寫入檔案而不是 stdout                                   |
     | -O, --remote-name            | 將輸出寫入以遠端檔案命名的檔案(即下載檔案)                    |
-    | -u, --user \<user:password\> | 伺服器使用者和密碼(身份驗證)                                  |
+    | -u, --user \<user:password\> | 伺服器使用者和密碼(身分驗證)                                  |
     | -v, --verbose                | 使操作更詳細                                                  |
     | -X, --request \<command\>    | 指定要使用的請求命令(即 PUT 命令是: -X PUT)                   |
 
@@ -86,9 +86,9 @@ curl 命令的基本佈局是 `curl [options] [URL]`,其中:
 
 ### Postman
 
-安裝 Postman 後,您需要透過匯入 Collection 和 Environment 檔案來配置它以使用 Domino REST API。
+安裝 Postman 後,您需要透過匯入 Collection 和 Environment 檔案來設定它以使用 Domino REST API。
 
-從[下載](downloads.md#postman)頁面下載 Collection 和 Environment 檔案,然後將它們匯入 Postman。有關匯入到 Postman 的更多資訊,請參閱 [Postman 中的資料匯入和匯出](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-and-exporting-overview/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。匯入檔案後,您需要進行身份驗證,因為大多數 Domino REST API 呼叫都需要身份驗證。要執行此操作:
+從[下載](downloads.md#postman)頁面下載 Collection 和 Environment 檔案,然後將它們匯入 Postman。有關匯入到 Postman 的更多資訊,請參閱 [Postman 中的資料匯入和匯出](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-and-exporting-overview/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../assets/images/external-link.svg){: style="height:15px;width:15px"}。匯入檔案後,您需要進行身分驗證,因為大多數 Domino REST API 呼叫都需要身分驗證。要執行此操作:
 
 - 前往 **Collections** 分頁,然後選擇 **Domino REST API** &rarr; **Authentication** &rarr; **Admin Login**。
 

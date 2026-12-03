@@ -35,7 +35,7 @@
     2. 在 `JavaETL` 資料夾內，找到 `config.json` 檔案。
     3. 編輯 `config.json` 並點擊 **Save**。
 
-3. 從您的 **終端機**，選擇您的專案所在的資料夾，例如 `JavaETL`，並運行 `mvn clean install` (可選) 和 `java -jar target/etl.jar`。
+3. 從您的 **終端機**，選擇您的專案所在的資料夾，例如 `JavaETL`，並執行 `mvn clean install` (可選) 和 `java -jar target/etl.jar`。
 
 ## 如何驗證 {: #how-to-verify}
 

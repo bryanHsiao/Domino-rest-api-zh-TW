@@ -11,7 +11,7 @@ hide:
 
 ## [Domino REST API 介紹](introducingrestapi.md) {: #introducing-domino-rest-api}
 
-介紹 Domino REST API 促進與 Domino 資料進行現代化 RESTful 互動的能力,支援 CRUD 操作、安全功能和廣泛的可擴展性,以重建 Domino 作為世界級、現代化、符合標準、雲原生和企業級協作平台的地位。
+介紹 Domino REST API 促進與 Domino 資料進行現代化 RESTful 互動的能力,支援 CRUD 操作、安全功能和廣泛的可擴充性,以重建 Domino 作為世界級、現代化、符合標準、雲原生和企業級協作平台的地位。
 
 ## [使用案例](usecases.md) {: #use-cases}
 

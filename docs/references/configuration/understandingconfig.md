@@ -1,20 +1,20 @@
-# 配置管理和覆蓋層次結構
+# 設定管理和覆蓋層次結構
 
-Domino REST API 附帶預設配置設定。管理員可以透過將包含新配置的 JSON 檔案放入 `keepconfig.d` 目錄來覆寫這些設定。此外,在容器化環境中特別有用的環境變數也可以用於覆寫某些設定。
+Domino REST API 附帶預設設定。管理員可以透過將包含新設定的 JSON 檔案放入 `keepconfig.d` 目錄來覆寫這些設定。此外,在容器化環境中特別有用的環境變數也可以用於覆寫某些設定。
 
-Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併多個配置來源。這會產生一個最終的有效配置,結合了基礎設定、來自 `keepconfig.d` 的 JSON 檔案以及任何適用的環境變數。
+Domino REST API 的設定遵循**覆蓋檔案系統**方法,透過分層合併多個設定來源。這會產生一個最終的有效設定,結合了基礎設定、來自 `keepconfig.d` 的 JSON 檔案以及任何適用的環境變數。
 
-## 配置來源和覆蓋過程 {: #configuration-sources-and-overlay-process}
+## 設定來源和覆蓋過程 {: #configuration-sources-and-overlay-process}
 
-1. **基礎配置**  
+1. **基礎設定**  
 
-    初始配置從安裝目錄或 `jar` 檔案內部載入。當 `jar` 檔案包含資源 `/config/config.json` 時,該檔案會貢獻給基礎配置。
+    初始設定從安裝目錄或 `jar` 檔案內部載入。當 `jar` 檔案包含資源 `/config/config.json` 時,該檔案會貢獻給基礎設定。
 
     Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` 中的預設設定
 
 2. **從 `keepconfig.d` 目錄覆蓋**  
 
-    接下來,配置會被 Notes 資料目錄中 `keepconfig.d` 目錄內的 JSON 檔案覆蓋。這些檔案包含提供額外或覆寫設定的新配置。
+    接下來,設定會被 Notes 資料目錄中 `keepconfig.d` 目錄內的 JSON 檔案覆蓋。這些檔案包含提供額外或覆寫設定的新設定。
 
 3. **環境變數**  
 
@@ -22,9 +22,9 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 ![The call hierarchy](../../assets/images/ActualConfiguration.png){: style="height:60%;width:60%"}
 
-## 配置層次結構和合併規則 {: #configuration-hierarchy-and-merge-rules}
+## 設定層次結構和合併規則 {: #configuration-hierarchy-and-merge-rules}
 
-- 所有配置來源都提供 JSON 資料,這些資料會相互覆蓋。
+- 所有設定來源都提供 JSON 資料,這些資料會相互覆蓋。
 - 當兩個 JSON 物件包含相同的鍵時:
     - 覆蓋來源的鍵值**替換**較低層的值。
     - 陣列被**完全替換**,不會合併或附加。
@@ -35,11 +35,11 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 ## 實際範例 {: #practical-example}
 
-假設您有以下配置和環境設定:
+假設您有以下設定和環境設定:
 
 - config.json
 
-    這是初始配置的範例。
+    這是初始設定的範例。
 
     ```json
     {
@@ -56,7 +56,7 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 - a.json
 
-    這是您儲存在 `keepconfig.d` 目錄中以覆蓋和更新初始配置的 JSON 檔案範例。
+    這是您儲存在 `keepconfig.d` 目錄中以覆蓋和更新初始設定的 JSON 檔案範例。
 
     ```json
     {
@@ -80,7 +80,7 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
     `PORT=8564`
 
-當範例 JSON 檔案合併並應用環境變數時,產生的合併配置如下所示:
+當範例 JSON 檔案合併並應用環境變數時,產生的合併設定如下所示:
 
 ```json
 {
@@ -104,4 +104,4 @@ Domino REST API 的配置遵循**覆蓋檔案系統**方法,透過分層合併�
 
 - 覆蓋系統**不**允許從較低層移除鍵或物件。
 - 要停用或取消啟動設定,請使用 `"active": false` 標誌或等效指示器,而不刪除鍵。
-- 可以在管理端口上檢索當前配置(敏感資訊已遮罩),例如 `https://keep.yourserver.io:8889/config`。
+- 可以在管理連接埠上檢索當前設定(敏感資訊已遮罩),例如 `https://keep.yourserver.io:8889/config`。

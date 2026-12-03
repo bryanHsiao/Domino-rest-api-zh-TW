@@ -1,6 +1,6 @@
 # 在 schema 定義中使用外部名稱
 
-外部名稱允許您透過為欄位提供外部或特定名稱來使用配置表單中的欄位。 
+外部名稱允許您透過為欄位提供外部或特定名稱來使用設定表單中的欄位。 
 
 例如,如果表單或文件上的欄位名稱是 `date`,您可以將其 `ExternalName` 設定為 `orderDate` 以更具體。如果您取得該文件,JSON 中的結果欄位將是 `orderDate`。如果您透過指定 `orderDate = "2023/12/6"` 來更新該欄位,即使您根據其外部名稱指定欄位,它也會將日期寫回文件作為 `date`。  
 
@@ -13,7 +13,7 @@
 ### 開始之前 {: #before-you-begin}
 
 - 您必須具有使用服務使用者介面的憑證。
-- 您需要已配置的 schema 和範圍。
+- 您需要已設定的 schema 和 scope。
 
 ### 程序 {: #procedure}
 
@@ -21,7 +21,7 @@
 2. 點擊 **Database Management - REST API** 選項。
 3. 在 **Schema Management** 頁面上,將 **Only show schemas configured with scopes** 切換按鈕切換到開啟位置。 
 4. 選擇一個 schema。
-5. 在 **Database Forms** 標籤下,點擊與您想要使用的配置表單對應的鉛筆圖示。這會載入顯示 `default` 存取模式的表單 **Access Mode** 頁面。
+5. 在 **Database Forms** 標籤下,點擊與您想要使用的設定表單對應的鉛筆圖示。這會載入顯示 `default` 存取模式的表單 **Access Mode** 頁面。
 6. 點擊 **Add Mode**。 
 7. 在 **Add New Mode** 對話框中輸入名稱,然後點擊 **Save**。新模式會顯示,並且也可以從 **Mode** 下拉清單中選擇。 
 8. 對於 **Show fields from** 下您想要新增到新模式的每個欄位,將滑鼠懸停在該欄位上並點擊 **+** 圖示以將欄位新增到新模式。
@@ -41,13 +41,13 @@
 
 ![test External Name](../../assets/images/SchemaExternalname2.png)
 
-服務 UI 將返回您在新 test 模式中放入的欄位名稱。
+服務 UI 將傳回您在新 test 模式中放入的欄位名稱。
 
 ## 在 Postman 中測試外部名稱結果 {: #test-external-names-result-in-postman}
 
 ### 開始之前 {: #before-you-begin_1}
 
-您需要已配置的 Postman。
+您需要已設定的 Postman。
 
 ### 程序 {: #procedure_1}
 

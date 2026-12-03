@@ -1,6 +1,6 @@
 # 範例 3:傳出 MIME 內容為純文字
 
-假設我們想以純文字格式擷取以下 MIME 內容:
+假設您想以純文字格式擷取以下 MIME 內容:
 
 ```text
 MIME-Version: 1.0
@@ -42,4 +42,4 @@ this is the attachment text
 ```
 
 !!!note
-    由於儲存的 multipart MIME 中沒有 `text/plain` 部分,因此會備援尋找 `text/html` 部分,將其轉換為純文字,然後將其作為回應返回。
+    由於儲存的 multipart MIME 中沒有 `text/plain` 部分,因此會備援尋找 `text/html` 部分,將其轉換為純文字,然後將其作為回應傳回。

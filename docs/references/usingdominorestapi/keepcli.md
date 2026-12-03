@@ -2,7 +2,7 @@
 
 ## 概覽 {: #overview}
 
-使用 curl 命令的簡單 shell 腳本就是您與 Domino REST API 互動所需的全部。您可以在 `~/bin` 目錄中建立以下 shell 腳本,並使用 `chmod +x Domino REST API` 使其可執行。您可以省略 `.sh` 擴展名,這樣執行腳本的方式就類似於 Windows `.cmd` 檔案。
+使用 curl 命令的簡單 shell 腳本就是您與 Domino REST API 互動所需的全部。您可以在 `~/bin` 目錄中建立以下 shell 腳本,並使用 `chmod +x Domino REST API` 使其可執行。您可以省略 `.sh` 擴充名,這樣執行腳本的方式就類似於 Windows `.cmd` 檔案。
 
 ??? info "適用於 Linux 或 macOS 的腳本"
 

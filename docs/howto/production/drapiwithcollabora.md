@@ -1,6 +1,6 @@
 # 使用 Collabora 容器執行 Domino REST API WOPI
 
-Domino REST API 可以作為 [WOPI](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} 主機運作,允許 WOPI 客戶端連線。其中一個 WOPI 客戶端是 Collabora[^1],這是一個基於 LibreOffice[^2] 的開源辦公套件,可在網頁瀏覽器中實現即時協作文件編輯。
+Domino REST API 可以作為 [WOPI](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/ "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"} 主機運作,允許 WOPI 用戶端連線。其中一個 WOPI 用戶端是 Collabora[^1],這是一個基於 LibreOffice[^2] 的開源辦公套件,可在網頁瀏覽器中實現即時協作文件編輯。
 
 [^1]: Collabora 是 Collabora Productivity Ltd 或 Collabora Ltd 在各個國家的商標或註冊商標。
 [^2]: LibreOffice 和 The Document Foundation 是其相應註冊所有者的註冊商標,或在一個或多個國家實際用作商標。
@@ -15,12 +15,12 @@ Domino REST API 可以作為 [WOPI](https://learn.microsoft.com/en-us/microsoft-
 
 ## 程序 {: #procedures}
 
-以下程序將引導您設定本地 Collabora 容器並配置它以與 Domino REST API 一起使用。
+以下程序將引導您設定本地 Collabora 容器並設定它以與 Domino REST API 一起使用。
 
 ### 設定 Collabora 容器 {: #set-up-the-collabora-container}
 
 1. 導航到您下載 zip 檔案的目錄,然後提取下載的 zip 檔案。您應該會看到一個 `config` 資料夾、一個 `docker-compose.yml` 檔案和一個 `readme.md` 檔案。
-2. 使用文字編輯器建立 `.env` 檔案,並包含以下配置參數。
+2. 使用文字編輯器建立 `.env` 檔案,並包含以下設定參數。
 
     ```env
     COLLABORA_DOMAIN=office.demo.io:9980
@@ -43,7 +43,7 @@ Domino REST API 可以作為 [WOPI](https://learn.microsoft.com/en-us/microsoft-
         ```
     - 有關更多資訊,請參閱 [Collabora 安裝指南](https://sdk.collaboraonline.com/docs/installation/index.html)。
 
-### 配置 Collabora 客戶端以與 Domino REST API 一起使用 {: #configure-collabora-client-to-work-with-domino-rest-api}
+### 設定 Collabora 用戶端以與 Domino REST API 一起使用 {: #configure-collabora-client-to-work-with-domino-rest-api}
 
 1. 建立一個帶有檔案附件的文件,例如 `.pptx` 檔案或 `.docx` 檔案。確保記下您建立的文件的 **UNID** 和 **dataSource**。
 

@@ -37,4 +37,4 @@ this is the attachment text
 ```
 
 !!!note
-    由於儲存的 multipart MIME 中沒有 `text/html` 部分,因此會備援尋找 `text/markdown` 部分,將其轉換為 HTML,然後將其作為回應返回。
+    由於儲存的 multipart MIME 中沒有 `text/html` 部分,因此會備援尋找 `text/markdown` 部分,將其轉換為 HTML,然後將其作為回應傳回。

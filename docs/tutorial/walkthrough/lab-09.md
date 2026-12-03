@@ -3,11 +3,11 @@
 ## 您將學到什麼 {: #what-youll-learn}
 
 - 了解指標 (metrics)、健康檢查 (healthcheck) 和管理 (management)。
-- 如何配置功能性帳戶 (functional accounts)。
+- 如何設定功能性帳戶 (functional accounts)。
 
 ## 開始之前 {: #before-you-begin}
 
-您的 Domino 伺服器必須正在運行。
+您的 Domino 伺服器必須正在執行。
 
 ## 程序 {: #procedure}
 
@@ -46,14 +46,14 @@
 
     !!! note
 
-        - 密鑰 `FA1D8FC7DAA715F20A3C19F62451DCD011483EFBABE46A1C03F2CF0702365726:0A2AC2338974379073BEF880B2EA9E4FE86651974C83D3958DB73C81047CF3815456678A3EE206975CE17B7874589478A2FC92DCDF2C1794087AED94BF8FD4CA` 是對密碼 *supersecret* 進行加鹽 (salting) 的結果。
+        - 金鑰 `FA1D8FC7DAA715F20A3C19F62451DCD011483EFBABE46A1C03F2CF0702365726:0A2AC2338974379073BEF880B2EA9E4FE86651974C83D3958DB73C81047CF3815456678A3EE206975CE17B7874589478A2FC92DCDF2C1794087AED94BF8FD4CA` 是對密碼 *supersecret* 進行加鹽 (salting) 的結果。
         - 切勿在生產環境或可從外部存取的伺服器中使用密碼 *supersecret*，因為它很弱且不是一個好的密碼。
 
 3. 重新啟動 Domino REST API。
 
 ## 如何驗證 {: #how-to-verify}
 
-要驗證使用功能性帳戶的存取，請導航至以下 URL。系統將提示您進行基本身份驗證 (basic authentication)。輸入 JSON 檔案中指定的鍵對應的使用者名稱和密碼 *supersecret*。
+要驗證使用功能性帳戶的存取，請導航至以下 URL。系統將提示您進行基本身分驗證 (basic authentication)。輸入 JSON 檔案中指定的鍵對應的使用者名稱和密碼 *supersecret*。
 
 - 健康檢查 (Healthcheck): [http://localhost:8886/health](http://localhost:8886/health)
 
@@ -67,11 +67,11 @@
 
 - [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)
+- [設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)
 
 ## 下一步 {: #next-step}
 
-前往 [Lab 10 - 配置 JWT](lab-10.md)。
+前往 [Lab 10 - 設定 JWT](lab-10.md)。
 
 
 <!--

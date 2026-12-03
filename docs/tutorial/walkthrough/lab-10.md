@@ -1,16 +1,16 @@
-# Lab 10 - 配置 JWT
+# Lab 10 - 設定 JWT
 
 預設情況下，Domino REST API 使用隨機的對稱 JWT 簽署金鑰，該金鑰在每次 API 服務重新啟動時都會變更。這種方法對於測試和單一伺服器使用來說運作良好。但是，它不適合多伺服器操作或 IdP 使用。
 
 ## 您將學到什麼 {: #what-youll-learn}
 
-- 了解 Domino REST API 配置如何運作。
+- 了解 Domino REST API 設定如何運作。
 - 了解 8880 埠以外的額外端點。
 - 如何使用管理控制台 (Management console)。
 
 ## 開始之前 {: #before-you-begin}
 
-您的 Domino 伺服器必須正在運行。
+您的 Domino 伺服器必須正在執行。
 
 ## 程序 {: #procedure}
 
@@ -39,7 +39,7 @@
 
 - 重新啟動 Domino REST API 後，JWT 提供者會變更。有關更多資訊，請參閱 [登入 REST API](lab-01.md)。
 
-當您將這些檔案複製到另一台伺服器時，由第一台伺服器簽發的 JWT 也將被第二台伺服器識別並接受。如果核心 Domino 配置為使用 JWT，這也適用於 Domino HTTP 任務。
+當您將這些檔案複製到另一台伺服器時，由第一台伺服器簽發的 JWT 也將被第二台伺服器識別並接受。如果核心 Domino 設定為使用 JWT，這也適用於 Domino HTTP 任務。
 
 檢查 [`http://localhost:8880/.well-known/openid-configuration`](http://localhost:8880/.well-known/openid-configuration)。
 
@@ -55,7 +55,7 @@
 
 ## 下一步 {: #next-step}
 
-前往 [Lab 11 - Domino REST API 配置](lab-11.md)。
+前往 [Lab 11 - Domino REST API 設定](lab-11.md)。
 
 <!--
 

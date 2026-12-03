@@ -7,7 +7,7 @@
 ## 開始之前 {: #before-your-begin}
 
 - 您已完成 [Lab 03 - Schema 探索](lab-03.md)。
-- 您的 Domino 伺服器必須正在運行。
+- 您的 Domino 伺服器必須正在執行。
 - Postman 可用。
 
 ## 程序 {: #procedure}
@@ -30,7 +30,7 @@
     ![TrainingSchema](img/TrainingSchema.png){: style="height:80%;width:80%"}
 
 8. 點擊 `training` schema 進行編輯。
-9. 在 **Database Forms** 下，僅配置表單 `Training`。
+9. 在 **Database Forms** 下，僅設定表單 `Training`。
 
     | 欄位     |  類型  |   存取權限   |
     | -------- | :----: | :--------: |

@@ -1,4 +1,4 @@
-# 設定 Domino REST API 的加密、解密和簽名
+# 設定 Domino REST API 的加密、解密和簽署
 
 !!! note
 
@@ -8,33 +8,33 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
 
 ## 關於此任務 {: #about-this-task}
 
-本程序將引導您對 Domino ID 保管庫配置、IdP 目錄、Domino 伺服器配置、OIDC 提供者配置和 Domino REST API 配置進行變更,以使 Domino REST API 能夠加密或解密文件欄位並簽署文件。
+本程序將引導您對 Domino ID 保管庫設定、IdP 目錄、Domino 伺服器設定、OIDC 提供者設定和 Domino REST API 設定進行變更,以使 Domino REST API 能夠加密或解密文件欄位並簽署文件。
 
 ## 開始之前 {: #before-you-begin}
 
 - 您擁有 Domino 14 或更高版本。
 - ID 儲存在 ID Vault 中。
-- Domino 已配置 OIDC 提供者。
+- Domino 已設定 OIDC 提供者。
 
 ## 程序 {: #procedure}
   
 !!! note
 
-    這些步驟要求您為 Domino REST API 定義 OIDC 提供者。在這種情況下,我們將使用 Keycloak 安裝作為範例。如果您尚未設定 Keycloak,請在繼續之前參閱[配置 Keycloak](../IdP/configuringKeycloak.md)。
+    這些步驟要求您為 Domino REST API 定義 OIDC 提供者。在這種情況下,您將使用 Keycloak 安裝作為範例。如果您尚未設定 Keycloak,請在繼續之前參閱[設定 Keycloak](../IdP/configuringKeycloak.md)。
 
-### 1. 配置 Keycloak {: #1-configure-keycloak}
+### 1. 設定 Keycloak {: #1-configure-keycloak}
 
 您需要在 Keycloak 安裝中進行一些修改,以允許存取 ID Vault 中的 ID。
 
 1. 在 Keycloak 中,選擇您在 Keycloak 設定過程中建立的領域,然後前往 **Client Scopes**。
-2. 建立一個客戶端範圍。
+2. 建立一個用戶端 scope。
 
     1. 點擊 **Create client scope**。
     2. 將 **Name** 設定為 *Domino.user.all*。
     3. 將 **Include in token scope** 切換開關切換到開啟位置。
     4. 點擊 **Save**。
 
-3. 建立另一個客戶端範圍。
+3. 建立另一個用戶端 scope。
 
     1. 返回 **Client Scopes** 並點擊 **Create client scope**。
     2. 將 **Name** 設定為 *Domino.vault.{DominoOrg}-O={VaultName}*。
@@ -56,27 +56,27 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
     6. 將 **Add to ID token** 切換開關切換到開啟位置。
     7. 點擊 **Save**。
 
-5. 將範圍新增到客戶端。
+5. 將 scope 新增到用戶端。
 
     1. 在左側導航器中點擊 **Clients**。
-    2. 選擇您在 Keycloak 設定過程中建立的客戶端。
+    2. 選擇您在 Keycloak 設定過程中建立的用戶端。
     3. 點擊 **Client Scopes** 標籤。
     4. 點擊 **Add client scope**。
-    5. 選擇您剛建立的 2 個範圍。
+    5. 選擇您剛建立的 2 個 scope。
     6. 點擊 **Add**,然後選擇 **Default**。
 
 6. 記下所需資訊。
 
-    - 取得客戶端名稱。
+    - 取得用戶端名稱。
 
         1. 在左側導航器中點擊 **Clients**。
-        2. 找到您先前建立的客戶端的名稱。
+        2. 找到您先前建立的用戶端的名稱。
 
-    - 取得客戶端密鑰。
+    - 取得用戶端金鑰。
 
-        1. 點擊 **Clients**,然後選擇您的客戶端。
+        1. 點擊 **Clients**,然後選擇您的用戶端。
         2. 點擊 **Credentials** 標籤。
-        3. 在 **Client Secret** 欄位中,點擊 **Copy to clipboard** 圖示將客戶端密鑰複製到剪貼簿。
+        3. 在 **Client Secret** 欄位中,點擊 **Copy to clipboard** 圖示將用戶端金鑰複製到剪貼簿。
 
     - 取得基礎 URL。
 
@@ -86,9 +86,9 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
 
 ### 2. 更新 `notes.ini` {: #2-update-notesini}
 
-- 將 `$$TEST_JWTIDVAULT=1` 新增到 Domino Administrator 客戶端的 `notes.ini` 並重新啟動 Domino Administrator。這對於公開某些功能是必要的。
+- 將 `$$TEST_JWTIDVAULT=1` 新增到 Domino Administrator 用戶端的 `notes.ini` 並重新啟動 Domino Administrator。這對於公開某些功能是必要的。
 
-### 3. 配置 Domino {: #3-configure-domino}
+### 3. 設定 Domino {: #3-configure-domino}
 
 1. 前往 **People / Policies / Settings** 並編輯保管庫的 **Security Settings** 文件。
   
@@ -100,7 +100,7 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
   
     !!! note
 
-        您必須為此特定主機名稱建立網際網路網站文件,而不是使用 `DEFAULT_SITE` 配置。
+        您必須為此特定主機名稱建立網際網路網站文件,而不是使用 `DEFAULT_SITE` 設定。
   
     1. 前往 `Security` 標籤並將 `Bearer token (JWT)` 設定為 `Yes`。
     2. 儲存並關閉。
@@ -118,24 +118,24 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
   
     3. Provider name 可以是任何名稱。例如,您可以稱之為 `keycloak`。
     4. Base URL 是您之前從 Keycloak 取得的 URL,通常格式為 `https://keycloakserver/realms/yourrealm`。
-    5. `Client ID` 是您之前從 Keycloak 取得的客戶端名稱。
-    6. `Client secret` 是您之前從 Keycloak 取得的客戶端密鑰。
+    5. `Client ID` 是您之前從 Keycloak 取得的用戶端名稱。
+    6. `Client secret` 是您之前從 Keycloak 取得的用戶端金鑰。
     7. 將 `Client authentication type` 設定為 `Private key JWT`。
     8. 儲存並關閉。
 
 4. 開啟 ID Vault 資料庫本身。
 
     1. 在左側導航器中點擊 Configuration。
-    2. 編輯 Vault 配置文件。
+    2. 編輯 Vault 設定檔。
     3. 將 `Bearer token (JWT) approved OIDC provider configurations` 設定為您在 IdP 目錄中輸入的相同 `bearer.vault`。
 
         **範例**: `bearer.vault.my.site.com`
 
     4. 儲存並關閉。
   
-### 4. 配置 Domino REST API {: #4-configure-domino-rest-api}
+### 4. 設定 Domino REST API {: #4-configure-domino-rest-api}
 
-當您使用文件配置 Keycloak 時,它要求您在 `keepconfig.d` 目錄中設定配置設定。您將修改此相同檔案,因為它需要根據以下配置進行一些變更。如果您沒有建立此配置,請在 `keepconfig.d` 中建立一個包含以下配置的新 JSON 檔案。
+當您使用文件設定 Keycloak 時,它要求您在 `keepconfig.d` 目錄中進行設定。您將修改此相同檔案,因為它需要根據以下設定進行一些變更。如果您沒有建立此設定,請在 `keepconfig.d` 中建立一個包含以下設定的新 JSON 檔案。
 
 ```json
 {
@@ -157,7 +157,7 @@ Domino REST API 可以使用儲存在您的 Notes ID 檔案中的金鑰來加密
 
 - [Keycloak 文件](../IdP/configuringKeycloak.md)中的 `jwt` 物件變更為 `oidc-idpcat`。
 - `providerUrl` 是您之前從 Keycloak 取得的基礎 URL。
-- `additionalClientIds` 陣列應包含您之前從 Keycloak 取得的客戶端名稱。
+- `additionalClientIds` 陣列應包含您之前從 Keycloak 取得的用戶端名稱。
 
 ### 5. 重新啟動 Domino {: #5-restart-domino}
 

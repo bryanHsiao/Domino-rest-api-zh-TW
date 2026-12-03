@@ -1,12 +1,12 @@
-# 將 nginx 配置為 HTTPS 代理 - 單一網域
+# 將 nginx 設定為 HTTPS 代理 - 單一網域
 
 ## 關於此任務 {: #about-this-task}
 
-本節中的資訊將指導您將 nginx 配置為 HTTPS 代理 - 單一網域。
+本節中的資訊將指導您將 nginx 設定為 HTTPS 代理 - 單一網域。
 
-## 將 nginx 配置為 HTTPS 代理 - 單一網域 {: #configuring-nginx-as-an-https-proxy-single-domain}
+## 將 nginx 設定為 HTTPS 代理 - 單一網域 {: #configuring-nginx-as-an-https-proxy-single-domain}
 
-當安裝需要限制為單一網域時,需要基於路徑配置路由。
+當安裝需要限制為單一網域時,需要基於路徑設定路由。
 同樣,Domino 將在連接埠 81 上執行,但此版本使用路徑設定而不是子網域。如果您更喜歡使用子網域,請改為查看[這些說明](./httpsproxy.md)。
 
 路徑分配如下所示:
@@ -24,11 +24,11 @@
 - /jmapdownload 連接埠 3001 上的自訂應用程式
 - 所有其他: 連接埠 81 上的 Domino
 
-此範例使用 [nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。我們從連接埠 80 配置開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 配置。
+此範例使用 [nginx](https://www.nginx.com/) 和 [Let's Encrypt](https://letsencrypt.org/)。從連接埠 80 設定開始,然後讓 [CertBot](https://certbot.eff.org/) 處理 SSL 設定。
 
-## 初始配置 {: #initial-configuration}
+## 初始設定 {: #initial-configuration}
 
-根據您的平台,在 nginx 的配置目錄中放置以下 `keep.conf`,通常是 `conf.d` 或 `sites-enabled`:
+根據您的平台,在 nginx 的設定目錄中放置以下 `keep.conf`,通常是 `conf.d` 或 `sites-enabled`:
 
 ```bash
 server {
@@ -130,4 +130,4 @@ server {
 
 ![Proxy system diagram](../../assets/images/ProxySetup.png)
 
-如您所見,流程與[多子網域流程](./httpsproxy.md)相同。關鍵是 nginx 配置。
+如您所見,流程與[多子網域流程](./httpsproxy.md)相同。關鍵是 nginx 設定。

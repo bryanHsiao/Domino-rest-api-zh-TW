@@ -11,11 +11,11 @@ hide:
 
 ## [安裝](install/index.md) {: #installation}
 
-完成與 Domino REST API 的安裝、配置和設定相關的目標和任務的指南。
+完成與 Domino REST API 的安裝、設定和設定相關的目標和任務的指南。
 
 ## [Web](web/index.md)
 
-配置 nginx 作為 Domino REST API 的 HTTPS 代理的指南。
+設定 nginx 作為 Domino REST API 的 HTTPS 代理的指南。
 
 !!! note
 
@@ -23,7 +23,7 @@ hide:
 
 ## [身分提供者 (IdP)](IdP/index.md) {: #identity-provider-idp}
 
-關於如何使用 Domino 作為您的身分提供者 (IdP) 以及如何配置外部 IdP 與 Domino 一起使用的指南。
+關於如何使用 Domino 作為您的身分提供者 (IdP) 以及如何設定外部 IdP 與 Domino 一起使用的指南。
 
 ## [生產環境](production/index.md) {: #production}
 
@@ -31,7 +31,7 @@ hide:
 
 ## [資料庫](database/index.md) {: #database}
 
-使用資料庫的指南,包括啟用和配置 REST 存取。
+使用資料庫的指南,包括啟用和設定 REST 存取。
 
 ## [管理控制台](management/index.md) {: #management-console}
 

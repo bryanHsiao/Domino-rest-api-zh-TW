@@ -1,4 +1,4 @@
-# 提供您自己的日誌配置
+# 提供您自己的日誌設定
 
 ## 日誌概覽 {: #logging-overview}
 
@@ -8,11 +8,11 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
 
 預設的 `log4j2.properties` 檔案控制所有這些設定。如果您需要變更日誌記錄,例如修改檔案名稱、調整日誌記錄目的地或修改日誌級別,您可以設定自己的日誌記錄參數。
 
-可以有多個配置檔案,但在任何給定時間只有一個是活動的。
+可以有多個設定檔,但在任何給定時間只有一個是活動的。
 
 ## 關於此任務 {: #about-this-task}
 
-引導您如何建立自己的日誌配置以滿足您的需求,例如臨時調整日誌級別(如 `DEBUG` 和 `TRACE`)或整合工具(如 [LogStash](https://www.elastic.co/guide/en/logstash/current/logging.html#log4j2))。
+引導您如何建立自己的日誌設定以滿足您的需求,例如臨時調整日誌級別(如 `DEBUG` 和 `TRACE`)或整合工具(如 [LogStash](https://www.elastic.co/guide/en/logstash/current/logging.html#log4j2))。
 
 ## 開始之前 {: #before-you-begin}
 
@@ -20,7 +20,7 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
 
 ## 程序 {: #procedure}
 
-1. 為 `Notes/Domino` 指定配置檔案的位置。您可以選擇任何您喜歡的名稱,而不是 `log4j2.properties`。
+1. 為 `Notes/Domino` 指定設定檔的位置。您可以選擇任何您喜歡的名稱,而不是 `log4j2.properties`。
 
     1. 開啟 `notes.ini` 檔案。有關更多資訊,請參閱[編輯 notes.ini 檔案](https://help.hcltechsw.com/domino/14.0.0/admin/conf_editingthenotesinifile_c.html)。
 
@@ -29,7 +29,7 @@ Domino REST API 使用 [Apache log4j2](https://logging.apache.org/log4j/2.x/) �
         - **Windows:** `KeepLogConfigFile=C:\path\to\log4j2.properties`
         - **Linux:** `KeepLogConfigFile=/path/to/log4j2.properties`
 
-2. 在您指定的位置提供您的配置檔案。
+2. 在您指定的位置提供您的設定檔。
 
 !!! note
 

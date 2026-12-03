@@ -1,19 +1,19 @@
-# Lab 11 - Domino REST API 配置
+# Lab 11 - Domino REST API 設定
 
-Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景。
+Domino REST API 提供了廣泛的設定功能，以滿足不同的使用情境。
 
 ## 您將學到什麼 {: #what-youll-learn}
 
-- 如何微調 Domino REST API 配置。
+- 如何微調 Domino REST API 設定。
 - 如何啟用或停用 API 端點。
 
 ## 開始之前 {: #before-you-begin}
 
-您的 Domino 伺服器必須正在運行。
+您的 Domino 伺服器必須正在執行。
 
 ## 程序 {: #procedure}
 
-所有配置設定都儲存在放置於 `keepconfig.d` 目錄中的 JSON 檔案中。檔案按字母順序載入，如果有衝突的設定，最後載入的檔案中的項目優先。進行任何更改後，您必須重新啟動 Domino REST API 才能使更新生效。有關更多資訊，請參閱 [配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
+所有設定都儲存在放置於 `keepconfig.d` 目錄中的 JSON 檔案中。檔案按字母順序載入，如果有衝突的設定，最後載入的檔案中的項目優先。進行任何更改後，您必須重新啟動 Domino REST API 才能使更新生效。有關更多資訊，請參閱 [設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
 ### 更新 CORS 設定 {: #update-cors-settings}
 
@@ -136,7 +136,7 @@ Domino REST API 提供了廣泛的配置功能，以滿足不同的使用場景�
 
 - [Discord 討論區](https://discord.com/invite/jmRHpDRnH4)
 
-- 嘗試其他配置參數，例如：
+- 嘗試其他設定參數，例如：
     - 停用 Domino 登入
     - 啟用預覽功能
     - 更新 `nsfExclusions`

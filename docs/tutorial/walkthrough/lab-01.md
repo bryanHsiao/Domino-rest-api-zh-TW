@@ -9,7 +9,7 @@
 您已經：
 
 - 完成 [Lab 0 - 概覽](lab-00.md)
-- 有一個正在運行且 REST API 已啟用的 Domino 伺服器
+- 有一個正在執行且 REST API 已啟用的 Domino 伺服器
 - 下載 KEEP 工具：Mac/Linux 用 [`keep`](../downloads/keep) 或 Windows 用 [`keep.cmd`](../downloads/keep.cmd)。
 
 ## 程序 {: #procedure}
@@ -98,7 +98,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
 ## 如何驗證 {: #how-to-verify}
 
-對於返回 bearer token 的方法，複製 token 並在 [JWT Token checker](https://jwt.io/) 中進行驗證。請注意，每個 token 都有不同的開始時間和結束時間。
+對於傳回 bearer token 的方法，複製 token 並在 [JWT Token checker](https://jwt.io/) 中進行驗證。請注意，每個 token 都有不同的開始時間和結束時間。
 
 ## 探索事項 {: #things-to-explore}
 
@@ -113,7 +113,7 @@ curl --location --request POST "http://localhost:8880/api/v1/auth" \
 
 ## 下一步 {: #next-step}
 
-前往 [Lab 02 - 快速配置](lab-02.md)。
+前往 [Lab 02 - 快速設定](lab-02.md)。
 <!--
 ## Duration 10 min
 

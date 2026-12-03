@@ -1,8 +1,8 @@
-# 配置 Domino REST API 以使用 OIDC 提供者
+# 設定 Domino REST API 以使用 OIDC 提供者
 
 ## 關於此任務 {: #about-this-task}
 
-此程序將指導您如何配置 Domino REST API 以使用 **OpenID Connect (OIDC)** 提供者進行驗證。
+此程序將指導您如何設定 Domino REST API 以使用 **OpenID Connect (OIDC)** 提供者進行驗證。
 
 --8<-- "onclientids.md"
 
@@ -47,7 +47,7 @@
 
     !!! tip
 
-        使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
+        使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
 5. 在所有伺服器上重新啟動 Domino REST API。
 

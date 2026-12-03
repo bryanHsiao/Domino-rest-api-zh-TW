@@ -1,14 +1,14 @@
-# 富文本與 Domino REST API
+# Rich Text 與 Domino REST API
 
 !!! info "背景"
 
-    [富文本 (RTF)](https://en.wikipedia.org/wiki/Rich_Text_Format) 由 Microsoft 於 1987 年制定規範。Notes/Domino 使用類似的規範。它本質上是一種容器格式,設計用於承載[純文本](https://www.youtube.com/watch?v=_mZBa3sqTrI)、格式化文本、圖像、附件、嵌入對象和版面配置資訊。它是空白字元敏感的,這個術語指的是透過重複按空白鍵來達成的格式化。
+    [Rich Text (RTF)](https://en.wikipedia.org/wiki/Rich_Text_Format) 由 Microsoft 於 1987 年制定規範。Notes/Domino 使用類似的規範。它本質上是一種容器格式,設計用於承載[純文本](https://www.youtube.com/watch?v=_mZBa3sqTrI)、格式化文本、圖像、附件、嵌入物件和版面設定資訊。它是空白字元敏感的,這個術語指的是透過重複按空白鍵來達成的格式化。
 
     現今具有類似功能的容器格式包括 [ECMA-376 (ISO/IEC-29500)](https://www.ecma-international.org/publications-and-standards/standards/ecma-376/) (Office Open XML) 和 [ISO/IEC 26300:2006](http://www.oasis-open.org/committees/download.php/19274/OpenDocument-v1.0ed2-cs1.pdf) (Open Document Format),這兩者都基於 XML,以及廣泛用於電子郵件的 [MIME (RFC 1341)](https://datatracker.ietf.org/doc/html/rfc1341)。XML 格式常見於文書處理器,並非網頁原生格式。MIME 由於是多用途的,並不規定其內容部分,也不是網頁瀏覽器的原生格式。
 
-## 定義富文本 {: #defining-rich-text}
+## 定義 Rich Text {: #defining-rich-text}
 
-您想在 Domino REST API 中存取的任何欄位都必須在 [schema](../../../howto/database/enablingadb.md) 中定義。要定義富文本欄位,請使用正確的資料格式:
+您想在 Domino REST API 中存取的任何欄位都必須在 [schema](../../../howto/database/enablingadb.md) 中定義。要定義 Rich Text 欄位,請使用正確的資料格式:
 
 ```json
 {
@@ -18,20 +18,20 @@
 }
 ```
 
-這使得 API 能在其能力範圍內正確處理富文本的讀取和寫入。
+這使得 API 能在其能力範圍內正確處理 Rich Text 的讀取和寫入。
 
-## 讀取富文本 {: #reading-rich-text}
+## 讀取 Rich Text {: #reading-rich-text}
 
-有 6 種方式可以擷取富文本:
+有 6 種方式可以擷取 Rich Text:
 
 - 作為一般 `/document/{unid}` URL 的一部分,或使用 `&documents=true` 的清單操作
 - 使用 `/query` URL
 - 使用 `/richtext/markdown/{unid}` 端點,它會回傳 markdown,雖然會有損失但可讀性高
-- 使用 `/richtext/mime/{unid}` 端點,它會回傳 Notes 富文本的 [MIME](https://datatracker.ietf.org/doc/html/rfc1341) 表示
+- 使用 `/richtext/mime/{unid}` 端點,它會回傳 Notes Rich Text 的 [MIME](https://datatracker.ietf.org/doc/html/rfc1341) 表示
 - 使用 `/richtext/plain/{unid}` 端點,它會回傳純文本串流
 - 使用 `/bulk/unid` URL
 
-以下 API 預設會以 HTML 格式回傳富文本。您可以使用 `richTextAs=` URL 參數並將其值設為 `html`、`mime`、`md` 或 `plain`,來指定不同的格式。
+以下 API 預設會以 HTML 格式回傳 Rich Text。您可以使用 `richTextAs=` URL 參數並將其值設為 `html`、`mime`、`md` 或 `plain`,來指定不同的格式。
 
 - `/document/{unid}`
 - `/query`
@@ -44,16 +44,16 @@
 
 !!! tip
 
-    從 Domino REST API v1.1.5 開始,使用者可以將適用端點的 `richTextAs` 查詢參數設為 `compositedata`,以請求 HCL Notes 富文本項目的原始 composite data。使用時,回傳值會是以 BASE64 編碼的 composite data 結構位元組陣列。
+    從 Domino REST API v1.1.5 開始,使用者可以將適用端點的 `richTextAs` 查詢參數設為 `compositedata`,以請求 HCL Notes Rich Text 項目的原始 composite data。使用時,回傳值會是以 BASE64 編碼的 composite data 結構位元組陣列。
 
-## 寫入富文本 {: #writing-rich-text}
+## 寫入 Rich Text {: #writing-rich-text}
 
 <!-- prettier-ignore -->
 !!! note
 
-    **網頁上沒有富文本**。
+    **網頁上沒有 Rich Text**。
     
-    Domino REST API **不會**嘗試以原始的 Lotus Notes (約 1989 年) 富文本格式寫回資料,而是使用具有多部分內容的 [MIME](https://datatracker.ietf.org/doc/html/rfc1341)。Notes 用戶端可以處理並呈現此內容以供顯示,但無法在不先轉換的情況下進行編輯。請盡量避免在兩端同時編輯。
+    Domino REST API **不會**嘗試以原始的 Lotus Notes (約 1989 年) Rich Text 格式寫回資料,而是使用具有多部分內容的 [MIME](https://datatracker.ietf.org/doc/html/rfc1341)。Notes 用戶端可以處理並呈現此內容以供顯示,但無法在不先轉換的情況下進行編輯。請盡量避免在兩端同時編輯。
 
 作為 `POST /document/{unid}` 的一部分提交到 `richtext` 欄位需要如下所示:
 
@@ -75,17 +75,17 @@
 |headers|[MIME](https://datatracker.ietf.org/doc/html/rfc1341) 標頭,例如用於確定附件名稱。</br></br>範例:</br>`"Content-Disposition: inline; filename=\"KEEPLogo.png\";",`|
 |content|Base64 編碼的內容|
 
-## 轉換富文本 {: #converting-rich-text}
+## 轉換 Rich Text {: #converting-rich-text}
 
-以下資訊說明傳入富文本和傳出富文本如何轉換。
+以下資訊說明傳入 Rich Text 和傳出 Rich Text 如何轉換。
 
 !!! note
 
-    此處顯示的所有傳入和傳出轉換都是預設流程。有關擴充富文本處理的說明,請參閱[擴充 Rich Text](../../../references/richtextension.md)。
+    此處顯示的所有傳入和傳出轉換都是預設流程。有關擴充 Rich Text 處理的說明,請參閱[擴充 Rich Text](../../../references/richtextension.md)。
 
-### 傳入富文本 {: #incoming-rich-text}
+### 傳入 Rich Text {: #incoming-rich-text}
 
-傳入富文本是在請求主體中作為 `richtext` 欄位值傳遞的 Rich Text JSON。
+傳入 Rich Text 是在請求主體中作為 `richtext` 欄位值傳遞的 Rich Text JSON。
 
 下表針對每種提交類型,列出支援哪些 `createAdditional` 選項以及內容的儲存方式。
 
@@ -109,9 +109,9 @@
 
     在 Notes 用戶端中更新 `richtext` 欄位可能會改變 Domino REST API 儲存在其中的內容。例如,如果使用 Notes 用戶端更新 `richtext` 欄位,儲存的 `multipart/alternative` 會被覆寫。
 
-### 傳出富文本 {: #outgoing-rich-text}
+### 傳出 Rich Text {: #outgoing-rich-text}
 
-傳出富文本是 `richtext` 欄位的值在回應主體中的顯示方式。
+傳出 Rich Text 是 `richtext` 欄位的值在回應主體中的顯示方式。
 
 下表顯示 `richtext` 欄位的內容、其不同的 `richTextAs` 值及其對應的結果。
 

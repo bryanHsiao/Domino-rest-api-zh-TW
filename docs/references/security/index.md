@@ -4,9 +4,9 @@
 
 !!! warning "重要"
 
-    在 Domino REST API 中有多種配置外部 IdP 的方式:`jwt`、`oidc` 和 `oidc-idpcat`。如有疑問,請使用 `oidc-idpcat`。有關詳細資訊,請參閱 [Auth*](authentication.md)。
+    在 Domino REST API 中有多種設定外部 IdP 的方式:`jwt`、`oidc` 和 `oidc-idpcat`。如有疑問,請使用 `oidc-idpcat`。有關詳細資訊,請參閱 [Auth*](authentication.md)。
 
-以下是我們實作的內容:
+以下是已實作的內容:
 
 - 在適當的地方使用[開放標準](../standards.md#standards)。標準享有更多人的審查。
 
@@ -18,10 +18,10 @@
 
     - [JKS](https://en.wikipedia.org/wiki/Java_KeyStore)
 
-- 所有 Domino REST API 存取都使用簽名的 [JWT](https://jwt.io) 聲明進行授權。完全遵守和尊重[存取控制](../accesscontrol.md)設定。
+- 所有 Domino REST API 存取都使用簽署的 [JWT](https://jwt.io) 聲明進行授權。完全遵守和尊重[存取控制](../accesscontrol.md)設定。
 
-- 我們支援用於身份提供者設定的公鑰/私鑰。
-- 當您執行 Domino REST API 時,資料庫不會自動在 REST 上公開。只有管理員配置的資料庫才會公開。
+- 支援用於身分提供者設定的公鑰/私鑰。
+- 當您執行 Domino REST API 時,資料庫不會自動在 REST 上公開。只有管理員設定的資料庫才會公開。
 - 不授予對 REST 資料的匿名存取。
 - 對敏感資訊的存取可以限制為提供額外憑證的伺服器。
 

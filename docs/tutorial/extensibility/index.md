@@ -16,7 +16,7 @@
 
 ## [建立 config.json](configjson.md) {: #create-configjson}
 
-Domino REST API 由[動態配置](../../references/configuration/understandingconfig.md)驅動。要讓您的擴充功能被識別，您必須提供有關哪個 verticle 將運行您的程式碼以及哪些類別實作您的業務邏輯的資訊。為此，需要一個 `resources/config/config.json` 檔案。
+Domino REST API 由[動態設定](../../references/configuration/understandingconfig.md)驅動。要讓您的擴充功能被識別，您必須提供有關哪個 verticle 將執行您的程式碼以及哪些類別實作您的業務邏輯的資訊。為此，需要一個 `resources/config/config.json` 檔案。
 
 ## [實作業務邏輯](businesslogic.md) {: #implement-business-logic}
 

@@ -1,6 +1,6 @@
 # 設定 Java Maven 專案
 
-您將安裝 Domino REST API 依賴項，配置 `pom.xml` 和 Maven 標準目錄結構。手動步驟如下所述。您的 IDE 可能有一些自動化功能可以更快地完成工作。
+您將安裝 Domino REST API 依賴項，設定 `pom.xml` 和 Maven 標準目錄結構。手動步驟如下所述。您的 IDE 可能有一些自動化功能可以更快地完成工作。
 
 ## 先決條件 {: #prerequisites}
 
@@ -29,7 +29,7 @@ Maven 在編譯時依賴於 `~/.m2` 目錄結構中的依賴項，因此您需�
 
 !!! tip "您可以使用安裝程式"
 
-    獲取檔案的一種簡單方法是使用參數 `-a -n -s` [執行安裝程式](../installconfig/index.md)，將檔案「安裝」到暫存目錄。確保您擁有與您的 Domino 版本相符的安裝程式。
+    取得檔案的一種簡單方法是使用參數 `-a -n -s` [執行安裝程式](../installconfig/index.md)，將檔案「安裝」到暫存目錄。確保您擁有與您的 Domino 版本相符的安裝程式。
 
 使用此指令（所有作業系統）將 jar 安裝到 `~/.m2`：
 
@@ -42,9 +42,9 @@ mvn install:install-file -dfile=keep-extension-1.38.0-javadoc.jar
 
 ## 建立目錄結構 {: #create-the-directory-structure}
 
-將所有程式碼保存在 `~/Code`（Windows 為 `%HOME%\Code`）中。不要將受版本控制的檔案放在 `Documents` 或 `Desktop` 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。
+將所有程式碼儲存在 `~/Code`（Windows 為 `%HOME%\Code`）中。不要將受版本控制的檔案放在 `Documents` 或 `Desktop` 資料夾中。您只會冒著版本控制和雲端同步（Google Drive、OneDrive、iCloud 等）之間發生衝突的風險。
 
-選擇一個組織識別碼。通常它是依據您的網域名稱反向排列而成。例如，如果您的網域是 `acme.com`，則使用 `com.acme` 作為組織識別碼。此識別碼是您的封包層次結構的入口。本教學使用的組織識別碼是 `io.projectkeep`。
+選擇一個組織識別碼。通常它是依據您的網網域名稱稱反向排列而成。例如，如果您的網域是 `acme.com`，則使用 `com.acme` 作為組織識別碼。此識別碼是您的封包層次結構的入口。本教學使用的組織識別碼是 `io.projectkeep`。
 
 ![Directory Structure](../../assets/images/DirectoryStructure.png)
 
@@ -197,9 +197,9 @@ mkdir "extension-tutorial\src\test\resources"
     </project>
     ```
 
-## 配置版本控制 {: #configure-version-control}
+## 設定版本控制 {: #configure-version-control}
 
-在專案的根目錄中建立檔案 `.gitignore`。從這個[檔案](https://github.com/github/gitignore/blob/main/Maven.gitignore)或這個[檔案](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore)中獲取靈感。也**強烈**建議建立檔案 [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes)。建立後，初始化並填充儲存庫：
+在專案的根目錄中建立檔案 `.gitignore`。從這個[檔案](https://github.com/github/gitignore/blob/main/Maven.gitignore)或這個[檔案](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitignore)中取得靈感。也**強烈**建議建立檔案 [`.gitattributes`](https://github.com/HCL-TECH-SOFTWARE/domino-jnx/blob/develop/.gitattributes)。建立後，初始化並填充儲存庫：
 
 ```bash
 git init

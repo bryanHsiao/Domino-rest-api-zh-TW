@@ -1,8 +1,8 @@
 # 檢查連線
 
-一旦 Domino REST API 啟動並運行，請檢查通訊是否如預期運作。在此檢查中，將使用以下名稱作為範例：
+一旦 Domino REST API 啟動並執行，請檢查通訊是否如預期運作。在此檢查中，將使用以下名稱作為範例：
 
-- 完整網域名稱 ([FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name)): `domino.acme.com`
+- 完整網網域名稱稱 ([FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name)): `domino.acme.com`
 - Domino 伺服器完整名稱: `CN=tango/OU=servers/O=ACME Inc`
 - Domino 伺服器通用名稱: `tango`
 
@@ -10,7 +10,7 @@
 
 !!! note
 
-    避免使用 `localhost` 或任何 `*.local` 網域名稱。它們無法路由。
+    避免使用 `localhost` 或任何 `*.local` 網網域名稱稱。它們無法路由。
 
 ## 基本檢查 - PING {: #basic-check-ping}
 
@@ -38,9 +38,9 @@ ping tango
 
 !!! note
 
-    如果您配置了 `https`（您應該這樣做），請使用它。此外，當您選擇[代理配置](../../../howto/web/httpsproxy.md)時，您可能不需要連接埠 `8880`。您可以[在此處了解有關連接埠的更多資訊](../../../topicguides/configuringPorts.md)。
+    如果您設定了 `https`（您應該這樣做），請使用它。此外，當您選擇[代理設定](../../../howto/web/httpsproxy.md)時，您可能不需要連接埠 `8880`。您可以[在此處了解有關連接埠的更多資訊](../../../topicguides/configuringPorts.md)。
 
-### 客戶端存取 {: #client-access}
+### 用戶端存取 {: #client-access}
 
 在任何想要使用 Domino REST API 的機器上，使用以下命令。它需要成功。
 
@@ -64,7 +64,7 @@ curl -v http://domino.acme.com:8886/
 
 - Port 8889
 
-    管理連接埠允許存取管理控制台，該控制台可用於建立 JWT 憑證、對密碼進行加鹽和編碼，以及查看實際配置。僅允許來自安全網路的受過培訓的管理員存取。
+    管理連接埠允許存取管理控制台，該控制台可用於建立 JWT 憑證、對密碼進行加鹽和編碼，以及查看實際設定。僅允許來自安全網路的受過培訓的管理員存取。
 
 - Port 8886
 

@@ -2,7 +2,7 @@
 
 ## 概觀 {: #overview}
 
-**Admin UI** 中的 **Application Management** 頁面可讓您建立*應用程式*,也就是使用 Domino 內建身份提供者(IdP)功能時所需的配置。
+**Admin UI** 中的 **Application Management** 頁面可讓您建立*應用程式*,也就是使用 Domino 內建身分提供者(IdP)功能時所需的設定。
 
 ## 存取 Application Management {: #access-application-management}
 
@@ -46,19 +46,19 @@
 !!! tip
 
     - 回呼 URL 必須由開發人員或管理員提供,而且必須相符。
-    - 您可以視需要新增範圍。您可以指定尚不存在的範圍,只要確保在使用應用程式之前已建立並正確配置這些範圍即可。
-    - 新增範圍時,從 **Scope** 下拉列表中選擇範圍並點擊 **Add Scope** 圖示。
-    - **當您的應用程式存取在 `/setup-v1/` URL 路徑中執行寫入操作的端點時,請確保除了 `$DATA` 範圍外還新增 `$SETUP` 範圍**,以增強與應用程式在使用者授予應用程式存取權限時繼承使用者存取權限相關的存取控制。
-    - 如果您想使用 PKCE 或 Proof Key for Code Exchange,請選擇 **use PKCE** 核取方塊,這是授權碼流程的擴展,用於防止跨站請求偽造和授權碼注入攻擊。有關 PKCE 如何工作以及如何實作 PKCE 的更多資訊,請參閱[使用 Proof Key for Code Exchange (PKCE) 的授權碼流程](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
+    - 您可以視需要新增 scope。您可以指定尚不存在的 scope,只要確保在使用應用程式之前已建立並正確設定這些 scope 即可。
+    - 新增 scope 時,從 **Scope** 下拉列表中選擇 scope 並點擊 **Add Scope** 圖示。
+    - **當您的應用程式存取在 `/setup-v1/` URL 路徑中執行寫入操作的端點時,請確保除了 `$DATA` scope 外還新增 `$SETUP` scope**,以增強與應用程式在使用者授予應用程式存取權限時繼承使用者存取權限相關的存取控制。
+    - 如果您想使用 PKCE 或 Proof Key for Code Exchange,請選擇 **use PKCE** 核取方塊,這是授權碼流程的擴充,用於防止跨站請求偽造和授權碼注入攻擊。有關 PKCE 如何工作以及如何實作 PKCE 的更多資訊,請參閱[使用 Proof Key for Code Exchange (PKCE) 的授權碼流程](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce "Opens a new tab"){: target="_blank" rel="noopener noreferrer"}&nbsp;![link image](../../assets/images/external-link.svg){: style="height:15px;width:15px"}。
 
-## 產生或重新產生應用程式密鑰 {: #generate-or-regenerate-an-app-secret}
+## 產生或重新產生應用程式金鑰 {: #generate-or-regenerate-an-app-secret}
 
 !!! note
 
-    這僅適用於使用應用程式密鑰作為身份驗證方法的應用程式。如果您使用 PKCE 作為身份驗證方法,則不需要此操作。
+    這僅適用於使用應用程式金鑰作為身分驗證方法的應用程式。如果您使用 PKCE 作為身分驗證方法,則不需要此操作。
 
-- 如果您要為尚未配置應用程式密鑰的應用程式產生應用程式密鑰,請點擊 **Click to Generate Secret** 文字。
-- 如果您要重新產生應用程式的應用程式密鑰,請點擊圖示&nbsp;![app secret icon](../../assets/images/appsecreticon.png){: style="height:2%;width:2%"},然後在確認對話框中點擊 **Yes**。
+- 如果您要為尚未設定應用程式金鑰的應用程式產生應用程式金鑰,請點擊 **Click to Generate Secret** 文字。
+- 如果您要重新產生應用程式的應用程式金鑰,請點擊圖示&nbsp;![app secret icon](../../assets/images/appsecreticon.png){: style="height:2%;width:2%"},然後在確認對話框中點擊 **Yes**。
 
 ## 篩選應用程式 {: #filter-applications}
 
@@ -67,7 +67,7 @@
 |篩選器|控制項目|
 |:---|:---|
 |Status|顯示啟用中、未啟用或所有應用程式|
-|Authentication Method|顯示所有應用程式、使用應用程式密鑰的應用程式、使用應用程式密鑰且已產生密鑰的應用程式、使用應用程式密鑰但尚未產生密鑰的應用程式,或使用 PKCE 的應用程式。|
+|Authentication Method|顯示所有應用程式、使用應用程式金鑰的應用程式、使用應用程式金鑰且已產生金鑰的應用程式、使用應用程式金鑰但尚未產生金鑰的應用程式,或使用 PKCE 的應用程式。|
 
 點擊 **Reset** 以清除所有篩選器。
 

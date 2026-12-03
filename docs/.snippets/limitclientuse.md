@@ -1,8 +1,8 @@
 <!--## Limitations to client use-->
 
 - 僅供評估使用，請勿用於生產環境。
-- 在針對本機 Notes 安裝執行 Domino REST API 期間，無法同時執行 Notes 客戶端。
-- Notes 客戶端必須選取 **Don't prompt for a password from other Notes-based programs** 選項。此選項位於 **Security**&nbsp;&rarr;&nbsp;**User Security** 選單中。
+- 在針對本機 Notes 安裝執行 Domino REST API 期間，無法同時執行 Notes 用戶端。
+- Notes 用戶端必須選取 **Don't prompt for a password from other Notes-based programs** 選項。此選項位於 **Security**&nbsp;&rarr;&nbsp;**User Security** 選單中。
 
     ![Notes security](../../../assets/images/NotesSecurity.png)
 

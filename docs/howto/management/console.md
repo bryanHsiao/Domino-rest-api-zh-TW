@@ -23,7 +23,7 @@
 
       ![Management console](../../assets/images/mngmntconsole.png)
 
-      請注意,management console 的憑證不是由配置的 IdP 管理,而是從[功能帳戶的配置](../../references/functionalUsers.md)衍生的。
+      請注意,management console 的憑證不是由設定的 IdP 管理,而是從[功能帳戶的設定](../../references/functionalUsers.md)衍生的。
 
 2. 點擊 **Console**。**Domino Console** 開啟。
 

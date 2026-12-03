@@ -1,12 +1,12 @@
-# 配置參數
+# 設定參數
 
-本主題詳細說明了可用的廣泛配置參數範圍,以及一組環境參數。了解這些參數及其用法對於自訂、保護和優化 Domino REST API 至關重要。
+本主題詳細說明了可用的廣泛設定參數範圍,以及一組環境參數。了解這些參數及其用法對於自訂、保護和優化 Domino REST API 至關重要。
 
-環境參數被使用是因為它們是在虛擬環境(如 Docker、IBM Cloud 和 Kubernetes)中配置實例的常見且方便的方法。
+環境參數被使用是因為它們是在虛擬環境(如 Docker、IBM Cloud 和 Kubernetes)中設定實例的常見且方便的方法。
 
 Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` 中的預設設定。**這些檔案不受使用者修改**。
 
-要變更配置參數,您可以設定環境參數或在 `keepconfig.d` 目錄中建立 JSON 檔案。有關詳細說明,請參閱[修改 Domino REST API 的配置](../../howto/install/configparam.md)。
+要變更設定參數,您可以設定環境參數或在 `keepconfig.d` 目錄中建立 JSON 檔案。有關詳細說明,請參閱[修改 Domino REST API 的設定](../../howto/install/configparam.md)。
 
 !!! warning
 
@@ -18,16 +18,16 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 
 ## JSON 檔案中的參數 {: #parameters-in-json-files}
 
-配置可以具有以下頂層屬性。這些屬性區分大小寫。
+設定可以具有以下頂層屬性。這些屬性區分大小寫。
 
 |屬性|類型|描述|
 |:---|:---|:---|
-|HOST|String|要綁定的主機名稱或 IP 位址,預設未設定|
-|MANAGEMENTPORT|int (0 to 65353)|(預設 8889) 有關執行時的命令,例如配置和關閉,應僅向管理網路工作站公開。|
-|METRICSPORT|int (0 to 65353)|(預設 8890) Prometheus 指標的端口。|
-|HEALTHCHECKPORT|int (0 to 65353)|(預設 8886) 讓管理容器的任何自動化工具定期檢查的端口,並在 Domino REST API 停止運作時自動採取行動。|
-|Firehoseport|int (0 to 65353)|(預設 42424) Firehose 成功將資料傳遞到自訂 HTTP 端點的端口。|
-|PORT|int (0 to 65353)|(預設 8880) 常規 API 存取的端口。|
+|HOST|String|要繫結的主機名稱或 IP 位址,預設未設定|
+|MANAGEMENTPORT|int (0 to 65353)|(預設 8889) 有關執行時的命令,例如設定和關閉,應僅向管理網路工作站公開。|
+|METRICSPORT|int (0 to 65353)|(預設 8890) Prometheus 指標的連接埠。|
+|HEALTHCHECKPORT|int (0 to 65353)|(預設 8886) 讓管理容器的任何自動化工具定期檢查的連接埠,並在 Domino REST API 停止運作時自動採取行動。|
+|Firehoseport|int (0 to 65353)|(預設 42424) Firehose 成功將資料傳遞到自訂 HTTP 端點的連接埠。|
+|PORT|int (0 to 65353)|(預設 8880) 常規 API 存取的連接埠。|
 |prometheusMetrics|[prometheusParameters](#prometheus-parameters)|從 vert.x 傳遞給 Prometheus 任務的參數。|
 |versions|[versionParameters](#version-parameters)|要載入的 OpenAPI 定義檔案列表。|
 |verticles|[verticlesParameters](#restapi-verticle)|要載入的 verticle。|
@@ -37,7 +37,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 |useJnxDesigns|Boolean|設定為 `false` 以停止使用 Jnx 設計。|
 |AllowJwtMail|Boolean|設定為 `true` 以允許透過 JWT 權杖發送電子郵件。|
 |AllowLocalMailFile|Boolean|設定為 `true` 以允許本地郵件檔案|
-|showDeprecatedEndpoints|Boolean|True 以允許存取已棄用的端點 / API|
+|showDeprecatedEndpoints|Boolean|True 以允許存取已淘汰的端點 / API|
 |⁠showPreviewFeatures|Boolean|True 以允許預覽存取新功能、端點或 API|
 |bodyHandler|[bodyHandler parameters](#bodyhandler-parameters)|處理 HTTP 檔案上傳並用於限制主體大小|
 |webAuthnActive|Boolean|設定為 `true` 以啟用 WebAuthn。|
@@ -78,7 +78,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 |:---|:---|:---|
 |path|String|[`getResourceAsStream`](https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getResourceAsStream-java.lang.String-) 用於載入 OpenAPI 規範檔案的路徑。|
 |active|Boolean|是否載入規範。|
-|disabledOperationIds|Array|接收 API 架構中端點或多個端點的 `operationID` 作為值,以使這些端點不可用|
+|disabledOperationIds|Array|接收 API schema 中端點或多個端點的 `operationID` 作為值,以使這些端點不可用|
 
 條目的名稱必須與 [RestAPI verticle](#restapi-verticle) 的版本中使用的名稱相符。
 
@@ -86,7 +86,7 @@ Domino REST API 附帶儲存在內部檔案 `config.json` 和 `security.json` �
 
 !!! warning "重要"
 
-    `maxEventLoopExecuteTime` 和 `workerPoolSize` 參數必須定義在各自專用的配置 JSON 檔案中。這兩個參數可以一起放在同一個 JSON 檔案中,但該檔案**不得包含**任何其他配置參數,否則可能導致配置錯誤。
+    `maxEventLoopExecuteTime` 和 `workerPoolSize` 參數必須定義在各自專用的設定 JSON 檔案中。這兩個參數可以一起放在同一個 JSON 檔案中,但該檔案**不得包含**任何其他設定參數,否則可能導致設定錯誤。
 
 |屬性|類型|描述|
 |:---|:---|:---|
@@ -111,19 +111,19 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | 屬性 | 類型 | 描述 |
 | :--- | :--- | :--- |
 | active | Boolean | 是否載入此 verticle。這可用於限制可用操作。例如,在面向外部的伺服器上,將除 [`basis`](https://redocly.github.io/redoc/?url=https://opensource.hcltechsw.com/Domino-rest-api/assets/downloads/openapi.basis.json) API 之外的所有 API 設定為 false |
-| className | String | 用於 verticle 的類別。通常這是 `com.hcl.domino.keep.verticles.DominoDefaultVerticle`,除非您需要擴展該類別。 |
+| className | String | 用於 verticle 的類別。通常這是 `com.hcl.domino.keep.verticles.DominoDefaultVerticle`,除非您需要擴充該類別。 |
 | tags | Object | 從 OpenAPI 規範分配給此 verticle 的標籤以及用於查找 NSFHandler 的套件。 |
-| instances | int | 僅與 RestAPI verticle 相關,載入每個使用執行緒池的多個實例。您需要了解可用核心數和可擴展性,請參閱 [Vert.x 文件](https://vertx.io/docs/vertx-core/java/#_specifying_number_of_verticle_instances)。 |
+| instances | int | 僅與 RestAPI verticle 相關,載入每個使用執行緒池的多個實例。您需要了解可用核心數和可擴充性,請參閱 [Vert.x 文件](https://vertx.io/docs/vertx-core/java/#_specifying_number_of_verticle_instances)。 |
 | threadPoolName | String | 當 verticle 應該為 `executeBlocking` 操作使用專用池時,執行緒池的名稱。預設情況下,它分配 10 個執行緒,但這可以用 `threadPoolSize` 覆寫。不要讓多個 verticle 使用相同的 `threadPoolName`,不支援共享。 |
 | threads | int | 僅用於具有特定 `threadPoolName` 的工作執行緒。預設為 10,但可以覆寫。 |
-| worker | Boolean | 使其成為 [worker verticle](https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab)。Worker verticle 在自己的事件循環執行緒上執行,從預配置的 20 個執行緒池中提取。用於重型 verticle。 |
+| worker | Boolean | 使其成為 [worker verticle](https://medium.com/@levon_t/java-vert-x-starter-guide-part-2-worker-verticles-c49866df44ab)。Worker verticle 在自己的事件循環執行緒上執行,從預設定的 20 個執行緒池中提取。用於重型 verticle。 |
 | threadTimeout | long | 預設為 2。[`executeBlocking`](https://vertx.io/docs/vertx-core/java/#blocking_code) 逾時的分鐘數。僅在指定 `threadPoolName` 時有效。 |
 
 以下是具有其他參數的 verticle 類型:
 
 ### AsyncAgentScheduler verticle
 
-這是用於執行非同步代理程式的 verticle - 在有效負載中將 `async` 設定為 `true` 的 `/run/agent` 呼叫。在 Notes 客戶端中,您可以查看 `KeepAgents.nsf` 以了解正在執行或已執行的非同步代理程式。此 verticle 的屬性包括[上述](#verticle-parameters),以及這些:
+這是用於執行非同步代理程式的 verticle - 在 payload 中將 `async` 設定為 `true` 的 `/run/agent` 呼叫。在 Notes 用戶端中,您可以查看 `KeepAgents.nsf` 以了解正在執行或已執行的非同步代理程式。此 verticle 的屬性包括[上述](#verticle-parameters),以及這些:
 
 | 屬性 | 類型 | 描述 |
 | :--- | :--- | :--- |
@@ -136,7 +136,7 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 
 | 屬性 | 類型 | 描述 |
 | :--- | :----- | :---- |
-| defaultClass | String | 如果未定義類別,則用於 WebHandler 的類別。`com.hcl.domino.keep.handlers.v1.DefaultJsonHandler` 處理任何經過身份驗證的端點,該端點不接收主體或接收 ContentType 為 `application/json` 的主體,並以 ContentType 為 `application/json` 回應。 |
+| defaultClass | String | 如果未定義類別,則用於 WebHandler 的類別。`com.hcl.domino.keep.handlers.v1.DefaultJsonHandler` 處理任何經過身分驗證的端點,該端點不接收主體或接收 ContentType 為 `application/json` 的主體,並以 ContentType 為 `application/json` 回應。 |
 | defaultDatabase | String | 如果沒有傳遞 "db" 的查詢參數,則使用的 Domino REST API 資料庫。 |
 | package | String | 用於查找此版本的 WebHandler 的套件。 |
 | route | String | 此規範的所有 OpenAPI 端點的 URL 路徑。 |
@@ -159,11 +159,11 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | :--- | :-- | :--- |
 | active | Boolean | 設定為 `true` 以載入 JWT |
 | providerURL | String | 外部 JWT 提供者端點的基本或完整 URI |
-| algorithm / alg | String | 正在使用的簽名演算法 |
+| algorithm / alg | String | 正在使用的簽署演算法 |
 | kid | String | 代表 _key ID_,是一個提示,指示使用哪個金鑰來保護 JWS。 |
 | keyFile | String | JWT 公鑰的路徑 |
 | iss | String | 識別發出 JWT 的主體。該值是包含字串或 URI 值的區分大小寫的字串。 |
-| aud | String | 識別 JWT 的預期接收者。將 Microsoft Entra ID(以前稱為 Azure Active Directory)配置為 IdP 時,此參數的值是您配置的應用程式 ID URI。 |
+| aud | String | 識別 JWT 的預期接收者。將 Microsoft Entra ID(以前稱為 Azure Active Directory)設定為 IdP 時,此參數的值是您設定的應用程式 ID URI。 |
 | adminui | [JWT Admin UI parameters](#jwt-admin-ui-parameters) | 用於啟用此外部 IdP 用於 **Admin UI** 登入的參數。 |
 | ofba | [JWT OFBA parameters](#jwt-ofba-parameters) | 用於啟用此外部 IdP 用於 OFBA 的參數。 |
 
@@ -172,7 +172,7 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | 屬性 | 類型 | 描述 |
 | :--- | :--- | :--- |
 | active | Boolean | 設定為 `true` 以啟用在 **Admin UI** 登入中使用外部 IdP。 |
-| client_id | String | 用於 **Admin UI** 登入的外部 IdP 客戶端 ID。 |
+| client_id | String | 用於 **Admin UI** 登入的外部 IdP 用戶端 ID。 |
 | application_id_uri | String | 可選屬性。當外部 IdP 是 **Microsoft Entra ID(以前稱為 Azure Active Directory)** 時需要。以 `/` 結尾。 |
 
 ## JWT OFBA 參數 {: #jwt-ofba-parameters}
@@ -180,14 +180,14 @@ Verticle 為特定標籤定義單獨的工作單元。對於 Rest API verticle,�
 | 屬性 | 類型 | 描述 |
 | :--- | :--- | :--- |
 | active | Boolean | 設定為 `true` 以啟用在 OFBA 中使用外部 IdP。 |
-| client_id | String | 用於 OFBA 的外部 IdP 客戶端 ID。 |
+| client_id | String | 用於 OFBA 的外部 IdP 用戶端 ID。 |
 | application_id_uri | String | 可選屬性。當外部 IdP 是 **Microsoft Entra ID(以前稱為 Azure Active Directory)** 時需要。以 `/` 結尾。 |
 
 ## 其他資訊 {: #additional-information}
 
 ### 命名元素與陣列 {: #named-elements-vs-arrays}
 
-所有配置條目都是**命名**條目而不是陣列,因為命名條目可以在配置中合併,而陣列只能被覆寫。
+所有設定條目都是**命名**條目而不是陣列,因為命名條目可以在設定中合併,而陣列只能被覆寫。
 
 ### 停用條目 {: #deactivation-of-entries}
 
@@ -212,7 +212,7 @@ Jar 中的 `config.json` 具有 `setup` API 的條目,如下所示:
     }
 ```
 
-Domino REST API 可用的結果配置為:
+Domino REST API 可用的結果設定為:
 
 ```json
     "versions": {

@@ -350,9 +350,9 @@ Option Declare
 End Sub</lotusscript></code>
 ```
 
-### 建立用的最小有效負載 {: #minimal-create-payloads}
+### 建立用的最小 payload {: #minimal-create-payloads}
 
-下列範例顯示建立代理程式所需的最小有效負載，只包含必要元素，省略了選用的中繼資料。
+下列範例顯示建立代理程式所需的最小 payload，只包含必要元素，省略了選用的中繼資料。
 
 === "LotusScript 代理程式"
 
@@ -441,7 +441,7 @@ End Sub</lotusscript></code>
 
 ### DXL 格式 {: #dxl-format}
 
-- **請勿包含 XML 宣告。** Domino DXL 匯入器的 XML 剖析器對 `<?xml version='1.0' ...?>` 可以出現的位置要求很嚴格。程式在匯入前會把您的元素片段包進 `<database>` 元素中，此時有效負載中的 XML 宣告就會落在根元素*內部*。這是不合法的 XML，會立即導致致命的剖析錯誤：
+- **請勿包含 XML 宣告。** Domino DXL 匯入器的 XML 剖析器對 `<?xml version='1.0' ...?>` 可以出現的位置要求很嚴格。程式在匯入前會把您的元素片段包進 `<database>` 元素中，此時 payload 中的 XML 宣告就會落在根元素*內部*。這是不合法的 XML，會立即導致致命的剖析錯誤：
 
   ```text
   Fatal Error: No processing instruction starts with 'xml'

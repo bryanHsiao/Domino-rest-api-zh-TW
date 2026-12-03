@@ -1,16 +1,16 @@
 # 加固的生產環境設定
 
-Domino REST API 可以配置為在託管生產資料庫的伺服器上執行,而無需配置和管理員存取權限。讓我們概述如何實現。
+Domino REST API 可以設定為在託管生產資料庫的伺服器上執行,而無需設定和管理員存取權限。以下概述如何實現。
 
-![生產環境配置](../../assets/images/access/productionsample.jpg)
+![生產環境設定](../../assets/images/access/productionsample.jpg)
 
 - 管理伺服器僅供管理員存取,無法從一般網路存取。
 - Domino REST API 安裝在兩台伺服器上。
 - `KeepConfig.nsf` 在管理伺服器和生產伺服器之間複製。
-- 我們有一個 TLS 憑證 `thecertificate.pem`。
+- 已有一個 TLS 憑證 `thecertificate.pem`。
 - TLS 憑證的密碼作為環境參數 `TLSPassword` 提供。
-- 生產伺服器使用 `hardening.json` 進行加固配置。
-- Domino 的 nhttp 未執行或未使用端口 443。
+- 生產伺服器使用 `hardening.json` 進行加固設定。
+- Domino 的 nhttp 未執行或未使用連接埠 443。
 
 ## hardening.json
 
@@ -64,7 +64,7 @@ Domino REST API 可以配置為在託管生產資料庫的伺服器上執行,而
 
 - 所有 API 消費者是否都支援 TLS 1.3?
 - 您是否需要為其他伺服器上的靜態應用程式提供 CORS 支援?
-- Domino REST API 應該作為身份提供者 (IdP) 還是使用企業 IdP?
+- Domino REST API 應該作為身分提供者 (IdP) 還是使用企業 IdP?
 
 <!--YMMV-->
 

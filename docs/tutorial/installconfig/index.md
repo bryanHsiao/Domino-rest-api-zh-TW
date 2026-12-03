@@ -1,6 +1,6 @@
-# 安裝與配置
+# 安裝與設定
 
-本指南概述安裝 Domino REST API 的步驟，以及安裝後完成生產就緒部署所需的配置工作，確保您的 Domino 應用程式具備完整功能和安全的介面。
+本指南概述安裝 Domino REST API 的步驟，以及安裝後完成生產就緒部署所需的設定工作，確保您的 Domino 應用程式具備完整功能和安全的介面。
 
 ## [安裝](install/index.md) {: #installation}
 
@@ -8,7 +8,7 @@
 
 ## [安裝後工作](configuration/index.md) {: #post-installation-tasks}
 
-詳細說明完成 Domino REST API 生產就緒部署所需的配置工作。
+詳細說明完成 Domino REST API 生產就緒部署所需的設定工作。
 
 ## 其他資訊 {: #additional-information}
 
@@ -18,6 +18,6 @@
 
 - 了解 [Swagger UI](../swagger.md)。
 
-- 當您準備好調整預設配置時，請參閱[配置概覽](../../references/configuration/understandingconfig.md)，了解如何進行調整。
+- 當您準備好調整預設設定時，請參閱[設定概覽](../../references/configuration/understandingconfig.md)，了解如何進行調整。
 
 - 了解[託管靜態應用程式](../../references/usingdominorestapi/keepapplications.md#hosting-static-applications)，通常稱為單頁應用程式 (SPA) 或瀏覽器應用程式。[教學](../walkthrough/index.md)中有[一個範例](../walkthrough/lab-07.md)可供參考。

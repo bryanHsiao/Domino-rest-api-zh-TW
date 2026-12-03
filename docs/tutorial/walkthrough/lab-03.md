@@ -8,8 +8,8 @@
 
 ## 開始之前 {: #before-you-begin}
 
-- 您已完成 [Lab 02 - 快速配置](lab-02.md)。
-- 您的 Domino 伺服器必須正在運行。
+- 您已完成 [Lab 02 - 快速設定](lab-02.md)。
+- 您的 Domino 伺服器必須正在執行。
 
 ## 程序 {: #procedure}
 

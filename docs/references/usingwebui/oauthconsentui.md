@@ -30,8 +30,8 @@
 - 使用排序箭頭圖示，依使用者或應用程式名稱以字母順序或反向字母順序排序。
 - 調整每頁顯示的列數。
 - 使用分頁箭頭瀏覽頁面。
-- 點擊 OAuth 同意旁的展開箭頭圖示，以顯示其範圍和回呼 URL。
-- 點擊 **Expand all** 以顯示所有現有 OAuth 同意的範圍和回呼 URL，點擊 **Collapse all** 則可隱藏。
+- 點擊 OAuth 同意旁的展開箭頭圖示，以顯示其 scope 和回呼 URL。
+- 點擊 **Expand all** 以顯示所有現有 OAuth 同意的 scope 和回呼 URL，點擊 **Collapse all** 則可隱藏。
 
 ## 篩選 OAuth 同意 {: #filter-oauth-consents}
 
@@ -43,7 +43,7 @@
 |App name|僅顯示具有應用程式的同意。|
 |Expiration|顯示不論到期時間的同意、有到期時間的同意，或與特定到期日期相符的同意。|
 |Token Expiration|顯示不論權杖到期時間的同意、有權杖到期時間的同意，或與特定權杖到期日期相符的同意。|
-|Scopes|顯示與所選範圍相符的同意。|
+|Scopes|顯示與所選 scope 相符的同意。|
 
 使用篩選器：
 

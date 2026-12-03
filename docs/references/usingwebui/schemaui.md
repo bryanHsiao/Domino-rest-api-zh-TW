@@ -1,23 +1,23 @@
-# 架構管理
+# Schema 管理
 
 ## 概覽 {: #overview}
 
-**Admin UI** 中的 Schema Management 頁面可讓您定義、查看和修改架構,架構決定了哪些資料可以透過 REST API 讀取和寫入。
+**Admin UI** 中的 Schema Management 頁面可讓您定義、查看和修改 schema,schema 決定了哪些資料可以透過 REST API 讀取和寫入。
 
-架構是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔案。它由具有 Domino 資料庫 *Designer* 存取權限的開發人員建立。這會建立架構的別名。這與範圍一起,透過 Domino REST API 提供對資料庫的存取。一個 Domino 資料庫可以有多個架構,這對於提供不同的資料集或不同層級的資料存取很有用。
+Schema 是可用資料的形狀,是 Domino 資料庫設計資源中的 JSON 檔案。它由具有 Domino 資料庫 *Designer* 存取權限的開發人員建立。這會建立 schema 的別名。這與 scope 一起,透過 Domino REST API 提供對資料庫的存取。一個 Domino 資料庫可以有多個 schema,這對於提供不同的資料集或不同層級的資料存取很有用。
 
-有關架構的更多資訊,請參閱[架構與範圍](../schemacomponents/schemascope.md)。
+有關 schema 的更多資訊,請參閱[Schema 與 Scope](../schemacomponents/schemascope.md)。
 
-## 存取架構管理 {: #access-schema-management}
+## 存取 Schema 管理 {: #access-schema-management}
 
 1. 登入 **Admin UI**。
 2. 在首頁上,選擇 **Database Management - REST API** 以開啟 **Schema Management** 頁面。
 
     您也可以點擊側邊導航窗格中的 **Schemas** 來存取 **Schema Management** 頁面。
 
-## 查看架構 {: #view-schemas}
+## 查看 schema {: #view-schemas}
 
-在 **Schema Management** 頁面上,您可以以不同的版面配置查看現有架構:
+在 **Schema Management** 頁面上,您可以以不同的版面設定查看現有 schema:
 
 - Stack View
 - Card View
@@ -26,13 +26,13 @@
 
 ![List Database](../../assets/images/ListSchemas.PNG)
 
-使用 **Search** 欄位和搜尋篩選器,依 **Schema Name** 或 **NSF Name** 尋找架構。
+使用 **Search** 欄位和搜尋篩選器,依 **Schema Name** 或 **NSF Name** 尋找 schema。
 
-## 新增架構 {: #add-a-schema}
+## 新增 schema {: #add-a-schema}
 
-您可以透過建立自己的架構或匯入架構來新增架構。
+您可以透過建立自己的 schema 或匯入 schema 來新增 schema。
 
-=== "建立架構"
+=== "建立 schema"
 
     1. 在 **Schema Management** 頁面上,點擊 **Add Schema**。
 
@@ -52,9 +52,9 @@
         3. 輸入 **Schema Name** 和 **Schema Description**。
         4. 點擊 **Save Schema**。
 
-=== "匯入架構"
+=== "匯入 schema"
 
-    如果您想從透過[將資料庫架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)產生的 JSON 檔案匯入新架構,請使用此選項。
+    如果您想從透過[將資料庫 schema 匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)產生的 JSON 檔案匯入新 schema,請使用此選項。
 
     1. 在 **Schema Management** 頁面上,點擊 **Add Schema**。
     2. 在 **Add New Schema** 對話框中,點擊 **Import Schema**。
@@ -65,16 +65,16 @@
         2. 根據需要更新 **Icon**、**Schema Name**、**Schema Description** 和 **Formula Engine**。
         3. 點擊 **Save Schema**。
 
-    `nsf` 資料庫檔案和架構已新增到架構列表中。
+    `nsf` 資料庫檔案和 schema 已新增到 schema 列表中。
 
     !!! note
 
-        匯入的架構名稱必須是唯一的。如果您嘗試將架構儲存到已經具有相同名稱架構的資料庫,您將收到警告。
+        匯入的 schema 名稱必須是唯一的。如果您嘗試將 schema 儲存到已經具有相同名稱 schema 的資料庫,您將收到警告。
 
-## 編輯架構 {: #edit-a-schema}
+## 編輯 schema {: #edit-a-schema}
 
-1. 在 **Schema Management** 頁面上,選擇您要編輯的架構。
-2. 在架構詳細資訊卡中,點擊編輯圖示。
+1. 在 **Schema Management** 頁面上,選擇您要編輯的 schema。
+2. 在 schema 詳細資訊卡中,點擊編輯圖示。
 
       ![Edit icon](../../assets/images/editschema.png){: style="height:40%;width:40%"}
 
@@ -88,40 +88,40 @@
 
       - 更新 **Configuration** 設定。
 
-      |配置設定|描述|
+      |設定|描述|
       |----|----|
-      |DQL Access|允許 DQL 查詢針對架構的元素執行。必須在每個表單上建立名為 `dql` 的模式,指定該表單允許的欄位。|
-      |In $DATA Scope|使架構在系統 `$DATA` 範圍中可用。停用此設定以將對架構的存取限制為具有特定範圍的使用者。|
+      |DQL Access|允許 DQL 查詢針對 schema 的元素執行。必須在每個表單上建立名為 `dql` 的模式,指定該表單允許的欄位。|
+      |In $DATA Scope|使 schema 在系統 `$DATA` scope 中可用。停用此設定以將對 schema 的存取限制為具有特定 scope 的使用者。|
       |Enable Code|*功能開發中*|
       |Require Revision|要求提供正確的文件修訂版本,以透過更新端點更新文件。|
-      |Prevent Design Refresh|標記寫入資料庫的架構,以便 Domino 設計任務不會替換或刪除架構。|
+      |Prevent Design Refresh|標記寫入資料庫的 schema,以便 Domino 設計任務不會替換或刪除 schema。|
 
     <!--![Edit schema dialog](../../assets/images/editschema1.png){: style="height:80%;width:80%"}-->
 
 4. 點擊 **Save**。
 
-## 刪除架構 {: #delete-a-schema}
+## 刪除 schema {: #delete-a-schema}
 
-1. 在 **Schema Management** 頁面上,選擇您要刪除的架構,然後點擊 **Delete Schema** 圖示。
+1. 在 **Schema Management** 頁面上,選擇您要刪除的 schema,然後點擊 **Delete Schema** 圖示。
 2. 在確認對話框中,點擊 **Yes**。
 
 ## 列出資料庫表單 {: #list-database-forms}
 
-在 **Schema Management** 頁面上,選擇架構。預設會顯示 **Database Forms** 分頁,列出所選架構的所有表單。
+在 **Schema Management** 頁面上,選擇 schema。預設會顯示 **Database Forms** 分頁,列出所選 schema 的所有表單。
 
 您可以將 **Show Active** 切換按鈕切換到開啟位置以僅顯示活動表單。
 
 ![List Forms](../../assets/images/ListOfForms2.png){: style="height:80%;width:80%"}
 
-## 新增新表單架構 {: #add-new-form-schema}
+## 新增新表單 schema {: #add-new-form-schema}
 
-**Add New Form Schema** 功能使您能夠建立新的自訂表單,透過該表單您可以設定架構。該功能不會在後端建立新表單,因此它不會存在於資料庫中。與新表單相關的所有內容都包含在架構中。因此,如果您刪除表單,它只會從 **Database Forms** 分頁上的表單列表中移除。
+**Add New Form Schema** 功能使您能夠建立新的自訂表單,透過該表單您可以設定 schema。該功能不會在後端建立新表單,因此它不會存在於資料庫中。與新表單相關的所有內容都包含在 schema 中。因此,如果您刪除表單,它只會從 **Database Forms** 分頁上的表單列表中移除。
 
 1. 點擊 **Add New Form Schema**。
-2. 在 **Add New Form Schema** 對話框中,輸入您的架構名稱並點擊 **Create**。
+2. 在 **Add New Form Schema** 對話框中,輸入您的 schema 名稱並點擊 **Create**。
 3. 在 **Schema Management - <schema name\>** 頁面上,從 **Show fields from** 下拉欄位中選擇表單以顯示所選表單的欄位。您也可以從下拉欄位中選擇 **All Fields** 以顯示所有可用表單的所有欄位。
 4. 選擇您要新增到模式的欄位。
-5. 根據需要為每個新增的欄位配置 **Field Setting** 和 **Mode Settings**。
+5. 根據需要為每個新增的欄位設定 **Field Setting** 和 **Mode Settings**。
 6. 點擊 **Save**。
 
 新表單現在已新增到表單列表中,並具有 **Active** 狀態。
@@ -149,11 +149,11 @@
 
     !!! tip
 
-        - 點擊 **Deactivate All** 會停用所有活動表單,並移除您對每個表單所做的所有配置。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
+        - 點擊 **Deactivate All** 會停用所有活動表單,並移除您對每個表單所做的所有設定。在確認對話框中,點擊 **Yes** 確認。所有表單現在都具有 **Inactive** 狀態。
 
         - 點擊 **Deactivate All** 不會停用使用 [Add New Form Schema](#add-new-form-schema) 功能建立的表單。
 
-## 變更表單配置 {: #change-form-configuration}
+## 變更表單設定 {: #change-form-configuration}
 
 1. 在 **Database Forms** 分頁上,點擊對應您要編輯的已啟動表單的鉛筆圖示。
 
@@ -185,13 +185,13 @@
 
         - 將 **Multi-Value** 切換按鈕切換到開啟位置以指定 **Field Group**。如果您指定了欄位群組,則 **Multi-Value** 切換按鈕無法切換到關閉位置。
         - 將 **Required** 切換按鈕切換到開啟位置以指定該欄位是必填欄位。設定為開啟位置時,*Required* 一詞會新增到新增欄位列表中欄位名稱下方。
-        - 將 *datetime* 欄位新增到表單架構時,請確保選擇適當的欄位類型。有關更多資訊,請參閱[為 datetime 欄位設定正確的欄位類型](../../howto/production/datetime.md)。
+        - 將 *datetime* 欄位新增到表單 schema 時,請確保選擇適當的欄位類型。有關更多資訊,請參閱[為 datetime 欄位設定正確的欄位類型](../../howto/production/datetime.md)。
 
     !!!note "加密功能"
 
-        加密功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽名步驟之前,請確保[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
+        加密功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽署步驟之前,請確保[設定 Domino REST API 以進行加密、解密和簽署](../../howto/production/signencrypt.md)。
 
-        將 **Encrypt** 切換按鈕切換到開啟位置以啟用加密。有關加密和簽名的更多資訊,請參閱[在開發期間使用加密、解密和簽名](../usingdominorestapi/encryptsign.md)。
+        將 **Encrypt** 切換按鈕切換到開啟位置以啟用加密。有關加密和簽署的更多資訊,請參閱[在開發期間使用加密、解密和簽署](../usingdominorestapi/encryptsign.md)。
 
 4. 在 **Mode Settings** 下:
 
@@ -203,14 +203,14 @@
 
     !!! tip
 
-        - 您可以將 **Formula for Write Access** 配置為使用表單計算。有關更多資訊,請參閱[設定使用表單計算](../../howto/production/computeform.md)。
+        - 您可以將 **Formula for Write Access** 設定為使用表單計算。有關更多資訊,請參閱[設定使用表單計算](../../howto/production/computeform.md)。
         - 作為提供的選項,您可以使用[測試公式](../../howto/production/testformulas.md)測試公式。
 
-    !!! note "簽名功能"
+    !!! note "簽署功能"
 
-        簽名功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽名步驟之前,請確保[設定 Domino REST API 以進行加密、解密和簽名](../../howto/production/signencrypt.md)。
+        簽署功能從 Domino REST API v1.1.0 版本開始提供。在執行以下加密和簽署步驟之前,請確保[設定 Domino REST API 以進行加密、解密和簽署](../../howto/production/signencrypt.md)。
 
-        將 **Sign Document** 切換按鈕切換到開啟位置以啟用此功能。有關加密和簽名的更多資訊,請參閱[在開發期間使用加密、解密和簽名](../usingdominorestapi/encryptsign.md)。
+        將 **Sign Document** 切換按鈕切換到開啟位置以啟用此功能。有關加密和簽署的更多資訊,請參閱[在開發期間使用加密、解密和簽署](../usingdominorestapi/encryptsign.md)。
 
 5. (**可選**) 在 **Validation Rules** 下:
 
@@ -255,7 +255,7 @@
 
 ## 複製模式 {: #clone-a-mode}
 
-使用 **Clone Mode** 根據同一架構中的現有模式新增新模式。
+使用 **Clone Mode** 根據同一 schema 中的現有模式新增新模式。
 
 1. 在 **Database Forms** 分頁上,點擊對應您要複製模式的已啟動表單的鉛筆圖示。表單 **Access Mode** 頁面開啟,顯示 `default` 存取模式。
 2. 從 **Mode** 下拉列表中,選擇您要複製的模式,例如 `default` 模式。
@@ -288,8 +288,8 @@
 
 ## 列出資料庫視圖 {: #list-database-views}
 
-1. 在 **Schema Management** 頁面上,選擇架構。
-2. 從選單列中選擇 **Database Views**。這會顯示所選資料庫架構的所有視圖。
+1. 在 **Schema Management** 頁面上,選擇 schema。
+2. 從選單列中選擇 **Database Views**。這會顯示所選資料庫 schema 的所有視圖。
 
     !!! tip
 
@@ -315,16 +315,16 @@
 
     !!! tip
 
-        點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有配置。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
+        點擊 **Deactivate All** 會停用所有活動視圖,並移除您對每個視圖所做的所有設定。在 **Reset ALL View Columns** 對話框中,點擊 **Yes** 確認停用所有視圖。
 
 ## 編輯視圖 {: #edit-a-view}
 
-有關更多資訊,請參閱[編輯架構的資料庫視圖](../../howto/database/editviewcolumn.md)。
+有關更多資訊,請參閱[編輯 schema 的資料庫視圖](../../howto/database/editviewcolumn.md)。
 
 ## 列出資料庫代理程式 {: #list-database-agents}
 
-1. 在 **Management Schema** 頁面上,選擇架構。
-2. 從選單列中選擇 **Database Agents**。這會顯示所選資料庫架構的所有代理程式。
+1. 在 **Management Schema** 頁面上,選擇 schema。
+2. 從選單列中選擇 **Database Agents**。這會顯示所選資料庫 schema 的所有代理程式。
 
     !!! tip
 
@@ -354,16 +354,16 @@
 
 ## 查看來源 {: #view-source}
 
-**Source** 分頁允許您以 JSON 格式查看資料庫架構詳細資訊。
+**Source** 分頁允許您以 JSON 格式查看資料庫 schema 詳細資訊。
 
-1. 在 **Schema Management** 頁面上,從架構列表中選擇架構以載入架構詳細資訊。
-2. 從選單列中選擇 **Source** 以在以下檢視模式中顯示所選架構的詳細資訊:
+1. 在 **Schema Management** 頁面上,從 schema 列表中選擇 schema 以載入 schema 詳細資訊。
+2. 從選單列中選擇 **Source** 以在以下檢視模式中顯示所選 schema 的詳細資訊:
 
-      - **Text View** - 以 JSON 格式顯示所選架構詳細資訊的文字檢視
-      - **Tree View** - 以 JSON 格式顯示所選架構詳細資訊的可摺疊檢視
+      - **Text View** - 以 JSON 格式顯示所選 schema 詳細資訊的文字檢視
+      - **Tree View** - 以 JSON 格式顯示所選 schema 詳細資訊的可摺疊檢視
 
 !!! note
 
-    - 要編輯資料庫架構 JSON 詳細資訊,請參閱[編輯資料庫架構 JSON](../../howto/database/editsourcejson.md)。
+    - 要編輯資料庫 schema JSON 詳細資訊,請參閱[編輯資料庫 schema JSON](../../howto/database/editsourcejson.md)。
 
-    - 要將架構匯出為 JSON 檔案,請參閱[將架構匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)。
+    - 要將 schema 匯出為 JSON 檔案,請參閱[將 schema 匯出為 JSON 檔案](../../howto/database/exportsourcejson.md)。

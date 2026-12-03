@@ -14,10 +14,10 @@
 
 ## 使用 TLS 憑證 {: #use-a-tls-certificate}
 
-REST API 可以直接使用 TLS,並且符合 HTTP 1.1 和 HTTP/2 標準。您可以從 IT 安全團隊或您喜歡的供應商(例如 [Let's Encrypt](https://letsencrypt.org))獲取 TLS 憑證,並在 JSON 檔案中設定配置參數。
+REST API 可以直接使用 TLS,並且符合 HTTP 1.1 和 HTTP/2 標準。您可以從 IT 安全團隊或您喜歡的供應商(例如 [Let's Encrypt](https://letsencrypt.org))取得 TLS 憑證,並在 JSON 檔案中設定參數。
 
 --8<-- "tlssettings.md"
 
 --8<-- "tlssettings1.md"
 
-在此處閱讀詳細資訊:[配置憑證](../../howto/IdP/configuringCertificates.md)。
+在此處閱讀詳細資訊:[設定憑證](../../howto/IdP/configuringCertificates.md)。

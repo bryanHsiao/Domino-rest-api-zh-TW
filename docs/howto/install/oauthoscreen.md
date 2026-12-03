@@ -35,7 +35,7 @@ HTML 檔案使用 [Mustache](https://mustache.github.io/) 範本系統來填入�
 
 ## 程序 {: #procedure}
 
-需要兩個步驟。第一步是配置 REST API 以載入替代畫面，第二步是建立修改後的畫面。在最簡單的情況下，只需編輯 HTML 檔案，並指向不同或額外的 CSS 檔案。最壞的情況是也修改 JavaScript，這雖然可行，但強烈不建議。
+需要兩個步驟。第一步是設定 REST API 以載入替代畫面，第二步是建立修改後的畫面。在最簡單的情況下，只需編輯 HTML 檔案，並指向不同或額外的 CSS 檔案。最壞的情況是也修改 JavaScript，這雖然可行，但強烈不建議。
 
 ### 指向不同的 HTML 檔案 {: #pointing-to-a-different-html-file}
 
@@ -53,7 +53,7 @@ HTML 檔案使用 [Mustache](https://mustache.github.io/) 範本系統來填入�
 
 !!! tip "使用符合目的的名稱"
 
-    使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[配置管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
+    使用能夠顯示其用途的檔案名稱作為 JSON 檔案。要了解更多關於如何處理 `keepconfig.d` 中的 JSON 檔案,請參閱[設定管理和覆蓋層次結構](../../references/configuration/understandingconfig.md)。
 
 ### 修改 HTML 檔案 {: #modifying-the-html-files}
 
@@ -68,19 +68,19 @@ HTML 檔案僅包含 HTML 以及 CSS 和 JavaScript 的連結。它不包含內�
 
 | 名稱 | 用途 |
 | --- | --- |
-| `{{ client_name }}` | 在 **Admin UI** 中配置的應用程式名稱。 |
-| `{{ claims }}` | 為每個請求的範圍重複的元素。使用結尾的 `{{ claims }}` 標籤標示元素結束。 |
-| `{{ logoURL }}` | 指向在 **Admin UI** 中配置的範圍圖示。 |
-| `{{ claim }}` | 在 **Admin UI** 中配置的範圍名稱。 |
-| `{{ description }}` | 在 **Admin UI** 中配置的範圍描述。 |
+| `{{ client_name }}` | 在 **Admin UI** 中設定的應用程式名稱。 |
+| `{{ claims }}` | 為每個請求的 scope 重複的元素。使用結尾的 `{{ claims }}` 標籤標示元素結束。 |
+| `{{ logoURL }}` | 指向在 **Admin UI** 中設定的 scope 圖示。 |
+| `{{ claim }}` | 在 **Admin UI** 中設定的 scope 名稱。 |
+| `{{ description }}` | 在 **Admin UI** 中設定的 scope 描述。 |
 | `{{ client_id }}` | 請求應用程式的 `UniqueId`。 |
 | `{{ state }}` | OAuth 流程所需的應用程式狀態。請勿修改。 |
-| `{{ redirect_uri }}` | 在 **Admin UI** 中配置的重新導向 URI，用來將使用者導回應用程式。請勿修改。 |
-| `{{ scope }}` | 請求的範圍，會與應用程式配置比對。請勿修改。 |
+| `{{ redirect_uri }}` | 在 **Admin UI** 中設定的重新導向 URI，用來將使用者導回應用程式。請勿修改。 |
+| `{{ scope }}` | 請求的 scope，會與應用程式設定比對。請勿修改。 |
 | `{{ response_type }}` | OAuth 流程所需的回應類型。請勿修改。 |
 
 不要更改任何輸入欄位或按鈕 ID。您可以修改第一個 `input` 元素之前 `form` 標籤內的任何內容。
 
 !!! tip
 
-    如果您在 OAuth 同意畫面遇到任何問題,可以透過在 JSON 配置檔案的 `oauth` 部分中移除 `alternateConsentDir` 來恢復到預設設定。
+    如果您在 OAuth 同意畫面遇到任何問題,可以透過在 JSON 設定檔的 `oauth` 部分中移除 `alternateConsentDir` 來恢復到預設設定。
