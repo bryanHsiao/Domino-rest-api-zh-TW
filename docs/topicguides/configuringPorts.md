@@ -8,11 +8,11 @@ Domino REST API 使用四個連接埠,它們具有不同的用途,並需要不�
 
 ## 資料連接埠 (8880)
 
-這是 Domino REST API 用於與 API 使用者互動的主要連接埠。此連接埠應向所有使用者公開,並透過 https 進行保護,無論是在 Domino REST API 上還是使用代理。所有對資料的存取都需要驗證。
+這是 Domino REST API 用於與 API 使用者互動的主要連接埠。此連接埠應向所有使用者公開,並透過 HTTPS 進行保護,無論是在 Domino REST API 上還是使用代理。所有對資料的存取都需要驗證。
 
 ## 健康檢查連接埠 (8886)
 
-健康檢查用於檢查 Domino REST API 是否正常運行。這是 Docker 和 Kubernetes 環境的標準方法,因此管理容器的任何自動化工具都可以定期檢查,並在工具（在本例中為 Domino REST API）不再工作時自動採取行動。它有一個端點 "/health",該端點會回應有關 Domino REST API 所有部分是否回應的資訊 - eventbus、主 Domino REST API 伺服器、Domino REST API 管理伺服器、Domino REST API 指標伺服器以及對 Domino 資料庫的存取。它具有單獨的安全性,自己的使用者名稱和密碼。這遵循與管理伺服器相同的方法,但它是一個完全獨立的使用者。有權存取 Domino REST API 其餘部分的使用者都無法存取健康檢查連接埠,而健康檢查使用者也無法存取 Domino REST API 的其他區域。
+健康檢查用於檢查 Domino REST API 是否正常運行。這是 Docker 和 Kubernetes 環境的標準方法,因此管理容器的任何自動化工具都可以定期檢查,並在 Domino REST API 不再工作時自動採取行動。它有一個端點 `/health`,該端點會回應有關 Domino REST API 所有部分是否回應的資訊 - eventbus、主 Domino REST API 伺服器、Domino REST API 管理伺服器、Domino REST API 指標伺服器以及對 Domino 資料庫的存取。它具有單獨的安全性,自己的使用者名稱和密碼。這遵循與管理伺服器相同的方法,但它是一個完全獨立的使用者。有權存取 Domino REST API 其餘部分的使用者都無法存取健康檢查連接埠,而健康檢查使用者也無法存取 Domino REST API 的其他區域。
 
 ## 管理連接埠 (8889)
 

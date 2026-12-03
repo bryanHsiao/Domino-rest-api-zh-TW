@@ -1,211 +1,16 @@
-# What's new for Domino REST API v1.1.2 and earlier
+# What's new in Domino REST API v1.0.14 and earlier EOS
+
+--8<-- "eos.md"
 
 <!-- prettier-ignore -->
 !!! note "Important"
 
-    - Items marked in <span style="color:red">**red**</span> are API changes that may impact your applications and should be reviewed before upgrading.
+    - Items marked in <span style="color: red; font-weight: bold;">red</span>
+    are API changes that may impact your applications and should be reviewed before upgrading.
     - Always be aware of features that have been deprecated in the current and earlier releases by checking [deprecated features](../references/deprecated.md).
 
-??? info "v1.1.2 - What's new or changed"
-
-    ## v1.1.2 - What's new or changed
-
-    *Release date: February 24, 2025*
-
-    **New features**
-
-    - Domino REST API Administrators can now create a support package from either the **Management console** or by using specific console commands on the Domino console. The support package is a collection of files that can help the support team to better identify, troubleshoot, and resolve encountered issues. For more information, see [Create support package](../howto/management/supportpackage.md).
-    
-    - Added the console command `tell restapi support` for creating a support package and `tell restapi support -includensf` for creating a support package that includes the `KeepConfig.nsf` when executed on the Domino console. For more information, see [Domino REST API task](../references/usingdominorestapi/restapitask.md).
-    
-    - Added the console command `tell restapi refresh` to update the Domino REST API configuration without restarting the Domino REST API task. For more information, see [Domino REST API task](../references/usingdominorestapi/restapitask.md).
-    
-    - Added `GET webdav-v1/locks` endpoint to get a list of all currently locked [OFBA](../howto/IdP/roundtripidp.md) documents.
-
-    - Added `DELETE webdav-v1/lock/{lockKey}` endpoint to remove the [OFBA](../howto/IdP/roundtripidp.md) lock specified by a `lockKey` and to terminate the session of the user who owns the lock. The requestor must be the lock owner, the manager of the locked document's database, or a member of the `LocalKeepAdmins` group to remove the lock.
-
-    - Added the **Prevent Design Refresh** toggle in the **Admin UI** to flag the schema written to the database, so the Domino design task won't replace or delete the schema. For more information, see [Edit a schema](../references/usingwebui/schemaui.md#edit-a-schema).
-
-    - Added the **Required** toggle in the **Field Setting** under **Schema Management** of the **Admin UI** to mark a field as a required field.
-
-    - Added the **Validation Rules** section under **Schema Management** of the **Admin UI** to allow the addition of rules for validating fields using Formula Language. For more information, see [Change form configuration](../references/usingwebui/schemaui.md#change-form-configuration).
-
-    - Added support for [schema backup](../topicguides/schemabackup.md).
-
-    - **Preview**: New options for logging in to the Admin UI
-
-        There are new options for logging in to the **Admin UI**. One new option uses Domino REST API IdP and implements the OAuth process requiring user consent to log in. The other new option is using an external IdP to log in to the Admin UI that uses authorization code flow with PKCE. 
-
-        For more information on how to log in to the **Admin UI**, see [Log in options](../references/usingwebui/index.md#log-in-options). For more information on how to configure and use an external IdP to log in to the **Admin UI**, see [Set up Admin UI external IdP login configuration](../howto/IdP/adminuiidp.md). 
-        
-    **Improvements**
-
-    - Added an *Overview* link on the **Admin UI** landing page that opens the Domino REST API functional diagram when clicked. Clicking parts of the functional diagram directs you to corresponding documentation topics for easier navigation.
-    - Enhanced user experience when editing a supported Microsoft Office file attached to a Domino document as the editing session does not expire as long as the Microsoft Office application is open. 
-
-    **Others**
-
-    - Moved the `GET webdav-v1/login/idpList` endpoint from WebDAV OpenAPI to Basis OpenAPI and renamed it to `GET v1/auth/idpList` endpoint. Added the **configFor** query parameter as a required parameter of the endpoint to specify what external IdP to retrieve. 
-    - Specifying a kyr file name in the `KeepCertStoreName` is set to be deprecated and is no longer encouraged. A warning will be issued if a kyr file name is specified.
-    - Using `KeepCertStoreName=*` to specify multiple explicit DNS names in the `KeepCertStoreName` is set to be deprecated and is no longer encouraged. While it is still functional, a warning will appear when used.
-    - Added procedure for testing access formulas in Mode Settings under **Schema Management** of the **Admin UI**. For more information, see [Test formulas](../howto/production/testformulas.md).
-
-    - Installer jar files:
-        - For Domino 14: *restapiInstall-r14.jar*
-        - For Domino 12: *restapiInstall-r12.jar*
-
-    - Docker image version for docker compose .env file (CONTAINER_IMAGE):
-        - For Domino 14: *domino-rest-api:1.1.2-r14*
-        - For Domino 12: *domino-rest-api:1.1.2-r12*  
-        
-    - Docker image version for docker compose .env file from Harbor:
-        - For Domino 14: *hclcr.io/domino/restapi:1.1.2-r14*
-        - For Domino 12: *hclcr.io/domino/restapi:1.1.2-r12* 
-
-??? info "v1.1.1 - What's new or changed"
-    ## v1.1.1 - What's new or changed
-
-    *Release date: December 02, 2024*
-
-    **New features**
-
-    - When using the DRAPI IdP users can be locked out if they enter incorrect credentials several times.  You can now view and reinstate these users without waiting for the lockout period to end via the **Management console**. For more information, see [Release suspended users](../howto/management/suspendeduser.md).
-
-    - Users with valid JWT tokens can now be identified via the **Users** tab on the **Management console**. For more information, see [Identify known users with valid JWT token](../howto/management/usersmc.md). 
-
-    - The Domino REST API configuration settings and where they are located can be identified via the **Config src** tab on the **Management console**. For more information, see [Find configuration sources](../howto/management/configsrc.md).
-
-    - Domino REST API administrators can now customize which API schemas and endpoints are available to meet specific requirements and use cases. For more information, see [Customize available API schemas and endpoints](../howto/production/customAPI.md).
-
-    - Implemented the Monaco Editor to the **Text View** mode on the **Source** tab on the **Schema Management** page of the **Admin UI**. With this implementation, users can now also edit the database schema from the **Text View** mode. For more information, see [Edit database schema JSON](../howto/database/editsourcejson.md).
-
-    - Added a new OpenAPI landing page that shows all the general API schemas and application-specific schemas, enabling users to easily find the schemas they require.
-
-    - Added OpenAPI schema and Swagger page for the [WebDAV API](../references/openapidefinitions.md#webdav) that provides endpoints to perform remote Web content authoring operations that support the Office Round Trip Experience and Virtual Spreadsheet features of Domino REST API.
-
-    - Added the console command `tell restapi idpstatus` that shows the state of the configured identity providers when executed on the Domino console.   
-
-    **Improvements**
-
-    - When adding a JSON object to the database schema on the **Source** tab on the **Schema Management** page in the **Admin UI**, the value of the JSON object is now validated to ensure the correct format based on the selected JSON object type. For more information, see [Edit database schema JSON](../howto/database/editsourcejson.md).
-
-    - When adding fields to a form on the **Schema Management** page in the **Admin UI**, users can now identify the property of the field by hovering over the **info** icon beside the field name. For more information, see [Change form configuration](../references/usingwebui/schemaui.md#change-form-configuration).
-
-    - The **Clear passkey** option has been removed from the **Admin UI** login page to avoid user confusion. This option only clears local storage data, not the actual passkey. To enhance the user experience, both the **LOG IN WITH PASSWORD** and **LOG IN WITH PASSKEY** options are available on the **Admin UI** login page. For more information, see [Use WebAuthn (Passkey) to log in to Admin UI](../howto/install/passkey.md).
-
-    - Added the column attributes `twisties` and `responsesonly` to the `GET v1/lists` endpoint response when the *columns* parameter is set to true.
-
-    - Added hourly task to refresh TLS certificates when using the **Domino Certificate Manager**.
-
-    - Implemented the remaining special-text functions when retrieving a view. Special-text functions are calculated at runtime and include functions, such as `@DocNumber`, `@DocDecendants`, `@DocParentNumber`. 
-
-    **Resolved issues**
-
-    - Forms or views with some special characters were not encoded when performing a REST call to retrieve the list of fields or columns, resulting in a 405 Method Not Allowed error response. 
-    - Editing a schema in the **Admin UI** led to an empty page when the name of the schema form or view contained `#`.
-    - When calling the `GET v1/lists/{name}` endpoint using the view alias, the configured external names were not retrieved; instead, the column programmatic names were retrieved.
-    - Implemented various fixes resolving issues when using **Domino Certificate Manager** to enable HTTPs.
-    - Fixed the issue with the Domino REST API Task not always showing correctly via **Domino Administrator Monitor** pane. 
-    - Fixed the issues around Office Round Trip Editing in Windows using Webdav APIs.
-
-    **Others**
-
-    - Added [tip for ensuring successful round-trip editing on Windows](../howto/production/roundtrip.md#to-access-and-edit-the-ms-office-file-attachment).
-    
-    - Added **Bruno** as one of the tools you can use when dealing with REST APIs. For more information, see [Bruno](../references/usertools.md).
-    
-    - Installer jar files:
-        - For Domino 14: *restapiInstall-r14.jar*
-        - For Domino 12: *restapiInstall-r12.jar*
-
-    - Docker image version for docker compose .env file (CONTAINER_IMAGE):
-        - For Domino 14: *domino-rest-api:1.1.1-r14*
-        - For Domino 12: *domino-rest-api:1.1.1-r12*  
-        
-    - Docker image version for docker compose .env file from Harbor:
-        - For Domino 14: *hclcr.io/domino/restapi:1.1.1-r14*
-        - For Domino 12: *hclcr.io/domino/restapi:1.1.1-r12*  
-
-??? info "v1.1 - What's new or changed"
-    ## v1.1 - What's new or changed
-
-    *Release date: September 30, 2024*
-
-    **New features**
-
-    - Domino REST API can now encrypt document fields and sign a document with keys stored in your Notes ID file. This protects data from unauthorized access and further enhances data security and integrity. 
-    
-        To learn more about encrypting, descrypting, and signing, see [Using encryption, decryption, and signing during development](../references/usingdominorestapi/encryptsign.md).
-
-        To set up Domino REST API and enable this feature, see [Set up Domino REST API for encryption, decryption, and signing](../howto/production/signencrypt.md).
-    
-    - Domino REST API can now enable HTTPS setup in Domino using Domino's certificate configuration. To learn more, see [Enable HTTPS using the Domino Certificate Manager](../howto/production/dominohttps.md). 
-
-    - Added support for using external IdP for Office Round Trip Experience. For more information, see [Setup external IdP for Office Round Trip Experience](../howto/IdP/roundtripidp.md).
-
-    - Added `DELETE v1/nameddocument` endpoint to delete a named document.
-    - Added `GET v1/nameddocument` endpoint to retrieve a named document using the appropriate name.
-    - Added `GET v1/nameddocumentlist` endpoint to retrieve a list of named documents.
-    - Added `POST v1/nameddocument` endpoint to create and update a named document. 
-        
-        !!!warning "Important" 
-            A POST request replaces all fields listed in your schema. Ensure to include all the fields in the POST request body and the corresponding values you want to retain and overwrite. 
- 
-    - Added `GET v1/richtext/{richTextAs}/{unid}` endpoint that returns a stream of data from a Rich Text field based on the specified format. The endpoint is usable for all Rich Text processors and combines the functionalities of the following endpoints:
-
-        - `GET v1/richtext/markdown/{unid}`
-        - `GET v1/richtext/mime/{unid}`
-        - `GET v1/richtext/plain/{unid}`
-
-    **Improvements**
-
-    - Domino REST API Task
-
-        The Domino Addin Task has been updated with the following:
-
-        - When Domino REST API is started, it displays the messages `REST API: Starting...` and then `REST API Started` instead of printing a JSON status message. 
-        - When Domino REST API is stopped,  it now displays the message `REST API: Shutdown` instead of a long output of JSON.
-        - The Domino REST API Java process is now integrated with the Domino process, resulting in a better-integrated product and improved reliability.
-        - The Domino REST API Statistics can now be accessed via the Domino Console `SHOW STAT` command. To see just the Domino REST API statistics, use the `SHOW STAT restapi` command.
-        - The `KeepManagementURL` line in the `notes.ini` is no longer necessary. If set, it will be ignored.
-
-    - Added an option of selecting additional modes when executing [Quick Config](../references/usingwebui/quickconfigui.md).
-    
-    - Implemented UI enhancements to the **Source** tab under **Schema Management** in the **Admin UI**. 
-
-    - Added an option for exporting database schema as JSON file by copying the schema and then creating a JSON file containing the copied schema. For more information, see [Export database schema as JSON file](../howto/database/exportsourcejson.md#to-create-a-json-file). 
-
-    **Resolved issues**
-
-    - The `GET admin-v1/access/users` endpoint returned a **404 No users found with requested name** error when the value entered for the query parameter `startsWith` included a slash character.
-    - Swedish characters were not correctly encoded and displayed in the response body when Office Round Trip Experience with RichText content was attempted using `POST /v1/document` endpoint.
-    - Issues were encountered when logging in with MS-OFBA via Internet Explorer 8, as some login functions were not supported by the web browser.
-
-    **Others**
-
-    - Updated [Edit database schema JSON](../howto/database/editsourcejson.md) and [Export schema as JSON file](../howto/database/exportsourcejson.md) based on the UI enhahcements to the **Source** tab under **Schema Management**.
-
-    - The following endpoints have been replaced with the `GET v1/richtext/{richTextAs}/{unid}` endpoint:
-
-        - `GET v1/richtext/markdown/{unid}`
-        - `GET v1/richtext/mime/{unid}`
-        - `GET v1/richtext/plain/{unid}`
-    
-    - Installer jar files:
-        - For Domino 14: *restapiInstall-r14.jar*
-        - For Domino 12: *restapiInstall-r12.jar*
-
-    - Docker image version for docker compose .env file (CONTAINER_IMAGE):
-        - For Domino 14: *domino-rest-api:1.1.0-r14*
-        - For Domino 12: *domino-rest-api:1.1.0-r12*  
-        
-    - Docker image version for docker compose .env file from Harbor:
-        - For Domino 14: *hclcr.io/domino/restapi:1.1.0-r14*
-        - For Domino 12: *hclcr.io/domino/restapi:1.1.0-r12*  
-
-
-??? info "v1.0.14 - What's new or changed"
-    ## v1.0.14 - What's new or changed
+??? info "What's new in Domino REST API v1.0.14 EOS"
+    ## What's new in Domino REST API v1.0.14 EOS
 
     *Release date: June 13, 2024*
 
@@ -236,8 +41,8 @@
     
     - Implemented documentation updates.
     - Installer jar files:
-	    - For Domino 14: *restapiInstall-r14.jar*
-	    - For Domino 12: *restapiInstall-r12.jar*
+        - For Domino 14: *restapiInstall-r14.jar*
+        - For Domino 12: *restapiInstall-r12.jar*
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE):
         - For Domino 14: *domino-rest-api:1.0.14-r14*
@@ -247,10 +52,8 @@
         - For Domino 14: *hclcr.io/domino/restapi:1.0.14-r14*
         - For Domino 12: *hclcr.io/domino/restapi:1.0.14-r12*
 
-
-
-??? info "v1.0.12 - What's new or changed"
-    ## v1.0.12 - What's new or changed
+??? info "What's new in Domino REST API v1.0.12 EOS"
+    ## What's new in Domino REST API v1.0.12 EOS
 
     *Release date: April 25, 2024*
 
@@ -283,8 +86,8 @@
 
     - Implemented documentation updates.
     - Installer jar files:
-	    - For Domino 14: *restapiInstall-r14.jar*
-	    - For Domino 12: *restapiInstall-r12.jar*
+        - For Domino 14: *restapiInstall-r14.jar*
+        - For Domino 12: *restapiInstall-r12.jar*
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE):
         - For Domino 14: *domino-rest-api:1.0.12-r14*
@@ -294,9 +97,8 @@
         - For Domino 14: *hclcr.io/domino/restapi:1.0.12-r14*
         - For Domino 12: *hclcr.io/domino/restapi:1.0.12-r12* 
 
-
-??? info "v1.0.11 - What's new or changed"
-    ## v1.0.11 - What's new or changed
+??? info "What's new in Domino REST API v1.0.11 EOS"
+    ## What's new in Domino REST API v1.0.11 EOS
 
     *Release date: March 27, 2024*
 
@@ -315,7 +117,9 @@
     
         - *date-time* when the **datetime** field with date and time is selected.
         - *date* when the **datetime** field with only date is selected.
-        - *string* when the **datetime** field with only time is selected.  
+        - *string* when the **datetime** field with only time is selected.
+
+        For more information, see [Set the correct field type for a datetime field in a form schema](../howto/production/datetime.md).  
 
     - Changed the **Inactive-Active** toggle for activating a form on the **Database Forms** page in the **Admin UI** to a 3-dot icon menu that displays available options when clicked.
     - Added an **Activate Form** dialog in the **Admin UI** to get user confirmation for activating an inactive form when the user clicks the edit icon corresponding to an inactive form.
@@ -332,8 +136,8 @@
     - Implemented documentation updates.
     - The terms *Configure* and *Unconfigure* in relation to database forms in the **Admin UI** have been changed to *Activate* and *Deactivate*, respectively.
     - Installer jar files:
-	    - For Domino 14: *restapiInstall-r14.jar*
-	    - For Domino 12: *restapiInstall-r12.jar*
+        - For Domino 14: *restapiInstall-r14.jar*
+        - For Domino 12: *restapiInstall-r12.jar*
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE):
         - For Domino 14: *domino-rest-api:1.0.11-r14*
@@ -343,9 +147,8 @@
         - For Domino 14: *hclcr.io/domino/restapi:1.0.11-r14*
         - For Domino 12: *hclcr.io/domino/restapi:1.0.11-r12* 
 
-
-??? info "v1.0.10 - What's new or changed"
-    ## v1.0.10 - What's new or changed
+??? info "What's new in Domino REST API v1.0.10 EOS"
+    ## What's new in Domino REST API v1.0.10 EOS
 
     *Release date: February 22, 2024*
 
@@ -393,8 +196,8 @@
 
     - Implemented documentation updates.
     - Installer jar files:
-	    - For Domino 14: *restapiInstall-r14.jar*
-	    - For Domino 12: *restapiInstall-r12.jar*
+        - For Domino 14: *restapiInstall-r14.jar*
+        - For Domino 12: *restapiInstall-r12.jar*
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE):
         - For Domino 14: *domino-rest-api:1.0.10-r14*
@@ -405,8 +208,8 @@
         - For Domino 12: *hclcr.io/domino/restapi:1.0.10-r12* 
     
 
-??? info "v1.0.9 - What's new or changed"
-    ## v1.0.9 - What's new or changed
+??? info "What's new in Domino REST API v1.0.9 EOS"
+    ## What's new in Domino REST API v1.0.9 EOS
 
     *Release date: December 14, 2023*
 
@@ -414,7 +217,7 @@
 
     - Added full support for Domino 14.
     
-        To utilize the newer JVM functionality provided by Domino 14, we  now provide both a Domino 12 and a Domino 14 installer, as well as Docker images for both platforms.
+        To utilize the newer JVM functionality provided by Domino 14, we now provide both a Domino 12 and a Domino 14 installer, as well as Docker images for both platforms.
  
         Older versions of the Domino REST API will run on Domino 14, but may have issues with certain endpoints. It is suggested that you follow the following steps to upgrade your Domino 12 server with the Domino REST API to Domino 14:
  
@@ -461,9 +264,8 @@
         - For Domino 12: *hclcr.io/domino/restapi:1.0.9-r12* 
         
 
-
-??? info "v1.0.8 - What's new or changed"
-    ## v1.0.8 - What's new or changed
+??? info "What's new in Domino REST API v1.0.8 EOS"
+    ## What's new in Domino REST API v1.0.8 EOS
 
     *Release date: November 14, 2023*
 
@@ -484,13 +286,13 @@
     - Added endpoint `GET v1/attachmentnames/{unid}` to return a list of attachments attached to this document.
     - Added endpoint `GET v1/preview` to list endpoints that are marked as preview, may be considered beta endpoints.
     
-    - Added ability to view and revoke OAuth consents in the Admin UI via the [OAuth Consents](../references/usingwebui/oauthconsentui.md#oauth-consents) pane.
+    - Added ability to view and revoke OAuth consents in the **Admin UI** via the [OAuth Consents](../references/usingwebui/oauthconsentui.md#oauth-consents) pane.
     
     **Improvements**
 
-    - Added the ability to [clone form modes](../references/usingwebui/schemaui.md#clone-a-mode) and [compare form modes](../references/usingwebui/schemaui.md#compare-modes) in the Admin UI.
+    - Added the ability to [clone form modes](../references/usingwebui/schemaui.md#clone-a-mode) and [compare form modes](../references/usingwebui/schemaui.md#compare-modes) in the **Admin UI**.
     
-    - Added the ability to [export a schema](../howto/database/exportsourcejson.md) and [import a schema](../references/usingwebui/schemaui.md#import-a-schema) in the Admin UI.
+    - Added the ability to [export a schema](../howto/database/exportsourcejson.md) and [import a schema](../references/usingwebui/schemaui.md#add-a-schema) in the **Admin UI**.
     
     - Added search feature in **Schema Management** to easily look for forms, views, and agents.  
     - Added ability to configure or unconfigure all database forms at the same time.
@@ -508,10 +310,8 @@
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *domino-rest-api:1.0.8*.
     - Docker image version for docker compose .env file from Harbor is *hclcr.io/domino/restapi:1.0.8*.
 
-
-
-??? info "v1.0.7 - What's new or changed"
-    ## v1.0.7 - What's new or changed
+??? info "What's new in Domino REST API v1.0.7 EOS"
+    ## What's new in Domino REST API v1.0.7 EOS
 
     **New features**
 
@@ -530,7 +330,7 @@
 
     - Sped up the `setup-v1/admin/quickconfig` endpoint significantly, which sped up **Admin UI Quick Config**.
     - Added a file selection button for `POST v1/attachments/{unid}` in the Swagger UI to select attachments for a document.
-    - Implemented UI improvements in Schema Management in the Admin UI for better user experience. 
+    - Implemented UI improvements in Schema Management in the **Admin UI** for better user experience. 
 
     **Resolved issues**
 
@@ -546,8 +346,8 @@
     - Docker image version for docker compose .env file from Harbor is *hclcr.io/domino/restapi:1.0.7*.
     
 
-???info "v1.0.6 - What's new or changed"
-    ## v1.0.6 - What's new or changed
+???info "What's new in Domino REST API v1.0.6 EOS"
+    ## What's new in Domino REST API v1.0.6 EOS
 
     **New features**
 
@@ -563,7 +363,7 @@
 
     **Improvements**
 
-    - A database view can now be edited in the Admin UI to select which columns to include. Column external names can now also be set or edited.
+    - A database view can now be edited in the **Admin UI** to select which columns to include. Column external names can now also be set or edited.
     - Added ability to mark a document as read (`markRead=true`) or unread (`markUnread=true`) when getting a view that contains those documents using the `GET v1/lists/{name}` endpoint.
     - Added the ability to select only distinct documents (`distinctDocuments=true`) when retrieving view contents via the `GET v1/lists/{name}` endpoint.
     - Added ability to mark a document as read (`markRead=true`) or unread (`markUnread=true`) when retrieving a document using the `GET v1/document/{unid}` endpoint.
@@ -580,9 +380,8 @@
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *docker.qs.hcllabs.net/hclcom/projectkeep-r12:DRAPI-1.0.6*. 
     - Docker image version for docker compose .env file from Harbor is *hclcr.io/domino/restapi:1.0.6*.
 
-
-???info "v1.0.5 - What's new or changed"
-    ## v1.0.5 - What's new or changed
+???info "What's new in Domino REST API v1.0.5 EOS"
+    ## What's new in Domino REST API v1.0.5 EOS
 
     **New features**
 
@@ -610,8 +409,8 @@
     - Changed default Rich Text representation to MIME in the documentation.
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.18.3*. 
 
-???info "v1.0.4 - What's new or changed"
-    ## v1.0.4 - What's new or changed
+???info "What's new in Domino REST API v1.0.4 EOS"
+    ## What's new in Domino REST API v1.0.4 EOS
 
     **New features** 
 
@@ -632,13 +431,13 @@
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.17.0*.
 
-???info "v1.0.3 - What's new or changed"
-    ## v1.0.3 - What's new or changed
+???info "What's new in Domino REST API v1.0.3 EOS"
+    ## What's new in Domino REST API v1.0.3 EOS
 
     **New features** 
 
     - `/lists/{listname}` API has a new parameter `keyAllowPartial=true` added to allow partial key matches.
-    - New endpoint added to the setup API, call `DELETE /admin/cache` to reset the Domino REST API Scope and Schema cache, call if you are modifying Scopes or Schemas directly in Notes as opposed to the API or the Admin UI.
+    - New endpoint added to the setup API, call `DELETE /admin/cache` to reset the Domino REST API Scope and Schema cache, call if you are modifying Scopes or Schemas directly in Notes as opposed to the API or the **Admin UI**.
     
     **Improvements**
 
@@ -646,31 +445,31 @@
 
     **Resolved issues**
 
-    - The Admin UI became unresponsive when populating the Database list when defining a new Schema when there were a lot of databases on the server.
+    - The **Admin UI** became unresponsive when populating the Database list when defining a new Schema when there were a lot of databases on the server.
     - A JWT token failed to decode if it's claims contained extended characters.
     - On a Windows Domino server, the `.wellknown` issuer may have been wrong.
-    - In various endpoints, an error may have been thrown if a Rich Text CD record returns invalid or unknown data. This issue may have also prevented a database from showing up in the Admin UI.
+    - In various endpoints, an error may have been thrown if a Rich Text CD record returns invalid or unknown data. This issue may have also prevented a database from showing up in the **Admin UI**.
     - When calling the `/design/{designType}/{designName}` and using the `nsfPath` parameter as opposed to the `dataSource` parameter resulted in the API trying to return that design information from KeepConfig.nsf instead of the specified database.
 
     **Others**
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.15.0*. 
 
-???info "v1.0.2 - What's new or changed"
-    ## v1.0.2 - What's new or changed
+???info "What's new in Domino REST API v1.0.2 EOS"
+    ## What's new in Domino REST API v1.0.2 EOS
 
     **New features**
 
     - Added ability to view the Domino Server console live as well as send commands from the Domino REST API management page if using admin credentials. See [Domino Console Configuration](../howto/management/console.md) for more information.
     
     - Added ability to send Domino Server console commands via API if using admin credentials.
-    - Added ability to view the schema json within the Admin UI.
+    - Added ability to view the schema json within the **Admin UI**.
     - Added ability for customers to use a different name for fields (like an alias) in a schema,  good for obfuscating field names or for descriptive naming.
     
     **Improvements**
 
-    - Increased speed of design element population in the Admin UI.
-    - Increased stability of the Admin UI when the retrieving complex databases.
+    - Increased speed of design element population in the **Admin UI**.
+    - Increased stability of the **Admin UI** when the retrieving complex databases.
     - <span style="color:red">The `setup-v1/design` json output been modified so the design element key is the UNID, previously the key was the design element name. This change was made because design element names are not necessarily unique and part of the fix for design element population noted above.</span>
 
     ```json
@@ -693,14 +492,14 @@
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.12.0*.
 
-???info "v1.0.1 - What's new or changed"
-    ## v1.0.1 - What's new or changed
+???info "What's new in Domino REST API v1.0.1 EOS"
+    ## What's new in Domino REST API v1.0.1 EOS
 
     **New features**
 
     - The installer now has an upgrade option. Please see the [installation instructions](../tutorial/installconfig/index.md) for more information.
     
-    - A Quick Config option is now available to the Admin UI (lightning bolt on the left side). This feature creates a populated Schema and Scope based on the database you choose.
+    - A Quick Config option is now available to the **Admin UI** (lightning bolt on the left side). This feature creates a populated Schema and Scope based on the database you choose.
         - The Schema is configured with all visible Forms and Views.
         - All non-system fields are added to the Forms.
     
@@ -723,8 +522,8 @@
 
     - Docker image version for docker compose .env file (CONTAINER_IMAGE) is *docker.qs.hcllabs.net/hclcom/projectkeep-r12:1.10.0*.
 
-???info "v1.0 - What's changed since the Early Access Release"
-    ## v1.0 - _What's changed since the Early Access Release_
+???info "What's new in Domino REST API v1.0 EOS"
+    ## What's new in Domino REST API v1.0 EOS
 
     **Improvements**
 
@@ -735,7 +534,7 @@
 ???info "HCL Domino REST API formerly known as HCL Project KEEP"
     ## HCL Domino REST API formerly known as HCL Project KEEP
 
-    *HCL Project KEEP* was introduced as an Early Adopter program. We've re-branded *HCL Project KEEP* to *HCL Domino REST API* to align with the *HCL VOLT MX GO* strategy. You will find that there are still references to the KEEP branding throughout the product and in the documentation. Refer to the *KEEP branding examples* table to see areas and documentation pages where the KEEP branding is still prevalent.
+    *HCL Project KEEP* was introduced as an Early Adopter program. We've re-branded *HCL Project KEEP* to *HCL Domino REST API* to align with the *HCL Volt MX Go* strategy. You will find that there are still references to the KEEP branding throughout the product and in the documentation. Refer to the *KEEP branding examples* table to see areas and documentation pages where the KEEP branding is still prevalent.
 
     | KEEP branding examples|
     | ---- |

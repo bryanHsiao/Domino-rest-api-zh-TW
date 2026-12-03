@@ -14,7 +14,7 @@
 
 範例:
 
-從 Domino REST API v1.1.2 升級到 Domino REST API v1.1.3 後,使用者無法登入 Admin UI。
+從 Domino REST API v1.1.2 升級到 Domino REST API v1.1.3 後,使用者無法登入 **Admin UI**。
 
 ### 詳細描述
 

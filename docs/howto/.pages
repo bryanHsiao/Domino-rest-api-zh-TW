@@ -6,6 +6,4 @@ nav:
     - 生產環境: production
     - 資料庫: database
     - 管理控制台: management
-#    - Volt MX: VoltMX
     - 程式碼範例: codesamples
-

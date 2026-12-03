@@ -14,6 +14,7 @@ theme:
     - navigation.indexes
     - navigation.top
     - navigation.instant
+    - navigation.path
     - search.highlight
     - search.share
     - search.suggest
@@ -33,10 +34,10 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.emoji:
+#      emoji_index: !!python/name:materialx.emoji.twemoji
+#      emoji_generator: !!python/name:materialx.emoji.to_svg
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
-#      emoji_index: !!python/name:material.extensions.emoji.twemoji
-#      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.snippets:
       base_path:
         - "docs/.snippets"
@@ -46,11 +47,11 @@ markdown_extensions:
 
 # Copyright
 copyright: >-
-  原文 Copyright &copy; 2022-2025, HCL America, Inc.，依 <a href="https://github.com/bryanHsiao/Domino-rest-api-zh-TW/blob/main/LICENSE" target="_blank">Apache License 2.0</a> 授權 <br/>
+  原文 Copyright &copy; 2022-2026, HCL America, Inc.，依 <a href="https://github.com/bryanHsiao/Domino-rest-api-zh-TW/blob/main/LICENSE" target="_blank">Apache License 2.0</a> 授權 <br/>
   本站為非官方的繁體中文社群翻譯，與 HCL 無關，內容以 <a href="https://opensource.hcltechsw.com/Domino-rest-api/" target="_blank">英文原文</a> 為準
 
 extra:
-  productversion: 1.1.6
+  productversion: 1.1.8
   flexnet_url: "https://hclsoftware.flexnetoperations.com/flexnet/operationsportal/entitledDownloadFile.action?downloadPkgId=HCL%20Domino%20REST%20API%20Early%20Access%20Release"
   social:
     - icon: fontawesome/brands/github

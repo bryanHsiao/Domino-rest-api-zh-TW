@@ -5,7 +5,7 @@ Domino REST API reads all config.json from Domino REST API core and deployed ext
 ```json
 {
   "PORT": 8880,
-  "MANAGMENTPORT": 8889,
+  "MANAGEMENTPORT": 8889,
   "METRICSPORT": 8890,
   "HEALTHCHECKPORT": 8886,
   "FIREHOSEPORT": 42424,

@@ -15,7 +15,7 @@
 1. 開啟提升權限的 Windows **命令提示字元**(以系統管理員身分執行)。
 2. 執行以下命令,將 `c:\domino` 替換為您的 Domino 程式目錄的路徑。
 
-     ```
-          mklink c:\domino\jvm\bin\nskn50en.dll c:\domino\nskn50en.dll
-          mklink c:\domino\jvm\bin\nsen50en.dll c:\domino\nsen50en.dll 
+     ```text
+     mklink c:\domino\jvm\bin\nskn50en.dll c:\domino\nskn50en.dll
+     mklink c:\domino\jvm\bin\nsen50en.dll c:\domino\nsen50en.dll 
      ```

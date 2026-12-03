@@ -1,12 +1,13 @@
 title: 使用 Domino REST API
 nav:
-  - index.md
-  - keepcli.md
-  - restapitask.md
-  - roles.md
-  - keepapplications.md
-  - dataformats.md
-  - formnames.md
-  - richtext
-  - modenames.md
-  - encryptsign.md
+    - index.md
+    - keepapplications.md
+    - keepcli.md
+    - restapitask.md
+    - roles.md
+    - dataformats.md
+    - 加密、解密和簽名: encryptsign.md
+    - formnames.md
+    - modenames.md
+    - Rich Text: richtext
+#  - scopes.md

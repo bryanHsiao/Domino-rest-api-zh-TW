@@ -12,7 +12,8 @@
 
 1. 在 **Mode Settings** 下,點擊 **Formula for Write Access** 對應的鉛筆圖示。
 
-    ![Formula for Write Access dialog](../../assets/images/writeaccess.png){: style="height:70%;width:70%"}
+    <!--![Formula for Write Access dialog](../../assets/images/writeaccess.png){: style="height:70%;width:70%"}-->
+    ![Formula for Write Access dialog](../../assets/images/modeformula.png){: style="height:70%;width:70%"}
 
     **Formula for Write Access** 對話框開啟。
 

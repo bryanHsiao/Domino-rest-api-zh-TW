@@ -56,8 +56,8 @@
 
 6. 將 JSON 檔案儲存在 `keepconfig.d` 目錄中。
 
-    !!! note "命名您的 JSON 檔案"
+    !!! note
 
-        配置載入器按字母順序處理 json 檔案,因此當您有衝突的項目時,最後一個獲勝。使用能夠顯示其用途的名稱,例如 `inactive-design.json`。
+        配置載入器會依字母順序讀取 JSON 檔案。如果多個檔案包含相同的設定,以最後一個檔案的值為準。請使用能清楚表明檔案用途的描述性名稱,例如 `inactive-design.json`。
 
 7. 在所有伺服器上重新啟動 Domino REST API。

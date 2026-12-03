@@ -70,7 +70,7 @@ See the menu on the left for the sequence.
     - on your local machine
     - a remote server (note: you need OS access there)
     - in a virtual machine
-    - in a (Docker) container using the the Domino REST API Container image
+    - in a (Docker) container using the Domino REST API Container image
 
 - [Postman](https://www.postman.com) installed
 
@@ -101,4 +101,3 @@ See the menu on the left for the sequence.
 - ask questions
 - try things out
 - talk to your fellow participants (a.k.a. pair-programming)-->
-

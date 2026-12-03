@@ -54,7 +54,6 @@ KeepConfig 包含兩個主要物件:
             - 要為表單模式的任何 GET 請求應用的公式 (onLoad)
             - 在為此表單模式儲存任何文件之前要應用的公式 (onSave)
         - 是否應該應用基礎 Notes 表單上的輸入轉換和輸入驗證公式 (computeWithForm)。
-        <!-- Whether a POST request should be rejected if the content doesn't conform with the list of fields expected for write access (strictInput). If set to false, any fields not in the writeAccessFields are just ignored.-->
 
 KeepConfig 還用於:
 

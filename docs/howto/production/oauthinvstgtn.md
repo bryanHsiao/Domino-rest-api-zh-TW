@@ -14,7 +14,7 @@
 
     在 OAuth 調查中使用的 API 中,您將看到被雙括號包圍的欄位,如 `{{OAUTHHOST}}` 或 `{{AdminName}}`。這些欄位代表使用者輸入,通常不應硬編碼。您可以使用以下內容作為參考:
 
-    ```
+    ```json
     vars {
       AdminName: John Doe
       OAUTHHOST: http://localhost:8880
@@ -105,13 +105,13 @@
 
 使用以下 API 登入以接受 OAuth。確保在 **Body** 和 **Headers** 標籤中新增所需的詳細資訊。還要在 **Vars** 標籤中新增變數,在 **Assert** 標籤中新增斷言,如以下圖片所示。
 
-![Bruno log in for OAuth acceptance API](../../assets/images/bruno22.png)
+![Bruno login for OAuth acceptance API](../../assets/images/bruno22.png)
 
-![Bruno log in for OAuth acceptance API](../../assets/images/bruno23.png)
+![Bruno login for OAuth acceptance API](../../assets/images/bruno23.png)
 
-![Bruno log in for OAuth acceptance API](../../assets/images/bruno24.png)
+![Bruno login for OAuth acceptance API](../../assets/images/bruno24.png)
 
-![Bruno log in for OAuth acceptance API](../../assets/images/bruno25.png)
+![Bruno login for OAuth acceptance API](../../assets/images/bruno25.png)
 
 ### 建立授權決策
 
